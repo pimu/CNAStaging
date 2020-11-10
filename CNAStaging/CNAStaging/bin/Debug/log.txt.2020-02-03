@@ -1,0 +1,274 @@
+2020-02-03 18:37:49,189 - INFO [1] CNAStaging.Program - Program::Main ...... avvio l' EndPoint CNAStaging
+2020-02-03 18:37:49,252 - INFO [1] CNAStaging.Library.GlobalContext - GlobalContext::ctor - entrata
+2020-02-03 18:37:49,267 - INFO [1] CNAStaging.Library.GlobalContext - Chiave database CNAStaging.Properties.Settings.CNAStagingForPandoraConnectionString
+2020-02-03 18:37:49,283 - INFO [1] CNAStaging.Library.GlobalContext - Chiave prefix PanP10_
+2020-02-03 18:37:49,283 - INFO [1] CNAStaging.Library.GlobalContext - Chiave observed database CNAStaging.Properties.Settings.PandoraProd10ConnectionString
+2020-02-03 18:37:49,283 - INFO [1] CNAStaging.Library.GlobalContext - Provincia 10
+2020-02-03 18:37:49,283 - INFO [1] CNAStaging.Library.GlobalContext - Ambiente TEST
+2020-02-03 18:37:49,283 - INFO [1] CNAStaging.Library.GlobalContext - WorkingFolder   
+2020-02-03 18:37:49,283 - INFO [1] CNAStaging.Library.GlobalContext - RejectedFolder  
+2020-02-03 18:37:49,283 - INFO [1] CNAStaging.Library.GlobalContext - UfficioProvinciale  
+2020-02-03 18:37:49,283 - INFO [1] CNAStaging.Library.GlobalContext - PollingSleepMilliseconds 10000
+2020-02-03 18:37:49,283 - INFO [1] CNAStaging.Library.GlobalContext - StagingPrefixTable PanP10_
+2020-02-03 18:37:49,283 - INFO [1] CNAStaging.Library.GlobalContext - OpsLogService StagingPanP10
+2020-02-03 18:37:49,283 - INFO [1] CNAStaging.Library.GlobalContext - GlobalContext::ctor - uscita
+2020-02-03 18:37:49,283 - INFO [1] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::ctor - Default Polling in millisecondi 10000
+2020-02-03 18:37:49,767 - INFO [1] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Tempo di Polling in millisecondi 10000
+2020-02-03 18:37:51,548 - FATAL [1] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - impossibile proseguire
+System.InvalidOperationException: Instance failure.
+   at System.Data.SqlClient.TdsParser.Connect(ServerInfo serverInfo, SqlInternalConnectionTds connHandler, Boolean ignoreSniOpenTimeout, Int64 timerExpire, Boolean encrypt, Boolean trustServerCert, Boolean integratedSecurity, SqlConnection owningObject, Boolean withFailover)
+   at System.Data.SqlClient.SqlInternalConnectionTds.AttemptOneLogin(ServerInfo serverInfo, String newPassword, Boolean ignoreSniOpenTimeout, Int64 timerExpire, SqlConnection owningObject, Boolean withFailover)
+   at System.Data.SqlClient.SqlInternalConnectionTds.LoginNoFailover(String host, String newPassword, Boolean redirectedUserInstance, SqlConnection owningObject, SqlConnectionString connectionOptions, Int64 timerStart)
+   at System.Data.SqlClient.SqlInternalConnectionTds.OpenLoginEnlist(SqlConnection owningObject, SqlConnectionString connectionOptions, String newPassword, Boolean redirectedUserInstance)
+   at System.Data.SqlClient.SqlInternalConnectionTds..ctor(DbConnectionPoolIdentity identity, SqlConnectionString connectionOptions, Object providerInfo, String newPassword, SqlConnection owningObject, Boolean redirectedUserInstance)
+   at System.Data.SqlClient.SqlConnectionFactory.CreateConnection(DbConnectionOptions options, Object poolGroupProviderInfo, DbConnectionPool pool, DbConnection owningConnection)
+   at System.Data.ProviderBase.DbConnectionFactory.CreatePooledConnection(DbConnection owningConnection, DbConnectionPool pool, DbConnectionOptions options)
+   at System.Data.ProviderBase.DbConnectionPool.CreateObject(DbConnection owningObject)
+   at System.Data.ProviderBase.DbConnectionPool.UserCreateRequest(DbConnection owningObject)
+   at System.Data.ProviderBase.DbConnectionPool.GetConnection(DbConnection owningObject)
+   at System.Data.ProviderBase.DbConnectionFactory.GetConnection(DbConnection owningConnection)
+   at System.Data.ProviderBase.DbConnectionClosed.OpenConnection(DbConnection outerConnection, DbConnectionFactory connectionFactory)
+   at System.Data.SqlClient.SqlConnection.Open()
+   at System.Data.Linq.SqlClient.SqlConnectionManager.UseConnection(IConnectionUser user)
+   at System.Data.Linq.SqlClient.SqlProvider.get_IsSqlCe()
+   at System.Data.Linq.SqlClient.SqlProvider.InitializeProviderMode()
+   at System.Data.Linq.SqlClient.SqlProvider.System.Data.Linq.Provider.IProvider.Execute(Expression query)
+   at System.Data.Linq.Table`1.GetEnumerator()
+   at CNAStaging.Library.CachePackageInfo.CreateCachePackageInfo() in C:\Work\Projects\Development\CNAStaging-per-Pandora\CNAStaging\CNAStaging.Library\CachePackageInfo.cs:line 34
+   at CNAStaging.Library.CachePackageInfo..ctor() in C:\Work\Projects\Development\CNAStaging-per-Pandora\CNAStaging\CNAStaging.Library\CachePackageInfo.cs:line 17
+   at CNAStaging.Library.DataSourceEndpoint.Run() in C:\Work\Projects\Development\CNAStaging-per-Pandora\CNAStaging\CNAStaging.Library\DataSourceEndpoint.cs:line 54
+2020-02-03 18:37:51,642 - INFO [1] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Dispose
+2020-02-03 18:37:51,642 - FATAL [1] CNAStaging.Program - Program::Main uscita disastrosa
+System.InvalidOperationException: Instance failure.
+   at CNAStaging.Library.DataSourceEndpoint.Run() in C:\Work\Projects\Development\CNAStaging-per-Pandora\CNAStaging\CNAStaging.Library\DataSourceEndpoint.cs:line 212
+   at CNAStaging.Program.Main(String[] args) in C:\Work\Projects\Development\CNAStaging-per-Pandora\CNAStaging\CNAStaging\Program.cs:line 28
+2020-02-03 18:38:55,177 - INFO [1] CNAStaging.Program - Program::Main ...... avvio l' EndPoint CNAStaging
+2020-02-03 18:38:55,255 - INFO [1] CNAStaging.Library.GlobalContext - GlobalContext::ctor - entrata
+2020-02-03 18:38:55,255 - INFO [1] CNAStaging.Library.GlobalContext - Chiave database CNAStaging.Properties.Settings.CNAStagingForPandoraConnectionString
+2020-02-03 18:38:55,255 - INFO [1] CNAStaging.Library.GlobalContext - Chiave prefix PanP10_
+2020-02-03 18:38:55,255 - INFO [1] CNAStaging.Library.GlobalContext - Chiave observed database CNAStaging.Properties.Settings.PandoraProd10ConnectionString
+2020-02-03 18:38:55,255 - INFO [1] CNAStaging.Library.GlobalContext - Provincia 10
+2020-02-03 18:38:55,255 - INFO [1] CNAStaging.Library.GlobalContext - Ambiente TEST
+2020-02-03 18:38:55,255 - INFO [1] CNAStaging.Library.GlobalContext - WorkingFolder   
+2020-02-03 18:38:55,255 - INFO [1] CNAStaging.Library.GlobalContext - RejectedFolder  
+2020-02-03 18:38:55,255 - INFO [1] CNAStaging.Library.GlobalContext - UfficioProvinciale  
+2020-02-03 18:38:55,255 - INFO [1] CNAStaging.Library.GlobalContext - PollingSleepMilliseconds 10000
+2020-02-03 18:38:55,255 - INFO [1] CNAStaging.Library.GlobalContext - StagingPrefixTable PanP10_
+2020-02-03 18:38:55,255 - INFO [1] CNAStaging.Library.GlobalContext - OpsLogService StagingPanP10
+2020-02-03 18:38:55,255 - INFO [1] CNAStaging.Library.GlobalContext - GlobalContext::ctor - uscita
+2020-02-03 18:38:55,255 - INFO [1] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::ctor - Default Polling in millisecondi 10000
+2020-02-03 18:38:55,661 - INFO [1] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Tempo di Polling in millisecondi 10000
+2020-02-03 18:38:56,411 - FATAL [1] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - impossibile proseguire
+System.InvalidOperationException: Instance failure.
+   at System.Data.SqlClient.TdsParser.Connect(ServerInfo serverInfo, SqlInternalConnectionTds connHandler, Boolean ignoreSniOpenTimeout, Int64 timerExpire, Boolean encrypt, Boolean trustServerCert, Boolean integratedSecurity, SqlConnection owningObject, Boolean withFailover)
+   at System.Data.SqlClient.SqlInternalConnectionTds.AttemptOneLogin(ServerInfo serverInfo, String newPassword, Boolean ignoreSniOpenTimeout, Int64 timerExpire, SqlConnection owningObject, Boolean withFailover)
+   at System.Data.SqlClient.SqlInternalConnectionTds.LoginNoFailover(String host, String newPassword, Boolean redirectedUserInstance, SqlConnection owningObject, SqlConnectionString connectionOptions, Int64 timerStart)
+   at System.Data.SqlClient.SqlInternalConnectionTds.OpenLoginEnlist(SqlConnection owningObject, SqlConnectionString connectionOptions, String newPassword, Boolean redirectedUserInstance)
+   at System.Data.SqlClient.SqlInternalConnectionTds..ctor(DbConnectionPoolIdentity identity, SqlConnectionString connectionOptions, Object providerInfo, String newPassword, SqlConnection owningObject, Boolean redirectedUserInstance)
+   at System.Data.SqlClient.SqlConnectionFactory.CreateConnection(DbConnectionOptions options, Object poolGroupProviderInfo, DbConnectionPool pool, DbConnection owningConnection)
+   at System.Data.ProviderBase.DbConnectionFactory.CreatePooledConnection(DbConnection owningConnection, DbConnectionPool pool, DbConnectionOptions options)
+   at System.Data.ProviderBase.DbConnectionPool.CreateObject(DbConnection owningObject)
+   at System.Data.ProviderBase.DbConnectionPool.UserCreateRequest(DbConnection owningObject)
+   at System.Data.ProviderBase.DbConnectionPool.GetConnection(DbConnection owningObject)
+   at System.Data.ProviderBase.DbConnectionFactory.GetConnection(DbConnection owningConnection)
+   at System.Data.ProviderBase.DbConnectionClosed.OpenConnection(DbConnection outerConnection, DbConnectionFactory connectionFactory)
+   at System.Data.SqlClient.SqlConnection.Open()
+   at System.Data.Linq.SqlClient.SqlConnectionManager.UseConnection(IConnectionUser user)
+   at System.Data.Linq.SqlClient.SqlProvider.get_IsSqlCe()
+   at System.Data.Linq.SqlClient.SqlProvider.InitializeProviderMode()
+   at System.Data.Linq.SqlClient.SqlProvider.System.Data.Linq.Provider.IProvider.Execute(Expression query)
+   at System.Data.Linq.Table`1.GetEnumerator()
+   at CNAStaging.Library.CachePackageInfo.CreateCachePackageInfo() in C:\Work\Projects\Development\CNAStaging-per-Pandora\CNAStaging\CNAStaging.Library\CachePackageInfo.cs:line 34
+   at CNAStaging.Library.CachePackageInfo..ctor() in C:\Work\Projects\Development\CNAStaging-per-Pandora\CNAStaging\CNAStaging.Library\CachePackageInfo.cs:line 17
+   at CNAStaging.Library.DataSourceEndpoint.Run() in C:\Work\Projects\Development\CNAStaging-per-Pandora\CNAStaging\CNAStaging.Library\DataSourceEndpoint.cs:line 54
+2020-02-03 18:38:56,411 - INFO [1] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Dispose
+2020-02-03 18:38:56,442 - FATAL [1] CNAStaging.Program - Program::Main uscita disastrosa
+System.InvalidOperationException: Instance failure.
+   at CNAStaging.Library.DataSourceEndpoint.Run() in C:\Work\Projects\Development\CNAStaging-per-Pandora\CNAStaging\CNAStaging.Library\DataSourceEndpoint.cs:line 212
+   at CNAStaging.Program.Main(String[] args) in C:\Work\Projects\Development\CNAStaging-per-Pandora\CNAStaging\CNAStaging\Program.cs:line 28
+2020-02-03 18:39:36,750 - INFO [1] CNAStaging.Program - Program::Main ...... avvio l' EndPoint CNAStaging
+2020-02-03 18:39:40,676 - INFO [1] CNAStaging.Library.GlobalContext - GlobalContext::ctor - entrata
+2020-02-03 18:42:03,871 - INFO [1] CNAStaging.Library.GlobalContext - Chiave database CNAStaging.Properties.Settings.CNAStagingForPandoraConnectionString
+2020-02-03 18:42:04,290 - INFO [1] CNAStaging.Library.GlobalContext - Chiave prefix PanP10_
+2020-02-03 18:42:04,514 - INFO [1] CNAStaging.Library.GlobalContext - Chiave observed database CNAStaging.Properties.Settings.PandoraProd10ConnectionString
+2020-02-03 18:42:04,764 - INFO [1] CNAStaging.Library.GlobalContext - Provincia 10
+2020-02-03 18:42:05,030 - INFO [1] CNAStaging.Library.GlobalContext - Ambiente TEST
+2020-02-03 18:42:05,539 - INFO [1] CNAStaging.Library.GlobalContext - WorkingFolder   
+2020-02-03 18:42:06,009 - INFO [1] CNAStaging.Library.GlobalContext - RejectedFolder  
+2020-02-03 18:42:06,517 - INFO [1] CNAStaging.Library.GlobalContext - UfficioProvinciale  
+2020-02-03 18:42:07,027 - INFO [1] CNAStaging.Library.GlobalContext - PollingSleepMilliseconds 10000
+2020-02-03 18:42:07,571 - INFO [1] CNAStaging.Library.GlobalContext - StagingPrefixTable PanP10_
+2020-02-03 18:42:08,370 - INFO [1] CNAStaging.Library.GlobalContext - OpsLogService StagingPanP10
+2020-02-03 18:42:10,433 - INFO [1] CNAStaging.Library.GlobalContext - GlobalContext::ctor - uscita
+2020-02-03 18:42:21,415 - INFO [1] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::ctor - Default Polling in millisecondi 10000
+2020-02-03 18:42:32,303 - INFO [1] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Tempo di Polling in millisecondi 10000
+2020-02-03 18:43:13,965 - FATAL [1] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - impossibile proseguire
+System.InvalidOperationException: Instance failure.
+   at System.Data.SqlClient.TdsParser.Connect(ServerInfo serverInfo, SqlInternalConnectionTds connHandler, Boolean ignoreSniOpenTimeout, Int64 timerExpire, Boolean encrypt, Boolean trustServerCert, Boolean integratedSecurity, SqlConnection owningObject, Boolean withFailover)
+   at System.Data.SqlClient.SqlInternalConnectionTds.AttemptOneLogin(ServerInfo serverInfo, String newPassword, Boolean ignoreSniOpenTimeout, Int64 timerExpire, SqlConnection owningObject, Boolean withFailover)
+   at System.Data.SqlClient.SqlInternalConnectionTds.LoginNoFailover(String host, String newPassword, Boolean redirectedUserInstance, SqlConnection owningObject, SqlConnectionString connectionOptions, Int64 timerStart)
+   at System.Data.SqlClient.SqlInternalConnectionTds.OpenLoginEnlist(SqlConnection owningObject, SqlConnectionString connectionOptions, String newPassword, Boolean redirectedUserInstance)
+   at System.Data.SqlClient.SqlInternalConnectionTds..ctor(DbConnectionPoolIdentity identity, SqlConnectionString connectionOptions, Object providerInfo, String newPassword, SqlConnection owningObject, Boolean redirectedUserInstance)
+   at System.Data.SqlClient.SqlConnectionFactory.CreateConnection(DbConnectionOptions options, Object poolGroupProviderInfo, DbConnectionPool pool, DbConnection owningConnection)
+   at System.Data.ProviderBase.DbConnectionFactory.CreatePooledConnection(DbConnection owningConnection, DbConnectionPool pool, DbConnectionOptions options)
+   at System.Data.ProviderBase.DbConnectionPool.CreateObject(DbConnection owningObject)
+   at System.Data.ProviderBase.DbConnectionPool.UserCreateRequest(DbConnection owningObject)
+   at System.Data.ProviderBase.DbConnectionPool.GetConnection(DbConnection owningObject)
+   at System.Data.ProviderBase.DbConnectionFactory.GetConnection(DbConnection owningConnection)
+   at System.Data.ProviderBase.DbConnectionClosed.OpenConnection(DbConnection outerConnection, DbConnectionFactory connectionFactory)
+   at System.Data.SqlClient.SqlConnection.Open()
+   at System.Data.Linq.SqlClient.SqlConnectionManager.UseConnection(IConnectionUser user)
+   at System.Data.Linq.SqlClient.SqlProvider.get_IsSqlCe()
+   at System.Data.Linq.SqlClient.SqlProvider.InitializeProviderMode()
+   at System.Data.Linq.SqlClient.SqlProvider.System.Data.Linq.Provider.IProvider.Execute(Expression query)
+   at System.Data.Linq.Table`1.GetEnumerator()
+   at CNAStaging.Library.CachePackageInfo.CreateCachePackageInfo() in C:\Work\Projects\Development\CNAStaging-per-Pandora\CNAStaging\CNAStaging.Library\CachePackageInfo.cs:line 34
+   at CNAStaging.Library.CachePackageInfo..ctor() in C:\Work\Projects\Development\CNAStaging-per-Pandora\CNAStaging\CNAStaging.Library\CachePackageInfo.cs:line 17
+   at CNAStaging.Library.DataSourceEndpoint.Run() in C:\Work\Projects\Development\CNAStaging-per-Pandora\CNAStaging\CNAStaging.Library\DataSourceEndpoint.cs:line 54
+2020-02-03 18:43:14,899 - INFO [1] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Dispose
+2020-02-03 18:43:16,471 - FATAL [1] CNAStaging.Program - Program::Main uscita disastrosa
+System.InvalidOperationException: Instance failure.
+   at CNAStaging.Library.DataSourceEndpoint.Run() in C:\Work\Projects\Development\CNAStaging-per-Pandora\CNAStaging\CNAStaging.Library\DataSourceEndpoint.cs:line 212
+   at CNAStaging.Program.Main(String[] args) in C:\Work\Projects\Development\CNAStaging-per-Pandora\CNAStaging\CNAStaging\Program.cs:line 28
+2020-02-03 18:43:45,965 - INFO [1] CNAStaging.Program - Program::Main ...... avvio l' EndPoint CNAStaging
+2020-02-03 18:43:45,993 - INFO [1] CNAStaging.Library.GlobalContext - GlobalContext::ctor - entrata
+2020-02-03 18:43:45,995 - INFO [1] CNAStaging.Library.GlobalContext - Chiave database CNAStaging.Properties.Settings.CNAStagingForPandoraConnectionString
+2020-02-03 18:43:45,995 - INFO [1] CNAStaging.Library.GlobalContext - Chiave prefix PanP10_
+2020-02-03 18:43:45,995 - INFO [1] CNAStaging.Library.GlobalContext - Chiave observed database CNAStaging.Properties.Settings.PandoraProd10ConnectionString
+2020-02-03 18:43:45,996 - INFO [1] CNAStaging.Library.GlobalContext - Provincia 10
+2020-02-03 18:43:45,996 - INFO [1] CNAStaging.Library.GlobalContext - Ambiente TEST
+2020-02-03 18:43:45,996 - INFO [1] CNAStaging.Library.GlobalContext - WorkingFolder   
+2020-02-03 18:43:45,996 - INFO [1] CNAStaging.Library.GlobalContext - RejectedFolder  
+2020-02-03 18:43:45,996 - INFO [1] CNAStaging.Library.GlobalContext - UfficioProvinciale  
+2020-02-03 18:43:45,996 - INFO [1] CNAStaging.Library.GlobalContext - PollingSleepMilliseconds 10000
+2020-02-03 18:43:45,997 - INFO [1] CNAStaging.Library.GlobalContext - StagingPrefixTable PanP10_
+2020-02-03 18:43:45,997 - INFO [1] CNAStaging.Library.GlobalContext - OpsLogService StagingPanP10
+2020-02-03 18:43:45,997 - INFO [1] CNAStaging.Library.GlobalContext - GlobalContext::ctor - uscita
+2020-02-03 18:43:45,997 - INFO [1] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::ctor - Default Polling in millisecondi 10000
+2020-02-03 18:43:46,012 - INFO [1] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Tempo di Polling in millisecondi 10000
+2020-02-03 18:43:47,989 - FATAL [1] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - impossibile proseguire
+System.Data.SqlClient.SqlException: Could not find stored procedure 'dbo.spRegisterCurrentSubscriptionClosed'.
+   at System.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection)
+   at System.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj)
+   at System.Data.SqlClient.TdsParser.Run(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj)
+   at System.Data.SqlClient.SqlDataReader.ConsumeMetaData()
+   at System.Data.SqlClient.SqlDataReader.get_MetaData()
+   at System.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReaderTds(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, Boolean async)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method, DbAsyncResult result)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method)
+   at System.Data.SqlClient.SqlCommand.ExecuteReader(CommandBehavior behavior, String method)
+   at System.Data.SqlClient.SqlCommand.ExecuteDbDataReader(CommandBehavior behavior)
+   at System.Data.Linq.SqlClient.SqlProvider.Execute(Expression query, QueryInfo queryInfo, IObjectReaderFactory factory, Object[] parentArgs, Object[] userArgs, ICompiledSubQuery[] subQueries, Object lastResult)
+   at System.Data.Linq.SqlClient.SqlProvider.ExecuteAll(Expression query, QueryInfo[] queryInfos, IObjectReaderFactory factory, Object[] userArguments, ICompiledSubQuery[] subQueries)
+   at System.Data.Linq.SqlClient.SqlProvider.System.Data.Linq.Provider.IProvider.Execute(Expression query)
+   at System.Data.Linq.DataContext.ExecuteMethodCall(Object instance, MethodInfo methodInfo, Object[] parameters)
+   at CNAStaging.Library.OperationsSourceDataContext.spRegisterCurrentSubscriptionClosed(String subs_name, Nullable`1 log_oid, Nullable`1 peer_date, Nullable`1 status) in C:\Work\Projects\Development\CNAStaging-per-Pandora\CNAStaging\CNAStaging.Library\OperationsSource.designer.cs:line 93
+   at CNAStaging.Library.Executor.confirm_NextOpsLogAll_NewGen(Nullable`1 logoid, DateTime peerdate, Nullable`1 status) in C:\Work\Projects\Development\CNAStaging-per-Pandora\CNAStaging\CNAStaging.Library\Executor.cs:line 625
+   at CNAStaging.Library.DataSourceEndpoint.Run() in C:\Work\Projects\Development\CNAStaging-per-Pandora\CNAStaging\CNAStaging.Library\DataSourceEndpoint.cs:line 195
+2020-02-03 18:43:48,025 - INFO [1] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Dispose
+2020-02-03 18:43:48,025 - FATAL [1] CNAStaging.Program - Program::Main uscita disastrosa
+System.Data.SqlClient.SqlException: Could not find stored procedure 'dbo.spRegisterCurrentSubscriptionClosed'.
+   at CNAStaging.Library.DataSourceEndpoint.Run() in C:\Work\Projects\Development\CNAStaging-per-Pandora\CNAStaging\CNAStaging.Library\DataSourceEndpoint.cs:line 212
+   at CNAStaging.Program.Main(String[] args) in C:\Work\Projects\Development\CNAStaging-per-Pandora\CNAStaging\CNAStaging\Program.cs:line 28
+2020-02-03 18:50:47,635 - INFO [1] CNAStaging.Program - Program::Main ...... avvio l' EndPoint CNAStaging
+2020-02-03 18:50:47,664 - INFO [1] CNAStaging.Library.GlobalContext - GlobalContext::ctor - entrata
+2020-02-03 18:50:47,666 - INFO [1] CNAStaging.Library.GlobalContext - Chiave database CNAStaging.Properties.Settings.CNAStagingForPandoraConnectionString
+2020-02-03 18:50:47,667 - INFO [1] CNAStaging.Library.GlobalContext - Chiave prefix PanP10_
+2020-02-03 18:50:47,667 - INFO [1] CNAStaging.Library.GlobalContext - Chiave observed database CNAStaging.Properties.Settings.PandoraProd10ConnectionString
+2020-02-03 18:50:47,667 - INFO [1] CNAStaging.Library.GlobalContext - Provincia 10
+2020-02-03 18:50:47,667 - INFO [1] CNAStaging.Library.GlobalContext - Ambiente TEST
+2020-02-03 18:50:47,667 - INFO [1] CNAStaging.Library.GlobalContext - WorkingFolder   
+2020-02-03 18:50:47,668 - INFO [1] CNAStaging.Library.GlobalContext - RejectedFolder  
+2020-02-03 18:50:47,668 - INFO [1] CNAStaging.Library.GlobalContext - UfficioProvinciale  
+2020-02-03 18:50:47,668 - INFO [1] CNAStaging.Library.GlobalContext - PollingSleepMilliseconds 10000
+2020-02-03 18:50:47,668 - INFO [1] CNAStaging.Library.GlobalContext - StagingPrefixTable PanP10_
+2020-02-03 18:50:47,668 - INFO [1] CNAStaging.Library.GlobalContext - OpsLogService StagingPanP10
+2020-02-03 18:50:47,668 - INFO [1] CNAStaging.Library.GlobalContext - GlobalContext::ctor - uscita
+2020-02-03 18:50:47,669 - INFO [1] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::ctor - Default Polling in millisecondi 10000
+2020-02-03 18:50:47,685 - INFO [1] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Tempo di Polling in millisecondi 10000
+2020-02-03 19:03:40,011 - INFO [1] CNAStaging.Program - Program::Main ...... avvio l' EndPoint CNAStaging
+2020-02-03 19:03:40,040 - INFO [1] CNAStaging.Library.GlobalContext - GlobalContext::ctor - entrata
+2020-02-03 19:03:40,042 - INFO [1] CNAStaging.Library.GlobalContext - Chiave database CNAStaging.Properties.Settings.CNAStagingForPandoraConnectionString
+2020-02-03 19:03:40,042 - INFO [1] CNAStaging.Library.GlobalContext - Chiave prefix PanP10_
+2020-02-03 19:03:40,042 - INFO [1] CNAStaging.Library.GlobalContext - Chiave observed database CNAStaging.Properties.Settings.PandoraProd10ConnectionString
+2020-02-03 19:03:40,042 - INFO [1] CNAStaging.Library.GlobalContext - Provincia 10
+2020-02-03 19:03:40,042 - INFO [1] CNAStaging.Library.GlobalContext - Ambiente TEST
+2020-02-03 19:03:40,042 - INFO [1] CNAStaging.Library.GlobalContext - WorkingFolder   
+2020-02-03 19:03:40,043 - INFO [1] CNAStaging.Library.GlobalContext - RejectedFolder  
+2020-02-03 19:03:40,043 - INFO [1] CNAStaging.Library.GlobalContext - UfficioProvinciale  
+2020-02-03 19:03:40,043 - INFO [1] CNAStaging.Library.GlobalContext - PollingSleepMilliseconds 10000
+2020-02-03 19:03:40,043 - INFO [1] CNAStaging.Library.GlobalContext - StagingPrefixTable PanP10_
+2020-02-03 19:03:40,043 - INFO [1] CNAStaging.Library.GlobalContext - OpsLogService StagingPanP10
+2020-02-03 19:03:40,043 - INFO [1] CNAStaging.Library.GlobalContext - GlobalContext::ctor - uscita
+2020-02-03 19:03:40,044 - INFO [1] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::ctor - Default Polling in millisecondi 10000
+2020-02-03 19:03:40,060 - INFO [1] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Tempo di Polling in millisecondi 10000
+2020-02-03 19:03:40,596 - DEBUG [1] CNAStaging.Library.PackageInfo - PackageInfo::static_ctor: AppDomain.CurrentDomain.BaseDirectory: C:\Work\Projects\Development\CNAStaging-per-Pandora\CNAStaging\CNAStaging\bin\Debug\
+2020-02-03 19:03:40,596 - DEBUG [1] CNAStaging.Library.PackageInfo - PackageInfo::static_ctor: AppDomain.CurrentDomain.RelativeSearchPath: 
+2020-02-03 19:03:40,777 - DEBUG [1] CNAStaging.Library.PackageInfo - PackageInfo::ctor - pacco ANAGID con record(RANAGID,select cast  ..., ANAGID, ...)
+2020-02-03 19:05:22,236 - INFO [1] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Pacco trattato ANAGID [Oid=Op=U Classe=anagrafiche_id Oid=10002 EnteOid= PersonaOid= RecordPkey="AAAAAAAAAAAAAAAA"]
+2020-02-03 19:05:22,250 - INFO [1] CNAStaging.Library.Executor - Executor::CreateStagingData start
+2020-02-03 19:05:22,250 - DEBUG [1] CNAStaging.Library.Executor - Executor:: query for key to be found: select 10014520 as [@PARAM3], 'Anagrafiche_id' as [@PARAM2], CONVERT(VARCHAR(32),ENTE.PKEY,1) as '!ENTE_PKEY?' FROM Anagrafiche_id WHERE Anagrafiche_id.OID=10014520
+2020-02-03 19:05:22,323 - ERROR [1] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run Errore in processing Pacco=ANAGRAFICHE_ID for Op Oid=10002 Classe=anagrafiche_id RefOid=10002 
+System.Data.SqlClient.SqlException: Invalid column name 'OID'.
+The multi-part identifier "ENTE.PKEY" could not be bound.
+   at System.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection)
+   at System.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj)
+   at System.Data.SqlClient.TdsParser.Run(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj)
+   at System.Data.SqlClient.SqlDataReader.ConsumeMetaData()
+   at System.Data.SqlClient.SqlDataReader.get_MetaData()
+   at System.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReaderTds(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, Boolean async)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method, DbAsyncResult result)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method)
+   at System.Data.SqlClient.SqlCommand.ExecuteReader(CommandBehavior behavior, String method)
+   at System.Data.SqlClient.SqlCommand.ExecuteDbDataReader(CommandBehavior behavior)
+   at CNAStaging.Library.Extensions.<ExecuteQuery>d__3.MoveNext() in C:\Work\Projects\Development\CNAStaging-per-Pandora\CNAStaging\CNAStaging.Library\Executor.cs:line 59
+   at System.Collections.Generic.List`1..ctor(IEnumerable`1 collection)
+   at System.Linq.Enumerable.ToList[TSource](IEnumerable`1 source)
+   at CNAStaging.Library.Executor.CreateStagingData(PackageInfo info, OperationLogAll op) in C:\Work\Projects\Development\CNAStaging-per-Pandora\CNAStaging\CNAStaging.Library\Executor.cs:line 460
+   at CNAStaging.Library.DataSourceEndpoint.Run() in C:\Work\Projects\Development\CNAStaging-per-Pandora\CNAStaging\CNAStaging.Library\DataSourceEndpoint.cs:line 114
+2020-02-03 19:05:22,528 - INFO [1] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Pacco trattato ANAGID [Oid=Op=U Classe=anagrafiche_id Oid=10003 EnteOid= PersonaOid= RecordPkey="AAAAAAAAAAAAAAAA"]
+2020-02-03 19:05:22,528 - INFO [1] CNAStaging.Library.Executor - Executor::CreateStagingData start
+2020-02-03 19:05:22,528 - DEBUG [1] CNAStaging.Library.Executor - Executor:: query for key to be found: select 10014519 as [@PARAM3], 'Anagrafiche_id' as [@PARAM2], CONVERT(VARCHAR(32),ENTE.PKEY,1) as '!ENTE_PKEY?' FROM Anagrafiche_id WHERE Anagrafiche_id.OID=10014519
+2020-02-03 19:05:22,529 - ERROR [1] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run Errore in processing Pacco=ANAGRAFICHE_ID for Op Oid=10003 Classe=anagrafiche_id RefOid=10003 
+System.Data.SqlClient.SqlException: Invalid column name 'OID'.
+The multi-part identifier "ENTE.PKEY" could not be bound.
+   at System.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection)
+   at System.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj)
+   at System.Data.SqlClient.TdsParser.Run(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj)
+   at System.Data.SqlClient.SqlDataReader.ConsumeMetaData()
+   at System.Data.SqlClient.SqlDataReader.get_MetaData()
+   at System.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReaderTds(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, Boolean async)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method, DbAsyncResult result)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method)
+   at System.Data.SqlClient.SqlCommand.ExecuteReader(CommandBehavior behavior, String method)
+   at System.Data.SqlClient.SqlCommand.ExecuteDbDataReader(CommandBehavior behavior)
+   at CNAStaging.Library.Extensions.<ExecuteQuery>d__3.MoveNext() in C:\Work\Projects\Development\CNAStaging-per-Pandora\CNAStaging\CNAStaging.Library\Executor.cs:line 59
+   at System.Collections.Generic.List`1..ctor(IEnumerable`1 collection)
+   at System.Linq.Enumerable.ToList[TSource](IEnumerable`1 source)
+   at CNAStaging.Library.Executor.CreateStagingData(PackageInfo info, OperationLogAll op) in C:\Work\Projects\Development\CNAStaging-per-Pandora\CNAStaging\CNAStaging.Library\Executor.cs:line 460
+   at CNAStaging.Library.DataSourceEndpoint.Run() in C:\Work\Projects\Development\CNAStaging-per-Pandora\CNAStaging\CNAStaging.Library\DataSourceEndpoint.cs:line 114
+2020-02-03 19:05:22,540 - INFO [1] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Pacco trattato ANAGID [Oid=Op=U Classe=anagrafiche_id Oid=10004 EnteOid= PersonaOid= RecordPkey="AAAAAAAAAAAAAAAA"]
+2020-02-03 19:05:22,541 - INFO [1] CNAStaging.Library.Executor - Executor::CreateStagingData start
+2020-02-03 19:05:22,542 - DEBUG [1] CNAStaging.Library.Executor - Executor:: query for key to be found: select 10014518 as [@PARAM3], 'Anagrafiche_id' as [@PARAM2], CONVERT(VARCHAR(32),ENTE.PKEY,1) as '!ENTE_PKEY?' FROM Anagrafiche_id WHERE Anagrafiche_id.OID=10014518
+2020-02-03 19:05:22,551 - ERROR [1] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run Errore in processing Pacco=ANAGRAFICHE_ID for Op Oid=10004 Classe=anagrafiche_id RefOid=10004 
+System.Data.SqlClient.SqlException: Invalid column name 'OID'.
+The multi-part identifier "ENTE.PKEY" could not be bound.
+   at System.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection)
+   at System.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj)
+   at System.Data.SqlClient.TdsParser.Run(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj)
+   at System.Data.SqlClient.SqlDataReader.ConsumeMetaData()
+   at System.Data.SqlClient.SqlDataReader.get_MetaData()
+   at System.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReaderTds(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, Boolean async)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method, DbAsyncResult result)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method)
+   at System.Data.SqlClient.SqlCommand.ExecuteReader(CommandBehavior behavior, String method)
+   at System.Data.SqlClient.SqlCommand.ExecuteDbDataReader(CommandBehavior behavior)
+   at CNAStaging.Library.Extensions.<ExecuteQuery>d__3.MoveNext() in C:\Work\Projects\Development\CNAStaging-per-Pandora\CNAStaging\CNAStaging.Library\Executor.cs:line 59
+   at System.Collections.Generic.List`1..ctor(IEnumerable`1 collection)
+   at System.Linq.Enumerable.ToList[TSource](IEnumerable`1 source)
+   at CNAStaging.Library.Executor.CreateStagingData(PackageInfo info, OperationLogAll op) in C:\Work\Projects\Development\CNAStaging-per-Pandora\CNAStaging\CNAStaging.Library\Executor.cs:line 460
+   at CNAStaging.Library.DataSourceEndpoint.Run() in C:\Work\Projects\Development\CNAStaging-per-Pandora\CNAStaging\CNAStaging.Library\DataSourceEndpoint.cs:line 114

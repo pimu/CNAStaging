@@ -1,0 +1,537 @@
+2016-11-30 12:13:35,409 - INFO [1] CNAStaging.Program - Program::Main ...... avvio l' EndPoint CNAStaging
+2016-11-30 12:13:35,437 - INFO [1] CNAStaging.Library.GlobalContext - GlobalContext::ctor - entrata
+2016-11-30 12:13:35,439 - INFO [1] CNAStaging.Library.GlobalContext - Chiave database CNAStaging.Properties.Settings.CNAStaging_TP44LocalConnectionString
+2016-11-30 12:13:35,439 - INFO [1] CNAStaging.Library.GlobalContext - Chiave prefix Pandora_
+2016-11-30 12:13:35,439 - INFO [1] CNAStaging.Library.GlobalContext - Chiave observed database CNAStaging.Properties.Settings.MD_TP44LocalConnectionString
+2016-11-30 12:13:35,439 - INFO [1] CNAStaging.Library.GlobalContext - Provincia 44
+2016-11-30 12:13:35,440 - INFO [1] CNAStaging.Library.GlobalContext - Ambiente TEST
+2016-11-30 12:13:35,440 - INFO [1] CNAStaging.Library.GlobalContext - WorkingFolder   
+2016-11-30 12:13:35,440 - INFO [1] CNAStaging.Library.GlobalContext - RejectedFolder  
+2016-11-30 12:13:35,440 - INFO [1] CNAStaging.Library.GlobalContext - UfficioProvinciale  
+2016-11-30 12:13:35,441 - INFO [1] CNAStaging.Library.GlobalContext - PollingSleepMilliseconds 10000
+2016-11-30 12:13:35,441 - INFO [1] CNAStaging.Library.GlobalContext - StagingPrefixTable Pandora_
+2016-11-30 12:13:35,441 - INFO [1] CNAStaging.Library.GlobalContext - OpsLogService StagingTest
+2016-11-30 12:13:35,441 - INFO [1] CNAStaging.Library.GlobalContext - GlobalContext::ctor - uscita
+2016-11-30 12:13:35,441 - INFO [1] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::ctor - Default Polling in millisecondi 10000
+2016-11-30 12:13:35,504 - INFO [1] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Tempo di Polling in millisecondi 10000
+2016-11-30 12:13:36,192 - DEBUG [1] CNAStaging.Library.PackageInfo - PackageInfo::static_ctor: AppDomain.CurrentDomain.BaseDirectory: D:\from_the_past\munarixp\Work\CNAStaging\CNAStaging\CNAStaging\bin\Debug\
+2016-11-30 12:13:36,192 - DEBUG [1] CNAStaging.Library.PackageInfo - PackageInfo::static_ctor: AppDomain.CurrentDomain.RelativeSearchPath: 
+2016-11-30 12:13:36,382 - DEBUG [1] CNAStaging.Library.PackageInfo - PackageInfo::ctor - pacco Dflt con record(RDflt,SELECT CONVE ..., Dflt, ...)
+2016-11-30 12:13:36,385 - DEBUG [1] CNAStaging.Library.PackageInfo - PackageInfo::ctor - pacco PanE con record(RPanE,FILE:PANDORA ..., PanE, ...)
+2016-11-30 12:13:36,385 - DEBUG [1] CNAStaging.Library.PackageInfo - PackageInfo::ctor - pacco PanE con record(RPanE,FILE:PANDORA ..., PanE, ...)
+2016-11-30 12:13:36,386 - DEBUG [1] CNAStaging.Library.PackageInfo - PackageInfo::ctor - pacco PanE con record(RPanE,FILE:PANDORA ..., PanE, ...)
+2016-11-30 12:13:36,386 - DEBUG [1] CNAStaging.Library.PackageInfo - PackageInfo::ctor - pacco PagD con record(RPagD,select cast  ..., PagD, ...)
+2016-11-30 12:13:36,386 - DEBUG [1] CNAStaging.Library.PackageInfo - PackageInfo::ctor - pacco PagD con record(RPagD,select cast  ..., PagD, ...)
+2016-11-30 12:13:36,386 - DEBUG [1] CNAStaging.Library.PackageInfo - PackageInfo::ctor - pacco PagP con record(RPagP,FILE:PAGHEMD ..., PagP, ...)
+2016-11-30 12:13:36,388 - DEBUG [1] CNAStaging.Library.PackageInfo - PackageInfo::ctor - pacco PagD con record(RPagD,select cast  ..., PagD, ...)
+2016-11-30 12:13:36,388 - DEBUG [1] CNAStaging.Library.PackageInfo - PackageInfo::ctor - pacco PagD con record(RPagD,select cast  ..., PagD, ...)
+2016-11-30 12:13:36,388 - DEBUG [1] CNAStaging.Library.PackageInfo - PackageInfo::ctor - pacco PagD con record(RPagD,select cast  ..., PagD, ...)
+2016-11-30 12:13:36,389 - DEBUG [1] CNAStaging.Library.PackageInfo - PackageInfo::ctor - pacco PagD con record(RPagD,select cast  ..., PagD, ...)
+2016-11-30 12:13:36,389 - DEBUG [1] CNAStaging.Library.PackageInfo - PackageInfo::ctor - pacco PagD con record(RPagD,select cast  ..., PagD, ...)
+2016-11-30 12:13:36,389 - DEBUG [1] CNAStaging.Library.PackageInfo - PackageInfo::ctor - pacco PagP con record(RPagP,FILE:PAGHEMD ..., PagP, ...)
+2016-11-30 12:13:36,389 - DEBUG [1] CNAStaging.Library.PackageInfo - PackageInfo::ctor - pacco PanE con record(RPanE,FILE:PANDORA ..., PanE, ...)
+2016-11-30 12:13:36,390 - DEBUG [1] CNAStaging.Library.PackageInfo - PackageInfo::ctor - pacco PanE con record(RPanE,FILE:PANDORA ..., PanE, ...)
+2016-11-30 12:13:36,390 - DEBUG [1] CNAStaging.Library.PackageInfo - PackageInfo::ctor - pacco PanP con record(RPanP,FILE:PANDORA ..., PanP, ...)
+2016-11-30 12:13:36,391 - DEBUG [1] CNAStaging.Library.PackageInfo - PackageInfo::ctor - pacco PanP con record(RPanP,FILE:PANDORA ..., PanP, ...)
+2016-11-30 12:13:36,392 - DEBUG [1] CNAStaging.Library.PackageInfo - PackageInfo::ctor - pacco SPlan con record(RSPlan,FILE:SicurPl ..., SPlan, ...)
+2016-11-30 12:13:36,393 - DEBUG [1] CNAStaging.Library.PackageInfo - PackageInfo::ctor - pacco SPlan con record(RSPlan,FILE:SicurPl ..., SPlan, ...)
+2016-11-30 12:13:36,394 - DEBUG [1] CNAStaging.Library.PackageInfo - PackageInfo::ctor - pacco SPlan con record(RSPlan,FILE:SicurPl ..., SPlan, ...)
+2016-11-30 12:13:36,394 - DEBUG [1] CNAStaging.Library.PackageInfo - PackageInfo::ctor - pacco SPlan con record(RSPlan,FILE:SicurPl ..., SPlan, ...)
+2016-11-30 12:13:36,394 - DEBUG [1] CNAStaging.Library.PackageInfo - PackageInfo::ctor - pacco SPlan con record(RSPlan,FILE:SicurPl ..., SPlan, ...)
+2016-11-30 12:13:36,395 - DEBUG [1] CNAStaging.Library.PackageInfo - PackageInfo::ctor - pacco SPlan con record(RSPlan,FILE:SicurPl ..., SPlan, ...)
+2016-11-30 12:24:07,824 - INFO [1] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Pacco trattato Dflt [Oid=Op=U Classe=PERSONA Oid=8246717 EnteOid= PersonaOid=170731 RecordPkey="65oCAAAAAADQQwMs"]
+2016-11-30 12:24:07,829 - INFO [1] CNAStaging.Library.Executor - Executor::CreateStagingData start
+2016-11-30 12:24:07,833 - INFO [1] CNAStaging.Library.Executor - Executor::GetSchema Tabella PERSONA
+2016-11-30 12:24:08,251 - DEBUG [1] CNAStaging.Library.Executor - Executor:: ExecuteQuery con query SELECT CAST((SELECT CONVERT(XML,(SELECT OID,PRE_TELEFONO,NUM_TELEFONO,CODICE,CAST(VERSION AS BIGINT) AS VERSION FROM PERSONA WHERE OID=170731 FOR XML AUTO,ELEMENTS XSINIL),1)) as Xml) as XmlResult e parametri (PERSONA,170731,) 
+2016-11-30 12:24:08,273 - INFO [1] CNAStaging.Library.Executor - Executor::CreateStagingData  pacchetto creato in 443 millisecondi
+2016-11-30 12:24:08,274 - INFO [1] CNAStaging.Library.Executor - Executor::CreateStagingData end
+2016-11-30 12:24:10,766 - INFO [1] CNAStaging.Library.XmlOptionHelper - changing option PreserveWhitespace in DataSerializer::Write
+2016-11-30 12:24:10,766 - INFO [1] CNAStaging.Library.XmlOptionHelper - using option PreserveWhitespace in DataSerializer::Write
+2016-11-30 12:24:10,767 - DEBUG [1] CNAStaging.Library.DbJMSDataSerializer - DbJMSDataSerializer::Write CNAStaging.Library.FullResultContainer
+2016-11-30 12:24:11,817 - DEBUG [1] CNAStaging.Library.DbJMSDataSerializer - DbJMSDataSerializer::Write - call SubmitChanges
+2016-11-30 12:24:11,817 - INFO [1] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Pacco trattato PanE [Oid=Op=U Classe=PERSONA Oid=8246717 EnteOid= PersonaOid=170731 RecordPkey="65oCAAAAAADQQwMs"]
+2016-11-30 12:24:11,819 - INFO [1] CNAStaging.Library.Executor - Executor::CreateStagingData start
+2016-11-30 12:24:11,820 - DEBUG [1] CNAStaging.Library.Executor - Executor:: query for key to be found: select INDIPENDENTE.ENTE as '!ENTE_OID?', 'ENTE' as '!ENTE_TABLE?', CONVERT(VARCHAR(32),CLIENTE_CNA.PKEY,1) as '!CLIENTE_CNA_PKEY?' from PERSONA  INNER JOIN INDIPENDENTE on INDIPENDENTE.PERSONA=PERSONA.OID AND INDIPENDENTE.CARICA in(1,4,5) AND INDIPENDENTE.FINE ='2044-04-01' INNER JOIN CLIENTE_CNA  on CLIENTE_CNA.ENTE=INDIPENDENTE.ENTE WHERE PERSONA.OID=170731
+2016-11-30 12:24:12,220 - INFO [1] CNAStaging.Library.Executor - Executor::CreateStagingData  pacchetto creato in 401 millisecondi
+2016-11-30 12:24:12,220 - INFO [1] CNAStaging.Library.Executor - Executor::CreateStagingData end
+2016-11-30 12:24:12,222 - INFO [1] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Pacco trattato PanP [Oid=Op=U Classe=PERSONA Oid=8246717 EnteOid= PersonaOid=170731 RecordPkey="65oCAAAAAADQQwMs"]
+2016-11-30 12:24:12,223 - INFO [1] CNAStaging.Library.Executor - Executor::CreateStagingData start
+2016-11-30 12:24:12,223 - DEBUG [1] CNAStaging.Library.Executor - Executor:: query for key to be found: select 170731 as '!PERSONA_OID?'
+2016-11-30 12:24:12,224 - DEBUG [1] CNAStaging.Library.Executor - Executor:: ExecuteQuery con query SELECT CAST((select CONVERT(xml,coalesce((
+select 
+ppp.OID AS 'anagrafiche_id/oid',
+'P' as 'anagrafiche_id/tipo_soggetto',
+'P' as 'anagrafiche_id/tipo_ente',
+ppp.CODICE AS 'anagrafiche_id/codice',
+ppp.COGNOME AS 'anagrafiche_id/cognome',
+ppp.NOME as 'anagrafiche_id/nome',
+ppp.DATA_NASCITA as 'anagrafiche_id/data_nascita',
+(select COMUNE from COMUNI where C_COMUNE=ppp.COMUNE_NASCITA) as 'anagrafiche_id/luogo_nascita',
+(select PROV from COMUNI where C_COMUNE=ppp.COMUNE_NASCITA) as 'anagrafiche_id/prov_nascita',
+case when ppp.LINGUA  = 'T' then 'DE' else 'IT' end as 'anagrafiche_id/lingua',
+ppp.COD_FISCALE as 'anagrafiche_id/varianti/codice_fiscale',
+ppp.OMO_CODICE as 'anagrafiche_id/varianti/omo_codice',
+ccpp.COD_UFFICIO as 'anagrafiche_id/varianti/codice_ufficio',
+ccpp.INI_CLIENTE_P as 'anagrafiche_id/varianti/data_inizio_validita',
+ccpp.FINE_CLIENTE_P as 'anagrafiche_id/varianti/data_fine_servizi',
+case when  ccpp.FINE_AMMINISTRAZIONE > '20440101' then null else  ccpp.FINE_AMMINISTRAZIONE end as 'anagrafiche_id/varianti/data_fine_validita',
+coalesce((select UFF_RIF from ISTANZA where SEDE_TERRIT =  ccpp.COD_UFFICIO), ccpp.COD_UFFICIO) as 'anagrafiche_id/varianti/codice_sede',
+-- SEDI
+(select 
+	(select top 1
+		coalesce(ddii.DF,'0') as '@DF',
+		coalesce(ddii.RP,'0') as '@RP',
+		coalesce(ddii.RE,'0') as '@RE',
+		ddii.DATA_VAR_INDIRIZZO as '@inizio',
+		case when ddii.FINE > '2044-01-01' then null else ddii.FINE end as '@fine',
+		ddii.OID as 'id',
+		ddii.CAP as 'cap',
+		case when ddii.COD_COMUNE not like '000%' then ddii.COD_COMUNE else NULL end as 'codice_comune',
+		coalesce(ddii.TOPONIMO + ' ','') + 
+		coalesce(ddii.INDIRIZZO+ ' ' ,'') + 
+		coalesce(ddii.NUM_CIVICO,'') as 'indirizzo',
+		coalesce(ddii.LOCALITA,'') as 'localita',
+		case when ddii.COD_COMUNE not like '000%' then (select COMUNE from COMUNI where C_COMUNE=ddii.COD_COMUNE) else NULL end as 'comune',
+		case when ddii.COD_COMUNE not like '000%' then substring(ddii.COD_COMUNE,1,3) else NULL end as 'codice_provincia', -- ## decode
+		case when ddii.COD_COMUNE not like '000%' then (select PROV from COMUNI where C_COMUNE=ddii.COD_COMUNE) else NULL end as 'provincia',
+		case when ddii.COD_COMUNE like '000%' then (select NAZIONE_CHAR3 from COMUNI where C_COMUNE=ddii.COD_COMUNE) else NULL end as 'codice_nazione' 
+		from DATI_INDIRIZZO ddii
+			where ddii.PERSONA = ppp.OID and
+				  ddii.DF = '1' and 
+				  ddii.DATA_VAR_INDIRIZZO = (select max(DATA_VAR_INDIRIZZO) 
+														 from DATI_INDIRIZZO 
+														  where PERSONA = ppp.OID and DF = '1')
+		 for xml path('sede'), elements, Type),
+
+	(select top 1
+		'0' as '@DF',
+		coalesce(ddii.RP,'0') as '@RP',
+		'0' as '@RE',
+		ddii.DATA_VAR_INDIRIZZO as '@inizio',
+		case when ddii.FINE > '2044-01-01' then null else ddii.FINE end as '@fine',
+		ddii.OID as 'id',
+		ddii.CAP as 'cap',
+		case when ddii.COD_COMUNE not like '000%' then ddii.COD_COMUNE else NULL end as 'codice_comune',
+		coalesce(ddii.TOPONIMO + ' ','') + 
+		coalesce(ddii.INDIRIZZO+ ' ' ,'') + 
+		coalesce(ddii.NUM_CIVICO,'') as 'indirizzo',
+		coalesce(ddii.LOCALITA,'') as 'localita',
+		case when ddii.COD_COMUNE not like '000%' then (select COMUNE from COMUNI where C_COMUNE=ddii.COD_COMUNE) else NULL end as 'comune',
+		case when ddii.COD_COMUNE not like '000%' then substring(ddii.COD_COMUNE,1,3) else NULL end as 'codice_provincia', -- ## decode
+		case when ddii.COD_COMUNE not like '000%' then (select PROV from COMUNI where C_COMUNE=ddii.COD_COMUNE) else NULL end as 'provincia',
+		case when ddii.COD_COMUNE like '000%' then (select NAZIONE_CHAR3 from COMUNI where C_COMUNE=ddii.COD_COMUNE) else NULL end as 'codice_nazione' 
+		from DATI_INDIRIZZO ddii
+			where ddii.PERSONA = ppp.OID and
+				  ddii.RP = '1' and
+				  ddii.DATA_VAR_INDIRIZZO = (select MAX(DATA_VAR_INDIRIZZO) 
+														 from DATI_INDIRIZZO 
+														  where PERSONA = ppp.OID and RP = '1')
+				  and ddii.OID not in (select OID from DATI_INDIRIZZO where PERSONA = ppp.OID and
+									DF = '1' and 
+									DATA_VAR_INDIRIZZO = (select max(DATA_VAR_INDIRIZZO) 
+														 from DATI_INDIRIZZO 
+														  where PERSONA = ppp.OID and DF = '1'))
+		 for xml path('sede'), elements, Type) 
+ for xml path('sedi'), elements, Type) as 'anagrafiche_id/varianti',
+ppp.PRE_TELEFONO + ppp.num_telefono as 'anagrafiche_id/contatti/telefono',
+ppp.NUM_CELLULARE as 'anagrafiche_id/contatti/cellulare',
+ppp.E_MAIL as 'anagrafiche_id/contatti/email',
+-- Estrazione servizi
+(select 
+		sss.CODICE as 'codice_servizio',
+		sss.DESCRIZIONE as 'descrizione_servizio',
+		'P'+sspp.ID_SERVIZIO_COMPRATO_P as 'OID_servizio_comprato',
+		sspp.TIPO_SERVIZIO as 'segmento',
+		RTRIM(sspp.TIPO_COMPENSO) as 'tipo_compenso',
+		sspp.INIZIO_SERVIZIO as 'data_inizio_validita',
+		case when sspp.FINE_SERVIZIO > '20440101' then null else sspp.FINE_SERVIZIO end as 'data_fine_validita',
+        case when sspp.COD_IMPRESA_RIFER is not null 
+			then sspp.COD_IMPRESA_RIFER 
+			else case when sss.CODICE = 'D01100' and sspp.TIPO_SERVIZIO = '40' 
+				then ccpp.COD_IMPRESA_RIFER
+				else null
+				end
+			end         as 'cliente_riferimento',
+		sspp.A_CURA_DI as 'a_cura_di',
+		(case when  ccpp.COD_PROVINCIA = '49' AND sspp.COD_UFFICIO IN ('080','081') THEN  ccpp.COD_UFFICIO ELSE sspp.COD_UFFICIO END) as 'codice_ufficio',
+		(case when  ccpp.COD_PROVINCIA = '49' AND sspp.COD_UFFICIO IN ('080','081') 
+				then COALESCE((select UFF_RIF from ISTANZA where SEDE_TERRIT =  ccpp.COD_UFFICIO), ccpp.COD_UFFICIO) 
+				else COALESCE((select UFF_RIF from ISTANZA where SEDE_TERRIT = sspp.COD_UFFICIO),sspp.COD_UFFICIO) end) as 'codice_sede',
+		ssoo.ID_SERVIZIO as 'OID_servizio_offerto',
+	    sspp.CAMPO_PROV as 'campo_prov',
+	    sspp.CAMPO_PROV_2 as 'campo_prov_2',
+	    sspp.NOTA_PROV as 'nota_prov',
+	    sspp.NOTA_PROV_2 as 'nota_prov_2',
+	    sspp.PROV_DEC1 as 'dec_prov',
+	    sspp.PROV_DEC2 as 'dec_prov_2'
+	from SERVIZIO_COMPRATO_P sspp join SERVIZIO sss on sspp.SERVIZIO = sss.OID
+                                  join SERVIZIO_OFFERTO ssoo on sspp.SERVIZIO_OFFERTO = ssoo.OID
+								  join ENTE ecs on ecs.COD = ssoo.CODICE_ENTE_EROGATORE
+								  join CNA_SISTEMA sst on sst.ENTE = ecs.OID and sst.GESTIONALE = 'P'
+	where sspp.PERSONA = ppp.OID 
+	for xml path('servizio_comprato'), elements, Type) as 'anagrafiche_id/servizi'
+from PERSONA ppp
+inner join CLIENTE_P ccpp on ccpp.PERSONA = ppp.OID 
+where ppp.OID= 170731 
+      and ppp.CODICE is not NULL 
+			and isnull(ccpp.FINE_AMMINISTRAZIONE,getdate()) >= DATEADD(year,-1,GETDATE())
+for xml path(''), elements xsinil),(
+SELECT 170731 as 'anagrafiche_id/oid' for xml path(''), elements xsinil
+)),1)) as Xml) as XmlResult e parametri (PERSONA,170731,0xEB9A020000000000D043032C) 
+2016-11-30 12:24:13,360 - INFO [1] CNAStaging.Library.Executor - Executor::CreateStagingData  pacchetto creato in 136 millisecondi
+2016-11-30 12:24:13,360 - INFO [1] CNAStaging.Library.Executor - Executor::CreateStagingData end
+2016-11-30 12:24:13,367 - INFO [1] CNAStaging.Library.XmlOptionHelper - using option None in DataSerializer::Write
+2016-11-30 12:24:13,367 - DEBUG [1] CNAStaging.Library.DbJMSDataSerializer - DbJMSDataSerializer::Write CNAStaging.Library.FullResultContainer
+2016-11-30 12:24:14,660 - DEBUG [1] CNAStaging.Library.DbJMSDataSerializer - DbJMSDataSerializer::Write - call SubmitChanges
+2016-11-30 12:25:14,740 - INFO [1] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Pacco trattato Dflt [Oid=Op=U Classe=ENTE Oid=8246718 EnteOid=109680 PersonaOid= RecordPkey="CgsCNepFwbeNxdEB"]
+2016-11-30 12:25:14,740 - INFO [1] CNAStaging.Library.Executor - Executor::CreateStagingData start
+2016-11-30 12:25:14,742 - INFO [1] CNAStaging.Library.Executor - Executor::GetSchema Tabella ENTE
+2016-11-30 12:25:14,795 - DEBUG [1] CNAStaging.Library.Executor - Executor:: ExecuteQuery con query SELECT CAST((SELECT CONVERT(XML,(SELECT OID,COD_FISCALE,NUM_CELLULARE,CAST(VERSION AS BIGINT) AS VERSION FROM ENTE WHERE OID=109680 FOR XML AUTO,ELEMENTS XSINIL),1)) as Xml) as XmlResult e parametri (ENTE,109680,) 
+2016-11-30 12:25:14,800 - INFO [1] CNAStaging.Library.Executor - Executor::CreateStagingData  pacchetto creato in 60 millisecondi
+2016-11-30 12:25:14,801 - INFO [1] CNAStaging.Library.Executor - Executor::CreateStagingData end
+2016-11-30 12:25:14,807 - INFO [1] CNAStaging.Library.XmlOptionHelper - changing option PreserveWhitespace in DataSerializer::Write
+2016-11-30 12:25:14,807 - INFO [1] CNAStaging.Library.XmlOptionHelper - using option PreserveWhitespace in DataSerializer::Write
+2016-11-30 12:25:14,808 - DEBUG [1] CNAStaging.Library.DbJMSDataSerializer - DbJMSDataSerializer::Write CNAStaging.Library.FullResultContainer
+2016-11-30 12:25:14,848 - DEBUG [1] CNAStaging.Library.DbJMSDataSerializer - DbJMSDataSerializer::Write - call SubmitChanges
+2016-11-30 12:25:14,849 - INFO [1] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Pacco trattato PanE [Oid=Op=U Classe=ENTE Oid=8246718 EnteOid=109680 PersonaOid= RecordPkey="CgsCNepFwbeNxdEB"]
+2016-11-30 12:25:14,851 - INFO [1] CNAStaging.Library.Executor - Executor::CreateStagingData start
+2016-11-30 12:25:14,851 - DEBUG [1] CNAStaging.Library.Executor - Executor:: query for key to be found: select 109680 as '!ENTE_OID?', 'ENTE' as '!ENTE_TABLE?', CONVERT(VARCHAR(32),CLIENTE_CNA.PKEY,1) as '!CLIENTE_CNA_PKEY?' FROM CLIENTE_CNA WHERE CLIENTE_CNA.ENTE=109680
+2016-11-30 12:25:14,881 - DEBUG [1] CNAStaging.Library.Executor - Executor:: ExecuteQuery con query SELECT CAST((select cast(coalesce((
+select
+
+eee.OID aS 'anagrafiche_id/OID_ente',
+eee.COD AS 'anagrafiche_id/cod',
+eee.SIGLA as 'anagrafiche_id/sigla',
+eee.STATO_SOCIETA as 'anagrafiche_id/stato',
+'E' as 'anagrafiche_id/tipo_soggetto',
+case 
+	when eee.TIPO_ANAGRAFICA = 'D' 
+		then  'F' 
+		else  case when eee.NATURA_GIURIDICA = '051' then 'C'
+						   when eee.NATURA_GIURIDICA in ('008','009','011','012','016','017','027','C13','C15') then 'A'
+				  else 'G' 
+				  end
+		end  as 'anagrafiche_id/tipo_ente',
+case when iii.FINE > '20440101' then null else iii.FINE end as 'anagrafiche_id/fine_impresa',
+case when eee.DATA_FINE_ATTIV_IVA > '20440101' then null else eee.DATA_FINE_ATTIV_IVA end as 'anagrafiche_id/fine_iva',
+case when eee.LINGUA = 'T' then 'DE' else 'IT' end as 'anagrafiche_id/lingua',
+case when eee.TIPO_ANAGRAFICA = 'D' 
+		 then '1'
+		 else case when eee.NATURA_GIURIDICA in ('051','008','009','011','012','016','017','027','C13','C15') 
+               then '0'
+				       else '1' 
+				       end
+		 end  as 'anagrafiche_id/partIvaObbl',
+
+-- Indipendenti
+(select 
+		pp.OID as 'id_persona',
+		pp.CODICE as 'codice',
+		pp.COD_FISCALE as 'codice_fiscale',
+		coalesce(dd.DATA_INGRESSO,iii.DATA_INI_ATTIV,eee.DATA_INI_ATTIV_IVA,'1900-01-01') as 'data_ingresso',
+		dd.DATA_RECESSO as 'data_recesso',
+		dd.CARICA as 'carica',
+		dd.POSIZIONE as 'posizione',
+		pp.COGNOME as 'cognome',
+		pp.NOME as 'nome',
+		pp.DATA_NASCITA as 'nascita_data',
+--		pp.COMUNE_NASCITA as 'nascita_luogo',
+       (select COMUNE from COMUNI where C_COMUNE=pp.COMUNE_NASCITA) as 'nascita_luogo',
+        (select PROV from COMUNI where C_COMUNE=pp.COMUNE_NASCITA) as 'nascita_prov',
+		pp.SESSO as 'sesso',
+		(select top 1 
+				coalesce(ddz.DF,'0') as '@DF',
+				coalesce(ddz.RE,'0') as '@RE',
+				ddz.DATA_VAR_INDIRIZZO as '@inizio',
+				case when ddz.FINE > '2044-01-01' then null else ddz.FINE end as '@fine',
+				ddz.OID as 'id',
+				ddz.CAP as 'cap',
+				case when ddz.COD_COMUNE not like '000%' then ddz.COD_COMUNE else NULL end as 'codice_comune',
+				coalesce(ddz.TOPONIMO + ' ','') + coalesce(ddz.INDIRIZZO+ ' ' ,'') + coalesce(ddz.NUM_CIVICO,'') as 'indirizzo',
+				coalesce(ddz.LOCALITA,'') as 'localita',
+				case when ddz.COD_COMUNE not like '000%' then (select COMUNE from COMUNI where C_COMUNE=ddz.COD_COMUNE) else NULL end as 'comune',
+				case when ddz.COD_COMUNE not like '000%' then substring(ddz.COD_COMUNE,1,3) else NULL end as 'codice_provincia', -- ## decode
+				case when ddz.COD_COMUNE not like '000%' then (select PROV from COMUNI where C_COMUNE=ddz.COD_COMUNE) else NULL end as 'provincia',
+				case when ddz.COD_COMUNE like '000%' then (select NAZIONE_CHAR3 from COMUNI where C_COMUNE=ddz.COD_COMUNE) else NULL end as 'codice_nazione' 
+				from DATI_INDIRIZZO ddz 
+			  where ddz.PERSONA = pp.OID
+				and ddz.DF = '1' and 
+					 ddz.DATA_VAR_INDIRIZZO = (select max(DATA_VAR_INDIRIZZO) from DATI_INDIRIZZO 
+												where PERSONA = pp.OID and DF = '1')
+			  for xml path('sede'), Type, elements)
+		from INDIPENDENTE dd inner join PERSONA pp on pp.OID = dd.PERSONA 
+	  where dd.ENTE = eee.OID and
+		  dd.FINE = (select max(FINE) from INDIPENDENTE where ENTE = eee.OID and PERSONA = dd.PERSONA)
+  for xml path('indipendente'),Type) as 'anagrafiche_id/indipendenti',
+
+case when eee.COD_FISCALE like '00000%' or eee.COD_FISCALE like '     %'
+		then substring(eee.COD_FISCALE,6,11)
+        else 
+			 case when eee.COD_FISCALE like '%     ' 
+				    then substring(eee.COD_FISCALE,1,11)
+				    else eee.COD_FISCALE
+				    end
+        end                            as 'anagrafiche_id/varianti/codice_fiscale',
+eee.OMO_CODICE as 'anagrafiche_id/varianti/omo_codice',
+coalesce((select top 1 STO_FINE+1 from ente_sto es 
+	where es.REFOID = eee.OID and es.RAGIONE_SOCIALE <> eee.RAGIONE_SOCIALE 
+	order by es.STO_FINE desc ), ccc.inizio) as 'anagrafiche_id/varianti/data_inizio_validita',
+case when ccc.FINE_AMMINISTRAZIONE > '20440101' then null else ccc.FINE_AMMINISTRAZIONE end
+                                                                as 'anagrafiche_id/varianti/data_fine_validita',
+case when ccc.FINE > '20440101' then null else ccc.FINE end as 'anagrafiche_id/varianti/data_fine_servizi',
+
+iii.PROV_ISCRIZIONE_CCIAA + cast(iii.NUM_CCIAA as varchar(12)) as 'anagrafiche_id/varianti/numero_cciaa',
+aaa.PROV_ISCRIZIONE_AA + cast(aaa.num_aa as varchar(12))  as 'anagrafiche_id/varianti/numero_iscrizione_albo_aa',
+sep.PROV_ISCRIZIONE_SS + cast(SEP.num_ss as varchar(12))  as 'anagrafiche_id/varianti/numero_iscrizione_albo_sep',
+-- aggiunta per gestione Libro Soci
+iii.DATA_ISCRIZIONE_CCIAA          as 'anagrafiche_id/varianti/data_iscrizione_cciaa',
+iii.DATA_INI_ATTIV                 as 'anagrafiche_id/varianti/data_inizio_attivita_cciaa',
+iii.STATO_ATTIVITA                 as 'anagrafiche_id/varianti/stato_attivita_cciaa',
+iii.DATA_CESSAZ_CCIAA              as 'anagrafiche_id/varianti/data_cessaz_cciaa',
+aaa.DATA_INI_ATTIV_AA              as 'anagrafiche_id/varianti/data_iscrizione_albo_aa',
+aaa.DATA_DELIBERA_AA               as 'anagrafiche_id/varianti/data_delibera_albo_aa',
+aaa.DATA_CESSAZ_AA                 as 'anagrafiche_id/varianti/data_cessaz_albo_aa',
+sep.DATA_INI_ATTIV_SS              as 'anagrafiche_id/varianti/data_iscrizione_albo_sep',
+sep.DATA_DELIBERA_SS               as 'anagrafiche_id/varianti/data_delibera_albo_sep',
+sep.DATA_CESSAZ_SS                 as 'anagrafiche_id/varianti/data_cessaz_albo_sep',
+com.INI_COM                        as 'anagrafiche_id/varianti/data_inizio_commerciale',
+com.FINE_COM                       as 'anagrafiche_id/varianti/data_fine_commerciale',
+case when (aaa.OID is not null and (aaa.DATA_CESSAZ_AA is null or (com.OID is null and pim.OID is null ))) 
+	   then 'A' 
+	   else case when (sep.OID is not null and (sep.DATA_CESSAZ_SS is null))
+				 then 'S' 
+				 else case when (com.OID is not null and (com.FINE_COM is null or (aaa.OID is null and pim.OID is null ))) 
+	                       then 'C' 
+				           else case when (pim.OID is not null and (pim.FINE_PI is null)) 
+				                     then 'P'
+									 else case when isnull(eee.NO_IMPRESA,'') = '1'
+									           then 'N'
+											   else 'V'
+											   end
+									 end 
+						   end 
+			     end 
+	   end                         as 'anagrafiche_id/varianti/tipo_impresa',
+-------------------------
+eee.PARTITA_IVA as 'anagrafiche_id/varianti/partita_iva',
+eee.RAGIONE_SOCIALE as 'anagrafiche_id/varianti/ragione_sociale',
+ccc.COD_UFFICIO as 'anagrafiche_id/varianti/codice_ufficio',
+ccc.A_CURA_DI as 'anagrafiche_id/varianti/a_cura_di',
+ccc.E_MAIL_FATTURAZIONE  as 'anagrafiche_id/varianti/email_fatturazione',
+case ccc.INVIO_AVVISO_FATTURAZIONE 
+	when 'P' then '1'  
+	when 'E' then '2'  
+	when 'C' then '3'  
+	when 'D' then 'D'  
+	else '0' end
+			as 'anagrafiche_id/varianti/invio_avviso_fatturazione',
+case when ccc.INVIO_AVVISO_FATTURAZIONE = 'C' then ccc.E_MAIL_FATTURAZIONE
+	else (select top 1 NOME from PEC where ENTE = eee.OID order by DATA_SCADENZA desc ) end
+			as 'anagrafiche_id/varianti/pec',
+ccc.TIPO_CONTABILITA as 'anagrafiche_id/varianti/tipo_contabilita',
+ccc.TIPO_CONTABILITA_AP as 'anagrafiche_id/varianti/tipo_contabilita_ap',
+coalesce((select UFF_RIF from ISTANZA where SEDE_TERRIT = ccc.COD_UFFICIO),ccc.COD_UFFICIO) as 'anagrafiche_id/varianti/codice_sede',
+(select
+	(select 
+		coalesce(sss.SL,'0') as '@SL',
+		coalesce(sss.RP,'0') as '@RP',
+		coalesce((select top 1 STO_FINE+1 from SEDE_STO ss where ss.REFOID = sss.OID and ss.SL = 1 order by STO_FINE desc),sss.INIZIO) AS '@inizio', 
+		case when sss.FINE > '20440101' then null else sss.FINE end as '@fine',		
+		sss.OID as 'id',
+		sss.CAP_S as 'cap',
+		case when sss.COD_COMUNE not like '000%' then sss.COD_COMUNE else NULL end as 'codice_comune',
+		coalesce(sss.TOPONIMO_S + ' ','') + coalesce(sss.INDIRIZZO_S + ' ' ,'') + coalesce(sss.NUM_CIVICO_S,'') as 'indirizzo',
+		coalesce(sss.LOCALITA_S,'') as 'localita',
+		case when sss.COD_COMUNE not like '000%' then (select COMUNE from COMUNI where C_COMUNE=sss.COD_COMUNE) else NULL end as 'comune',
+		case when sss.COD_COMUNE not like '000%' then substring(sss.COD_COMUNE,1,3) else NULL end as 'codice_provincia', -- ## decode
+		case when sss.COD_COMUNE not like '000%' then (select PROV from COMUNI where C_COMUNE=sss.COD_COMUNE) else NULL end as 'provincia',
+	  case when sss.COD_COMUNE like '000%' then (select NAZIONE_CHAR3 from COMUNI where C_COMUNE=sss.COD_COMUNE) else NULL end as 'codice_nazione' 
+		from SEDE sss
+		where sss.ENTE=eee.OID and sss.SL=1 and (sss.FINE is null or sss.FINE > getdate())
+		for xml path('sede'), elements, Type),
+	(select top 1
+		coalesce(sss.SL,'0') as '@SL',
+		coalesce(sss.RP,'0') as '@RP',
+		coalesce((select top 1 STO_FINE+1 from SEDE_STO ss where ss.REFOID = sss.OID and ss.RP = 1 order by STO_FINE desc),sss.INIZIO) as '@inizio', 
+		case when sss.FINE > '20440101' then null else sss.FINE end as '@fine',		
+		sss.OID as 'id',
+		sss.CAP_S as 'cap',
+		case when sss.COD_COMUNE not like '000%' then sss.COD_COMUNE else NULL end as 'codice_comune',
+		coalesce(sss.TOPONIMO_S + ' ','') + coalesce(sss.INDIRIZZO_S + ' ' ,'') + coalesce(sss.NUM_CIVICO_S,'') as 'indirizzo',
+		coalesce(sss.LOCALITA_S,'') as 'localita',
+		case when sss.COD_COMUNE not like '000%' then (select COMUNE from COMUNI where C_COMUNE=sss.COD_COMUNE) else NULL end as 'comune',
+		case when sss.COD_COMUNE not like '000%' then substring(sss.COD_COMUNE,1,3) else NULL end as 'codice_provincia', -- ## decode
+		case when sss.COD_COMUNE not like '000%' then (select PROV from COMUNI where C_COMUNE=sss.COD_COMUNE) else NULL end as 'provincia',
+	  case when sss.COD_COMUNE like '000%' then (select NAZIONE_CHAR3 from COMUNI where C_COMUNE=sss.COD_COMUNE) else NULL end as 'codice_nazione' 
+		from SEDE sss
+		where sss.ENTE=eee.OID and sss.RP=1 and (sss.SL is null OR sss.SL <> 1 ) and (sss.FINE is null or sss.FINE > getdate())
+    order by sss.FINE desc
+		for xml path('sede'), elements, Type)
+ for xml path('sedi'), elements, Type) as 'anagrafiche_id/varianti',
+
+eee.PRE_TELEFONO + eee.NUM_TELEFONO as 'anagrafiche_id/contatti/telefono',
+eee.PRE_FAX + eee.FAX as 'anagrafiche_id/contatti/fax',
+eee.NUM_CELLULARE as 'anagrafiche_id/contatti/cellulare',
+eee.E_MAIL as 'anagrafiche_id/contatti/email',
+
+-- Estrazione servizi
+(select 
+		sz.CODICE as 'codice_servizio',
+		sz.DESCRIZIONE as 'descrizione_servizio',
+		'E'+szc.ID_SERVIZIO_COMPRATO as 'OID_servizio_comprato',
+		szc.TIPO_SERVIZIO as 'segmento',
+		case when RTRIM(szc.TIPO_COMPENSO) > ' ' then RTRIM(szc.TIPO_COMPENSO) else null end as 'tipo_compenso',
+		szc.INIZIO_SERVIZIO as 'data_inizio_validita',
+		case when szc.FINE_SERVIZIO > '20440101' then null else szc.FINE_SERVIZIO end as 'data_fine_validita',
+        szc.COD_IMPRESA_RIFER as 'cliente_riferimento',
+        szc.A_CURA_DI as 'a_cura_di',
+		(case when ccc.COD_PROVINCIA = '49' AND szc.COD_UFFICIO IN ('080','081') then ccc.COD_UFFICIO ELSE szc.COD_UFFICIO end) as 'codice_ufficio',
+		(case when ccc.COD_PROVINCIA = '49' AND szc.COD_UFFICIO IN ('080','081') 
+				then coalesce((select UFF_RIF from ISTANZA where SEDE_TERRIT = ccc.COD_UFFICIO),ccc.COD_UFFICIO) 
+				else coalesce((select UFF_RIF from ISTANZA where SEDE_TERRIT = szc.COD_UFFICIO),szc.COD_UFFICIO) end) as 'codice_sede',
+		szo.ID_SERVIZIO as 'OID_servizio_offerto',
+		szc.CAMPO_PROV as 'campo_prov',
+		szc.CAMPO_PROV_2 as 'campo_prov_2',
+		szc.NOTA_PROV as 'nota_prov',
+		szc.NOTA_PROV as 'nota_prov_2',
+		szc.PROV_DEC1 as 'dec_prov',
+		szc.PROV_DEC2 as 'dec_prov_2'
+	from SERVIZIO_COMPRATO szc join SERVIZIO sz on szc.SERVIZIO = sz.OID 
+						  	   join SERVIZIO_OFFERTO szo on szc.SERVIZIO_OFFERTO = szo.OID
+							   join ENTE ecs on ecs.COD = szo.CODICE_ENTE_EROGATORE
+							   join CNA_SISTEMA sst on sst.ENTE = ecs.OID and sst.GESTIONALE = 'P'
+	where 
+		szc.ENTE=eee.OID 
+		for xml path('servizio_comprato'), elements, Type) as 'anagrafiche_id/servizi'
+
+from ENTE eee
+     inner join CLIENTE_CNA ccc on ccc.ENTE = eee.OID
+left outer join IMPRESA iii on iii.ENTE = eee.OID
+left outer join ARTIGIANA aaa on aaa.ENTE = eee.OID
+left outer join COMMERCIALE com on com.ENTE = eee.OID
+left outer join PICCOLA_IMPRESA pim on pim.ENTE = eee.OID
+left outer join SEPARATA_SEZIONE sep on sep.ENTE = eee.OID
+where eee.OID=109680 	    
+		  and eee.COD is not NULL 
+		  and (isnull(ccc.FINE_AMMINISTRAZIONE,getdate()) >= DATEADD(year,-1,GETDATE())
+								or ccc.SER_DEPOSITO_EURO > 0 
+								or ccc.ASS_DEPOSITO_EURO > 0) 
+	for xml path(''), elements xsinil),(
+select 109680 as 'anagrafiche_id/oid' for xml path(''), elements xsinil
+)) as xml)) as Xml) as XmlResult e parametri (ENTE,109680,0x0A0B0235EA45C1B78DC5D101) 
+2016-11-30 12:25:15,794 - INFO [1] CNAStaging.Library.Executor - Executor::CreateStagingData  pacchetto creato in 942 millisecondi
+2016-11-30 12:25:15,794 - INFO [1] CNAStaging.Library.Executor - Executor::CreateStagingData end
+2016-11-30 12:25:15,799 - INFO [1] CNAStaging.Library.XmlOptionHelper - using option None in DataSerializer::Write
+2016-11-30 12:25:15,799 - DEBUG [1] CNAStaging.Library.DbJMSDataSerializer - DbJMSDataSerializer::Write CNAStaging.Library.FullResultContainer
+2016-11-30 12:25:15,840 - DEBUG [1] CNAStaging.Library.DbJMSDataSerializer - DbJMSDataSerializer::Write - call SubmitChanges
+2016-11-30 12:25:15,840 - INFO [1] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Pacco trattato PagD [Oid=Op=U Classe=ENTE Oid=8246718 EnteOid=109680 PersonaOid= RecordPkey="CgsCNepFwbeNxdEB"]
+2016-11-30 12:25:15,842 - INFO [1] CNAStaging.Library.Executor - Executor::CreateStagingData start
+2016-11-30 12:25:15,842 - DEBUG [1] CNAStaging.Library.Executor - Executor:: query for key to be found: select ENTE.OID as '!CURROID?' FROM ENTE INNER JOIN PAGHE ON ENTE.OID=PAGHE.ENTE WHERE ENTE.OID=109680
+2016-11-30 12:25:15,995 - INFO [1] CNAStaging.Library.Executor - Executor::CreateStagingData  pacchetto creato in 153 millisecondi
+2016-11-30 12:25:15,995 - INFO [1] CNAStaging.Library.Executor - Executor::CreateStagingData end
+2016-11-30 12:25:15,996 - INFO [1] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Pacco trattato SPlan [Oid=Op=U Classe=ENTE Oid=8246718 EnteOid=109680 PersonaOid= RecordPkey="CgsCNepFwbeNxdEB"]
+2016-11-30 12:25:15,997 - INFO [1] CNAStaging.Library.Executor - Executor::CreateStagingData start
+2016-11-30 12:25:15,997 - DEBUG [1] CNAStaging.Library.Executor - Executor:: query for key to be found: select 109680 as '@ENTE_OID', 'ENTE' as '!ENTE_TABLE?' FROM ente e join cliente_cna c on e.oid=c.ente and (c.Fine_cliente IS NULL OR c.Fine_cliente >= '01/10/2014') join servizio_comprato sc on sc.ente=e.oid and  (sc.Fine_servizio IS NULL	OR sc.Fine_servizio >= '01/10/2014') join servizio s on s.codice = 'S01000' AND sc.servizio=s.oid join DETTAGLI_FUNZIONALITA df on df.SERVIZIO=s.OID JOIN FUNZIONALITA_SERVIZI FS ON fs.oid=df.FUNZIONALITA_SERVIZI and fs.produttore_software='004' WHERE E.OID=109680
+2016-11-30 12:25:16,096 - DEBUG [1] CNAStaging.Library.Executor - Executor:: ExecuteQuery con query SELECT CAST((select CONVERT(xml,(
+
+select * from
+(SELECT        
+	rtrim(e.Ragione_sociale) as ragioneSociale
+	,sc.Cod_ufficio as codiceUfficio
+	, c.Codice as codiceCliente
+	,case 
+		when cod_attiv_istat_2007 is not null and len(cod_attiv_istat_2007)<=2 then COD_ATTIV_ISTAT_2007
+		when cod_attiv_istat_2007 is not null and len(cod_attiv_istat_2007) > 2 and len(cod_attiv_istat_2007) <= 4 then substring(COD_ATTIV_ISTAT_2007,1,2)+'.'+substring(cod_attiv_istat_2007,3,len(cod_attiv_istat_2007)-2)
+		when cod_attiv_istat_2007 is not null and len(cod_attiv_istat_2007) > 4  then substring(COD_ATTIV_ISTAT_2007,1,2)+'.'+substring(cod_attiv_istat_2007,3,2)+'.'+substring(cod_attiv_istat_2007,5,len(cod_attiv_istat_2007)-4)
+		else null
+	end as codiceAteco
+	-- ,case 
+		-- when cod_attiv_istat_2007 is not null and len(cod_attiv_istat_2007)<=2 then left(cast(rtrim(COD_ATTIV_ISTAT_2007) as varchar(2))+'00',2)+'.00.00'
+		-- when cod_attiv_istat_2007 is not null and len(cod_attiv_istat_2007) > 2 and len(cod_attiv_istat_2007) <= 4 then substring(COD_ATTIV_ISTAT_2007,1,2)+'.'+left(cast( substring(cod_attiv_istat_2007,3,len(cod_attiv_istat_2007)-2) as varchar(2))+'00',2)+'.00'
+		-- when cod_attiv_istat_2007 is not null and len(cod_attiv_istat_2007) > 4  then substring(COD_ATTIV_ISTAT_2007,1,2)+'.'+substring(cod_attiv_istat_2007,3,2)+'.'+left(cast(rtrim(substring(cod_attiv_istat_2007,5,len(cod_attiv_istat_2007)-4)) as varchar(2))+'00',2)
+		-- else null
+	-- end as codiceAteco
+	,case
+		when se.toponimo_s is null and se.INDIRIZZO_S is null and se.num_civico_s is null then null
+		when se.toponimo_s is not null and se.INDIRIZZO_S is null and se.num_civico_s is null then null
+		when se.toponimo_s is not null and se.INDIRIZZO_S is not null and se.num_civico_s is null then rtrim(se.toponimo_s)+' '+rtrim(se.indirizzo_s)
+		when se.toponimo_s is not null and se.INDIRIZZO_S is not null and se.num_civico_s is not null then rtrim(se.toponimo_s)+' '+rtrim(se.indirizzo_s)+' '+rtrim(se.num_civico_s)
+		when se.toponimo_s is  null and se.INDIRIZZO_S is not null and se.num_civico_s is not null then rtrim(se.indirizzo_s)+' '+rtrim(se.num_civico_s)
+		when se.toponimo_s is  null and se.INDIRIZZO_S is not null and se.num_civico_s is  null then rtrim(se.indirizzo_s)
+		else null
+	end as indirizzo	
+	, se.Cap_s as cap
+	--,isnull(se.LOCALITA_S,'') as localita
+	,se.LOCALITA_S as localita
+	,(select comune from comuni where C_COMUNE=se.cod_comune) AS comune	
+	,(select PROV from comuni where C_COMUNE=se.cod_comune) AS provincia	
+	,case
+		when e.Pre_telefono is null and e.Num_telefono is null then '  '
+		when e.Pre_telefono is null and e.Num_telefono is not null then rtrim(e.Num_telefono)
+		when e.Pre_telefono is not null and e.Num_telefono is  null then rtrim(e.Pre_telefono)
+		when e.Pre_telefono is not null and e.Num_telefono is not null then rtrim(e.Pre_telefono) +' '+ rtrim(e.Num_telefono)
+		else '  '
+	end as telefono
+	--,isnull(e.Num_cellulare,'')  as cellulare	
+	,e.NUM_CELLULARE as cellulare
+	--,isnull(e.Sito,'') as sito
+	,e.SITO as sito
+	--,isnull(e.E_mail,'') as email
+	,e.E_MAIL as email
+	,case
+		when e.Pre_fax is null and e.fax is null then null
+		when e.Pre_fax is null and e.fax is not null then rtrim(e.fax)
+		when e.Pre_fax is not null and e.fax is  null then e.Pre_fax
+		when e.Pre_fax is not null and e.fax is not null then rtrim(e.Pre_fax) +' '+ rtrim(e.fax)
+		else null
+	end as fax
+	--,isnull((SELECT  COUNT(Cod_meccanografico) AS Expr1
+    --       FROM            Dipendente d
+    --       WHERE        ( d.ENTE=e.OID) AND (Data_lic IS NULL)
+    --       GROUP BY d.ente),'') AS numeroAddetti
+    --	,'' as fatturato
+    --	,'' as movimentiContabili
+	,case
+		when e.Partita_iva is null and not e.natura_giuridica in ('013','014','015') then substring(e.cod_fiscale,6,11)
+		else e.Partita_iva 
+	end as partitaIva
+	,case
+		when e.natura_giuridica in ('013','014','015') then e.cod_fiscale
+		else null
+	 end as codiceFiscale
+	,isnull( rtrim(p.Nome) +' '+ rtrim(p.Cognome),null) as legaleRappresentante
+	,case 
+	
+		when c.FINE_CLIENTE is null then 1
+		else 0
+	end as cliente
+	,case
+		when c.fine_cliente is null then cast(nullif(FINE_CLIENTE,'') as date)		
+		when c.fine is not null and  c.fine_cliente >='2044-04-01' then null
+		else cast(nullif(FINE_CLIENTE,'')as date)
+		--isnull(CAST(c.Fine_cliente as date),'') 
+	end as dataFineCliente
+	,1 as associatoCna
+	,null as note
+                           
+FROM            ente e join cliente_cna c on e.oid=c.ente
+join sede se on se.ente=e.oid and se.sl='1'
+join servizio_comprato sc on sc.ente=e.oid 
+join servizio s on s.CODICE = 'S01000' AND sc.servizio=s.oid 
+join DETTAGLI_FUNZIONALITA df on df.SERVIZIO=s.OID
+JOIN FUNZIONALITA_SERVIZI FS ON fs.oid=df.FUNZIONALITA_SERVIZI and fs.PRODUTTORE_SOFTWARE='004'
+LEFT  JOIN   Indipendente i ON i.ente=e.oid  AND i.Data_recesso IS NULL AND i.Carica IN ('1', '4', '5')
+left join persona p on p.oid=i.PERSONA
+WHERE
+   (c.Fine_cliente IS NULL OR c.Fine_cliente >= '01/10/2014') --AND (Azienda_1.CLIENTE_CNA_Cod_ufficio IN (@cod_Ufficio))
+and (sc.Fine_servizio IS NULL OR sc.Fine_servizio >= '01/10/2014')
+--and e.oid=109680
+and e.oid=109680)  as customerInfo
+FOR XML AUTO,ROOT('MD_SICURPLAN'),ELEMENTS
+),1)) as Xml) as XmlResult e parametri (ENTE,109680,0x0A0B0235EA45C1B78DC5D101) 
+2016-11-30 12:25:16,148 - INFO [1] CNAStaging.Library.Executor - Executor::CreateStagingData  pacchetto creato in 150 millisecondi
+2016-11-30 12:25:16,148 - INFO [1] CNAStaging.Library.Executor - Executor::CreateStagingData end
+2016-11-30 12:25:16,155 - INFO [1] CNAStaging.Library.XmlOptionHelper - changing option PreserveWhitespace in DataSerializer::Write
+2016-11-30 12:25:16,155 - INFO [1] CNAStaging.Library.XmlOptionHelper - using option PreserveWhitespace in DataSerializer::Write
+2016-11-30 12:25:16,155 - DEBUG [1] CNAStaging.Library.DbJMSDataSerializer - DbJMSDataSerializer::Write CNAStaging.Library.FullResultContainer
+2016-11-30 12:25:16,215 - DEBUG [1] CNAStaging.Library.DbJMSDataSerializer - DbJMSDataSerializer::Write - call SubmitChanges

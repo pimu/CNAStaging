@@ -1,0 +1,138 @@
+2020-02-14 13:37:38,668 - INFO [1] CNAStaging.Program - Program::Main ...... avvio l' EndPoint CNAStaging
+2020-02-14 13:37:38,727 - INFO [1] CNAStaging.Library.GlobalContext - GlobalContext::ctor - entrata
+2020-02-14 13:37:38,747 - INFO [1] CNAStaging.Library.GlobalContext - Chiave database CNAStaging.Properties.Settings.CNAStagingForPandoraConnectionString
+2020-02-14 13:37:38,748 - INFO [1] CNAStaging.Library.GlobalContext - Chiave prefix PanA10_
+2020-02-14 13:37:38,749 - INFO [1] CNAStaging.Library.GlobalContext - Chiave observed database CNAStaging.Properties.Settings.PandoraAlfa10AgneseConnectionString
+2020-02-14 13:37:38,749 - INFO [1] CNAStaging.Library.GlobalContext - Provincia 10
+2020-02-14 13:37:38,751 - INFO [1] CNAStaging.Library.GlobalContext - Ambiente TEST
+2020-02-14 13:37:38,751 - INFO [1] CNAStaging.Library.GlobalContext - WorkingFolder   
+2020-02-14 13:37:38,752 - INFO [1] CNAStaging.Library.GlobalContext - RejectedFolder  
+2020-02-14 13:37:38,752 - INFO [1] CNAStaging.Library.GlobalContext - UfficioProvinciale  
+2020-02-14 13:37:38,753 - INFO [1] CNAStaging.Library.GlobalContext - PollingSleepMilliseconds 10000
+2020-02-14 13:37:38,753 - INFO [1] CNAStaging.Library.GlobalContext - StagingPrefixTable PanA10_
+2020-02-14 13:37:38,753 - INFO [1] CNAStaging.Library.GlobalContext - OpsLogService StagingPanA10
+2020-02-14 13:37:38,753 - INFO [1] CNAStaging.Library.GlobalContext - GlobalContext::ctor - uscita
+2020-02-14 13:37:38,754 - INFO [1] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::ctor - Default Polling in millisecondi 10000
+2020-02-14 13:37:39,033 - INFO [1] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Tempo di Polling in millisecondi 10000
+2020-02-14 13:37:40,114 - FATAL [1] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - impossibile proseguire
+System.Data.SqlClient.SqlException: The SELECT permission was denied on the object 'PanA10_staging_dipendenze', database 'CNAStagingForPandora', schema 'dbo'.
+   at System.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection)
+   at System.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj)
+   at System.Data.SqlClient.TdsParser.Run(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj)
+   at System.Data.SqlClient.SqlDataReader.ConsumeMetaData()
+   at System.Data.SqlClient.SqlDataReader.get_MetaData()
+   at System.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReaderTds(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, Boolean async)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method, DbAsyncResult result)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method)
+   at System.Data.SqlClient.SqlCommand.ExecuteReader(CommandBehavior behavior, String method)
+   at System.Data.SqlClient.SqlCommand.ExecuteDbDataReader(CommandBehavior behavior)
+   at System.Data.Linq.SqlClient.SqlProvider.Execute(Expression query, QueryInfo queryInfo, IObjectReaderFactory factory, Object[] parentArgs, Object[] userArgs, ICompiledSubQuery[] subQueries, Object lastResult)
+   at System.Data.Linq.SqlClient.SqlProvider.ExecuteAll(Expression query, QueryInfo[] queryInfos, IObjectReaderFactory factory, Object[] userArguments, ICompiledSubQuery[] subQueries)
+   at System.Data.Linq.SqlClient.SqlProvider.System.Data.Linq.Provider.IProvider.Execute(Expression query)
+   at System.Data.Linq.Table`1.GetEnumerator()
+   at CNAStaging.Library.CachePackageInfo.CreateCachePackageInfo() in C:\Work\Projects\Development\CNAStaging-per-Pandora\CNAStaging\CNAStaging.Library\CachePackageInfo.cs:line 34
+   at CNAStaging.Library.CachePackageInfo..ctor() in C:\Work\Projects\Development\CNAStaging-per-Pandora\CNAStaging\CNAStaging.Library\CachePackageInfo.cs:line 17
+   at CNAStaging.Library.DataSourceEndpoint.Run() in C:\Work\Projects\Development\CNAStaging-per-Pandora\CNAStaging\CNAStaging.Library\DataSourceEndpoint.cs:line 54
+2020-02-14 13:37:40,165 - INFO [1] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Dispose
+2020-02-14 13:37:40,165 - FATAL [1] CNAStaging.Program - Program::Main uscita disastrosa
+System.Data.SqlClient.SqlException: The SELECT permission was denied on the object 'PanA10_staging_dipendenze', database 'CNAStagingForPandora', schema 'dbo'.
+   at CNAStaging.Library.DataSourceEndpoint.Run() in C:\Work\Projects\Development\CNAStaging-per-Pandora\CNAStaging\CNAStaging.Library\DataSourceEndpoint.cs:line 212
+   at CNAStaging.Program.Main(String[] args) in C:\Work\Projects\Development\CNAStaging-per-Pandora\CNAStaging\CNAStaging\Program.cs:line 28
+2020-02-14 13:43:04,668 - INFO [1] CNAStaging.Program - Program::Main ...... avvio l' EndPoint CNAStaging
+2020-02-14 13:43:04,698 - INFO [1] CNAStaging.Library.GlobalContext - GlobalContext::ctor - entrata
+2020-02-14 13:43:04,701 - INFO [1] CNAStaging.Library.GlobalContext - Chiave database CNAStaging.Properties.Settings.CNAStagingForPandoraConnectionString
+2020-02-14 13:43:04,702 - INFO [1] CNAStaging.Library.GlobalContext - Chiave prefix PanA10_
+2020-02-14 13:43:04,702 - INFO [1] CNAStaging.Library.GlobalContext - Chiave observed database CNAStaging.Properties.Settings.PandoraAlfa10AgneseConnectionString
+2020-02-14 13:43:04,702 - INFO [1] CNAStaging.Library.GlobalContext - Provincia 10
+2020-02-14 13:43:04,703 - INFO [1] CNAStaging.Library.GlobalContext - Ambiente TEST
+2020-02-14 13:43:04,703 - INFO [1] CNAStaging.Library.GlobalContext - WorkingFolder   
+2020-02-14 13:43:04,703 - INFO [1] CNAStaging.Library.GlobalContext - RejectedFolder  
+2020-02-14 13:43:04,703 - INFO [1] CNAStaging.Library.GlobalContext - UfficioProvinciale  
+2020-02-14 13:43:04,704 - INFO [1] CNAStaging.Library.GlobalContext - PollingSleepMilliseconds 10000
+2020-02-14 13:43:04,704 - INFO [1] CNAStaging.Library.GlobalContext - StagingPrefixTable PanA10_
+2020-02-14 13:43:04,704 - INFO [1] CNAStaging.Library.GlobalContext - OpsLogService StagingPanA10
+2020-02-14 13:43:04,704 - INFO [1] CNAStaging.Library.GlobalContext - GlobalContext::ctor - uscita
+2020-02-14 13:43:04,704 - INFO [1] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::ctor - Default Polling in millisecondi 10000
+2020-02-14 13:43:04,720 - INFO [1] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Tempo di Polling in millisecondi 10000
+2020-02-14 13:43:05,030 - DEBUG [1] CNAStaging.Library.PackageInfo - PackageInfo::static_ctor: AppDomain.CurrentDomain.BaseDirectory: C:\Work\Projects\Development\CNAStaging-per-Pandora\CNAStaging\CNAStaging\bin\Debug\
+2020-02-14 13:43:05,030 - DEBUG [1] CNAStaging.Library.PackageInfo - PackageInfo::static_ctor: AppDomain.CurrentDomain.RelativeSearchPath: 
+2020-02-14 13:43:05,220 - DEBUG [1] CNAStaging.Library.PackageInfo - PackageInfo::ctor - pacco ANAGID con record(RANAGID,select cast  ..., ANAGID, ...)
+2020-02-14 13:43:06,207 - FATAL [1] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - impossibile proseguire
+System.Data.SqlClient.SqlException: Login failed for user 'observeruser'.
+   at System.Data.ProviderBase.DbConnectionPool.GetConnection(DbConnection owningObject)
+   at System.Data.ProviderBase.DbConnectionFactory.GetConnection(DbConnection owningConnection)
+   at System.Data.ProviderBase.DbConnectionClosed.OpenConnection(DbConnection outerConnection, DbConnectionFactory connectionFactory)
+   at System.Data.SqlClient.SqlConnection.Open()
+   at System.Data.Linq.SqlClient.SqlConnectionManager.UseConnection(IConnectionUser user)
+   at System.Data.Linq.SqlClient.SqlProvider.get_IsSqlCe()
+   at System.Data.Linq.SqlClient.SqlProvider.InitializeProviderMode()
+   at System.Data.Linq.SqlClient.SqlProvider.System.Data.Linq.Provider.IProvider.Execute(Expression query)
+   at System.Data.Linq.DataContext.ExecuteMethodCall(Object instance, MethodInfo methodInfo, Object[] parameters)
+   at CNAStaging.Library.OperationsSourceDataContext.spRegisterCurrentSubscriptionClosed(String subs_name, Nullable`1 log_oid, Nullable`1 peer_date, Nullable`1 status) in C:\Work\Projects\Development\CNAStaging-per-Pandora\CNAStaging\CNAStaging.Library\OperationsSource.designer.cs:line 93
+   at CNAStaging.Library.Executor.confirm_NextOpsLogAll_NewGen(Nullable`1 logoid, DateTime peerdate, Nullable`1 status) in C:\Work\Projects\Development\CNAStaging-per-Pandora\CNAStaging\CNAStaging.Library\Executor.cs:line 625
+   at CNAStaging.Library.DataSourceEndpoint.Run() in C:\Work\Projects\Development\CNAStaging-per-Pandora\CNAStaging\CNAStaging.Library\DataSourceEndpoint.cs:line 195
+2020-02-14 13:43:06,212 - INFO [1] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Dispose
+2020-02-14 13:43:06,212 - FATAL [1] CNAStaging.Program - Program::Main uscita disastrosa
+System.Data.SqlClient.SqlException: Login failed for user 'observeruser'.
+   at CNAStaging.Library.DataSourceEndpoint.Run() in C:\Work\Projects\Development\CNAStaging-per-Pandora\CNAStaging\CNAStaging.Library\DataSourceEndpoint.cs:line 212
+   at CNAStaging.Program.Main(String[] args) in C:\Work\Projects\Development\CNAStaging-per-Pandora\CNAStaging\CNAStaging\Program.cs:line 28
+2020-02-14 13:52:08,655 - INFO [1] CNAStaging.Program - Program::Main ...... avvio l' EndPoint CNAStaging
+2020-02-14 13:52:08,684 - INFO [1] CNAStaging.Library.GlobalContext - GlobalContext::ctor - entrata
+2020-02-14 13:52:08,687 - INFO [1] CNAStaging.Library.GlobalContext - Chiave database CNAStaging.Properties.Settings.CNAStagingForPandoraConnectionString
+2020-02-14 13:52:08,687 - INFO [1] CNAStaging.Library.GlobalContext - Chiave prefix PanA10_
+2020-02-14 13:52:08,687 - INFO [1] CNAStaging.Library.GlobalContext - Chiave observed database CNAStaging.Properties.Settings.PandoraAlfa10AgneseConnectionString
+2020-02-14 13:52:08,687 - INFO [1] CNAStaging.Library.GlobalContext - Provincia 10
+2020-02-14 13:52:08,687 - INFO [1] CNAStaging.Library.GlobalContext - Ambiente TEST
+2020-02-14 13:52:08,688 - INFO [1] CNAStaging.Library.GlobalContext - WorkingFolder   
+2020-02-14 13:52:08,688 - INFO [1] CNAStaging.Library.GlobalContext - RejectedFolder  
+2020-02-14 13:52:08,688 - INFO [1] CNAStaging.Library.GlobalContext - UfficioProvinciale  
+2020-02-14 13:52:08,688 - INFO [1] CNAStaging.Library.GlobalContext - PollingSleepMilliseconds 10000
+2020-02-14 13:52:08,688 - INFO [1] CNAStaging.Library.GlobalContext - StagingPrefixTable PanA10_
+2020-02-14 13:52:08,689 - INFO [1] CNAStaging.Library.GlobalContext - OpsLogService StagingPanA10
+2020-02-14 13:52:08,689 - INFO [1] CNAStaging.Library.GlobalContext - GlobalContext::ctor - uscita
+2020-02-14 13:52:08,689 - INFO [1] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::ctor - Default Polling in millisecondi 10000
+2020-02-14 13:52:08,702 - INFO [1] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Tempo di Polling in millisecondi 10000
+2020-02-14 13:52:08,909 - DEBUG [1] CNAStaging.Library.PackageInfo - PackageInfo::static_ctor: AppDomain.CurrentDomain.BaseDirectory: C:\Work\Projects\Development\CNAStaging-per-Pandora\CNAStaging\CNAStaging\bin\Debug\
+2020-02-14 13:52:08,909 - DEBUG [1] CNAStaging.Library.PackageInfo - PackageInfo::static_ctor: AppDomain.CurrentDomain.RelativeSearchPath: 
+2020-02-14 13:52:08,947 - DEBUG [1] CNAStaging.Library.PackageInfo - PackageInfo::ctor - pacco ANAGID con record(RANAGID,select cast  ..., ANAGID, ...)
+2020-02-14 13:52:09,573 - INFO [1] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Pacco trattato ANAGID [Oid=Op=U Classe=anagrafiche_id Oid=1 EnteOid= PersonaOid= RecordPkey="AAAAAAAAAAAAAAAA"]
+2020-02-14 13:52:09,579 - INFO [1] CNAStaging.Library.Executor - Executor::CreateStagingData start
+2020-02-14 13:52:09,580 - DEBUG [1] CNAStaging.Library.Executor - Executor:: query for key to be found: select 10014518 as [@PARAM3], 'Anagrafiche_id' as [@PARAM2], '*' as [@PARAM1], CONVERT(VARCHAR(32),0x000000000000000000000000,1) as '!Anagrafiche_id_PKEY?' FROM Anagrafiche_id WHERE OID=10014518
+2020-02-14 13:52:09,638 - INFO [1] CNAStaging.Library.Executor - Executor::GetSchema Tabella anagrafiche_id
+2020-02-14 13:52:09,700 - DEBUG [1] CNAStaging.Library.Executor - Executor:: ExecuteQuery con query SELECT CAST((select cast ((SELECT *, 10014518 as OIDx FROM Anagrafiche_id WHERE OID=10014518  FOR XML AUTO,ELEMENTS XSINIL) as XML)) as Xml) as XmlResult e parametri (anagrafiche_id,10014518,0x000000000000000000000000) 
+2020-02-14 13:52:10,222 - INFO [1] CNAStaging.Library.Executor - Executor::CreateStagingData  pacchetto creato in 642 millisecondi
+2020-02-14 13:52:10,222 - INFO [1] CNAStaging.Library.Executor - Executor::CreateStagingData end
+2020-02-14 13:52:10,764 - INFO [1] CNAStaging.Library.XmlOptionHelper - using option None in DataSerializer::Write
+2020-02-14 13:52:10,764 - DEBUG [1] CNAStaging.Library.DbJMSDataSerializer - DbJMSDataSerializer::Write CNAStaging.Library.FullResultContainer
+2020-02-14 13:52:11,117 - DEBUG [1] CNAStaging.Library.DbJMSDataSerializer - DbJMSDataSerializer::Write - call SubmitChanges
+2020-02-14 13:52:11,209 - INFO [1] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Pacco trattato ANAGID [Oid=Op=U Classe=anagrafiche_id Oid=2 EnteOid= PersonaOid= RecordPkey="AAAAAAAAAAAAAAAA"]
+2020-02-14 13:52:11,210 - INFO [1] CNAStaging.Library.Executor - Executor::CreateStagingData start
+2020-02-14 13:52:11,210 - DEBUG [1] CNAStaging.Library.Executor - Executor:: query for key to be found: select 10014520 as [@PARAM3], 'Anagrafiche_id' as [@PARAM2], '*' as [@PARAM1], CONVERT(VARCHAR(32),0x000000000000000000000000,1) as '!Anagrafiche_id_PKEY?' FROM Anagrafiche_id WHERE OID=10014520
+2020-02-14 13:52:11,245 - INFO [1] CNAStaging.Library.Executor - Executor::GetSchema Tabella anagrafiche_id
+2020-02-14 13:52:11,284 - DEBUG [1] CNAStaging.Library.Executor - Executor:: ExecuteQuery con query SELECT CAST((select cast ((SELECT *, 10014520 as OIDx FROM Anagrafiche_id WHERE OID=10014520  FOR XML AUTO,ELEMENTS XSINIL) as XML)) as Xml) as XmlResult e parametri (anagrafiche_id,10014520,0x000000000000000000000000) 
+2020-02-14 13:52:11,321 - INFO [1] CNAStaging.Library.Executor - Executor::CreateStagingData  pacchetto creato in 110 millisecondi
+2020-02-14 13:52:11,321 - INFO [1] CNAStaging.Library.Executor - Executor::CreateStagingData end
+2020-02-14 13:52:11,328 - INFO [1] CNAStaging.Library.XmlOptionHelper - using option None in DataSerializer::Write
+2020-02-14 13:52:11,328 - DEBUG [1] CNAStaging.Library.DbJMSDataSerializer - DbJMSDataSerializer::Write CNAStaging.Library.FullResultContainer
+2020-02-14 13:52:11,501 - DEBUG [1] CNAStaging.Library.DbJMSDataSerializer - DbJMSDataSerializer::Write - call SubmitChanges
+2020-02-14 13:52:11,582 - INFO [1] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Pacco trattato ANAGID [Oid=Op=U Classe=anagrafiche_id Oid=3 EnteOid= PersonaOid= RecordPkey="AAAAAAAAAAAAAAAA"]
+2020-02-14 13:52:11,582 - INFO [1] CNAStaging.Library.Executor - Executor::CreateStagingData start
+2020-02-14 13:52:11,582 - DEBUG [1] CNAStaging.Library.Executor - Executor:: query for key to be found: select 10014519 as [@PARAM3], 'Anagrafiche_id' as [@PARAM2], '*' as [@PARAM1], CONVERT(VARCHAR(32),0x000000000000000000000000,1) as '!Anagrafiche_id_PKEY?' FROM Anagrafiche_id WHERE OID=10014519
+2020-02-14 13:52:11,615 - INFO [1] CNAStaging.Library.Executor - Executor::GetSchema Tabella anagrafiche_id
+2020-02-14 13:52:11,638 - DEBUG [1] CNAStaging.Library.Executor - Executor:: ExecuteQuery con query SELECT CAST((select cast ((SELECT *, 10014519 as OIDx FROM Anagrafiche_id WHERE OID=10014519  FOR XML AUTO,ELEMENTS XSINIL) as XML)) as Xml) as XmlResult e parametri (anagrafiche_id,10014519,0x000000000000000000000000) 
+2020-02-14 13:52:11,674 - INFO [1] CNAStaging.Library.Executor - Executor::CreateStagingData  pacchetto creato in 92 millisecondi
+2020-02-14 13:52:11,674 - INFO [1] CNAStaging.Library.Executor - Executor::CreateStagingData end
+2020-02-14 13:52:11,680 - INFO [1] CNAStaging.Library.XmlOptionHelper - using option None in DataSerializer::Write
+2020-02-14 13:52:11,680 - DEBUG [1] CNAStaging.Library.DbJMSDataSerializer - DbJMSDataSerializer::Write CNAStaging.Library.FullResultContainer
+2020-02-14 13:52:11,848 - DEBUG [1] CNAStaging.Library.DbJMSDataSerializer - DbJMSDataSerializer::Write - call SubmitChanges
+2020-02-14 13:52:11,919 - INFO [1] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Pacco trattato ANAGID [Oid=Op=U Classe=anagrafiche_id Oid=4 EnteOid= PersonaOid= RecordPkey="AAAAAAAAAAAAAAAA"]
+2020-02-14 13:52:11,919 - INFO [1] CNAStaging.Library.Executor - Executor::CreateStagingData start
+2020-02-14 13:52:11,921 - DEBUG [1] CNAStaging.Library.Executor - Executor:: query for key to be found: select 10014518 as [@PARAM3], 'Anagrafiche_id' as [@PARAM2], '*' as [@PARAM1], CONVERT(VARCHAR(32),0x000000000000000000000000,1) as '!Anagrafiche_id_PKEY?' FROM Anagrafiche_id WHERE OID=10014518
+2020-02-14 13:52:11,953 - INFO [1] CNAStaging.Library.Executor - Executor::GetSchema Tabella anagrafiche_id
+2020-02-14 13:52:11,976 - DEBUG [1] CNAStaging.Library.Executor - Executor:: ExecuteQuery con query SELECT CAST((select cast ((SELECT *, 10014518 as OIDx FROM Anagrafiche_id WHERE OID=10014518  FOR XML AUTO,ELEMENTS XSINIL) as XML)) as Xml) as XmlResult e parametri (anagrafiche_id,10014518,0x000000000000000000000000) 
+2020-02-14 13:52:12,011 - INFO [1] CNAStaging.Library.Executor - Executor::CreateStagingData  pacchetto creato in 92 millisecondi
+2020-02-14 13:52:12,011 - INFO [1] CNAStaging.Library.Executor - Executor::CreateStagingData end
+2020-02-14 13:52:12,018 - INFO [1] CNAStaging.Library.XmlOptionHelper - using option None in DataSerializer::Write
+2020-02-14 13:52:12,018 - DEBUG [1] CNAStaging.Library.DbJMSDataSerializer - DbJMSDataSerializer::Write CNAStaging.Library.FullResultContainer
+2020-02-14 13:52:12,176 - DEBUG [1] CNAStaging.Library.DbJMSDataSerializer - DbJMSDataSerializer::Write - call SubmitChanges

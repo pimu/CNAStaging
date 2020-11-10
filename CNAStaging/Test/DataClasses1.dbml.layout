@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ordesignerObjectsDiagram dslVersion="1.0.0.0" absoluteBounds="0, 0, 11, 8.75" name="DataClasses1">
+  <DataContextMoniker Name="/DataClasses1DataContext" />
+  <nestedChildShapes>
+    <classShape Id="c88aa1ac-b116-4a65-a28a-d28b0391662c" absoluteBounds="0.75, 0.75, 2, 1.5891951497395831">
+      <DataClassMoniker Name="/DataClasses1DataContext/staging_pacchi" />
+      <nestedChildShapes>
+        <elementListCompartment Id="28fb56ac-727b-458b-836d-4bbecdc4ddc5" absoluteBounds="0.765, 1.21, 1.9700000000000002, 1.0291951497395833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="b313b03b-c8f0-4b23-9b89-67d093055bc2" absoluteBounds="3.75, 0.75, 2, 1.0961531575520835">
+      <DataClassMoniker Name="/DataClasses1DataContext/Staging_IscrizioneEvento" />
+      <nestedChildShapes>
+        <elementListCompartment Id="906af86a-ac75-4fc2-ab26-48f72c2774be" absoluteBounds="3.765, 1.21, 1.9700000000000002, 0.53615315755208326" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="ce633463-8a6f-4161-92a0-8ad487decaf6" absoluteBounds="0.625, 2.875, 2, 2.0822371419270826">
+      <DataClassMoniker Name="/DataClasses1DataContext/Staging_ModelloEvento" />
+      <nestedChildShapes>
+        <elementListCompartment Id="c38281ac-11bc-48c5-a339-8a1f7518ecc2" absoluteBounds="0.64, 3.335, 1.9700000000000002, 1.5222371419270833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="6a30e270-282c-4ebe-a4cc-86d65dcbcc80" absoluteBounds="3.75, 2.75, 2, 1.9178898111979166">
+      <DataClassMoniker Name="/DataClasses1DataContext/staging_dipendenze" />
+      <nestedChildShapes>
+        <elementListCompartment Id="43cc8d90-1756-424c-8a33-08ba462bf199" absoluteBounds="3.765, 3.21, 1.9700000000000002, 1.3578898111979165" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="f194535c-87b8-4b7a-a171-1af05f106483" absoluteBounds="1.25, 5.375, 2, 3.0683211263020826">
+      <DataClassMoniker Name="/DataClasses1DataContext/Staging" />
+      <nestedChildShapes>
+        <elementListCompartment Id="3d06b108-5b77-440b-a8cd-4ba21576d1e0" absoluteBounds="1.2649999999999997, 5.835, 1.9700000000000002, 2.508321126302083" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="74ded5e7-9686-42ba-9a68-63eaddb8d64f" absoluteBounds="5.625, 4.625, 2, 1.2605004882812505">
+      <DataClassMoniker Name="/DataClasses1DataContext/staging_condizioni" />
+      <nestedChildShapes>
+        <elementListCompartment Id="9b729f8d-4b91-4b8e-94f8-856efdad05fc" absoluteBounds="5.64, 5.085, 1.9700000000000002, 0.70050048828125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="d4b8cf81-b93d-4ccc-826b-8c52d87b2a48" absoluteBounds="4.5, 6.125, 2, 1.9178898111979166">
+      <DataClassMoniker Name="/DataClasses1DataContext/Staging_Iscrizione" />
+      <nestedChildShapes>
+        <elementListCompartment Id="40777387-e727-4ab4-8235-9aa5d2c45283" absoluteBounds="4.515, 6.585, 1.9700000000000002, 1.3578898111979165" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(2.71875 : 2.33919514973958); (2.71875 : 2.78125); (3.75 : 2.78125)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/DataClasses1DataContext/staging_pacchi/staging_pacchi_staging_dipendenze" />
+      <nodes>
+        <classShapeMoniker Id="c88aa1ac-b116-4a65-a28a-d28b0391662c" />
+        <classShapeMoniker Id="6a30e270-282c-4ebe-a4cc-86d65dcbcc80" />
+      </nodes>
+    </associationConnector>
+  </nestedChildShapes>
+</ordesignerObjectsDiagram>

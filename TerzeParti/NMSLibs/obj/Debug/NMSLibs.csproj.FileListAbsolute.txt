@@ -1,0 +1,4 @@
+C:\Work\Tests\JMSTests\NMSLibs\bin\Debug\NMSLibs.dll
+C:\Work\Tests\JMSTests\NMSLibs\bin\Debug\NMSLibs.pdb
+C:\Work\Tests\JMSTests\NMSLibs\obj\Debug\NMSLibs.dll
+C:\Work\Tests\JMSTests\NMSLibs\obj\Debug\NMSLibs.pdb

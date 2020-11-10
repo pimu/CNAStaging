@@ -1,0 +1,36 @@
+2010-10-28 15:37:19,543 - INFO [4] CNAStaging.Library.GlobalContext - GlobalContext::ctor - entrata
+2010-10-28 15:37:19,558 - FATAL [4] CNAStaging.Library.GlobalContext - GlobalContext::ctor - exception
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at CNAStaging.Library.GlobalContext..ctor() in C:\Work\CNAStaging\CNAStaging\CNAStaging.Library\GlobalContext.cs:line 49
+2010-10-28 15:37:19,621 - ERROR [4] CNAStaging.WebService.SubscriptionService - Subscription::Service GetEventList - Provincia 40 Ambiente * 
+System.TypeInitializationException: The type initializer for 'CNAStaging.Library.GlobalContext' threw an exception. ---> System.NullReferenceException: Object reference not set to an instance of an object.
+   at CNAStaging.Library.GlobalContext..ctor() in C:\Work\CNAStaging\CNAStaging\CNAStaging.Library\GlobalContext.cs:line 77
+   at CNAStaging.Library.GlobalContext..cctor() in C:\Work\CNAStaging\CNAStaging\CNAStaging.Library\GlobalContext.cs:line 18
+   --- End of inner exception stack trace ---
+   at CNAStaging.Library.GlobalContext.get_Instance()
+   at CNAStaging.WebService.SubscriptionService.GetEventList(String provincia, String ambiente) in C:\Work\CNAStaging\CNAStaging\CNAStaging.WebService\SubscriptionService.asmx.cs:line 133
+2010-10-28 15:38:17,169 - ERROR [4] CNAStaging.WebService.SubscriptionService - Subscription::Service GetEventList - Provincia 40 Ambiente * 
+System.TypeInitializationException: The type initializer for 'CNAStaging.Library.GlobalContext' threw an exception. ---> System.NullReferenceException: Object reference not set to an instance of an object.
+   at CNAStaging.Library.GlobalContext..ctor() in C:\Work\CNAStaging\CNAStaging\CNAStaging.Library\GlobalContext.cs:line 77
+   at CNAStaging.Library.GlobalContext..cctor() in C:\Work\CNAStaging\CNAStaging\CNAStaging.Library\GlobalContext.cs:line 18
+   --- End of inner exception stack trace ---
+   at CNAStaging.Library.GlobalContext.get_Instance()
+   at CNAStaging.WebService.SubscriptionService.GetEventList(String provincia, String ambiente) in C:\Work\CNAStaging\CNAStaging\CNAStaging.WebService\SubscriptionService.asmx.cs:line 133
+2010-10-28 16:49:19,188 - ERROR [15] CNAStaging.WebService.SubscriptionService - Subscription::Service UnSubscribeService - Provincia 44 Ambiente ALFA Iscrizione 1 
+System.Data.SqlClient.SqlException: Invalid column name 'provincia'.
+Invalid column name 'ambiente'.
+   at System.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection)
+   at System.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection)
+   at System.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj)
+   at System.Data.SqlClient.TdsParser.Run(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj)
+   at System.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReaderTds(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, Boolean async)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method, DbAsyncResult result)
+   at System.Data.SqlClient.SqlCommand.InternalExecuteNonQuery(DbAsyncResult result, String methodName, Boolean sendToPipe)
+   at System.Data.SqlClient.SqlCommand.ExecuteNonQuery()
+   at System.Data.Linq.SqlClient.SqlProvider.Execute(Expression query, QueryInfo queryInfo, IObjectReaderFactory factory, Object[] parentArgs, Object[] userArgs, ICompiledSubQuery[] subQueries, Object lastResult)
+   at System.Data.Linq.SqlClient.SqlProvider.ExecuteAll(Expression query, QueryInfo[] queryInfos, IObjectReaderFactory factory, Object[] userArguments, ICompiledSubQuery[] subQueries)
+   at System.Data.Linq.SqlClient.SqlProvider.System.Data.Linq.Provider.IProvider.Execute(Expression query)
+   at System.Data.Linq.DataContext.ExecuteMethodCall(Object instance, MethodInfo methodInfo, Object[] parameters)
+   at System.Data.Linq.DataContext.ExecuteCommand(String command, Object[] parameters)
+   at CNAStaging.WebService.SubscriptionService.UnSubscribeService(String provincia, String ambiente, Int32 key) in C:\Work\CNAStaging\CNAStaging\CNAStaging.WebService\SubscriptionService.asmx.cs:line 91

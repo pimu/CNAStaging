@@ -1,0 +1,54 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)" GeneratedClassNamespace="CNAStaging.Properties" GeneratedClassName="Settings">
+  <Profiles />
+  <Settings>
+    <Setting Name="MD_45_TESTESBConnectionString" Type="(Connection string)" Scope="Application">
+      <DesignTimeValue Profile="(Default)">&lt;?xml version="1.0" encoding="utf-16"?&gt;
+&lt;SerializableConnectionString xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"&gt;
+  &lt;ConnectionString&gt;Data Source=MUNARI-VISTA;Initial Catalog=MD_45_TESTESB;Persist Security Info=True;User ID=CNAStageUser;Password=pCNAStageUser&lt;/ConnectionString&gt;
+  &lt;ProviderName&gt;System.Data.SqlClient&lt;/ProviderName&gt;
+&lt;/SerializableConnectionString&gt;</DesignTimeValue>
+      <Value Profile="(Default)">Data Source=MUNARI-VISTA;Initial Catalog=MD_45_TESTESB;Persist Security Info=True;User ID=CNAStageUser;Password=pCNAStageUser</Value>
+    </Setting>
+    <Setting Name="MD_45_TSTConnectionString" Type="(Connection string)" Scope="Application">
+      <DesignTimeValue Profile="(Default)">&lt;?xml version="1.0" encoding="utf-16"?&gt;
+&lt;SerializableConnectionString xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"&gt;
+  &lt;ConnectionString&gt;Data Source=siaerprotodb;Initial Catalog=MD_45_TST;Persist Security Info=True;User ID=mdosrauser;Password=pierluigi&lt;/ConnectionString&gt;
+  &lt;ProviderName&gt;System.Data.SqlClient&lt;/ProviderName&gt;
+&lt;/SerializableConnectionString&gt;</DesignTimeValue>
+      <Value Profile="(Default)">Data Source=siaerprotodb;Initial Catalog=MD_45_TST;Persist Security Info=True;User ID=mdosrauser;Password=pierluigi</Value>
+    </Setting>
+    <Setting Name="MD_70_PRODConnectionString" Type="(Connection string)" Scope="Application">
+      <DesignTimeValue Profile="(Default)">&lt;?xml version="1.0" encoding="utf-16"?&gt;
+&lt;SerializableConnectionString xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"&gt;
+  &lt;ConnectionString&gt;Data Source=siaerprotodb;Initial Catalog=MD_70_PROD;Persist Security Info=True;User ID=mdosrauser;Password=pierluigi&lt;/ConnectionString&gt;
+  &lt;ProviderName&gt;System.Data.SqlClient&lt;/ProviderName&gt;
+&lt;/SerializableConnectionString&gt;</DesignTimeValue>
+      <Value Profile="(Default)">Data Source=siaerprotodb;Initial Catalog=MD_70_PROD;Persist Security Info=True;User ID=mdosrauser;Password=pierluigi</Value>
+    </Setting>
+    <Setting Name="MD_70_PROD_TestConnectionString" Type="(Connection string)" Scope="Application">
+      <DesignTimeValue Profile="(Default)">&lt;?xml version="1.0" encoding="utf-16"?&gt;
+&lt;SerializableConnectionString xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"&gt;
+  &lt;ConnectionString&gt;Data Source=munari-vista;Initial Catalog=MD_70_PROD_Test;Persist Security Info=True;User ID=mdosrauser;Password=pierluigi&lt;/ConnectionString&gt;
+  &lt;ProviderName&gt;System.Data.SqlClient&lt;/ProviderName&gt;
+&lt;/SerializableConnectionString&gt;</DesignTimeValue>
+      <Value Profile="(Default)">Data Source=munari-vista;Initial Catalog=MD_70_PROD_Test;Persist Security Info=True;User ID=mdosrauser;Password=pierluigi</Value>
+    </Setting>
+    <Setting Name="MD_PP44LocalConnectionString" Type="(Connection string)" Scope="Application">
+      <DesignTimeValue Profile="(Default)">&lt;?xml version="1.0" encoding="utf-16"?&gt;
+&lt;SerializableConnectionString xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"&gt;
+  &lt;ConnectionString&gt;Data Source=munari-vista;Initial Catalog=MD_PP44Local;Persist Security Info=True;User ID=mdosrauser;Password=pierluigi&lt;/ConnectionString&gt;
+  &lt;ProviderName&gt;System.Data.SqlClient&lt;/ProviderName&gt;
+&lt;/SerializableConnectionString&gt;</DesignTimeValue>
+      <Value Profile="(Default)">Data Source=munari-vista;Initial Catalog=MD_PP44Local;Persist Security Info=True;User ID=mdosrauser;Password=pierluigi</Value>
+    </Setting>
+    <Setting Name="CNAStaging_TP44LocalConnectionString" Type="(Connection string)" Scope="Application">
+      <DesignTimeValue Profile="(Default)">&lt;?xml version="1.0" encoding="utf-16"?&gt;
+&lt;SerializableConnectionString xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"&gt;
+  &lt;ConnectionString&gt;Data Source=munari-vista;Initial Catalog=CNAStaging_TP44;Persist Security Info=True;User ID=CNAStageUser;Password=pCNAStageUser&lt;/ConnectionString&gt;
+  &lt;ProviderName&gt;System.Data.SqlClient&lt;/ProviderName&gt;
+&lt;/SerializableConnectionString&gt;</DesignTimeValue>
+      <Value Profile="(Default)">Data Source=munari-vista;Initial Catalog=CNAStaging_TP44;Persist Security Info=True;User ID=CNAStageUser;Password=pCNAStageUser</Value>
+    </Setting>
+  </Settings>
+</SettingsFile>

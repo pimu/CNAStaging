@@ -1,0 +1,30 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+
+using Generic.Library;
+
+namespace CNAStaging.Library
+{
+    class DataSerializer
+    {
+        private static readonly ILogger log = Logger.GetLogger(typeof(DataSerializer));
+        StagingClassesDataContext _dc;
+        public DataSerializer()
+        {
+            //log.Info("DataSerializer::ctor");
+        }
+        public DataSerializer(StagingClassesDataContext dc)
+        {
+            //log.Info("DataSerializer::ctor");
+            _dc = dc;
+        }
+        /// <summary>
+        /// Write - calcola il nome del file in base all' ufficio e scrive il file
+        /// </summary>
+        /// <param name="codUff">codice ufficio</param>
+        /// <param name="lst">lista record </param>
+
+    }
+}

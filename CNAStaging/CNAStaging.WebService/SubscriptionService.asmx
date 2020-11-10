@@ -1,0 +1,1 @@
+﻿<%@ WebService Language="C#" CodeBehind="SubscriptionService.asmx.cs" Class="CNAStaging.WebService.SubscriptionService" %>

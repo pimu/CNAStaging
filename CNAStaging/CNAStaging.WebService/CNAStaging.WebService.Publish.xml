@@ -1,0 +1,14 @@
+<publishData>
+  <publishTarget publishUrl="\\esbtest1\c$\inetpub\\wwwroot\subscriptionservice\">
+    <file relUrl="bin/CNAStaging.Library.pdb" publishTime="11/04/2010 10:48:22" />
+    <file relUrl="bin/Generic.Library.dll" publishTime="11/04/2010 10:48:16" />
+    <file relUrl="bin/log4net.xml" publishTime="09/16/2007 01:44:38" />
+    <file relUrl="Web.config" publishTime="10/28/2010 15:57:35" />
+    <file relUrl="bin/Generic.Library.pdb" publishTime="11/04/2010 10:48:16" />
+    <file relUrl="bin/CNAStaging.WebService.dll" publishTime="11/04/2010 11:20:06" />
+    <file relUrl="SubscriptionService.asmx" publishTime="11/04/2010 11:11:07" />
+    <file relUrl="bin/CNAStaging.Library.dll" publishTime="11/04/2010 10:48:22" />
+    <file relUrl="bin/CNAStaging.WebService.pdb" publishTime="11/04/2010 11:20:06" />
+    <file relUrl="bin/log4net.dll" publishTime="09/16/2007 01:44:38" />
+  </publishTarget>
+</publishData>

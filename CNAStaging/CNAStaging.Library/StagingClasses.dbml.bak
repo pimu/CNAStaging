@@ -1,0 +1,83 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Database Name="MD_45_TESTESB" Class="StagingClassesDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="AppSettings" ConnectionString="Data Source=MUNARI-VISTA;Initial Catalog=MD_45_TESTESB;Persist Security Info=True;User ID=CNAStageUser" SettingsObjectName="CNAStaging.Library.Properties.Settings" SettingsPropertyName="MD_45_TESTESBConnectionString2" Provider="System.Data.SqlClient" />
+  <Table Name="dbo.staging_pacchi" Member="Paccos">
+    <Type Name="Pacco">
+      <Column Name="OID" Type="System.Int64" DbType="BigInt NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="PACCO" Type="System.String" DbType="Char(4) NOT NULL" CanBeNull="false" />
+      <Column Name="DESCRIZIONE" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="STMT" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="DESCRIZIONEQUERY" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Association Name="DipendenzaPacco_Pacco" Member="DipendenzaPacco" ThisKey="PACCO" OtherKey="PACCO" Type="DipendenzaPacco" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.staging_condizioni" Member="CondizioneDipendenzes">
+    <Type Name="CondizioneDipendenze">
+      <Column Name="CLASSE" Type="System.String" DbType="VarChar(64) NOT NULL" CanBeNull="false" />
+      <Column Name="TIPO_OPER" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="CONDIZIONE" Type="System.String" DbType="VarChar(MAX) NOT NULL" CanBeNull="false" />
+    </Type>
+  </Table>
+  <Table Name="dbo.staging_dipendenze" Member="DipendenzaPaccos">
+    <Type Name="DipendenzaPacco">
+      <Column Name="OID" Type="System.Int64" DbType="BigInt NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="PACCO" Type="System.String" DbType="Char(4) NOT NULL" CanBeNull="false" />
+      <Column Name="CLASSE" Type="System.String" DbType="VarChar(64) NOT NULL" CanBeNull="false" />
+      <Column Name="TIPO_OPER" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="KNR" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="COLUPD" Type="System.String" DbType="VarChar(2000)" CanBeNull="true" />
+      <Column Name="KEYQUERY" Type="System.String" CanBeNull="false" />
+      <Association Name="DipendenzaPacco_Pacco" Member="Paccos" ThisKey="PACCO" OtherKey="PACCO" Type="Pacco" Cardinality="One" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Staging" Member="StagingStorages">
+    <Type Name="StagingStorage">
+      <Column Name="oid" Type="System.Int64" DbType="BigInt NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="provincia" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="ambiente" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="eventoid" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="producer" Type="System.String" DbType="VarChar(128)" CanBeNull="true" />
+      <Column Name="data_creazione" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="consumer" Type="System.String" DbType="VarChar(128)" CanBeNull="true" />
+      <Column Name="data_trattamento" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="stato" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="blob" Type="System.Xml.Linq.XElement" DbType="Xml" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="nomeevento" Type="System.String" DbType="VarChar(32)" CanBeNull="true" />
+      <Column Name="tipooperazione" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Staging_Iscrizione" Member="Iscriziones">
+    <Type Name="Iscrizione">
+      <Column Name="oid" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="provincia" Type="System.String" DbType="VarChar(2)" CanBeNull="true" />
+      <Column Name="ambiente" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="data_sottoscrizione" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="abilitata" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="uri" Type="System.String" DbType="VarChar(128)" CanBeNull="true" />
+      <Column Name="nome_pacco" Type="System.String" DbType="Char(4)" CanBeNull="true" />
+      <Association Name="Iscrizione_IscrizioneEvento" Member="IscrizioneEventos" ThisKey="oid" OtherKey="oid_iscrizione" Type="IscrizioneEvento" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Staging_IscrizioneEvento" Member="IscrizioneEventos">
+    <Type Name="IscrizioneEvento">
+      <Column Name="oid_iscrizione" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="oid_evento" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="OID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Association Name="Iscrizione_IscrizioneEvento" Member="Iscrizione" ThisKey="oid_iscrizione" OtherKey="oid" Type="Iscrizione" IsForeignKey="true" />
+      <Association Name="ModelloEvento_IscrizioneEvento" Member="ModelloEvento" ThisKey="oid_evento" OtherKey="oid" Type="ModelloEvento" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Staging_ModelloEvento" Member="ModelloEventos">
+    <Type Name="ModelloEvento">
+      <Column Name="oid" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="descrizione" Type="System.String" DbType="VarChar(256)" CanBeNull="true" />
+      <Column Name="descrizione_estesa" Type="System.String" DbType="VarChar(2048)" CanBeNull="true" />
+      <Column Name="nome_operazione" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="nome_classe" Type="System.String" DbType="VarChar(128)" CanBeNull="true" />
+      <Column Name="key_query" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="ambiente" Type="System.String" DbType="VarChar(12)" CanBeNull="true" />
+      <Column Name="provincia" Type="System.String" DbType="VarChar(8)" CanBeNull="true" />
+      <Association Name="ModelloEvento_IscrizioneEvento" Member="IscrizioneEventos" ThisKey="oid" OtherKey="oid_evento" Type="IscrizioneEvento" />
+    </Type>
+  </Table>
+</Database>

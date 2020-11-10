@@ -1,0 +1,62 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Database Class="OperationsSourceDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Table Name="obs.ops_log_all" Member="OperationLogAlls">
+    <Type Name="OperationLogAll" Id="ID1">
+      <Column Name="oid" Member="Oid" Type="System.Int64" DbType="BigInt NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="table_name" Member="TableName" Type="System.String" DbType="VarChar(64) NOT NULL" CanBeNull="false" />
+      <Column Name="table_oid" Member="TableOid" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="operation" Member="Operation" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="record_oid" Member="RecordOid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="record_pkey" Member="RecordPkey" Type="System.Data.Linq.Binary" DbType="Binary(12)" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="cols_upd" Member="ColsUpd" Type="System.Data.Linq.Binary" DbType="VarBinary(64)" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="status" Member="Status" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="extra" Member="Extra" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="data_cre" Member="DataCre" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="data_sent" Member="DataSent" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="ente_oid" Member="EnteOid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="persona_oid" Member="PersonaOid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="before_version" Member="Before_Version" Type="System.Data.Linq.Binary" DbType="Binary(8)" CanBeNull="true" UpdateCheck="Never" />
+    </Type>
+  </Table>
+  <Function Name="obs.get_NextOpsLogAll" Method="get_NextOpsLogAll">
+    <ElementType IdRef="ID1" />
+  </Function>
+  <Function Name="obs.get_NextOpsLogAllV2" Method="get_NextOpsLogAllV2">
+    <Parameter Name="lastOid" Type="System.Int64" DbType="BigInt" />
+    <ElementType IdRef="ID1" />
+  </Function>
+  <Function Name="obs.spGetNextBatchForSubscription" Method="spGetNextBatchForSubscription">
+    <Parameter Name="subs_name" Type="System.String" DbType="VarChar(32)" />
+    <Parameter Name="last_oid" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="spGetNextBatchForSubscriptionResult">
+      <Column Name="oid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="table_name" Type="System.String" DbType="VarChar(64) NOT NULL" CanBeNull="false" />
+      <Column Name="table_oid" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="operation" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="record_oid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="record_pkey" Type="System.Data.Linq.Binary" DbType="Binary(12)" CanBeNull="true" />
+      <Column Name="cols_upd" Type="System.Data.Linq.Binary" DbType="VarBinary(64)" CanBeNull="true" />
+      <Column Name="extra" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="ente_oid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="persona_oid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="before_version" Type="System.Data.Linq.Binary" DbType="Binary(8)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="obs.spRegisterCurrentSubscriptionClosed" Method="spRegisterCurrentSubscriptionClosed">
+    <Parameter Name="subs_name" Type="System.String" DbType="VarChar(32)" />
+    <Parameter Name="log_oid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="peer_date" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="status" Type="System.Int32" DbType="Int" />
+    <ElementType Name="spRegisterCurrentSubscriptionClosedResult">
+      <Column Name="Column1" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="obs.spRegisterCurrentSubscriptionSend" Method="spRegisterCurrentSubscriptionSend">
+    <Parameter Name="subs_name" Type="System.String" DbType="VarChar(32)" />
+    <Parameter Name="low_oid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="high_oid" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="spRegisterCurrentSubscriptionSendResult">
+      <Column Name="oid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </ElementType>
+  </Function>
+</Database>

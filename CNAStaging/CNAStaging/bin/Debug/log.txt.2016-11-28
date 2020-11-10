@@ -1,0 +1,171 @@
+2016-11-28 18:23:53,455 - INFO [9] CNAStaging.Program - Program::Main ...... avvio l' EndPoint CNAStaging
+2016-11-28 18:23:53,494 - INFO [9] CNAStaging.Library.GlobalContext - GlobalContext::ctor - entrata
+2016-11-28 18:23:53,518 - INFO [9] CNAStaging.Library.GlobalContext - Chiave database CNAStaging.Properties.Settings.CNAStaging_TP44LocalConnectionString
+2016-11-28 18:23:53,518 - INFO [9] CNAStaging.Library.GlobalContext - Chiave prefix Pandora_
+2016-11-28 18:23:53,518 - INFO [9] CNAStaging.Library.GlobalContext - Chiave observed database CNAStaging.Properties.Settings.MD_PP44LocalConnectionString
+2016-11-28 18:23:53,519 - INFO [9] CNAStaging.Library.GlobalContext - Provincia 44
+2016-11-28 18:23:53,519 - INFO [9] CNAStaging.Library.GlobalContext - Ambiente TEST
+2016-11-28 18:23:53,603 - INFO [9] CNAStaging.Library.GlobalContext - WorkingFolder   
+2016-11-28 18:23:53,603 - INFO [9] CNAStaging.Library.GlobalContext - RejectedFolder  
+2016-11-28 18:23:53,603 - INFO [9] CNAStaging.Library.GlobalContext - UfficioProvinciale  
+2016-11-28 18:23:53,603 - INFO [9] CNAStaging.Library.GlobalContext - PollingSleepMilliseconds 1000
+2016-11-28 18:23:53,604 - INFO [9] CNAStaging.Library.GlobalContext - StagingPrefixTable Pandora_
+2016-11-28 18:23:53,604 - INFO [9] CNAStaging.Library.GlobalContext - OpsLogService StagingTest
+2016-11-28 18:23:53,604 - INFO [9] CNAStaging.Library.GlobalContext - GlobalContext::ctor - uscita
+2016-11-28 18:23:53,604 - INFO [9] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::ctor - Default Polling in millisecondi 1000
+2016-11-28 18:23:53,756 - INFO [9] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Tempo di Polling in millisecondi 1000
+2016-11-28 18:23:57,039 - DEBUG [9] CNAStaging.Library.PackageInfo - PackageInfo::static_ctor: AppDomain.CurrentDomain.BaseDirectory: D:\from_the_past\munarixp\Work\CNAStaging\CNAStaging\CNAStaging\bin\Debug\
+2016-11-28 18:23:57,039 - DEBUG [9] CNAStaging.Library.PackageInfo - PackageInfo::static_ctor: AppDomain.CurrentDomain.RelativeSearchPath: 
+2016-11-28 18:23:57,516 - DEBUG [9] CNAStaging.Library.PackageInfo - PackageInfo::ctor - pacco Dflt con record(RDflt,SELECT {2} F ..., Dflt, ...)
+2016-11-28 18:23:57,519 - DEBUG [9] CNAStaging.Library.PackageInfo - PackageInfo::ctor - pacco PanE con record(RPanE,FILE:PANDORA ..., PanE, ...)
+2016-11-28 18:23:57,542 - FATAL [9] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - impossibile proseguire
+System.IO.FileLoadException: File non trovato D:\from_the_past\munarixp\Work\CNAStaging\CNAStaging\CNAStaging\bin\Debug\SQLFile\PANDORA_ENTE.SQL
+   at CNAStaging.Library.PackageInfo.GetQueryFromFileOrDatabase(String query) in d:\from_the_past\munarixp\Work\CNAStaging\CNAStaging\CNAStaging.Library\PackageInfo.cs:line 56
+   at CNAStaging.Library.PackageInfo..ctor(DipendenzaPacco o) in d:\from_the_past\munarixp\Work\CNAStaging\CNAStaging\CNAStaging.Library\PackageInfo.cs:line 82
+   at CNAStaging.Library.CachePackageInfo.CreateCachePackageInfo() in d:\from_the_past\munarixp\Work\CNAStaging\CNAStaging\CNAStaging.Library\CachePackageInfo.cs:line 38
+   at CNAStaging.Library.CachePackageInfo..ctor() in d:\from_the_past\munarixp\Work\CNAStaging\CNAStaging\CNAStaging.Library\CachePackageInfo.cs:line 17
+   at CNAStaging.Library.DataSourceEndpoint.Run() in d:\from_the_past\munarixp\Work\CNAStaging\CNAStaging\CNAStaging.Library\DataSourceEndpoint.cs:line 43
+2016-11-28 18:23:57,637 - INFO [9] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Dispose
+2016-11-28 18:23:57,637 - FATAL [9] CNAStaging.Program - Program::Main uscita disastrosa
+System.IO.FileLoadException: File non trovato D:\from_the_past\munarixp\Work\CNAStaging\CNAStaging\CNAStaging\bin\Debug\SQLFile\PANDORA_ENTE.SQL
+   at CNAStaging.Library.DataSourceEndpoint.Run() in d:\from_the_past\munarixp\Work\CNAStaging\CNAStaging\CNAStaging.Library\DataSourceEndpoint.cs:line 131
+   at CNAStaging.Program.Main(String[] args) in d:\from_the_past\munarixp\Work\CNAStaging\CNAStaging\CNAStaging\Program.cs:line 28
+2016-11-28 18:25:25,719 - INFO [9] CNAStaging.Program - Program::Main ...... avvio l' EndPoint CNAStaging
+2016-11-28 18:25:25,742 - INFO [9] CNAStaging.Library.GlobalContext - GlobalContext::ctor - entrata
+2016-11-28 18:25:25,744 - INFO [9] CNAStaging.Library.GlobalContext - Chiave database CNAStaging.Properties.Settings.CNAStaging_TP44LocalConnectionString
+2016-11-28 18:25:25,745 - INFO [9] CNAStaging.Library.GlobalContext - Chiave prefix Pandora_
+2016-11-28 18:25:25,745 - INFO [9] CNAStaging.Library.GlobalContext - Chiave observed database CNAStaging.Properties.Settings.MD_PP44LocalConnectionString
+2016-11-28 18:25:25,745 - INFO [9] CNAStaging.Library.GlobalContext - Provincia 44
+2016-11-28 18:25:25,745 - INFO [9] CNAStaging.Library.GlobalContext - Ambiente TEST
+2016-11-28 18:25:25,746 - INFO [9] CNAStaging.Library.GlobalContext - WorkingFolder   
+2016-11-28 18:25:25,746 - INFO [9] CNAStaging.Library.GlobalContext - RejectedFolder  
+2016-11-28 18:25:25,746 - INFO [9] CNAStaging.Library.GlobalContext - UfficioProvinciale  
+2016-11-28 18:25:25,746 - INFO [9] CNAStaging.Library.GlobalContext - PollingSleepMilliseconds 1000
+2016-11-28 18:25:25,746 - INFO [9] CNAStaging.Library.GlobalContext - StagingPrefixTable Pandora_
+2016-11-28 18:25:25,747 - INFO [9] CNAStaging.Library.GlobalContext - OpsLogService StagingTest
+2016-11-28 18:25:25,747 - INFO [9] CNAStaging.Library.GlobalContext - GlobalContext::ctor - uscita
+2016-11-28 18:25:25,747 - INFO [9] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::ctor - Default Polling in millisecondi 1000
+2016-11-28 18:25:25,752 - INFO [9] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Tempo di Polling in millisecondi 1000
+2016-11-28 18:25:26,456 - DEBUG [9] CNAStaging.Library.PackageInfo - PackageInfo::static_ctor: AppDomain.CurrentDomain.BaseDirectory: D:\from_the_past\munarixp\Work\CNAStaging\CNAStaging\CNAStaging\bin\Debug\
+2016-11-28 18:25:26,456 - DEBUG [9] CNAStaging.Library.PackageInfo - PackageInfo::static_ctor: AppDomain.CurrentDomain.RelativeSearchPath: 
+2016-11-28 18:25:26,645 - DEBUG [9] CNAStaging.Library.PackageInfo - PackageInfo::ctor - pacco Dflt con record(RDflt,SELECT {2} F ..., Dflt, ...)
+2016-11-28 18:25:26,648 - DEBUG [9] CNAStaging.Library.PackageInfo - PackageInfo::ctor - pacco PanE con record(RPanE,FILE:PANDORA ..., PanE, ...)
+2016-11-28 18:25:26,652 - FATAL [9] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - impossibile proseguire
+System.IO.FileLoadException: File non trovato D:\from_the_past\munarixp\Work\CNAStaging\CNAStaging\CNAStaging\bin\Debug\SQLFile\PANDORA_ENTE.SQL
+   at CNAStaging.Library.PackageInfo.GetQueryFromFileOrDatabase(String query) in d:\from_the_past\munarixp\Work\CNAStaging\CNAStaging\CNAStaging.Library\PackageInfo.cs:line 56
+   at CNAStaging.Library.PackageInfo..ctor(DipendenzaPacco o) in d:\from_the_past\munarixp\Work\CNAStaging\CNAStaging\CNAStaging.Library\PackageInfo.cs:line 82
+   at CNAStaging.Library.CachePackageInfo.CreateCachePackageInfo() in d:\from_the_past\munarixp\Work\CNAStaging\CNAStaging\CNAStaging.Library\CachePackageInfo.cs:line 38
+   at CNAStaging.Library.CachePackageInfo..ctor() in d:\from_the_past\munarixp\Work\CNAStaging\CNAStaging\CNAStaging.Library\CachePackageInfo.cs:line 17
+   at CNAStaging.Library.DataSourceEndpoint.Run() in d:\from_the_past\munarixp\Work\CNAStaging\CNAStaging\CNAStaging.Library\DataSourceEndpoint.cs:line 43
+2016-11-28 18:25:26,657 - INFO [9] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Dispose
+2016-11-28 18:25:26,657 - FATAL [9] CNAStaging.Program - Program::Main uscita disastrosa
+System.IO.FileLoadException: File non trovato D:\from_the_past\munarixp\Work\CNAStaging\CNAStaging\CNAStaging\bin\Debug\SQLFile\PANDORA_ENTE.SQL
+   at CNAStaging.Library.DataSourceEndpoint.Run() in d:\from_the_past\munarixp\Work\CNAStaging\CNAStaging\CNAStaging.Library\DataSourceEndpoint.cs:line 131
+   at CNAStaging.Program.Main(String[] args) in d:\from_the_past\munarixp\Work\CNAStaging\CNAStaging\CNAStaging\Program.cs:line 28
+2016-11-28 18:26:56,981 - INFO [9] CNAStaging.Program - Program::Main ...... avvio l' EndPoint CNAStaging
+2016-11-28 18:26:58,669 - INFO [9] CNAStaging.Library.GlobalContext - GlobalContext::ctor - entrata
+2016-11-28 18:26:58,672 - INFO [9] CNAStaging.Library.GlobalContext - Chiave database CNAStaging.Properties.Settings.CNAStaging_TP44LocalConnectionString
+2016-11-28 18:26:58,672 - INFO [9] CNAStaging.Library.GlobalContext - Chiave prefix Pandora_
+2016-11-28 18:26:58,672 - INFO [9] CNAStaging.Library.GlobalContext - Chiave observed database CNAStaging.Properties.Settings.MD_PP44LocalConnectionString
+2016-11-28 18:26:58,672 - INFO [9] CNAStaging.Library.GlobalContext - Provincia 44
+2016-11-28 18:26:58,672 - INFO [9] CNAStaging.Library.GlobalContext - Ambiente TEST
+2016-11-28 18:26:58,673 - INFO [9] CNAStaging.Library.GlobalContext - WorkingFolder   
+2016-11-28 18:26:58,673 - INFO [9] CNAStaging.Library.GlobalContext - RejectedFolder  
+2016-11-28 18:26:58,673 - INFO [9] CNAStaging.Library.GlobalContext - UfficioProvinciale  
+2016-11-28 18:26:58,673 - INFO [9] CNAStaging.Library.GlobalContext - PollingSleepMilliseconds 1000
+2016-11-28 18:26:58,674 - INFO [9] CNAStaging.Library.GlobalContext - StagingPrefixTable Pandora_
+2016-11-28 18:26:58,674 - INFO [9] CNAStaging.Library.GlobalContext - OpsLogService StagingTest
+2016-11-28 18:26:58,674 - INFO [9] CNAStaging.Library.GlobalContext - GlobalContext::ctor - uscita
+2016-11-28 18:26:58,674 - INFO [9] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::ctor - Default Polling in millisecondi 1000
+2016-11-28 18:26:59,989 - INFO [9] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Tempo di Polling in millisecondi 1000
+2016-11-28 18:27:00,680 - DEBUG [9] CNAStaging.Library.PackageInfo - PackageInfo::static_ctor: AppDomain.CurrentDomain.BaseDirectory: D:\from_the_past\munarixp\Work\CNAStaging\CNAStaging\CNAStaging\bin\Debug\
+2016-11-28 18:27:00,681 - DEBUG [9] CNAStaging.Library.PackageInfo - PackageInfo::static_ctor: AppDomain.CurrentDomain.RelativeSearchPath: 
+2016-11-28 18:27:00,876 - DEBUG [9] CNAStaging.Library.PackageInfo - PackageInfo::ctor - pacco Dflt con record(RDflt,SELECT {2} F ..., Dflt, ...)
+2016-11-28 18:27:00,879 - DEBUG [9] CNAStaging.Library.PackageInfo - PackageInfo::ctor - pacco PanE con record(RPanE,FILE:PANDORA ..., PanE, ...)
+2016-11-28 18:27:00,882 - FATAL [9] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - impossibile proseguire
+System.IO.FileLoadException: File non trovato D:\from_the_past\munarixp\Work\CNAStaging\CNAStaging\CNAStaging\bin\Debug\SQLFile\PANDORA_ENTE.SQL
+   at CNAStaging.Library.PackageInfo.GetQueryFromFileOrDatabase(String query) in d:\from_the_past\munarixp\Work\CNAStaging\CNAStaging\CNAStaging.Library\PackageInfo.cs:line 56
+   at CNAStaging.Library.PackageInfo..ctor(DipendenzaPacco o) in d:\from_the_past\munarixp\Work\CNAStaging\CNAStaging\CNAStaging.Library\PackageInfo.cs:line 82
+   at CNAStaging.Library.CachePackageInfo.CreateCachePackageInfo() in d:\from_the_past\munarixp\Work\CNAStaging\CNAStaging\CNAStaging.Library\CachePackageInfo.cs:line 38
+   at CNAStaging.Library.CachePackageInfo..ctor() in d:\from_the_past\munarixp\Work\CNAStaging\CNAStaging\CNAStaging.Library\CachePackageInfo.cs:line 17
+   at CNAStaging.Library.DataSourceEndpoint.Run() in d:\from_the_past\munarixp\Work\CNAStaging\CNAStaging\CNAStaging.Library\DataSourceEndpoint.cs:line 43
+2016-11-28 18:27:00,888 - INFO [9] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Dispose
+2016-11-28 18:30:18,440 - FATAL [9] CNAStaging.Program - Program::Main uscita disastrosa
+System.IO.FileLoadException: File non trovato D:\from_the_past\munarixp\Work\CNAStaging\CNAStaging\CNAStaging\bin\Debug\SQLFile\PANDORA_ENTE.SQL
+   at CNAStaging.Library.DataSourceEndpoint.Run() in d:\from_the_past\munarixp\Work\CNAStaging\CNAStaging\CNAStaging.Library\DataSourceEndpoint.cs:line 131
+   at CNAStaging.Program.Main(String[] args) in d:\from_the_past\munarixp\Work\CNAStaging\CNAStaging\CNAStaging\Program.cs:line 28
+2016-11-28 18:33:26,649 - INFO [9] CNAStaging.Program - Program::Main ...... avvio l' EndPoint CNAStaging
+2016-11-28 18:33:27,680 - INFO [9] CNAStaging.Library.GlobalContext - GlobalContext::ctor - entrata
+2016-11-28 18:33:27,682 - INFO [9] CNAStaging.Library.GlobalContext - Chiave database CNAStaging.Properties.Settings.CNAStaging_TP44LocalConnectionString
+2016-11-28 18:33:27,683 - INFO [9] CNAStaging.Library.GlobalContext - Chiave prefix Pandora_
+2016-11-28 18:33:27,683 - INFO [9] CNAStaging.Library.GlobalContext - Chiave observed database CNAStaging.Properties.Settings.MD_PP44LocalConnectionString
+2016-11-28 18:33:27,683 - INFO [9] CNAStaging.Library.GlobalContext - Provincia 44
+2016-11-28 18:33:27,683 - INFO [9] CNAStaging.Library.GlobalContext - Ambiente TEST
+2016-11-28 18:33:27,683 - INFO [9] CNAStaging.Library.GlobalContext - WorkingFolder   
+2016-11-28 18:33:27,684 - INFO [9] CNAStaging.Library.GlobalContext - RejectedFolder  
+2016-11-28 18:33:27,684 - INFO [9] CNAStaging.Library.GlobalContext - UfficioProvinciale  
+2016-11-28 18:33:27,684 - INFO [9] CNAStaging.Library.GlobalContext - PollingSleepMilliseconds 1000
+2016-11-28 18:33:27,684 - INFO [9] CNAStaging.Library.GlobalContext - StagingPrefixTable Pandora_
+2016-11-28 18:33:27,684 - INFO [9] CNAStaging.Library.GlobalContext - OpsLogService StagingTest
+2016-11-28 18:33:27,685 - INFO [9] CNAStaging.Library.GlobalContext - GlobalContext::ctor - uscita
+2016-11-28 18:33:27,685 - INFO [9] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::ctor - Default Polling in millisecondi 1000
+2016-11-28 18:33:28,813 - INFO [9] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Tempo di Polling in millisecondi 1000
+2016-11-28 18:33:29,588 - DEBUG [9] CNAStaging.Library.PackageInfo - PackageInfo::static_ctor: AppDomain.CurrentDomain.BaseDirectory: D:\from_the_past\munarixp\Work\CNAStaging\CNAStaging\CNAStaging\bin\Debug\
+2016-11-28 18:33:29,588 - DEBUG [9] CNAStaging.Library.PackageInfo - PackageInfo::static_ctor: AppDomain.CurrentDomain.RelativeSearchPath: 
+2016-11-28 18:33:29,780 - DEBUG [9] CNAStaging.Library.PackageInfo - PackageInfo::ctor - pacco Dflt con record(RDflt,SELECT {2} F ..., Dflt, ...)
+2016-11-28 18:33:29,783 - DEBUG [9] CNAStaging.Library.PackageInfo - PackageInfo::ctor - pacco PanE con record(RPanE,FILE:PANDORA ..., PanE, ...)
+2016-11-28 18:33:29,784 - DEBUG [9] CNAStaging.Library.PackageInfo - PackageInfo::ctor - pacco PanE con record(RPanE,FILE:PANDORA ..., PanE, ...)
+2016-11-28 18:33:29,785 - DEBUG [9] CNAStaging.Library.PackageInfo - PackageInfo::ctor - pacco PanE con record(RPanE,FILE:PANDORA ..., PanE, ...)
+2016-11-28 18:33:29,786 - DEBUG [9] CNAStaging.Library.PackageInfo - PackageInfo::ctor - pacco PagD con record(RPagD,select cast  ..., PagD, ...)
+2016-11-28 18:33:29,787 - DEBUG [9] CNAStaging.Library.PackageInfo - PackageInfo::ctor - pacco PagD con record(RPagD,select cast  ..., PagD, ...)
+2016-11-28 18:33:29,787 - DEBUG [9] CNAStaging.Library.PackageInfo - PackageInfo::ctor - pacco PagP con record(RPagP,FILE:PAGHEMD ..., PagP, ...)
+2016-11-28 18:33:29,790 - DEBUG [9] CNAStaging.Library.PackageInfo - PackageInfo::ctor - pacco PagD con record(RPagD,select cast  ..., PagD, ...)
+2016-11-28 18:33:29,790 - DEBUG [9] CNAStaging.Library.PackageInfo - PackageInfo::ctor - pacco PagD con record(RPagD,select cast  ..., PagD, ...)
+2016-11-28 18:33:29,791 - DEBUG [9] CNAStaging.Library.PackageInfo - PackageInfo::ctor - pacco PagD con record(RPagD,select cast  ..., PagD, ...)
+2016-11-28 18:33:29,792 - DEBUG [9] CNAStaging.Library.PackageInfo - PackageInfo::ctor - pacco PagD con record(RPagD,select cast  ..., PagD, ...)
+2016-11-28 18:33:29,792 - DEBUG [9] CNAStaging.Library.PackageInfo - PackageInfo::ctor - pacco PagD con record(RPagD,select cast  ..., PagD, ...)
+2016-11-28 18:33:29,793 - DEBUG [9] CNAStaging.Library.PackageInfo - PackageInfo::ctor - pacco PagP con record(RPagP,FILE:PAGHEMD ..., PagP, ...)
+2016-11-28 18:33:29,794 - DEBUG [9] CNAStaging.Library.PackageInfo - PackageInfo::ctor - pacco PanE con record(RPanE,FILE:PANDORA ..., PanE, ...)
+2016-11-28 18:33:29,795 - DEBUG [9] CNAStaging.Library.PackageInfo - PackageInfo::ctor - pacco PanE con record(RPanE,FILE:PANDORA ..., PanE, ...)
+2016-11-28 18:33:29,796 - DEBUG [9] CNAStaging.Library.PackageInfo - PackageInfo::ctor - pacco PanP con record(RPanP,FILE:PANDORA ..., PanP, ...)
+2016-11-28 18:33:29,797 - DEBUG [9] CNAStaging.Library.PackageInfo - PackageInfo::ctor - pacco PanP con record(RPanP,FILE:PANDORA ..., PanP, ...)
+2016-11-28 18:38:17,797 - INFO [9] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Pacco trattato PanE [Oid=Op=U Classe=ENTE Oid=1604662 EnteOid=277500 PersonaOid= RecordPkey="xcWQgQMlTU9BMDA2"]
+2016-11-28 18:38:26,011 - INFO [9] CNAStaging.Library.Executor - Executor::CreateStagingData start
+2016-11-28 18:38:39,035 - DEBUG [9] CNAStaging.Library.Executor - Executor:: query for key to be found: select 277500 as '!ENTE_OID?', 'ENTE' as '!ENTE_TABLE?', CONVERT(VARCHAR(32),CLIENTE_CNA.PKEY,1) as '!CLIENTE_CNA_PKEY?' FROM CLIENTE_CNA WHERE CLIENTE_CNA.ENTE=277500
+2016-11-28 18:38:56,939 - INFO [9] CNAStaging.Library.Executor - Executor::CreateStagingData  pacchetto creato in 671 millisecondi
+2016-11-28 18:38:58,267 - INFO [9] CNAStaging.Library.Executor - Executor::CreateStagingData end
+2016-11-28 18:39:11,583 - INFO [9] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Pacco trattato PagD [Oid=Op=U Classe=ENTE Oid=1604662 EnteOid=277500 PersonaOid= RecordPkey="xcWQgQMlTU9BMDA2"]
+2016-11-28 18:39:16,284 - INFO [9] CNAStaging.Library.Executor - Executor::CreateStagingData start
+2016-11-28 18:39:27,510 - DEBUG [9] CNAStaging.Library.Executor - Executor:: query for key to be found: select ENTE.OID as '!CURROID?' FROM ENTE INNER JOIN PAGHE ON ENTE.OID=PAGHE.ENTE WHERE ENTE.OID=277500
+2016-11-28 18:40:02,171 - INFO [9] CNAStaging.Library.Executor - Executor::CreateStagingData  pacchetto creato in 318 millisecondi
+2016-11-28 18:40:02,977 - INFO [9] CNAStaging.Library.Executor - Executor::CreateStagingData end
+2016-11-28 18:40:12,625 - INFO [9] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Pacco trattato Dflt [Oid=Op=U Classe=ENTE Oid=1604662 EnteOid=277500 PersonaOid= RecordPkey="xcWQgQMlTU9BMDA2"]
+2016-11-28 18:40:17,176 - INFO [9] CNAStaging.Library.Executor - Executor::CreateStagingData start
+2016-11-28 18:40:26,703 - INFO [9] CNAStaging.Library.Executor - Executor::GetSchema Tabella ENTE
+2016-11-28 18:40:37,872 - DEBUG [9] CNAStaging.Library.Executor - Executor:: query before replace SELECT {2} FROM {0} WHERE OID={1} FOR XML AUTO,ELEMENTS XSINIL
+2016-11-28 18:40:39,957 - DEBUG [9] CNAStaging.Library.Executor - Executor:: query after replace SELECT {2} FROM {0} WHERE OID={1} FOR XML AUTO,ELEMENTS XSINIL
+2016-11-28 18:40:47,022 - DEBUG [9] CNAStaging.Library.Executor - Executor:: ExecuteQuery con query SELECT CAST((SELECT OID,DATA_AGG,CAST(VERSION AS BIGINT) AS VERSION FROM ENTE WHERE OID=277500 FOR XML AUTO,ELEMENTS XSINIL) as Xml) as XmlResult e parametri (ENTE,277500,) 
+2016-11-28 18:42:22,363 - INFO [9] CNAStaging.Library.Executor - Executor::CreateStagingData  pacchetto creato in 76 millisecondi
+2016-11-28 18:42:22,662 - INFO [9] CNAStaging.Library.Executor - Executor::CreateStagingData end
+2016-11-28 18:42:27,497 - INFO [9] CNAStaging.Library.DataSerializer - DataSerializer::Write CNAStaging.Library.FullResultContainer
+2016-11-28 18:42:27,522 - INFO [9] CNAStaging.Library.DataSerializer - DataSerializer::Write - call SubmitChanges
+2016-11-28 18:45:25,115 - INFO [9] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Pacco trattato PanE [Oid=Op=U Classe=ENTE Oid=1604663 EnteOid=277500 PersonaOid= RecordPkey="xcWQgQMlTU9BMDA2"]
+2016-11-28 18:45:28,042 - INFO [9] CNAStaging.Library.Executor - Executor::CreateStagingData start
+2016-11-28 18:45:28,042 - DEBUG [9] CNAStaging.Library.Executor - Executor:: query for key to be found: select 277500 as '!ENTE_OID?', 'ENTE' as '!ENTE_TABLE?', CONVERT(VARCHAR(32),CLIENTE_CNA.PKEY,1) as '!CLIENTE_CNA_PKEY?' FROM CLIENTE_CNA WHERE CLIENTE_CNA.ENTE=277500
+2016-11-28 18:45:28,046 - INFO [9] CNAStaging.Library.Executor - Executor::CreateStagingData  pacchetto creato in 4 millisecondi
+2016-11-28 18:45:28,046 - INFO [9] CNAStaging.Library.Executor - Executor::CreateStagingData end
+2016-11-28 18:45:32,797 - INFO [9] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Pacco trattato PagD [Oid=Op=U Classe=ENTE Oid=1604663 EnteOid=277500 PersonaOid= RecordPkey="xcWQgQMlTU9BMDA2"]
+2016-11-28 18:45:33,177 - INFO [9] CNAStaging.Library.Executor - Executor::CreateStagingData start
+2016-11-28 18:45:33,177 - DEBUG [9] CNAStaging.Library.Executor - Executor:: query for key to be found: select ENTE.OID as '!CURROID?' FROM ENTE INNER JOIN PAGHE ON ENTE.OID=PAGHE.ENTE WHERE ENTE.OID=277500
+2016-11-28 18:45:33,182 - INFO [9] CNAStaging.Library.Executor - Executor::CreateStagingData  pacchetto creato in 5 millisecondi
+2016-11-28 18:45:33,182 - INFO [9] CNAStaging.Library.Executor - Executor::CreateStagingData end
+2016-11-28 18:45:37,977 - INFO [9] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Pacco trattato Dflt [Oid=Op=U Classe=ENTE Oid=1604663 EnteOid=277500 PersonaOid= RecordPkey="xcWQgQMlTU9BMDA2"]
+2016-11-28 18:45:38,534 - INFO [9] CNAStaging.Library.Executor - Executor::CreateStagingData start
+2016-11-28 18:45:38,535 - INFO [9] CNAStaging.Library.Executor - Executor::GetSchema Tabella ENTE
+2016-11-28 18:45:38,538 - DEBUG [9] CNAStaging.Library.Executor - Executor:: query before replace SELECT {2} FROM {0} WHERE OID={1} FOR XML AUTO,ELEMENTS XSINIL
+2016-11-28 18:45:38,538 - DEBUG [9] CNAStaging.Library.Executor - Executor:: query after replace SELECT {2} FROM {0} WHERE OID={1} FOR XML AUTO,ELEMENTS XSINIL
+2016-11-28 18:45:38,538 - DEBUG [9] CNAStaging.Library.Executor - Executor:: ExecuteQuery con query SELECT CAST((SELECT OID,NUM_TELEFONO,DATA_AGG,CAST(VERSION AS BIGINT) AS VERSION FROM ENTE WHERE OID=277500 FOR XML AUTO,ELEMENTS XSINIL) as Xml) as XmlResult e parametri (ENTE,277500,) 
+2016-11-28 18:45:38,635 - INFO [9] CNAStaging.Library.Executor - Executor::CreateStagingData  pacchetto creato in 101 millisecondi
+2016-11-28 18:45:38,635 - INFO [9] CNAStaging.Library.Executor - Executor::CreateStagingData end
+2016-11-28 18:45:40,456 - INFO [9] CNAStaging.Library.DataSerializer - DataSerializer::Write CNAStaging.Library.FullResultContainer
+2016-11-28 18:45:40,458 - INFO [9] CNAStaging.Library.DataSerializer - DataSerializer::Write - call SubmitChanges

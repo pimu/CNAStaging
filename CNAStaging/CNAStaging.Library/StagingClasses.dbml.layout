@@ -1,0 +1,69 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ordesignerObjectsDiagram dslVersion="1.0.0.0" absoluteBounds="0, 0, 11, 15" name="StagingClasses">
+  <DataContextMoniker Name="/StagingClassesDataContext" />
+  <nestedChildShapes>
+    <classShape Id="d1303ee7-29d9-4dc4-85db-4b18af143315" absoluteBounds="0.75, 4.375, 2.25, 1.4140038466453548">
+      <DataClassMoniker Name="/StagingClassesDataContext/CondizioneDipendenze" />
+      <nestedChildShapes>
+        <elementListCompartment Id="9a2b7527-e017-4ce8-8b11-9b836b35e8ea" absoluteBounds="0.76500000000000057, 4.835, 2.2199999999999998, 0.85400384664535522" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="124cea8f-275c-40c0-b76e-54b141562b56" absoluteBounds="0.5, 0.75, 2, 2.2078405992190042">
+      <DataClassMoniker Name="/StagingClassesDataContext/DipendenzaPacco" />
+      <nestedChildShapes>
+        <elementListCompartment Id="4614d821-eeb4-4de9-a8f4-c707bf0299c8" absoluteBounds="0.51500000059604645, 1.2100000008940697, 1.9700000000000002, 1.6478405992190042" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="7108d7bf-2cd9-4894-a3de-b8ebff9a3206" absoluteBounds="6.75, 0.75, 2, 3.2001365399360657">
+      <DataClassMoniker Name="/StagingClassesDataContext/StagingStorage" />
+      <nestedChildShapes>
+        <elementListCompartment Id="0bd654fc-3e0b-44a0-91a0-1fa1e135c72a" absoluteBounds="6.765, 1.21, 1.9700000000000002, 2.6401365399360657" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="5ae609ee-0993-404b-8a0a-f3aa278f07a5" absoluteBounds="3.375, 9, 2, 2.2078405992190042">
+      <DataClassMoniker Name="/StagingClassesDataContext/Iscrizione" />
+      <nestedChildShapes>
+        <elementListCompartment Id="3500fa85-9916-4a1e-99c0-2e35e10b11e2" absoluteBounds="3.39, 9.46, 1.9700000000000002, 1.6478405992190042" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="ba2664f7-5cf4-401c-a072-ecbbaaab7aeb" absoluteBounds="0.75, 11.5, 2, 1.4140038466453557">
+      <DataClassMoniker Name="/StagingClassesDataContext/IscrizioneEvento" />
+      <nestedChildShapes>
+        <elementListCompartment Id="d10f1b5e-16b2-46c3-a6b3-7b3fbe572743" absoluteBounds="0.765, 11.96, 1.9700000000000002, 0.85400384664535522" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="9d6eaff3-b984-436f-a893-e9d44fbf815b" absoluteBounds="5.25, 12.375, 2, 2.4062997873624177">
+      <DataClassMoniker Name="/StagingClassesDataContext/ModelloEvento" />
+      <nestedChildShapes>
+        <elementListCompartment Id="6bc4e526-d2f5-43a9-a315-5c91a4508f1e" absoluteBounds="5.265, 12.835, 1.9700000000000002, 1.8462997873624165" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(3.375 : 10.9178898111979); (2.75 : 11.5)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/StagingClassesDataContext/Iscrizione/Iscrizione_IscrizioneEvento" />
+      <nodes>
+        <classShapeMoniker Id="5ae609ee-0993-404b-8a0a-f3aa278f07a5" />
+        <classShapeMoniker Id="ba2664f7-5cf4-401c-a072-ecbbaaab7aeb" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(5.25 : 12.5677502441406); (2.75 : 12.5677502441406)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/StagingClassesDataContext/ModelloEvento/ModelloEvento_IscrizioneEvento" />
+      <nodes>
+        <classShapeMoniker Id="9d6eaff3-b984-436f-a893-e9d44fbf815b" />
+        <classShapeMoniker Id="ba2664f7-5cf4-401c-a072-ecbbaaab7aeb" />
+      </nodes>
+    </associationConnector>
+    <classShape Id="e3073000-bf15-4be4-bf25-694133e66cf9" absoluteBounds="4.25, 3.375, 2, 2.0093814110755921">
+      <DataClassMoniker Name="/StagingClassesDataContext/Pacco" />
+      <nestedChildShapes>
+        <elementListCompartment Id="29580207-1be4-42ca-a31a-bb28f5766001" absoluteBounds="4.265, 3.835, 1.9700000000000002, 1.449381411075592" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(2.5 : 1.8539202996095); (5.25 : 1.8539202996095); (5.25 : 3.375)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/StagingClassesDataContext/DipendenzaPacco/DipendenzaPacco_Pacco" />
+      <nodes>
+        <classShapeMoniker Id="124cea8f-275c-40c0-b76e-54b141562b56" />
+        <classShapeMoniker Id="e3073000-bf15-4be4-bf25-694133e66cf9" />
+      </nodes>
+    </associationConnector>
+  </nestedChildShapes>
+</ordesignerObjectsDiagram>
