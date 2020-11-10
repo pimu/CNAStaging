@@ -1,0 +1,13 @@
+C:\Temp\Md.Osra\Generic.Library\obj\Debug\Generic.Library.csproj.CoreCompileInputs.cache
+C:\Temp\Md.Osra\Generic.Library\bin\Debug\Generic.Library.dll
+C:\Temp\Md.Osra\Generic.Library\bin\Debug\Generic.Library.pdb
+C:\Temp\Md.Osra\Generic.Library\bin\Debug\log4net.dll
+C:\Temp\Md.Osra\Generic.Library\obj\Debug\Generic.Library.dll
+C:\Temp\Md.Osra\Generic.Library\obj\Debug\Generic.Library.pdb
+C:\Users\Munari\Source\Repos\CNAStaging\TerzeParti\Md.Osra\Generic.Library\bin\Debug\Generic.Library.dll
+C:\Users\Munari\Source\Repos\CNAStaging\TerzeParti\Md.Osra\Generic.Library\bin\Debug\Generic.Library.pdb
+C:\Users\Munari\Source\Repos\CNAStaging\TerzeParti\Md.Osra\Generic.Library\bin\Debug\log4net.dll
+C:\Users\Munari\Source\Repos\CNAStaging\TerzeParti\Md.Osra\Generic.Library\obj\Debug\Generic.Library.csproj.CoreCompileInputs.cache
+C:\Users\Munari\Source\Repos\CNAStaging\TerzeParti\Md.Osra\Generic.Library\obj\Debug\Generic.Library.csproj.CopyComplete
+C:\Users\Munari\Source\Repos\CNAStaging\TerzeParti\Md.Osra\Generic.Library\obj\Debug\Generic.Library.dll
+C:\Users\Munari\Source\Repos\CNAStaging\TerzeParti\Md.Osra\Generic.Library\obj\Debug\Generic.Library.pdb

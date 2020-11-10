@@ -81,8 +81,8 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\..\Md.Osra\Generic.Library\Generic.Library.csproj">
-      <Project>{B2600D07-BF58-4563-AC82-26C199869A9C}</Project>
+    <ProjectReference Include="..\..\TerzeParti\Md.Osra\Generic.Library\Generic.Library.csproj">
+      <Project>{b2600d07-bf58-4563-ac82-26c199869a9c}</Project>
       <Name>Generic.Library</Name>
     </ProjectReference>
     <ProjectReference Include="..\CNAStaging.Library\CNAStaging.Library.csproj">

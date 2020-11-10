@@ -90,7 +90,7 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\..\Md.Osra\Generic.Library\Generic.Library.csproj">
+    <ProjectReference Include="..\..\TerzeParti\Md.Osra\Generic.Library\Generic.Library.csproj">
       <Project>{b2600d07-bf58-4563-ac82-26c199869a9c}</Project>
       <Name>Generic.Library</Name>
     </ProjectReference>

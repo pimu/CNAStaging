@@ -5,7 +5,7 @@ VisualStudioVersion = 15.0.28307.1082
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CNAStaging", "CNAStaging\CNAStaging.csproj", "{7AF2CC18-38E5-436B-BEB4-E683A6DF9388}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Generic.Library", "..\..\Md.Osra\Generic.Library\Generic.Library.csproj", "{B2600D07-BF58-4563-AC82-26C199869A9C}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Generic.Library", "..\TerzeParti\Md.Osra\Generic.Library\Generic.Library.csproj", "{B2600D07-BF58-4563-AC82-26C199869A9C}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CNAStaging.Library", "CNAStaging.Library\CNAStaging.Library.csproj", "{2654D757-073E-4011-9720-9B68C9D2D6D2}"
 EndProject
