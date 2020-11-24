@@ -9,7 +9,6 @@
 #**/obj/Release/
 #/CNAStaging/CNAStaging.Library/bin/Debug/
 
-CNAStaging/CNAStaging.Library/bin/Debug/
-
+CNAStaging/CNAStaging.WebService/bin/
 Debug/
 Release/
