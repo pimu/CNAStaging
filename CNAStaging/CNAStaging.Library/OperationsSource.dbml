@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Database Class="OperationsSourceDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
-  <Table Name="obs.ops_log_all" Member="OperationLogAlls">
+  <Table Name="dbo.ops_log_all" Member="OperationLogAlls">
     <Type Name="OperationLogAll" Id="ID1">
       <Column Name="oid" Member="Oid" Type="System.Int64" DbType="BigInt NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
       <Column Name="table_name" Member="TableName" Type="System.String" DbType="VarChar(64) NOT NULL" CanBeNull="false" />
@@ -18,14 +18,14 @@
       <Column Name="before_version" Member="Before_Version" Type="System.Data.Linq.Binary" DbType="Binary(8)" CanBeNull="true" UpdateCheck="Never" />
     </Type>
   </Table>
-  <Function Name="obs.get_NextOpsLogAll" Method="get_NextOpsLogAll">
+  <Function Name="dbo.get_NextOpsLogAll" Method="get_NextOpsLogAll">
     <ElementType IdRef="ID1" />
   </Function>
-  <Function Name="obs.get_NextOpsLogAllV2" Method="get_NextOpsLogAllV2">
+  <Function Name="dbo.get_NextOpsLogAllV2" Method="get_NextOpsLogAllV2">
     <Parameter Name="lastOid" Type="System.Int64" DbType="BigInt" />
     <ElementType IdRef="ID1" />
   </Function>
-  <Function Name="obs.spGetNextBatchForSubscription" Method="spGetNextBatchForSubscription">
+  <Function Name="dbo.spGetNextBatchForSubscription" Method="spGetNextBatchForSubscription">
     <Parameter Name="subs_name" Type="System.String" DbType="VarChar(32)" />
     <Parameter Name="last_oid" Type="System.Int64" DbType="BigInt" />
     <ElementType Name="spGetNextBatchForSubscriptionResult">
@@ -42,7 +42,7 @@
       <Column Name="before_version" Type="System.Data.Linq.Binary" DbType="Binary(8)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="obs.spRegisterCurrentSubscriptionClosed" Method="spRegisterCurrentSubscriptionClosed">
+  <Function Name="dbo.spRegisterCurrentSubscriptionClosed" Method="spRegisterCurrentSubscriptionClosed">
     <Parameter Name="subs_name" Type="System.String" DbType="VarChar(32)" />
     <Parameter Name="log_oid" Type="System.Int64" DbType="BigInt" />
     <Parameter Name="peer_date" Type="System.DateTime" DbType="DateTime" />
@@ -51,7 +51,7 @@
       <Column Name="Column1" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="obs.spRegisterCurrentSubscriptionSend" Method="spRegisterCurrentSubscriptionSend">
+  <Function Name="dbo.spRegisterCurrentSubscriptionSend" Method="spRegisterCurrentSubscriptionSend">
     <Parameter Name="subs_name" Type="System.String" DbType="VarChar(32)" />
     <Parameter Name="low_oid" Type="System.Int64" DbType="BigInt" />
     <Parameter Name="high_oid" Type="System.Int64" DbType="BigInt" />

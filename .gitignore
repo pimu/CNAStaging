@@ -3,3 +3,13 @@
 ################################################################################
 
 /CNAStaging/.vs
+#**/bin/Debug/
+#**/bin/Release/
+#**/obj/Debug/
+#**/obj/Release/
+#/CNAStaging/CNAStaging.Library/bin/Debug/
+
+CNAStaging/CNAStaging.Library/bin/Debug/
+
+Debug/
+Release/

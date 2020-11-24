@@ -68,7 +68,7 @@ namespace TestDataSerializerbyUnity
                 List<StagingInfo> staginglist = create_staginglist();
 
                 DateTime now = DateTime.Now;
-                int N = 10;
+                int N = 2;
                 
                 log.Info("Write::Start by type {0} [{1} iterations]", writerEngine.GetType().Name, staginglist.Count*N);
 

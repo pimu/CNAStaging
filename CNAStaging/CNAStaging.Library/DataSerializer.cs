@@ -42,7 +42,7 @@ namespace CNAStaging.Library
         static public XElementOptions GetXElementOption(StagingInfo staging)
         {
             XElementOptions currentopt = new XElementOptions();
-            var packageoptions = staging.Package.Options.Split(';');
+            var packageoptions = ((staging.Package != null) ? staging.Package.Options : "").Split(';') ;
             var names = Enum.GetNames(typeof(XElementOptions));
 
             foreach (string opt in packageoptions)
@@ -302,4 +302,99 @@ namespace CNAStaging.Library
             log.Debug("DbJMSDataSerializer::Write - call {0}", "SubmitChanges");
         }
     }
+
+    class DbFileDataSerializer : IDataSerializer
+    {
+        private static readonly ILogger log = Logger.GetLogger(typeof(DbFileDataSerializer));
+
+        public string OUTPUT_FOLDER { get; set; }
+        public string ERROR_FOLDER { get; set; }
+        public string XMLTemplate { get; set; }
+
+        StagingClassesDataContext _dc;
+
+        FileWriter _fw = null;
+
+        // TODO: piu' brutta di cosi' non sipuo' fare l'inizializzazione usando DI (ie IUnity) - ( che il Signore del sw mi perdoni..)
+        private void Init()
+        {
+            if (_fw == null) _fw = new FileWriter(OUTPUT_FOLDER, ERROR_FOLDER);
+
+        }
+        public DbFileDataSerializer()
+        {
+        }
+        public DbFileDataSerializer(StagingClassesDataContext dc)
+        {
+            _dc = dc;
+        }
+
+        /// <summary>
+        /// Write - calcola il nome del file in base all' ufficio e scrive il file
+        /// </summary>
+        /// <param name="codUff">codice ufficio</param>
+        /// <param name="lst">lista record </param>
+        public void Write(StagingInfo staging)
+        {
+            if (_fw == null) Init();
+            // provincia
+            // ambiente
+            // CNAStaging
+            // stato = 0
+            // DataCreazione = DateTime.Now
+            // nome        evento --> 
+            // operazione  
+
+            XElementOptions currentopt = XmlOptionHelper.GetXElementOption(staging);
+
+            foreach (var o in staging.Records)
+            {
+                log.Debug("DbFileDataSerializer::Write {0}", o);
+                // TODO implement write on some support - db, file,...  - in format xml, json,...
+                FullResultContainer r = o as FullResultContainer;
+                // if (r.XmlResult != null && !r.XmlResult.IsEmpty)
+                var currXmlResult = r.XmlResult.ToXElement(currentopt);
+
+
+                if (currXmlResult != null)
+                {
+                    var s = new StagingStorage()
+                    {
+                        ambiente = r.Ambiente,
+                        data_creazione = r.DataCreazione,
+                        blob = currXmlResult,
+                        eventoid = r.PaccoOid,
+                        nomeevento = r.NomeEvento,
+                        tipooperazione = r.TipoOperazione,
+                        producer = r.Producer,
+                        provincia = r.Provincia,
+                        stato = r.Stato
+                    };
+                    string msg = String.Format(this.XMLTemplate, r.Ambiente, r.NomeEvento, r.DataCreazione.ToString("s"), r.Provincia, currXmlResult.Name, r.TipoOperazione, r.NomePacco, r.Producer, r.XmlResult.ToString());
+
+
+                    // NOW:   si scrive CSV su file + xml originale su db (rem: CSV = funzione da xml (ogni Xml produce sempre e solo un CSV (...))
+
+
+                    // TODO: sicuramente da cambiare.. 
+                    //      a) per utilizzare parametri piu' "sensati"
+                    //      b) per verificare l'utilizzo degli uffici cui spedire il file
+                    //
+                    var CSVOutput = Xml2CsvHelper.GetValueAsCSV(currXmlResult);
+
+                    _fw.Write(r.Provincia, r.Ambiente, "000", DateTime.Now.ToString("yyyyMMddHHmmssff"), r.PaccoOid, CSVOutput);
+
+                    _dc.StagingStorages.InsertOnSubmit(s);
+
+                    _dc.SubmitChanges();
+                }
+                else
+                    // [prima del 2017 era warning...]
+                    log.Error("DbFileDataSerializer::Write - XmlResult empty or null");
+            }
+
+            log.Debug("DbFileDataSerializer::Write - call {0}", "SubmitChanges");
+        }
+    }
+
 }
