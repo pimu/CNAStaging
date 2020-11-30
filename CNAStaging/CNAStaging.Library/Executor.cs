@@ -501,7 +501,17 @@ namespace CNAStaging.Library
                     string step1Query = string.Format(query_in_use, op.TableName, op.RecordOid, String.Join(",", columns.ToArray()), null, null, localBeforeVersionHex);
 
                     // step2: per generare query sql che faccia "match" con il resulttype (vedi sopra class ResultContainer) ...
+                    bool ignoringOutput = false;
                     string step2Query = string.Format("SELECT CAST(({0}) as Xml) as XmlResult", step1Query);
+                    if (step1Query.StartsWith("#IGNOREOUTPUT:"))
+                    {
+                        step2Query = step1Query.Replace("#IGNOREOUTPUT:","");
+                        ignoringOutput = true;
+                    } else
+                    {
+                        step2Query = string.Format("SELECT CAST(({0}) as Xml) as XmlResult", step1Query);
+                    }
+
 
                     log.Debug("Executor:: ExecuteQuery con query {0} e parametri ({1},{2},{3}) ", step2Query, op.TableName, op.RecordOid,PkeyHex);
 
@@ -524,7 +534,10 @@ namespace CNAStaging.Library
                         }
                         else
                         {
-                            log.Warning("Executor::CreateStagingData  scartato pacchetto per null value [{0} - {1}]", op.TableName, op.RecordOid);
+                            if (!ignoringOutput)
+                                log.Warning("Executor::CreateStagingData  scartato pacchetto per null value [{0} - {1}]", op.TableName, op.RecordOid);
+                            else
+                                log.Warning("Executor::CreateStagingData  pacchetto con ignored output [{0} - {1}]", op.TableName, op.RecordOid);
                         }
                     }
 
