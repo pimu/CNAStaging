@@ -104,7 +104,7 @@ namespace CNAStaging.Library
                                         {
                                             foreach (PackageInfo info in infos)
                                             {
-                                                if (Executor.IsOperationOfInterest(info, op))
+                                                if (executor.IsOperationOfInterest(info, op))
                                                 {
                                                     log.Info("DataSourceEndpoint:::Run - Pacco trattato {0} [Oid={1}]", info != null ? info.Pacco : "", op.ToString());
 

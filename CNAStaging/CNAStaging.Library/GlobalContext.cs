@@ -49,8 +49,21 @@ namespace CNAStaging.Library
             if (ConfigurationManager.AppSettings.AllKeys.Contains(optionsname))
             {
                 optionsvalue = ConfigurationManager.AppSettings[optionsname];
+                log.Debug("GlobalContext::OptionsForPacco per nome pacco {0} key ({1}) value ({2}) ", nomepacco, optionsname, optionsvalue);
             }
             return optionsvalue;
+        }
+        public string[] OptionsForPaccoRecords(string nomepacco)
+        {
+            string optionsvalue = "";
+            string optionsname = string.Format("Options.{0}.ExtraUpdateTables", nomepacco);
+            if (ConfigurationManager.AppSettings.AllKeys.Contains(optionsname))
+            {
+                optionsvalue = ConfigurationManager.AppSettings[optionsname];
+                log.Debug("GlobalContext::OptionsForPaccoRecords per nome pacco {0} key ({1}) value ({2}) ", nomepacco, optionsname, optionsvalue);
+            }
+
+            return optionsvalue.Split(';');
         }
 
         private GlobalContext()

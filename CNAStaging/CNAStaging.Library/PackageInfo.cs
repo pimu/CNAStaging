@@ -17,6 +17,8 @@ namespace CNAStaging.Library
 
     public class PackageInfo
     {
+        public const string MatchAllChar = "*";
+
         private static readonly ILogger log = Logger.GetLogger(typeof(PackageInfo));
 
         // directory contenente gli eventuali file con le query sql
@@ -33,6 +35,7 @@ namespace CNAStaging.Library
         public List<KeyParam> Params { get; private set; }
 
         public string Options { get; private set; }
+        public string[] OptionsForRecords { get; private set; }
 
         static PackageInfo()
         {
@@ -87,6 +90,7 @@ namespace CNAStaging.Library
             Records.Add(new RecordInfo(nome, stmtQuery, keyQuery));
 
             Options = GlobalContext.Instance.OptionsForPacco(this.Pacco);
+            OptionsForRecords = GlobalContext.Instance.OptionsForPaccoRecords(this.Pacco);
         }
 
         internal PackageInfo(int OidPacco,string PaccoName, List<RecordInfo> recs)
@@ -105,6 +109,7 @@ namespace CNAStaging.Library
                 Records.Add(r);
             }
             Options = GlobalContext.Instance.OptionsForPacco(this.Pacco);
+            OptionsForRecords = GlobalContext.Instance.OptionsForPaccoRecords(this.Pacco);
         }
         internal bool IsColumsInList(int[] cols)
         {
@@ -122,5 +127,9 @@ namespace CNAStaging.Library
             return String.Format("PackageInfo - Pacco={0}", Pacco);
         }
 
+        public bool IsExtraColumnsInterestedInto(string tablename)
+        {
+            return OptionsForRecords.Contains(tablename) || OptionsForRecords.Contains(MatchAllChar);
+        }
     }
 }

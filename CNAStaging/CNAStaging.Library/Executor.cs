@@ -290,7 +290,7 @@ namespace CNAStaging.Library
         private OperationsSourceDataContext _observed_dc;
         
         private CachePackageInfo _cache = null;
-        private Dictionary<string, Dictionary<int, string>> _cacheTableColumns = new Dictionary<string, Dictionary<int, string>>();
+        private Dictionary<string, Tuple<Dictionary<int, string>, Dictionary<string, int>>> _cacheTableColumns = new Dictionary<string, Tuple<Dictionary<int, string>, Dictionary<string, int>>>();
 
 
         public Executor(CachePackageInfo cache, OperationsSourceDataContext observeddc)
@@ -306,7 +306,7 @@ namespace CNAStaging.Library
             public string Name { get; set; }
         }
 
-        private Dictionary<int, string> GetSchema(string table)
+        private Tuple<Dictionary<int, string>, Dictionary<string, int>> GetSchema(string table)
         {
             try
             {
@@ -323,12 +323,19 @@ namespace CNAStaging.Library
 
 
                     log.Info("Executor::GetSchema Tabella {0}", table);
+
                     Dictionary<int, string> dict = new Dictionary<int, string>();
+                    // Effetti collaterali...
+                    Dictionary<string, int> dictNames = new Dictionary<string, int>();
                     var results = _observed_dc.ExecuteQuery<ColumnIdName>(qry, table);
 
                     foreach (var o in results)
+                    {
                         dict.Add(o.ColId, o.Name);
-                    _cacheTableColumns.Add(table, dict);
+                        dictNames.Add(o.Name, o.ColId);
+                    }
+                    _cacheTableColumns.Add(table, new Tuple<Dictionary<int, string>, Dictionary<string, int>>(dict, dictNames));
+
                 }
                 return _cacheTableColumns[table];
             }
@@ -339,10 +346,16 @@ namespace CNAStaging.Library
             }
         }
 
+        /// <summary>
+        /// ritorna la lista dei nomi delle colonne corrispondenti a columns, lista di indici ottenuta da colsupd (vedi SqlServer COLUMNS_UPDATED)
+        /// </summary>
+        /// <param name="columns"></param>
+        /// <param name="table"></param>
+        /// <returns></returns>
         private List<string> GetColumns(int[] columns, string table)
         {
             List<string> lst = new List<string>();
-            Dictionary<int, string> dict = GetSchema(table);
+            Dictionary<int, string> dict = GetSchema(table).Item1;
             if (columns == null || columns.Length == 0)
                 foreach(int c in dict.Keys)
                   lst.Add(dict[c]);
@@ -354,9 +367,25 @@ namespace CNAStaging.Library
             return lst;
         }
 
+        /// <summary>
+        ///  ritorna la lista degli indici delle colonne corrispondenti ai nomi delle colonne modificate, ottenuta con opportuna udf
+        /// </summary>
+        /// <param name="columnnames"></param>
+        /// <param name="table"></param>
+        /// <returns></returns>
+        private List<int> GetColumnIds(string[] columnnames, string table)
+        {
+            List<int> lst = new List<int>();
+            Dictionary<string, int> dict = GetSchema(table).Item2;
+            if (!(columnnames == null || columnnames.Length == 0))
+                foreach (string c in columnnames)
+                    // NB qui si usa -1 perche' c'e' mismatch tra colums_udpated (parte da 0) e posizione colonne(parte da 1)
+                    lst.Add(dict[c]-1);
+            return lst;
+        }
 
 
-  
+
         struct X { public string description;  public char operation; public string table; public long? oid; };
 
         //public PackageInfo GetPackageInfo(OperationLogAll op)
@@ -556,7 +585,8 @@ namespace CNAStaging.Library
 
         #endregion
 
-        public static bool IsOperationOfInterest(PackageInfo info, OperationLogAll op)
+        // NB: prima era static
+        public bool IsOperationOfInterest(PackageInfo info, OperationLogAll op)
         {
             // controlla se la variazione ha interessato almeno una colonna 
             // da inviare ad Osra
@@ -564,6 +594,7 @@ namespace CNAStaging.Library
             // TODO verificare cosa deve succedere in INSERT quando cols e' null 
             var cols = new int[] { };
 
+            // from bitmask (Binary) to list of int's (List<int>)
             if (op.ColsUpd != null)
             {
                 byte[] colsupd = op.ColsUpd.ToArray();
@@ -572,7 +603,25 @@ namespace CNAStaging.Library
                     (l, c) => { int ib = c / 8; int m = 1 << (c % 8); if ((colsupd[ib] & m) != 0) l.Add(c); return l; },
                     l => l.ToArray());
             }
-            return info.IsColumsInList(cols);
+
+
+            bool extraColumnstest = true;
+            // info.OptionsForRecords deve contenere le TABLENAME per cui vale l'estensione legata alla column Extra, in tal caso va valutata anche la presenza dentro le colonne "realmente" modificate)
+            if (info.IsExtraColumnsInterestedInto(op.TableName))
+            {
+                var colsExtra = new int[] { };
+                if (!string.IsNullOrEmpty(op.Extra))
+                {
+                    string[] extranames = op.Extra.Split(',');
+                    var listofcolsextra = GetColumnIds(extranames, op.TableName);
+                    colsExtra = listofcolsextra.ToArray();
+                    log.Debug("Executor::IsOperationOfInterest con nome pacco {0} e table {1}: {2}", info.Pacco, op.TableName, op.Extra);
+                }
+                extraColumnstest = info.IsColumsInList(colsExtra);
+            }
+
+            // info.IsColumsInList(cols) == true se almeno un numero presente in cols e' tra le colonne "interessanti" (COLUPD/COLUPD_NOMI)
+            return info.IsColumsInList(cols) && extraColumnstest;
         }
         
         public bool HasInterestTo(OperationLogAll op)
