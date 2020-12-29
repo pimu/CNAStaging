@@ -380,7 +380,7 @@ namespace CNAStaging.Library
                     //      a) per utilizzare parametri piu' "sensati"
                     //      b) per verificare l'utilizzo degli uffici cui spedire il file
                     //
-                    var CSVOutput = Xml2CsvHelper.GetValueAsCSV(currXmlResult);
+                    var CSVOutput = new Xml2CsvHelper().GetValueAsCSV(currXmlResult);
 
                     _fw.Write(r.Provincia, r.Ambiente, "000", DateTime.Now.ToString("yyyyMMddHHmmssff"), r.PaccoOid, CSVOutput);
 

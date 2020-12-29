@@ -42,23 +42,36 @@ namespace CNAStaging.Library
             return reader.ReadInnerXml();
         }
     }
-    public static class Xml2CsvHelper
+    public class Xml2CsvHelper
     {
-
         static public bool debug = false;
 
-        static public List<string> GetValueAsCSV(XElement qnode)
+        const string defaultDelimiter = ";";
+        public string recordDelimiter { get; protected set; }
+        public Xml2CsvHelper() { recordDelimiter = defaultDelimiter;  }
+        public Xml2CsvHelper(string currDelimiter) { recordDelimiter = currDelimiter; }
+
+
+        public List<string> GetValueAsCSV(XElement qnode)
         {
-            return GetValueText(qnode, new List<string>() { "" });
+            var result = GetValueText(qnode, new List<string>() { "" });
+
+            var newresult = new List<string>();
+            foreach (string s in result)
+            {
+                if (s.EndsWith(recordDelimiter)) newresult.Add(s.Substring(0, s.Length - recordDelimiter.Length)); else newresult.Add(s);
+
+            }
+            return newresult;
         }
 
-        static public List<string> GetValueText(XElement qnode, List<string> result)
+        public List<string> GetValueText(XElement qnode, List<string> result)
         {
             List<string> newresult = result;
 
             if (!qnode.HasElements)
             {
-                string s = ((qnode.FirstNode != null) ? qnode.FirstNode.ToString(SaveOptions.DisableFormatting) : "") + ";";
+                string s = ((qnode.FirstNode != null) ? qnode.FirstNode.ToString(SaveOptions.DisableFormatting) : "") + recordDelimiter;
                 newresult = newresult.AppendStringTo(s);
             }
             else
@@ -95,7 +108,7 @@ namespace CNAStaging.Library
         }
 
 
-        static public void VisitXml(XElement qnode, int level, string qname)
+        public void VisitXml(XElement qnode, int level, string qname)
         {
             Console.WriteLine("node: {0} at level {1}", qnode.Name, level);
 
@@ -103,7 +116,7 @@ namespace CNAStaging.Library
 
             if (!qnode.HasElements)
             {
-                string s = ((qnode.FirstNode != null) ? qnode.FirstNode.ToString(SaveOptions.DisableFormatting) : "") + ";";
+                string s = ((qnode.FirstNode != null) ? qnode.FirstNode.ToString(SaveOptions.DisableFormatting) : "") + recordDelimiter;
                 Console.WriteLine("node: {0}[{3}] at level {1} (value: {2})", qnode.Name, level, s, accname);
             }
             else
