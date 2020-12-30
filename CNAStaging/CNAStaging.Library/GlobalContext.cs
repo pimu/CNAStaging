@@ -32,6 +32,8 @@ namespace CNAStaging.Library
         public char   OperationDefault { get; private set; }
         public string TableDefault   { get; private set; }
         public string StagingPrefixTable { get; private set; }
+        public string NewSchema { get; private set; }
+        public string DefaultSchema { get; private set; }
 
         public string OpsLogService { get; private set; }
         public bool OpsLogUpdateAllColumns { get; private set; }
@@ -84,6 +86,11 @@ namespace CNAStaging.Library
                 UfficioProvinciale = ConfigurationManager.AppSettings["UfficioProvinciale"];
                 Ambiente = ConfigurationManager.AppSettings["Ambiente"];
                 StagingPrefixTable = "" + ConfigurationManager.AppSettings["Staging.PrefixTable"];
+                NewSchema = "" + ConfigurationManager.AppSettings["OpsLog.NewSchema"];
+
+                // NB: default schema == "dbo"
+                DefaultSchema = string.IsNullOrEmpty(ConfigurationManager.AppSettings["OpsLog.DefaultSchema"])?"dbo" : ConfigurationManager.AppSettings["OpsLog.DefaultSchema"];
+
                 OpsLogService = "" + ConfigurationManager.AppSettings["OpsLog.Service"];
                 OpsLogUpdateAllColumns = (ConfigurationManager.AppSettings["OpsLog.UpdateAllColumns"]=="true");
 
@@ -111,7 +118,8 @@ namespace CNAStaging.Library
                 log.Info("RejectedFolder  {0}", RejectedFolder);
                 log.Info("UfficioProvinciale  {0}", UfficioProvinciale);
                 log.Info("PollingSleepMilliseconds {0}", PollingSleepMilliseconds);
-                log.Info("StagingPrefixTable {0}", StagingPrefixTable);
+                log.Info("NewSchema {0}", NewSchema);
+                log.Info("DefaultSchema {0}", DefaultSchema);
                 log.Info("OpsLogService {0}", OpsLogService);
             }
             catch (Exception ex) 

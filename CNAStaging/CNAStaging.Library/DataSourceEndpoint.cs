@@ -63,10 +63,14 @@ namespace CNAStaging.Library
                     //string result = LinqDataHelper.TransformDataContextMapping("StagingClassesMapping.map", GlobalContext.Instance.StagingPrefixTable, "staging");
                     //MappingSource newmapfromXml = XmlMappingSource.FromXml(result);
                     string pathtostagclasmap = System.IO.Path.Combine(System.IO.Path.GetDirectoryName(System.Reflection.Assembly.GetExecutingAssembly().Location), "StagingClassesMapping.map");
-                    MappingSource newmapfromXml = LinqDataHelper.StagingDataContextMapping(pathtostagclasmap, GlobalContext.Instance.StagingPrefixTable, "staging");
+                    MappingSource newmapfromXml = LinqDataHelper.StagingDataContextMapping(GlobalContext.Instance.StagingPrefixTable, "staging", pathtostagclasmap);
+
+                    string path2OpSourcemap = System.IO.Path.Combine(System.IO.Path.GetDirectoryName(System.Reflection.Assembly.GetExecutingAssembly().Location), "OperationsSourceMapping.map");
+                    MappingSource newmap2OpSourcefromXml = LinqDataHelper.OperationSourceContextMapping(GlobalContext.Instance.NewSchema, GlobalContext.Instance.DefaultSchema, path2OpSourcemap);
+
                     using (StagingClassesDataContext dc = new StagingClassesDataContext(context.ConnectionString, newmapfromXml))
                     {
-                        using (OperationsSourceDataContext observeddc = new OperationsSourceDataContext(context.ObservedConnectionString))
+                        using (OperationsSourceDataContext observeddc = new OperationsSourceDataContext(context.ObservedConnectionString, newmap2OpSourcefromXml))
                         {
                             //DataSerializer writerEngine = new DataSerializer(dc);
                             IDataSerializer writerEngine = UnityDataSerializerLoader.getDataSerializer(dc);

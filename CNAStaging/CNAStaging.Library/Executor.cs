@@ -82,10 +82,10 @@ namespace CNAStaging.Library
     public class LinqDataHelper
     {
 
-        static public MappingSource StagingDataContextMapping(string filemappinguri, string newprefix, string match)
+        static public MappingSource StagingDataContextMapping(string newprefix, string match, string filemappinguri ="")
         {
-            string pathtostagclasmap = System.IO.Path.Combine(System.IO.Path.GetDirectoryName(System.Reflection.Assembly.GetExecutingAssembly().Location), "StagingClassesMapping.map");
-            string result = LinqDataHelper.TransformDataContextMapping(pathtostagclasmap, GlobalContext.Instance.StagingPrefixTable, "staging");
+            string pathtostagclasmap = string.IsNullOrEmpty(filemappinguri) ? System.IO.Path.Combine(System.IO.Path.GetDirectoryName(System.Reflection.Assembly.GetExecutingAssembly().Location), "StagingClassesMapping.map") : filemappinguri;
+            string result = LinqDataHelper.TransformDataContextTablenameMapping(pathtostagclasmap, GlobalContext.Instance.StagingPrefixTable, "staging");
 
             return XmlMappingSource.FromXml(result);
         }
@@ -104,7 +104,7 @@ namespace CNAStaging.Library
         /// Ritorna stringa Xml relativa a mapping di LinqToSql in formato Xml (generato con SqlMetal)
         /// Se prefix e' nullo o stringa vuota non fa niente.
         /// </returns>
-        static public string TransformDataContextMapping(string filemappinguri, string newprefix, string match)
+        static public string TransformDataContextTablenameMapping(string filemappinguri, string newprefix, string match)
         {
 
             //XDocument data = XDocument.Load("C:\\projects\\CNAStaging\\CNAStaging\\CNAStaging.Library\\StagingClassesMapping.map");
@@ -124,6 +124,61 @@ namespace CNAStaging.Library
 
             return data.ToString();
         }
+
+
+        /// <summary>
+        /// funzione per avere OperationSourceContext dinamico e cosi' potersi svincolare dallo schema dbo dei db di tipo MD_*
+        /// </summary>
+        /// <param name="filemappinguri"></param>
+        /// <param name="newschema"></param>
+        /// <param name="match"></param>
+        /// <returns></returns>
+        static public MappingSource OperationSourceContextMapping(string newschema, string match, string filemappinguri ="")
+        {
+            string pathtofilemap = string.IsNullOrEmpty(filemappinguri) ? System.IO.Path.Combine(System.IO.Path.GetDirectoryName(System.Reflection.Assembly.GetExecutingAssembly().Location), "OperationsSourceMapping.map") : filemappinguri;
+            string result = LinqDataHelper.TransformDataContextSchemaMapping(pathtofilemap, newschema);
+
+            return XmlMappingSource.FromXml(result);
+        }
+
+        /// <summary>
+        /// Funzione per trasformare mapping Xml di un modello LinqToSql (file .dbml) cambiando schema agli oggetti SQl (table, view, stored, etc)
+        /// Si assume che i nomi degli oggetti siano della forma 
+        ///     [{match}.nnnnnnnn]          dove {match} == dbo
+        ///     per cui dopo gli oggetti da mappare dovranno chiamarsi 
+        ///     [{newschema}.nnnnnnnn]
+        /// </summary>
+        /// <param name="filemappinguri"></param>
+        /// connection string a database
+        /// <param name="newschema"></param>
+        /// nuovo schema ...
+        /// <param name="match"></param>
+        /// dbo
+        /// <returns>
+        /// Ritorna stringa Xml relativa a mapping di LinqToSql in formato Xml (generato con SqlMetal)
+        /// Se newschema e' nullo o stringa vuota non fa niente.
+        /// </returns>
+        static public string TransformDataContextSchemaMapping(string filemappinguri, string newschema, string match = "dbo")
+        {
+
+            //XDocument data = XDocument.Load("C:\\projects\\CNAStaging\\CNAStaging\\CNAStaging.Library\\StagingClassesMapping.map");
+            XDocument data = XDocument.Load(filemappinguri);
+            XNamespace intns = data.Root.Name.Namespace;
+
+            if (!string.IsNullOrEmpty(newschema))
+                foreach (XElement el in data.Descendants())
+                    foreach (XAttribute att in el.Attributes("Name"))
+                    {
+                        if (att.Value.StartsWith(match + ".", StringComparison.OrdinalIgnoreCase))
+                        {
+                            string[] attsplitted = att.Value.Split('.');
+                            el.SetAttributeValue("Name", newschema + "." + attsplitted[1]);
+                        }
+                    }
+
+            return data.ToString();
+        }
+
 
         static public DataTable ToDataTable(System.Data.Linq.DataContext ctx, object query)
         {
