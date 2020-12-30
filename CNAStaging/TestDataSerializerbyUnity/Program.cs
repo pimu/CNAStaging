@@ -59,7 +59,7 @@ namespace TestDataSerializerbyUnity
         static void Main(string[] args)
         {           
             string pathtostagclasmap = System.IO.Path.Combine(System.IO.Path.GetDirectoryName(System.Reflection.Assembly.GetExecutingAssembly().Location), "StagingClassesMapping.map");
-            MappingSource newmapfromXml = LinqDataHelper.StagingDataContextMapping(pathtostagclasmap, GlobalContext.Instance.StagingPrefixTable, "staging");
+            MappingSource newmapfromXml = LinqDataHelper.StagingDataContextMapping(GlobalContext.Instance.StagingPrefixTable, "staging", pathtostagclasmap);
 
             using (StagingClassesDataContext dc = new StagingClassesDataContext(GlobalContext.Instance.ConnectionString, newmapfromXml))
             {

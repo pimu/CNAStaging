@@ -1,0 +1,94 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Database Name="ObservedDb" xmlns="http://schemas.microsoft.com/linqtosql/mapping/2007">
+  <Table Name="dbo.ops_log_all" Member="OperationLogAlls">
+    <Type Name="OperationLogAll">
+      <Column Name="oid" Member="Oid" Storage="_Oid" DbType="BigInt NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="table_name" Member="TableName" Storage="_TableName" DbType="VarChar(64) NOT NULL" CanBeNull="false" />
+      <Column Name="table_oid" Member="TableOid" Storage="_TableOid" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="operation" Member="Operation" Storage="_Operation" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="record_oid" Member="RecordOid"  Storage="_RecordOid" DbType="BigInt" CanBeNull="true" />
+      <Column Name="record_pkey" Member="RecordPkey" Storage="_RecordPkey" DbType="Binary(12)" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="cols_upd" Member="ColsUpd" Storage="_ColsUpd" DbType="VarBinary(64)" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="status" Member="Status" Storage="_Status" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="extra" Member="Extra" Storage="_Extra" DbType="VarChar(2000)" CanBeNull="true" />
+      <Column Name="data_cre" Member="DataCre" Storage="_DataCre" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="data_sent" Member="DataSent" Storage="_DataSent" DbType="DateTime" CanBeNull="true" />
+      <Column Name="ente_oid" Member="EnteOid" Storage="_EnteOid" DbType="BigInt" CanBeNull="true" />
+      <Column Name="persona_oid" Member="PersonaOid" Storage="_PersonaOid" DbType="BigInt" CanBeNull="true" />
+      <Column Name="before_version" Member="Before_Version" Storage="_Before_Version" DbType="Binary(8)" CanBeNull="true" UpdateCheck="Never" />
+    </Type>
+  </Table>
+  <Function Name="dbo.get_NextOpsLogAll" Method="get_NextOpsLogAll">
+    <ElementType Name="get_NextOpsLogAllResult" >
+      <Column Name="oid" Member="Oid" DbType="BigInt NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="table_name" Member="TableName" DbType="VarChar(64) NOT NULL" CanBeNull="false" />
+      <Column Name="table_oid" Member="TableOid" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="operation" Member="Operation" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="record_oid" Member="RecordOid" DbType="BigInt" CanBeNull="true" />
+      <Column Name="record_pkey" Member="RecordPkey" DbType="Binary(12)" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="cols_upd" Member="ColsUpd" DbType="VarBinary(64)" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="status" Member="Status" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="extra" Member="Extra" DbType="VarChar(2000)" CanBeNull="true" />
+      <Column Name="data_cre" Member="DataCre" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="data_sent" Member="DataSent" DbType="DateTime" CanBeNull="true" />
+      <Column Name="ente_oid" Member="EnteOid" DbType="BigInt" CanBeNull="true" />
+      <Column Name="persona_oid" Member="PersonaOid" DbType="BigInt" CanBeNull="true" />
+      <Column Name="before_version" Member="Before_Version" DbType="Binary(8)" CanBeNull="true" UpdateCheck="Never" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.get_NextOpsLogAllV2" Method="get_NextOpsLogAllV2">
+    <Parameter Name="lastOid" Parameter="lastOid" DbType="BigInt" />
+    <ElementType Name="get_NextOpsLogAllV2Result" >
+      <Column Name="oid" Member="Oid" DbType="BigInt NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="table_name" Member="TableName" DbType="VarChar(64) NOT NULL" CanBeNull="false" />
+      <Column Name="table_oid" Member="TableOid" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="operation" Member="Operation" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="record_oid" Member="RecordOid" DbType="BigInt" CanBeNull="true" />
+      <Column Name="record_pkey" Member="RecordPkey" DbType="Binary(12)" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="cols_upd" Member="ColsUpd" DbType="VarBinary(64)" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="status" Member="Status" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="extra" Member="Extra" DbType="VarChar(2000)" CanBeNull="true" />
+      <Column Name="data_cre" Member="DataCre" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="data_sent" Member="DataSent" DbType="DateTime" CanBeNull="true" />
+      <Column Name="ente_oid" Member="EnteOid" DbType="BigInt" CanBeNull="true" />
+      <Column Name="persona_oid" Member="PersonaOid" DbType="BigInt" CanBeNull="true" />
+      <Column Name="before_version" Member="Before_Version" DbType="Binary(8)" CanBeNull="true" UpdateCheck="Never" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.spGetNextBatchForSubscription" Method="spGetNextBatchForSubscription">
+    <Parameter Name="subs_name" Parameter="subs_name" DbType="VarChar(32)" />
+    <Parameter Name="last_oid" Parameter="last_oid" DbType="BigInt" />
+    <ElementType Name="spGetNextBatchForSubscriptionResult">
+      <Column Name="oid" Member="oid" DbType="BigInt NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="table_name" Member="table_name" DbType="VarChar(64) NOT NULL" CanBeNull="false" />
+      <Column Name="table_oid" Member="table_oid" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="operation" Member="operation" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="record_oid" Member="record_oid" DbType="BigInt" CanBeNull="true" />
+      <Column Name="record_pkey" Member="record_pkey" DbType="Binary(12)" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="cols_upd" Member="cols_upd" DbType="VarBinary(64)" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="status" Member="status" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="extra" Member="extra" DbType="VarChar(2000)" CanBeNull="true" />
+      <Column Name="ente_oid" Member="ente_oid" DbType="BigInt" CanBeNull="true" />
+      <Column Name="persona_oid" Member="persona_oid" DbType="BigInt" CanBeNull="true" />
+      <Column Name="before_version" Member="before_version" DbType="Binary(8)" CanBeNull="true" UpdateCheck="Never" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.spRegisterCurrentSubscriptionClosed" Method="spRegisterCurrentSubscriptionClosed">
+    <Parameter Name="subs_name" Parameter="subs_name" DbType="VarChar(32)" />
+    <Parameter Name="log_oid" Parameter="log_oid" DbType="BigInt" />
+    <Parameter Name="peer_date" Parameter="peer_date" DbType="DateTime" />
+    <Parameter Name="status" Parameter="status" DbType="Int" />
+    <ElementType Name="spRegisterCurrentSubscriptionClosedResult">
+      <Column Name="Column1" Member="Column1" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.spRegisterCurrentSubscriptionSend" Method="spRegisterCurrentSubscriptionSend">
+    <Parameter Name="subs_name" Parameter="subs_name" DbType="VarChar(32)" />
+    <Parameter Name="low_oid" Parameter="low_oid" DbType="BigInt" />
+    <Parameter Name="high_oid" Parameter="high_oid" DbType="BigInt" />
+    <ElementType Name="spRegisterCurrentSubscriptionSendResult">
+      <Column Name="oid" Member="oid" DbType="BigInt" CanBeNull="true" />
+    </ElementType>
+  </Function>
+
+</Database>

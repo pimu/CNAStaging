@@ -112,9 +112,9 @@
     <Compile Include="DataSourceEndpoint.cs" />
     <Compile Include="DataSerializer.cs" />
     <Compile Include="OperationsSource.designer.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
       <DependentUpon>OperationsSource.dbml</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
     </Compile>
     <Compile Include="StagingClasses1.designer.cs">
       <AutoGen>True</AutoGen>
@@ -143,6 +143,19 @@
     <None Include="App.config">
       <SubType>Designer</SubType>
     </None>
+    <None Include="OperationsSource.dbml">
+      <SubType>Designer</SubType>
+      <Generator>MSLinqToSQLGenerator</Generator>
+      <LastGenOutput>OperationsSource.designer.cs</LastGenOutput>
+    </None>
+    <None Include="OperationsSource.dbml.layout">
+      <DependentUpon>OperationsSource.dbml</DependentUpon>
+    </None>
+    <None Include="OperationsSourceMapping.map">
+      <SubType>Designer</SubType>
+      <Generator>MSLinqToSQLGenerator</Generator>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
@@ -154,21 +167,11 @@
     </None>
   </ItemGroup>
   <ItemGroup>
-    <None Include="OperationsSource.dbml">
-      <Generator>MSLinqToSQLGenerator</Generator>
-      <LastGenOutput>OperationsSource.designer.cs</LastGenOutput>
-      <SubType>Designer</SubType>
-    </None>
     <None Include="StagingClasses.dbml.layout">
       <DependentUpon>StagingClasses.dbml</DependentUpon>
     </None>
     <None Include="StagingClassesMapping.map">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="OperationsSource.dbml.layout">
-      <DependentUpon>OperationsSource.dbml</DependentUpon>
     </None>
   </ItemGroup>
   <ItemGroup>
