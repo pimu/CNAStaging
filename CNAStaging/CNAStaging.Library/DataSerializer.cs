@@ -59,33 +59,119 @@ namespace CNAStaging.Library
         }
     }
 
+    /// <summary>
+    /// classe per poter gestire con container IoC (via Unity) configurazione di chi scrive i messaggi da produrre
+    /// </summary>
+    /// <remarks>
+    /// a causa dei nuovi sviluppi non e' detto che esista un solo modo per generare messaggi (come avveniva in CNAStaging Classic)
+    /// quindi introdotto meccanismo di definizione della modalita' in funzione del pacco (ogni pacco deve avere una option)
+    /// </remarks>
+    /// <example>
+    /// se in .config abbiamo
+    ///         <add key="dataserializer_type" value="dbonly"/>
+    ///         questo va letto come 
+    ///         "dataserializer_type.dbonly"  == "default"
+    ///         
+    ///         <add key="dataserializer_type.dbandfile" value=""/>
+    ///         questo va letto come 
+    ///         "dataserializer_type.dbandfile"  == "PACCO1;PACCO2;..;PACCON;"
+    /// </example>
+
     public class UnityDataSerializerLoader
     {
+        public const string defaultTypename = "default";
+
+        public const string keyForDataSerializer = "dataserializer_type";
+        public const string prefixkeyForDataSerializer = "dataserializer_type.";
+        
+        static Dictionary<string, IDataSerializer> cacheDataSerializers = new Dictionary<string, IDataSerializer>();
+
+        static Dictionary<string, string> pacchiWithExplicitDataSerializer = null;
+
         static string getDataSerializerType()
         {
             string dataserializer_type = "dbonly";
-            if (!string.IsNullOrEmpty(System.Configuration.ConfigurationManager.AppSettings["dataserializer_type"]))
-                dataserializer_type = System.Configuration.ConfigurationManager.AppSettings["dataserializer_type"];
+            if (!string.IsNullOrEmpty(System.Configuration.ConfigurationManager.AppSettings[keyForDataSerializer]))
+                dataserializer_type = System.Configuration.ConfigurationManager.AppSettings[keyForDataSerializer];
 
             return dataserializer_type;
         }
 
-        public static IDataSerializer getDataSerializer()
+        /// <summary>
+        /// tutti e soli i nomi di dataserializer da inizializzare dove il primo e' quello di default
+        /// NB. side effect riempie dictionary pacchiWithExplicitDataSerializer
+        /// </summary>
+        /// <returns></returns>
+        static string[] getDataSerializerTypesFromConfig()
         {
+            List<string> result = new List<string>();
 
-            var myContainer = new UnityContainer().LoadConfiguration();
-            var dataserializer = myContainer.Resolve<IDataSerializer>(getDataSerializerType());
-            return dataserializer;
+            string dataserializer_type = "dbonly";
+            if (!string.IsNullOrEmpty(System.Configuration.ConfigurationManager.AppSettings[keyForDataSerializer]))
+                dataserializer_type = System.Configuration.ConfigurationManager.AppSettings[keyForDataSerializer];
+            result.Add(dataserializer_type);
+
+            foreach (string s in System.Configuration.ConfigurationManager.AppSettings.AllKeys.Where(x => x.StartsWith(prefixkeyForDataSerializer)))
+            {
+                string nameDataSerializer = s.Replace(prefixkeyForDataSerializer,"");
+                if (!result.Contains(nameDataSerializer))
+                    result.Add(nameDataSerializer);
+
+                // side effect: viene riempito dictionary con tutti i pacchi che hanno un DataSerializer esplicito
+                if (pacchiWithExplicitDataSerializer == null)
+                {
+                    pacchiWithExplicitDataSerializer = new Dictionary<string, string>();
+                    string[] pacchi = System.Configuration.ConfigurationManager.AppSettings[s].Split(';');
+                    foreach (string pacco in pacchi)
+                        pacchiWithExplicitDataSerializer.Add(pacco, nameDataSerializer);
+                }
+
+            }
+            return result.ToArray();
         }
 
-        public static IDataSerializer getDataSerializer(StagingClassesDataContext datactx)
+        //public static IDataSerializer getDataSerializer()
+        //{
+        //    var myContainer = new UnityContainer().LoadConfiguration();
+        //    var dataserializer = myContainer.Resolve<IDataSerializer>(getDataSerializerType());
+        //    return dataserializer;
+        //}
+
+        public static IDataSerializer getDataSerializerDefault(StagingClassesDataContext datactx)
         {
             var myContainer = new UnityContainer().LoadConfiguration();
-
             var dataserializer = myContainer.Resolve<IDataSerializer>(getDataSerializerType(), new ParameterOverrides() { { "dc", datactx } });
-
             return dataserializer;
         }
+        public static IDataSerializer getDataSerializerByTag(string keyPacco)
+        {
+            string nameDataSerializer = pacchiWithExplicitDataSerializer.ContainsKey(keyPacco) ? pacchiWithExplicitDataSerializer[keyPacco] : defaultTypename;
+            return (cacheDataSerializers.ContainsKey(nameDataSerializer)) ? cacheDataSerializers[nameDataSerializer] : cacheDataSerializers[defaultTypename];
+        }
+
+        public static void prepareDataSerializers(StagingClassesDataContext datactx)
+        {
+            var myContainer = new UnityContainer().LoadConfiguration();
+
+            cacheDataSerializers.Clear();
+
+            bool isFirst = true;
+            foreach(string serializerTypename in getDataSerializerTypesFromConfig())
+            {
+                var dataserializer = myContainer.Resolve<IDataSerializer>(serializerTypename, new ParameterOverrides() { { "dc", datactx } });
+                if (isFirst)
+                {
+                    cacheDataSerializers.Add(defaultTypename, dataserializer);
+                    isFirst = false;
+                }
+                else
+                {
+                    cacheDataSerializers.Add(serializerTypename, dataserializer);
+                }
+            }
+
+        }
+
     }
 
     class NullDataSerializer : IDataSerializer
@@ -315,7 +401,7 @@ namespace CNAStaging.Library
 
         FileWriter _fw = null;
 
-        // TODO: piu' brutta di cosi' non sipuo' fare l'inizializzazione usando DI (ie IUnity) - ( che il Signore del sw mi perdoni..)
+        // TODO: piu' brutta di cosi' non si puo' fare l'inizializzazione usando DI (ie IUnity) - ( che il Signore del sw mi perdoni..)
         private void Init()
         {
             if (_fw == null) _fw = new FileWriter(OUTPUT_FOLDER, ERROR_FOLDER);
