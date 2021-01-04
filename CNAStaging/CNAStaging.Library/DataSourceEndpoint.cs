@@ -53,6 +53,7 @@ namespace CNAStaging.Library
 
                 CachePackageInfo cache = new CachePackageInfo();
 
+
                 // NOTABENE  memory consumption
                 //  i due DataContext sono dentro il loop causa consumo di memoria da parte di Linq con uso di Sql e XML:
                 //  con Dispose invece il consumo di memoria non cresce.
@@ -73,7 +74,8 @@ namespace CNAStaging.Library
                         using (OperationsSourceDataContext observeddc = new OperationsSourceDataContext(context.ObservedConnectionString, newmap2OpSourcefromXml))
                         {
                             //DataSerializer writerEngine = new DataSerializer(dc);
-                            IDataSerializer writerEngine = UnityDataSerializerLoader.getDataSerializer(dc);
+                            UnityDataSerializerLoader.prepareDataSerializers(dc);
+
                             Executor executor = new Executor(cache, observeddc);
 
                             long? oid = null;
@@ -117,7 +119,10 @@ namespace CNAStaging.Library
                                                     {
                                                         staginglist = executor.CreateStagingData(info, op);
                                                         foreach (StagingInfo staging in staginglist)
+                                                        {
+                                                            IDataSerializer writerEngine = UnityDataSerializerLoader.getDataSerializerByTag(staging.Package.Pacco);
                                                             writerEngine.Write(staging);
+                                                        }
                                                         staginglist.Clear();
                                                         staginglist = null;
                                                     }
