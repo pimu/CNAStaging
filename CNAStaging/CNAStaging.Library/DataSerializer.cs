@@ -86,7 +86,8 @@ namespace CNAStaging.Library
         
         static Dictionary<string, IDataSerializer> cacheDataSerializers = new Dictionary<string, IDataSerializer>();
 
-        static Dictionary<string, string> pacchiWithExplicitDataSerializer = null;
+        static bool pacchiWithExplicitDataSerializerHasToBeInitialized = true;
+        static Dictionary<string, string> pacchiWithExplicitDataSerializer = new Dictionary<string,string>();
         
         static string getDataSerializerType()
         {
@@ -111,8 +112,6 @@ namespace CNAStaging.Library
                 dataserializer_type = System.Configuration.ConfigurationManager.AppSettings[keyForDataSerializer];
             result.Add(dataserializer_type);
 
-            bool pacchiWithExplicitDataSerializerHasToBeInitialized = (pacchiWithExplicitDataSerializer == null);
-
             foreach (string s in System.Configuration.ConfigurationManager.AppSettings.AllKeys.Where(x => x.StartsWith(prefixkeyForDataSerializer)))
             {
                 string nameDataSerializer = s.Replace(prefixkeyForDataSerializer,"");
@@ -122,14 +121,15 @@ namespace CNAStaging.Library
                 // side effect: viene riempito dictionary con tutti i pacchi che hanno un DataSerializer esplicito
                 if (pacchiWithExplicitDataSerializerHasToBeInitialized)
                 {
-                    if (pacchiWithExplicitDataSerializer == null) pacchiWithExplicitDataSerializer = new Dictionary<string, string>();
-
                     string[] pacchi = System.Configuration.ConfigurationManager.AppSettings[s].Split(';');
                     foreach (string pacco in pacchi)
                         pacchiWithExplicitDataSerializer.Add(pacco, nameDataSerializer);
                 }
 
             }
+
+            pacchiWithExplicitDataSerializerHasToBeInitialized = false;
+
             return result.ToArray();
         }
 
