@@ -398,7 +398,10 @@ namespace CNAStaging.Library
 
         public string OUTPUT_FOLDER { get; set; }
         public string ERROR_FOLDER { get; set; }
+        public string FILENAMEFORMAT { get; set; }
         public string XMLTemplate { get; set; }
+
+        public int Classcounter { get; set; } = 0;
 
         StagingClassesDataContext _dc;
 
@@ -407,7 +410,7 @@ namespace CNAStaging.Library
         // TODO: piu' brutta di cosi' non si puo' fare l'inizializzazione usando DI (ie IUnity) - ( che il Signore del sw mi perdoni..)
         private void Init()
         {
-            if (_fw == null) _fw = new FileWriter(OUTPUT_FOLDER, ERROR_FOLDER);
+            if (_fw == null) _fw = new FileWriter(OUTPUT_FOLDER, ERROR_FOLDER, FILENAMEFORMAT);
 
         }
         public DbFileDataSerializer()
@@ -471,7 +474,7 @@ namespace CNAStaging.Library
                     //
                     var CSVOutput = new Xml2CsvHelper().GetValueAsCSV(currXmlResult);
 
-                    _fw.Write(r.Provincia, r.Ambiente, "000", DateTime.Now.ToString("yyyyMMddHHmmssff"), r.PaccoOid, CSVOutput);
+                    _fw.Write(r.Provincia, r.Ambiente, "000", DateTime.Now.ToString("yyyyMMddHHmmssff"), ++Classcounter, CSVOutput);
 
                     _dc.StagingStorages.InsertOnSubmit(s);
 
