@@ -1,0 +1,40 @@
+
+if NOT EXIST \\broker1\D$\Software\CnaStaging\PP12 GOTO ServiceNotCreated
+
+sc \\broker1 query CnaStagingForPandora_PP12.Service 
+sc \\broker1 stop CnaStagingForPandora_PP12.Service 
+
+cmd /c ping 128.0.0.1 -n 1  -w 5000 > null
+
+copy src\Apache.NMS.ActiveMQ.dll	\\broker1\D$\Software\CnaStagingForPandora\PP12
+copy src\Apache.NMS.dll				\\broker1\D$\Software\CnaStagingForPandora\PP12
+copy src\CNAStaging.Library.dll		\\broker1\D$\Software\CnaStagingForPandora\PP12
+copy src\Core.dll					\\broker1\D$\Software\CnaStagingForPandora\PP12
+copy src\Generic.Library.dll		\\broker1\D$\Software\CnaStagingForPandora\PP12
+copy src\log4net.dll				\\broker1\D$\Software\CnaStagingForPandora\PP12
+copy src\Microsoft.Practices.ServiceLocation.dll		\\broker1\D$\Software\CnaStagingForPandora\PP12
+copy src\Microsoft.Practices.Unity.Configuration.dll	\\broker1\D$\Software\CnaStagingForPandora\PP12
+copy src\Microsoft.Practices.Unity.dll					\\broker1\D$\Software\CnaStagingForPandora\PP12
+
+copy src\CNAStaging.Service.pdb		\\broker1\D$\Software\CnaStagingForPandora\PP12
+copy src\CNAStaging.Service.exe		\\broker1\D$\Software\CnaStagingForPandora\PP12
+
+copy src\OperationsSourceMapping.map	\\broker1\D$\Software\CnaStagingForPandora\PP12
+copy src\StagingClassesMapping.map	    \\broker1\D$\Software\CnaStagingForPandora\PP12
+
+rem copy customized file .config if present
+if EXIST target\CNAStagingForPandora_Service_exe-Frosinone_Prod-PP12.config (copy target\CNAStagingForPandora_Service_exe-Frosinone_Prod-PP12.config \\broker1\D$\Software\CnaStagingForPandora\PP12\CNAStaging.Service.exe.config) ELSE (echo CNAStaging.Service.exe.config NOT copied!)
+
+sc \\broker1 start CnaStagingForPandora_PP12.Service 
+
+cmd /c ping 128.0.0.1 -n 1  -w 5000 > null
+
+sc \\broker1 query CnaStagingForPandora_PP12.Service 
+
+:ServiceAlreadyCreated
+echo CnaStagingForPandora_PP12.Service refreshed
+exit /b
+
+:ServiceNotCreated
+echo CnaStagingForPandora_PP12.Service not created. use creation script before refreshing!!
+exit /b

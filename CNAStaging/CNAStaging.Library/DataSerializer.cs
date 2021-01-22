@@ -474,7 +474,17 @@ namespace CNAStaging.Library
                     //
                     var CSVOutput = new Xml2CsvHelper().GetValueAsCSV(currXmlResult);
 
-                    _fw.Write(r.Provincia, r.Ambiente, "000", DateTime.Now.ToString("yyyyMMddHHmmssff"), ++Classcounter, CSVOutput);
+
+                    var CSVOutputNoXmlEncoding = new List<string>();
+                    foreach(string row in CSVOutput.ToArray())
+                    {
+                        string rownoencode = System.Net.WebUtility.HtmlDecode(row);
+                        CSVOutputNoXmlEncoding.Add(rownoencode);
+                        if(!row.Equals(rownoencode))
+                            log.Debug("DbFileDataSerializer::DecodingString - before: {0} after: {1}", row, rownoencode);
+                    }
+
+                    _fw.Write(r.Provincia, r.Ambiente, "000", DateTime.Now.ToString("yyyyMMddHHmmssff"), ++Classcounter, CSVOutputNoXmlEncoding);
 
                     _dc.StagingStorages.InsertOnSubmit(s);
 
