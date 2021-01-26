@@ -65,7 +65,7 @@
     <add key="connection_string_format" value="CNAStaging.Properties.Settings.{0}ConnectionString"/>
     <add key="database_tag"  value="{Pandora.cnastaging_dbtag}"/>
     <add key="observed_database_tag"  value="Pandora{Pandora.dbtag}"/>
-    <add key="OpsLog.NewSchema" value="{Pandora.observed.sqlschema}"/> 
+    <add key="OpsLog.NewSchema" value="{observed.sqlschema}"/> 
 
     <add key="WorkingFolder" value=""/>
     <add key="RejectedFolder" value=""/>

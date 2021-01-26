@@ -1,6 +1,10 @@
 USE PandoraProd12
 GO
 
+IF  NOT EXISTS (SELECT * FROM sys.syslogins WHERE name = N'CNAStageUser')
+CREATE LOGIN [CNAStageUser] WITH PASSWORD=N'Pandora.Staging.dbpwd', DEFAULT_DATABASE=[master], DEFAULT_LANGUAGE=[us_english], CHECK_EXPIRATION=OFF, CHECK_POLICY=OFF
+GO
+
 IF  NOT EXISTS (SELECT * FROM sys.database_principals WHERE name = N'CNAStageUser')
 CREATE USER [CNAStageUser] FOR LOGIN [CNAStageUser]
 

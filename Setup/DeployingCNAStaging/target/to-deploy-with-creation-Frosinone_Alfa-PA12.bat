@@ -4,10 +4,9 @@ SQLCMD -e -E -S SIAERDBPAND -d PandoraAlfa12 -i target\Init_Subscription-CnaStag
 
 SQLCMD -e -E -S CNAStagingDb -d CNAStagingForPandora -i target\BaseDefs-for-StagingDb-Frosinone_Alfa-PA12.sql
 
-
 rem copy executable files in SQLFILE
 
-if NOT EXIST \\broker2\C$\Software\CnaStagingForPandora\PA12 mkdir \\broker2\C$\Software\CnaStagingForPandora\PA12
+if NOT EXIST \\broker2\C$\Software\CnaStagingForPandora\PA12\logs mkdir \\broker2\C$\Software\CnaStagingForPandora\PA12\logs
 
 copy src\Apache.NMS.ActiveMQ.dll	\\broker2\C$\Software\CnaStagingForPandora\PA12
 copy src\Apache.NMS.dll				\\broker2\C$\Software\CnaStagingForPandora\PA12
@@ -36,7 +35,7 @@ rem ERRORLEVEL Ge 1 if string not found
 sc \\broker2 query CnaStagingForPandora_PA12.Service | FINDSTR /I /C:"not exist"
 IF ERRORLEVEL 1 GOTO ServiceAlreadyCreated
 
-C:\Tools\SysinternalsSuite\PsExec.exe \\broker2 cmd /c "cd /d C:\Software\CnaStagingForPandora\PA12 &  C:\Windows\Microsoft.Net\Framework\v2.0.50727\InstallUtil.exe /name=CnaStagingForPandora_PA12.Service C:\Software\CnaStagingForPandora\PA12\CNAStaging.Service.exe"
+C:\Tools\SysinternalsSuite\PsExec.exe \\broker2 cmd /c "cd /d C:\Software\CnaStagingForPandora\PA12 &  C:\Windows\Microsoft.Net\Framework\v4.0.30319\InstallUtil.exe /name=CnaStagingForPandora_PA12.Service C:\Software\CnaStagingForPandora\PA12\CNAStaging.Service.exe"
 
 cmd /c ping 128.0.0.1 -n 1  -w 5000 > null
 sc \\broker2 failure CnaStagingForPandora_PA12.Service reset= 0 actions= restart/60000/restart/60000/restart/60000

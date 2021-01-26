@@ -37,4 +37,5 @@ exit /b
 
 :ServiceNotCreated
 echo {Pandora.servicename} not created. use creation script before refreshing!!
+
 exit /b

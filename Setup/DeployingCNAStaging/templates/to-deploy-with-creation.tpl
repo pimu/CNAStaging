@@ -4,10 +4,9 @@ SQLCMD -e -E -S {Pandora.dbserver} -d {Pandora.dbname} -i target\{Pandora.script
 
 SQLCMD -e -E -S {Pandora.Staging.dbserver} -d {Pandora.Staging.dbname} -i target\{Pandora.Staging.BasescriptSql}
 
-
 rem copy executable files in SQLFILE
 
-if NOT EXIST {Pandora.servicefolder} mkdir {Pandora.servicefolder}
+if NOT EXIST {Pandora.servicefolder}\logs mkdir {Pandora.servicefolder}\logs
 
 copy src\Apache.NMS.ActiveMQ.dll	{Pandora.servicefolder}
 copy src\Apache.NMS.dll				{Pandora.servicefolder}

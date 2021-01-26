@@ -37,4 +37,5 @@ exit /b
 
 :ServiceNotCreated
 echo CnaStagingForPandora_PA12.Service not created. use creation script before refreshing!!
+
 exit /b
