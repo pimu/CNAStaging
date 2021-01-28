@@ -4,10 +4,10 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_PADDING ON
 GO
-/****** Object:  Table [dbo].[PA12_staging]    Script Date: 08/06/2012 16:11:12 ******/
-IF NOT EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[PA12_staging]') AND type in (N'U'))
+/****** Object:  Table [dbo].[PanA12_staging]    Script Date: 08/06/2012 16:11:12 ******/
+IF NOT EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[PanA12_staging]') AND type in (N'U'))
 BEGIN
-CREATE TABLE [dbo].[PA12_staging](
+CREATE TABLE [dbo].[PanA12_staging](
 	[oid] [bigint] IDENTITY(1,1) NOT NULL,
 	[provincia] [varchar](5) NULL,
 	[ambiente] [varchar](5) NULL,
@@ -32,23 +32,23 @@ GO
 SET ANSI_PADDING OFF
 GO
 
-/****** Object:  Table [dbo].[PA12_staging_pacchi]    Script Date: 08/06/2012 16:09:14 ******/
+/****** Object:  Table [dbo].[PanA12_staging_pacchi]    Script Date: 08/06/2012 16:09:14 ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_PADDING ON
 GO
-IF NOT EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[PA12_staging_pacchi]') AND type in (N'U'))
+IF NOT EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[PanA12_staging_pacchi]') AND type in (N'U'))
 BEGIN
-CREATE TABLE [dbo].[PA12_staging_pacchi](
+CREATE TABLE [dbo].[PanA12_staging_pacchi](
 	[OID] [bigint] NOT NULL,
 	[PACCO] [varchar](6) NOT NULL,
 	[DESCRIZIONE] [varchar](256) NULL,
 	[STMT] [varchar](max) NULL,
 	[DESCRIZIONEQUERY] [varchar](256) NULL,
 	[NOMEPACCO] [varchar](32) NULL,
- CONSTRAINT [pk_oid_PA12_staging_pacchi] PRIMARY KEY CLUSTERED 
+ CONSTRAINT [pk_oid_PanA12_staging_pacchi] PRIMARY KEY CLUSTERED 
 (
 	[OID] ASC
 )WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]
@@ -58,16 +58,16 @@ GO
 SET ANSI_PADDING OFF
 GO
 
-/****** Object:  Table [dbo].[PA12_staging_condizioni]    Script Date: 08/06/2012 16:09:14 ******/
+/****** Object:  Table [dbo].[PanA12_staging_condizioni]    Script Date: 08/06/2012 16:09:14 ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_PADDING ON
 GO
-IF NOT EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[PA12_staging_condizioni]') AND type in (N'U'))
+IF NOT EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[PanA12_staging_condizioni]') AND type in (N'U'))
 BEGIN
-CREATE TABLE [dbo].[PA12_staging_condizioni](
+CREATE TABLE [dbo].[PanA12_staging_condizioni](
 	[CLASSE] [varchar](64) NOT NULL,
 	[TIPO_OPER] [char](1) NOT NULL,
 	[CONDIZIONE] [varchar](max) NOT NULL
@@ -147,16 +147,16 @@ END
 ' 
 END
 GO
-/****** Object:  Table [dbo].[PA12_staging_dipendenze]    Script Date: 08/06/2012 16:09:14 ******/
+/****** Object:  Table [dbo].[PanA12_staging_dipendenze]    Script Date: 08/06/2012 16:09:14 ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_PADDING ON
 GO
-IF NOT EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[PA12_staging_dipendenze]') AND type in (N'U'))
+IF NOT EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[PanA12_staging_dipendenze]') AND type in (N'U'))
 BEGIN
-CREATE TABLE [dbo].[PA12_staging_dipendenze](
+CREATE TABLE [dbo].[PanA12_staging_dipendenze](
 	[OID] [bigint] IDENTITY(1,1) NOT NULL,
 	[PACCO] [varchar](6) NOT NULL,
 	[CLASSE] [varchar](64) NOT NULL,
@@ -165,7 +165,7 @@ CREATE TABLE [dbo].[PA12_staging_dipendenze](
 	[KEYQUERY] [varchar](max) NULL,
 	[COLUPD_NOMI] [varchar](max) NULL,
 	[COLUPD] [varchar](2000) NULL,
- CONSTRAINT [pk_oid_PA12_staging_dipendenze] PRIMARY KEY CLUSTERED 
+ CONSTRAINT [pk_oid_PanA12_staging_dipendenze] PRIMARY KEY CLUSTERED 
 (
 	[OID] ASC
 )WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]

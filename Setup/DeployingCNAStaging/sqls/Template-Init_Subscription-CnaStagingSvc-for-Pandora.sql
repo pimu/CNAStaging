@@ -7,7 +7,6 @@ if (not(exists(select * from {observed.sqlschema}.subscription where name=('{Pan
 insert into {observed.sqlschema}.subscription (
 name,description,batch_size,subs_log_last_oid,ops_log_last_oid,ops_log_sent_oid,is_ops_log_all
 ) 
-
 select '{Pandora.opslogservice}','CNAStaging su {Pandora.host} (PagheMd,Pandora, ...)',1,0,
 cast((select MAX(oid) from {observed.sqlschema}.ops_log_all) as varchar(12)),0,1 
 
