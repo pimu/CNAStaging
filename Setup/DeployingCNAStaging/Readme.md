@@ -59,9 +59,10 @@ Facendo un esempio, dato un ambiente di cui fare il rollout, diciamo PA12 (ambie
 
 Per generare le route per ogni ambiente basta eseguire lo stesso script to-refresh-local-artifacts.ps1 e le route vengono generate nella directory target/routes partendo sempre da template presenti nella directory templates.   Nel casp specifico si parla dei template template-route-get-from-staging-XXNN-onlyAQ.xml e template-route-PagheMDPandora-XXNN.xml che vengono usati per creare le route route-get-from-staging-onlyAQ.xml e route-to-PagheMDPandora-<nome ambiente>.xml per ogni specifico ambiente. 
 
-Riprendendo l'esempio precedente di Alfa Frosinone (PA12) le route di cui fare il deployment su esb sarannno route-get-from-staging-onlyAQ-Frosinone_Alfa-PA12.xml e route-to-PagheMDPandora-Frosinone_Alfa-PA12.xml.
+Riprendendo l'esempio precedente di Alfa Frosinone (PA12) le route di cui fare il deployment su esb sarannno le route route-get-from-staging-onlyAQ-Frosinone_Alfa-PA12.xml e route-to-PagheMDPandora-Frosinone_Alfa-PA12.xml.
 
-E' in corso di realizzazione la generazione di uno script, to-deploy-route-on-esb-<nome ambiente>.bat, che permetta il deployment delle route su esb per ogni singolo ambiente.
+E' stata realizzata anche la generazione di script, a partire dal template to-deploy-route-on-esb-<nome ambiente>, che permetta il deployment delle route su esb per ogni singolo ambiente. 
+Riprendendo l'esempio solito di Alfa Frosinone, sara' sufficiente eseguire lo script target\to-deploy-routes-on-esb-Frosinone_Alfa-PA12.bat per eseguirne il deployment su esb.
 
 
 # Contribute
