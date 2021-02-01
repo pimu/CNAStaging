@@ -45,7 +45,9 @@ $KeysForFile = @{};
     '.\sqls\Template-BaseDefs-for-StagingDb.sql',
     '.\templates\CNAStagingForPandora.Service.exe.tplconfig',
     '.\templates\to-deploy-with-creation.tpl',
-    '.\templates\to-deploy-as-refresh.tpl'
+    '.\templates\to-deploy-as-refresh.tpl',
+    '.\templates\template-route-get-from-staging-XXNN-onlyAQ.xml',
+    '.\templates\template-route-PagheMDPandora-XXNN.xml'
 ) |% {
 
     $f = $_

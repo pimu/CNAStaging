@@ -6,30 +6,30 @@ SQLCMD -e -E -S CNAStagingDb -d CNAStagingForPandora -i target\BaseDefs-for-Stag
 
 rem copy executable files in SQLFILE
 
-if NOT EXIST \\broker1\D$\Software\CnaStagingForPandora\PP12\logs mkdir \\broker1\D$\Software\CnaStagingForPandora\PP12\logs
+if NOT EXIST \\broker1\Software\CnaStagingForPandora\PP12\logs mkdir \\broker1\Software\CnaStagingForPandora\PP12\logs
 
-copy src\Apache.NMS.ActiveMQ.dll	\\broker1\D$\Software\CnaStagingForPandora\PP12
-copy src\Apache.NMS.dll				\\broker1\D$\Software\CnaStagingForPandora\PP12
-copy src\CNAStaging.Library.dll		\\broker1\D$\Software\CnaStagingForPandora\PP12
-copy src\Core.dll					\\broker1\D$\Software\CnaStagingForPandora\PP12
-copy src\Generic.Library.dll		\\broker1\D$\Software\CnaStagingForPandora\PP12
-copy src\log4net.dll				\\broker1\D$\Software\CnaStagingForPandora\PP12
-copy src\Microsoft.Practices.ServiceLocation.dll		\\broker1\D$\Software\CnaStagingForPandora\PP12
-copy src\Microsoft.Practices.Unity.Configuration.dll	\\broker1\D$\Software\CnaStagingForPandora\PP12
-copy src\Microsoft.Practices.Unity.dll					\\broker1\D$\Software\CnaStagingForPandora\PP12
+copy src\Apache.NMS.ActiveMQ.dll	\\broker1\Software\CnaStagingForPandora\PP12
+copy src\Apache.NMS.dll				\\broker1\Software\CnaStagingForPandora\PP12
+copy src\CNAStaging.Library.dll		\\broker1\Software\CnaStagingForPandora\PP12
+copy src\Core.dll					\\broker1\Software\CnaStagingForPandora\PP12
+copy src\Generic.Library.dll		\\broker1\Software\CnaStagingForPandora\PP12
+copy src\log4net.dll				\\broker1\Software\CnaStagingForPandora\PP12
+copy src\Microsoft.Practices.ServiceLocation.dll		\\broker1\Software\CnaStagingForPandora\PP12
+copy src\Microsoft.Practices.Unity.Configuration.dll	\\broker1\Software\CnaStagingForPandora\PP12
+copy src\Microsoft.Practices.Unity.dll					\\broker1\Software\CnaStagingForPandora\PP12
 
-copy src\CNAStaging.Service.pdb		\\broker1\D$\Software\CnaStagingForPandora\PP12
-copy src\CNAStaging.Service.exe		\\broker1\D$\Software\CnaStagingForPandora\PP12
+copy src\CNAStaging.Service.pdb		\\broker1\Software\CnaStagingForPandora\PP12
+copy src\CNAStaging.Service.exe		\\broker1\Software\CnaStagingForPandora\PP12
 
-copy src\OperationsSourceMapping.map	\\broker1\D$\Software\CnaStagingForPandora\PP12
-copy src\StagingClassesMapping.map	    \\broker1\D$\Software\CnaStagingForPandora\PP12
+copy src\OperationsSourceMapping.map	\\broker1\Software\CnaStagingForPandora\PP12
+copy src\StagingClassesMapping.map	    \\broker1\Software\CnaStagingForPandora\PP12
 
 rem copy customized file .config if present
-if EXIST target\CNAStagingForPandora_Service_exe-Frosinone_Prod-PP12.config (copy target\CNAStagingForPandora_Service_exe-Frosinone_Prod-PP12.config \\broker1\D$\Software\CnaStagingForPandora\PP12\CNAStaging.Service.exe.config) ELSE (echo CNAStaging.Service.exe.config NOT copied!)
+if EXIST target\CNAStagingForPandora_Service_exe-Frosinone_Prod-PP12.config (copy target\CNAStagingForPandora_Service_exe-Frosinone_Prod-PP12.config \\broker1\Software\CnaStagingForPandora\PP12\CNAStaging.Service.exe.config) ELSE (echo CNAStaging.Service.exe.config NOT copied!)
 
 rem copy file .sql in SQLFILE
-if NOT EXIST \\broker1\D$\Software\CnaStagingForPandora\PP12\SQLFILE mkdir \\broker1\D$\Software\CnaStagingForPandora\PP12\SQLFILE
-copy src\SQLFILE\*.sql \\broker1\D$\Software\CnaStagingForPandora\PP12\SQLFILE
+if NOT EXIST \\broker1\Software\CnaStagingForPandora\PP12\SQLFILE mkdir \\broker1\Software\CnaStagingForPandora\PP12\SQLFILE
+copy src\SQLFILE\*.sql \\broker1\Software\CnaStagingForPandora\PP12\SQLFILE
 
 rem ERRORLEVEL Ge 1 if string not found
 sc \\broker1 query CnaStagingForPandora_PP12.Service | FINDSTR /I /C:"not exist"
