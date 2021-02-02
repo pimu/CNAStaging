@@ -40,12 +40,10 @@ $AllResults = @{};
 $KeysForFile = @{};
 
 @(
-    '.\sqls\Template-Create-User-for-Pandora.sql',
-    '.\sqls\Template-Init_Subscription-CnaStagingSvc-for-Pandora.sql',
-    '.\sqls\Template-BaseDefs-for-StagingDb.sql',
-    '.\templates\CNAStagingForPandora.Service.exe.tplconfig',
-    '.\templates\to-deploy-with-creation.tpl',
-    '.\templates\to-deploy-as-refresh.tpl'
+    $(dir '.\sqls\*.sql') +
+    $(dir '.\templates\*.tplconfig') +
+    $(dir '.\templates\*.tpl') +
+    $(dir '.\templates\template-*.xml')
 ) |% {
 
     $f = $_

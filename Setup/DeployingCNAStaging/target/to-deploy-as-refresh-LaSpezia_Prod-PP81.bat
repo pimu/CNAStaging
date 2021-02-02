@@ -1,29 +1,29 @@
 
-if NOT EXIST \\broker1\D$\Software\CnaStaging\PP81 GOTO ServiceNotCreated
+if NOT EXIST \\broker1\Software\CnaStaging\PP81 GOTO ServiceNotCreated
 
 sc \\broker1 query CnaStagingForPandora_PP81.Service 
 sc \\broker1 stop CnaStagingForPandora_PP81.Service 
 
 cmd /c ping 128.0.0.1 -n 1  -w 5000 > null
 
-copy src\Apache.NMS.ActiveMQ.dll	\\broker1\D$\Software\CnaStagingForPandora\PP81
-copy src\Apache.NMS.dll				\\broker1\D$\Software\CnaStagingForPandora\PP81
-copy src\CNAStaging.Library.dll		\\broker1\D$\Software\CnaStagingForPandora\PP81
-copy src\Core.dll					\\broker1\D$\Software\CnaStagingForPandora\PP81
-copy src\Generic.Library.dll		\\broker1\D$\Software\CnaStagingForPandora\PP81
-copy src\log4net.dll				\\broker1\D$\Software\CnaStagingForPandora\PP81
-copy src\Microsoft.Practices.ServiceLocation.dll		\\broker1\D$\Software\CnaStagingForPandora\PP81
-copy src\Microsoft.Practices.Unity.Configuration.dll	\\broker1\D$\Software\CnaStagingForPandora\PP81
-copy src\Microsoft.Practices.Unity.dll					\\broker1\D$\Software\CnaStagingForPandora\PP81
+copy src\Apache.NMS.ActiveMQ.dll	\\broker1\Software\CnaStagingForPandora\PP81
+copy src\Apache.NMS.dll				\\broker1\Software\CnaStagingForPandora\PP81
+copy src\CNAStaging.Library.dll		\\broker1\Software\CnaStagingForPandora\PP81
+copy src\Core.dll					\\broker1\Software\CnaStagingForPandora\PP81
+copy src\Generic.Library.dll		\\broker1\Software\CnaStagingForPandora\PP81
+copy src\log4net.dll				\\broker1\Software\CnaStagingForPandora\PP81
+copy src\Microsoft.Practices.ServiceLocation.dll		\\broker1\Software\CnaStagingForPandora\PP81
+copy src\Microsoft.Practices.Unity.Configuration.dll	\\broker1\Software\CnaStagingForPandora\PP81
+copy src\Microsoft.Practices.Unity.dll					\\broker1\Software\CnaStagingForPandora\PP81
 
-copy src\CNAStaging.Service.pdb		\\broker1\D$\Software\CnaStagingForPandora\PP81
-copy src\CNAStaging.Service.exe		\\broker1\D$\Software\CnaStagingForPandora\PP81
+copy src\CNAStaging.Service.pdb		\\broker1\Software\CnaStagingForPandora\PP81
+copy src\CNAStaging.Service.exe		\\broker1\Software\CnaStagingForPandora\PP81
 
-copy src\OperationsSourceMapping.map	\\broker1\D$\Software\CnaStagingForPandora\PP81
-copy src\StagingClassesMapping.map	    \\broker1\D$\Software\CnaStagingForPandora\PP81
+copy src\OperationsSourceMapping.map	\\broker1\Software\CnaStagingForPandora\PP81
+copy src\StagingClassesMapping.map	    \\broker1\Software\CnaStagingForPandora\PP81
 
 rem copy customized file .config if present
-if EXIST target\CNAStagingForPandora_Service_exe-LaSpezia_Prod-PP81.config (copy target\CNAStagingForPandora_Service_exe-LaSpezia_Prod-PP81.config \\broker1\D$\Software\CnaStagingForPandora\PP81\CNAStaging.Service.exe.config) ELSE (echo CNAStaging.Service.exe.config NOT copied!)
+if EXIST target\CNAStagingForPandora_Service_exe-LaSpezia_Prod-PP81.config (copy target\CNAStagingForPandora_Service_exe-LaSpezia_Prod-PP81.config \\broker1\Software\CnaStagingForPandora\PP81\CNAStaging.Service.exe.config) ELSE (echo CNAStaging.Service.exe.config NOT copied!)
 
 sc \\broker1 start CnaStagingForPandora_PP81.Service 
 
