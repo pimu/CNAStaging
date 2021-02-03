@@ -1,6 +1,8 @@
 -- script relativi al Gestore Anagrafico     (LauraCavani - Agosto 2020)
 
-declare @CodProv varchar(2) = '12';
+
+
+declare @CodProv varchar(2) = '12';  ---  attenti a MD_PA12
 
 alter table anagrafiche_id add  cas_prev_cod_fiscale_incaricato varchar(16) NULL;
 alter table anagrafiche_id add 	cas_prev_data_firma_delega datetime NULL;
@@ -409,10 +411,12 @@ select codice,descrizione
 		   where t.fine >= '2019-01-01' and t.codice is not null 
 GO
 
+----------------------------------------------------------#QUIIIIIIIIIIIII
+
 
 INSERT INTO [dbo].[regole_sequenze]
             ([az_key],[nome_entita],[pattern_chiave],[pattern_valore],[permetti_buchi],[recupero_numeri],[pattern_revisione],[codice_part])
-     VALUES ('-','serviziComprati','#cliente.tipoSoggetto#','#cliente.tipoSoggetto#A#%:00000#',1,0,null,@CodProv)  --> ATTENZIONE: cambiare codPart
+     VALUES ('-','serviziComprati','#cliente.tipoSoggetto#','#cliente.tipoSoggetto#A#%:00000#',1,0,null,'12')  --> ATTENZIONE: cambiare codPart
 
 CREATE TABLE [dbo].[casind](
     codice_part varchar(20) NOT NULL,
@@ -457,7 +461,7 @@ INSERT INTO [dbo].[casind]
 	settore ,
 	sezione )
 select 
-    @CodProv,
+    '12',
     oid ,
 	inizio ,
 	fine ,
@@ -473,7 +477,7 @@ select
 	c_unione ,
 	settore ,
 	sezione 
- from sixdb1.MD_PP60.dbo.casind t    ---> Attenzione Cod.Prov
+ from sixdb1.MD_PA12.dbo.casind t    ---> Attenzione Cod.Prov
  where t.fine >= '2019-01-01'  
 GO
  
@@ -568,7 +572,7 @@ INSERT INTO [dbo].[incaricati_cass_previdenziale]
            ,[cognome]
            ,[nome])
      select
-            @CodProv   -- codice_part
+            '12'   -- codice_part
            ,'20210101'--<data_ins, datetime,>
            ,'Sixtema' --ute_ins, varchar(30),>
            ,'20210101'--<data_upd, datetime,>
@@ -578,7 +582,7 @@ INSERT INTO [dbo].[incaricati_cass_previdenziale]
            ,cod_fiscale
            ,cognome
            ,nome
-from sixdb1.MD_PP60.dbo.incaricati_cass_previdenziale   ---> Attenzione Cod.Prov
+from sixdb1.MD_PA12.dbo.incaricati_cass_previdenziale   ---> Attenzione Cod.Prov
 GO
 
 -- nuova tabella capMultipli
@@ -641,15 +645,15 @@ INSERT INTO [dbo].[lista_valori]
            ,[descrizione]
            ,[codice])
 select 
-    @CodProv,   -- codice_part
+    '12',   -- codice_part
     (select MAX(ISNULL(id_lista_valori,0)) 
 	 from [dbo].[lista_valori]) + ROW_NUMBER() 
 	 OVER (ORDER BY t.oid),  -- id_lista_valori
 	lower(tipo) ,  -- nome_campo
 	descrizione ,  
 	codice  
- from sixdb1.MD_PP10.dbo.liste_valori t                      ---> cambiare CodProv
- where t.prov=@CodProv and not exists(
+ from sixdb1.MD_PA12.dbo.liste_valori t                      ---> cambiare CodProv
+ where t.prov='12' and not exists(
 	   select * from lista_valori l
 	   where l.nome_campo = t.tipo collate SQL_Latin1_General_CP1_CI_AS)
 GO
@@ -661,21 +665,27 @@ INSERT INTO [dbo].[lista_valori]
            ,[descrizione]
            ,[codice])
 select 
-    @CodProv,   -- codice_part
-	(select MAX(ISNULL(id_lista_valori,0)) 
-	 from [dbo].[lista_valori]) + ROW_NUMBER() 
-	 OVER (ORDER BY t.oid),  -- id_lista_valori
+    '12',   -- codice_part
+	 isnull((select MAX(ISNULL(id_lista_valori,0)) from [dbo].[lista_valori]),0) + ROW_NUMBER() OVER (ORDER BY t.oid) , -- id_lista_valori
 	lower(tipo) ,  -- nome_campo
 	descrizione ,  -- descrizione
 	codice  --codice
- from sixdb1.MD_PP10.dbo.liste_valori t          ---> cambiare CodProv
+ from sixdb1.MD_PA12.dbo.liste_valori t          ---> cambiare CodProv
  where t.prov is NULL and not exists(
-       select * from sixdb1.MD_PP10.dbo.liste_valori t1 
-       where t1.tipo=t.tipo and t1.codice=t.codice and t1.prov=@CodProv)
+       select * from sixdb1.MD_PA12.dbo.liste_valori t1 
+       where t1.tipo=t.tipo and t1.codice=t.codice and t1.prov='12')
 	   and not exists(
 	   select * from lista_valori l
 	   where l.nome_campo = t.tipo collate SQL_Latin1_General_CP1_CI_AS)
 GO
+
+
+
+
+select * from servizi_offerti;
+
+
+
   
 
 -- query che inserisce le anagraficheInf vuote
@@ -975,10 +985,10 @@ INSERT INTO [dbo].[anagrafiche_inf]
 
 		   from anagrafiche_id ai 
 join anagrafiche_vr av on ai.codice_part=av.codice_part  and ai.id_anagrafica=av.id_anagrafica and ai.prog_vr_corr=av.prog_vr
-join sixdb1.md_pp60.dbo.ente e on e.cod=ai.codice collate SQL_Latin1_General_CP1_CI_AS  ---> Attenzione Cod.Prov
-join sixdb1.md_pp60.dbo.cliente_cna c on c.ente=e.oid 
-left join sixdb1.md_pp60.dbo.impresa i on i.ente=e.oid
-left join sixdb1.md_pp60.dbo.autotrasportatore au on au.ente=e.oid 
+join sixdb1.MD_PA12.dbo.ente e on e.cod=ai.codice collate SQL_Latin1_General_CP1_CI_AS  ---> Attenzione Cod.Prov
+join sixdb1.MD_PA12.dbo.cliente_cna c on c.ente=e.oid 
+left join sixdb1.MD_PA12.dbo.impresa i on i.ente=e.oid
+left join sixdb1.MD_PA12.dbo.autotrasportatore au on au.ente=e.oid 
 where ai.flag_ereditato =1 and not exists (select * from anagrafiche_inf af1 where af1.codice_part = ai.codice_part and af1.id_anagrafica=ai.id_anagrafica)
 */
 
@@ -1003,7 +1013,7 @@ INSERT INTO [dbo].[profili]
            ,'Anagrafica Unica' --<descrizione, varchar(8000),>
            ,null --<moduli, varchar(8000),>
            ,null --<nome_profilo_doc, varchar(30),>
-           ,null --<codice_part, varchar(20),>)
+           ,null ) --<codice_part, varchar(20),>)
 GO
 -- creato utente nella neb.Utenti con nome <siglaProvincia>_DECENTRA con nome='Utente' e Cognome='Decentramento' 
 -- che servirà per rendere modificabili : uff del servizioComprato e fine dei DatiIndirizzi   *** CAMBIARE PROV ***
@@ -1039,12 +1049,12 @@ INSERT INTO [dbo].[utenti]
            ,[id_pdc]
            ,[id_sottoconto_cassa])
      VALUES
-           ('AN_DECENTRA'
+           ('FR_DECENTRA'
            ,'cambiami'
            ,null --email
            ,'Utente' --nome
            ,'Decentramento' --cognome
-           ,'000A0191'--<codice_azienda, varchar(30),>
+           ,'G1000002'--<codice_azienda, varchar(30),>
            ,null --<id_anagrafica, numeric(12,0),>
            ,null --<codice_magazzino, varchar(20),>
            ,null --<id_divisione, numeric(12,0),>
@@ -1058,7 +1068,7 @@ INSERT INTO [dbo].[utenti]
            ,'ANAGUN' --<nome_profilo, varchar(30),>
            ,null --<codice_gruppo_utenti, varchar(20),>
            ,'000' --<codice_sede, varchar(20),>
-           ,@CodProv --<codice_part, varchar(20),>    ---> Attenzione Cod.Prov
+           ,'12' --<codice_part, varchar(20),>    ---> Attenzione Cod.Prov
            ,null --<id_comp, int,>
            ,null --<last_bpm_sync, datetime,>
            ,null --<session_token, varchar(60),>
@@ -1068,7 +1078,7 @@ INSERT INTO [dbo].[utenti]
            ,null --<one_time_token, varchar(60),>
            ,null --<codice_template_fiscale, varchar(20),>
            ,null --<id_pdc, numeric(12,0),>
-           ,null --<id_sottoconto_cassa, numeric(12,0),>)
+           ,null) --<id_sottoconto_cassa, numeric(12,0),>)
 GO
 
 --> Ott.2020 eseguito in PandoraProd60_Georgios
