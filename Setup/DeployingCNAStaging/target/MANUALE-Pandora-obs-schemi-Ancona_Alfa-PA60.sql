@@ -1,4 +1,28 @@
 
+/*
+	"PA12" = @{
+	
+		'provincia'			= "Frosinone"
+		'typeofprovincia'	= "Alfa"
+												sostituire  obs con obs
+		'cod_provincia'		= "12"              sostituire  60
+		'dbtag'				= "PA12"            sostituire  PA60
+        'Pandora.dbtag'		= "Alfa12"
+        'Pandora.Staging.dbtag' = 'PanA12'
+		'tipologiaambiente'	= "ALFA"
+		'tipologiaamblower'	= "alfa"
+
+		'host'			= '\\broker2'
+		'Pandora.host'			= '\\broker2'
+        'observed.sqlschema'    = 'obs'
+
+        'servicefolderdisk'		= 'C$'
+		'localservicefolderdisk'= 'C:'
+
+	}
+	
+--	PanA60_staging_pacchi  MD_PP60   MD_PA60
+*/
 
 if (not(exists(select * from sys.schemas where name = 'obs')))
 	EXEC('CREATE SCHEMA [obs];');
@@ -313,29 +337,4 @@ if (not(exists(select * from obs.subscription where name=(@nomeStaging))))
 
 select * from obs.subscription
 --- fine Roba Pietro/Agnese  (eseguita su PandoraProd10_LauraC)
-
-
-/*
-	"PA12" = @{
-	
-		'provincia'			= "Frosinone"
-		'typeofprovincia'	= "Alfa"
-
-		'cod_provincia'		= "12"
-		'dbtag'				= "PA12"
-        'Pandora.dbtag'		= "Alfa12"
-        'Pandora.Staging.dbtag' = 'PanA12'
-		'tipologiaambiente'	= "ALFA"
-		'tipologiaamblower'	= "alfa"
-
-		'host'			= '\\broker2'
-		'Pandora.host'			= '\\broker2'
-        'observed.sqlschema'    = 'obs'
-
-        'servicefolderdisk'		= 'C$'
-		'localservicefolderdisk'= 'C:'
-
-	}
-	
---	PanA60_staging_pacchi
-*/
+ 

@@ -1,15 +1,13 @@
 -- script relativi al Gestore Anagrafico     (LauraCavani - Agosto 2020)
 
-  
-
 /*
 	"PA12" = @{
 	
 		'provincia'			= "Frosinone"
 		'typeofprovincia'	= "Alfa"
 
-		'cod_provincia'		= "12"
-		'dbtag'				= "PA12"
+		'cod_provincia'		= "12"              sostituire  {cod_provincia}
+		'dbtag'				= "PA12"            sostituire  {dbtag}
         'Pandora.dbtag'		= "Alfa12"
         'Pandora.Staging.dbtag' = 'PanA12'
 		'tipologiaambiente'	= "ALFA"
@@ -24,7 +22,7 @@
 
 	}
 	
---	PanP12_staging_pacchi  MD_PP60   MD_PP12
+--	{Pandora.stagingprefixtable}staging_pacchi  MD_PP60   MD_{dbtag}
 */
 
 
@@ -53,7 +51,7 @@ PRIMARY KEY CLUSTERED
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY],  
 ) ON [PRIMARY]
 GO
--- riempiamo Localit?? 
+-- riempiamo Località 
 INSERT INTO [dbo].[localita]
            ([data_ins]
            ,[ute_ins]
@@ -223,7 +221,7 @@ GO
 
 INSERT INTO [dbo].[regole_sequenze]
             ([az_key],[nome_entita],[pattern_chiave],[pattern_valore],[permetti_buchi],[recupero_numeri],[pattern_revisione],[codice_part])
-     VALUES ('-','serviziComprati','#cliente.tipoSoggetto#','#cliente.tipoSoggetto#A#%:00000#',1,0,null,12)  --> ATTENZIONE: cambiare codPart 12
+     VALUES ('-','serviziComprati','#cliente.tipoSoggetto#','#cliente.tipoSoggetto#A#%:00000#',1,0,null,'{cod_provincia}')  --> ATTENZIONE: cambiare codPart {cod_provincia}
 
 
 
@@ -273,7 +271,7 @@ INSERT INTO [dbo].[casind]
 	settore ,
 	sezione )
 select 
-    12,
+    '{cod_provincia}',
     oid ,
 	inizio ,
 	fine ,
@@ -289,7 +287,7 @@ select
 	c_unione ,
 	settore ,
 	sezione 
- from sixdb1.MD_PP12.dbo.casind t    ---> Attenzione Cod.Prov
+ from sixdb1.MD_{dbtag}.dbo.casind t    ---> Attenzione Cod.Prov
  where t.fine >= '2019-01-01'  
 GO
  
@@ -359,13 +357,13 @@ INSERT INTO [dbo].[lista_valori]
            ,[descrizione]
            ,[codice])
 select 
-    12,   -- codice_part
+    '{cod_provincia}',   -- codice_part
      isnull((select MAX(ISNULL(id_lista_valori,0)) from [dbo].[lista_valori]),0) + ROW_NUMBER() OVER (ORDER BY t.oid) , -- id_lista_valori
 	lower(tipo) ,  -- nome_campo
 	descrizione ,  
 	codice  
- from sixdb1.MD_PP12.dbo.liste_valori t                      ---> cambiare CodProv
- where t.prov=12 and not exists(
+ from sixdb1.MD_{dbtag}.dbo.liste_valori t                      ---> cambiare CodProv
+ where t.prov='{cod_provincia}' and not exists(
 	   select * from lista_valori l
 	   where l.nome_campo = t.tipo collate SQL_Latin1_General_CP1_CI_AS)
 GO
@@ -377,15 +375,15 @@ INSERT INTO [dbo].[lista_valori]
            ,[descrizione]
            ,[codice])
 select 
-    12,   -- codice_part
+    '{cod_provincia}',   -- codice_part
 	 isnull((select MAX(ISNULL(id_lista_valori,0)) from [dbo].[lista_valori]),0) + ROW_NUMBER() OVER (ORDER BY t.oid) , -- id_lista_valori
 	lower(tipo) ,  -- nome_campo
 	descrizione ,  -- descrizione
 	codice  --codice
- from sixdb1.MD_PP12.dbo.liste_valori t          ---> cambiare CodProv
+ from sixdb1.MD_{dbtag}.dbo.liste_valori t          ---> cambiare CodProv
  where t.prov is NULL and not exists(
-       select * from sixdb1.MD_PP12.dbo.liste_valori t1 
-       where t1.tipo=t.tipo and t1.codice=t.codice and t1.prov=12)
+       select * from sixdb1.MD_{dbtag}.dbo.liste_valori t1 
+       where t1.tipo=t.tipo and t1.codice=t.codice and t1.prov={cod_provincia})
 	   and not exists(
 	   select * from lista_valori l
 	   where l.nome_campo = t.tipo collate SQL_Latin1_General_CP1_CI_AS)

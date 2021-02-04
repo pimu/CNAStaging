@@ -1,7 +1,31 @@
 
+/*
+	"PA12" = @{
+	
+		'provincia'			= "Frosinone"
+		'typeofprovincia'	= "Alfa"
+												sostituire  {observed.sqlschema} con obs
+		'cod_provincia'		= "12"              sostituire  {cod_provincia}
+		'dbtag'				= "PA12"            sostituire  {dbtag}
+        'Pandora.dbtag'		= "Alfa12"
+        'Pandora.Staging.dbtag' = 'PanA12'
+		'tipologiaambiente'	= "ALFA"
+		'tipologiaamblower'	= "alfa"
 
-if (not(exists(select * from sys.schemas where name = 'obs')))
-	EXEC('CREATE SCHEMA [obs];');
+		'host'			= '\\broker2'
+		'Pandora.host'			= '\\broker2'
+        'observed.sqlschema'    = 'obs'
+
+        'servicefolderdisk'		= 'C$'
+		'localservicefolderdisk'= 'C:'
+
+	}
+	
+--	{Pandora.stagingprefixtable}staging_pacchi  MD_PP60   MD_{dbtag}
+*/
+
+if (not(exists(select * from sys.schemas where name = '{observed.sqlschema}')))
+	EXEC('CREATE SCHEMA [{observed.sqlschema}];');
 
 if (not(exists(select * from sys.sql_logins where name = 'observeruser')))
 	CREATE LOGIN [observeruser] WITH PASSWORD=N'userobserver', DEFAULT_DATABASE=[master], DEFAULT_LANGUAGE=[us_english], CHECK_EXPIRATION=OFF, CHECK_POLICY=OFF
@@ -12,57 +36,57 @@ BEGIN
 	ALTER ROLE [db_owner] ADD MEMBER [observeruser]
 END
 
-IF  EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[obs].[spRegisterCurrentSubscriptionSend]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [obs].[spRegisterCurrentSubscriptionSend]
+IF  EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[{observed.sqlschema}].[spRegisterCurrentSubscriptionSend]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [{observed.sqlschema}].[spRegisterCurrentSubscriptionSend]
 
-IF  EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[obs].[spRegisterCurrentSubscriptionClosed]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [obs].[spRegisterCurrentSubscriptionClosed]
+IF  EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[{observed.sqlschema}].[spRegisterCurrentSubscriptionClosed]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [{observed.sqlschema}].[spRegisterCurrentSubscriptionClosed]
 
-IF  EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[obs].[spGetNextBatchForSubscription]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [obs].[spGetNextBatchForSubscription]
+IF  EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[{observed.sqlschema}].[spGetNextBatchForSubscription]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [{observed.sqlschema}].[spGetNextBatchForSubscription]
 
-IF  EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[obs].[DF_subscription_date_cre]') AND type = 'D')
+IF  EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[{observed.sqlschema}].[DF_subscription_date_cre]') AND type = 'D')
 	BEGIN
-	ALTER TABLE [obs].[subscription] DROP CONSTRAINT [DF_subscription_date_cre]
+	ALTER TABLE [{observed.sqlschema}].[subscription] DROP CONSTRAINT [DF_subscription_date_cre]
 	END
 
-IF  EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[obs].[DF_subscription_update_date]') AND type = 'D')
+IF  EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[{observed.sqlschema}].[DF_subscription_update_date]') AND type = 'D')
 	BEGIN
-	ALTER TABLE [obs].[subscription] DROP CONSTRAINT [DF_subscription_update_date]
+	ALTER TABLE [{observed.sqlschema}].[subscription] DROP CONSTRAINT [DF_subscription_update_date]
 	END
 
-IF  EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[obs].[DF_subscription_is_ops_log_all]') AND type = 'D')
+IF  EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[{observed.sqlschema}].[DF_subscription_is_ops_log_all]') AND type = 'D')
 	BEGIN
-	ALTER TABLE [obs].[subscription] DROP CONSTRAINT [DF_subscription_is_ops_log_all]
+	ALTER TABLE [{observed.sqlschema}].[subscription] DROP CONSTRAINT [DF_subscription_is_ops_log_all]
 	END
 
-IF  EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[obs].[DF_ops_log_all_data_cre]') AND type = 'D')
+IF  EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[{observed.sqlschema}].[DF_ops_log_all_data_cre]') AND type = 'D')
 	BEGIN
-	ALTER TABLE [obs].[ops_log_all] DROP CONSTRAINT [DF_ops_log_all_data_cre]
+	ALTER TABLE [{observed.sqlschema}].[ops_log_all] DROP CONSTRAINT [DF_ops_log_all_data_cre]
 	END
 
-IF  EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[obs].[DF__ops_log_a__statu__35DCF99B]') AND type = 'D')
+IF  EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[{observed.sqlschema}].[DF__ops_log_a__statu__35DCF99B]') AND type = 'D')
 	BEGIN
-	ALTER TABLE [obs].[ops_log_all] DROP CONSTRAINT [DF__ops_log_a__statu__35DCF99B]
+	ALTER TABLE [{observed.sqlschema}].[ops_log_all] DROP CONSTRAINT [DF__ops_log_a__statu__35DCF99B]
 	END
 
-IF  EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[obs].[subscription]') AND type in (N'U'))
-	DROP TABLE [obs].[subscription]
+IF  EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[{observed.sqlschema}].[subscription]') AND type in (N'U'))
+	DROP TABLE [{observed.sqlschema}].[subscription]
 
-IF  EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[obs].[subs_log_old]') AND type in (N'U'))
-	DROP TABLE [obs].[subs_log_old]
+IF  EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[{observed.sqlschema}].[subs_log_old]') AND type in (N'U'))
+	DROP TABLE [{observed.sqlschema}].[subs_log_old]
 
-IF  EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[obs].[subs_log]') AND type in (N'U'))
-DROP TABLE [obs].[subs_log]
+IF  EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[{observed.sqlschema}].[subs_log]') AND type in (N'U'))
+DROP TABLE [{observed.sqlschema}].[subs_log]
 
-IF  EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[obs].[ops_log_all_old]') AND type in (N'U'))
-DROP TABLE [obs].[ops_log_all_old]
+IF  EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[{observed.sqlschema}].[ops_log_all_old]') AND type in (N'U'))
+DROP TABLE [{observed.sqlschema}].[ops_log_all_old]
 
-IF  EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[obs].[ops_log_all]') AND type in (N'U'))
-	DROP TABLE [obs].[ops_log_all]
+IF  EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[{observed.sqlschema}].[ops_log_all]') AND type in (N'U'))
+	DROP TABLE [{observed.sqlschema}].[ops_log_all]
 GO
 
-CREATE TABLE [obs].[ops_log_all](
+CREATE TABLE [{observed.sqlschema}].[ops_log_all](
 	[oid] [bigint] IDENTITY(1,1) NOT NULL,
 	[table_name] [varchar](64) NOT NULL,
 	[table_oid] [int] NOT NULL,
@@ -82,7 +106,7 @@ CREATE TABLE [obs].[ops_log_all](
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
 ) ON [PRIMARY]
 
-CREATE TABLE [obs].[ops_log_all_old](
+CREATE TABLE [{observed.sqlschema}].[ops_log_all_old](
 	[oid] [bigint] NOT NULL,
 	[table_name] [varchar](64) NOT NULL,
 	[table_oid] [int] NOT NULL,
@@ -99,7 +123,7 @@ CREATE TABLE [obs].[ops_log_all_old](
 	[before_version] [binary](8) NULL
 ) ON [PRIMARY]
 
-CREATE TABLE [obs].[subs_log](
+CREATE TABLE [{observed.sqlschema}].[subs_log](
 	[oid] [bigint] IDENTITY(1,1) NOT NULL,
 	[subscription] [bigint] NOT NULL,
 	[low_oid] [bigint] NOT NULL,
@@ -114,7 +138,7 @@ CREATE TABLE [obs].[subs_log](
 ) ON [PRIMARY]
 
 
-CREATE TABLE [obs].[subs_log_old](
+CREATE TABLE [{observed.sqlschema}].[subs_log_old](
 	[oid] [bigint] NOT NULL,
 	[subscription] [bigint] NOT NULL,
 	[low_oid] [bigint] NOT NULL,
@@ -126,7 +150,7 @@ CREATE TABLE [obs].[subs_log_old](
 ) ON [PRIMARY]
 
 
-CREATE TABLE [obs].[subscription](
+CREATE TABLE [{observed.sqlschema}].[subscription](
 	[oid] [bigint] IDENTITY(1,1) NOT NULL,
 	[name] [varchar](32) NOT NULL,
 	[description] [varchar](128) NOT NULL,
@@ -142,14 +166,14 @@ CREATE TABLE [obs].[subscription](
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
 ) ON [PRIMARY]
 
-ALTER TABLE [obs].[ops_log_all] ADD  DEFAULT ((0)) FOR [status]
-ALTER TABLE [obs].[ops_log_all] ADD  CONSTRAINT [DF_ops_log_all_data_cre]  DEFAULT (getdate()) FOR [data_cre]
-ALTER TABLE [obs].[subscription] ADD  CONSTRAINT [DF_subscription_is_ops_log_all]  DEFAULT ((0)) FOR [is_ops_log_all]
-ALTER TABLE [obs].[subscription] ADD  CONSTRAINT [DF_subscription_update_date]  DEFAULT (getdate()) FOR [date_cre]
-ALTER TABLE [obs].[subscription] ADD  CONSTRAINT [DF_subscription_date_cre]  DEFAULT (getdate()) FOR [date_upd]
+ALTER TABLE [{observed.sqlschema}].[ops_log_all] ADD  DEFAULT ((0)) FOR [status]
+ALTER TABLE [{observed.sqlschema}].[ops_log_all] ADD  CONSTRAINT [DF_ops_log_all_data_cre]  DEFAULT (getdate()) FOR [data_cre]
+ALTER TABLE [{observed.sqlschema}].[subscription] ADD  CONSTRAINT [DF_subscription_is_ops_log_all]  DEFAULT ((0)) FOR [is_ops_log_all]
+ALTER TABLE [{observed.sqlschema}].[subscription] ADD  CONSTRAINT [DF_subscription_update_date]  DEFAULT (getdate()) FOR [date_cre]
+ALTER TABLE [{observed.sqlschema}].[subscription] ADD  CONSTRAINT [DF_subscription_date_cre]  DEFAULT (getdate()) FOR [date_upd]
 GO
 
-CREATE procedure [obs].[spGetNextBatchForSubscription] 
+CREATE procedure [{observed.sqlschema}].[spGetNextBatchForSubscription] 
        @subs_name varchar(32),
        @last_oid bigint = 0
 AS
@@ -215,7 +239,7 @@ begin
 end
 GO
 
-CREATE procedure [obs].[spRegisterCurrentSubscriptionClosed] 
+CREATE procedure [{observed.sqlschema}].[spRegisterCurrentSubscriptionClosed] 
 	@subs_name varchar(32) = '', 
 	@log_oid bigint = 0,
 	@peer_date datetime,
@@ -248,7 +272,7 @@ begin
 end
 GO
 
-CREATE procedure [obs].[spRegisterCurrentSubscriptionSend] 
+CREATE procedure [{observed.sqlschema}].[spRegisterCurrentSubscriptionSend] 
 	@subs_name varchar(32), 
 	@low_oid bigint = 0,
 	@high_oid bigint = 0
@@ -266,8 +290,8 @@ begin
 end
 
 
-IF  NOT EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[obs].[Md_Properties]') AND type in (N'U'))
-	CREATE TABLE [obs].[Md_Properties](
+IF  NOT EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[{observed.sqlschema}].[Md_Properties]') AND type in (N'U'))
+	CREATE TABLE [{observed.sqlschema}].[Md_Properties](
 	[Provincia] [tinyint] NOT NULL,
 	[Ambiente] [nchar](4) NOT NULL,
 	[CragProv] [varchar](16) NOT NULL,
@@ -286,17 +310,17 @@ GO
 
 
 
-delete from obs.Md_Properties;
+delete from {observed.sqlschema}.Md_Properties;
 GO
-ALTER TABLE [obs].[Md_Properties] DROP CONSTRAINT DF_Md_Properties_GolemUser;
+ALTER TABLE [{observed.sqlschema}].[Md_Properties] DROP CONSTRAINT DF_Md_Properties_GolemUser;
 GO
-ALTER TABLE [obs].[Md_Properties] ADD  CONSTRAINT [DF_Md_Properties_GolemUser] DEFAULT ('Golem2MdUpdate') FOR [GolemUser];
+ALTER TABLE [{observed.sqlschema}].[Md_Properties] ADD  CONSTRAINT [DF_Md_Properties_GolemUser] DEFAULT ('Golem2MdUpdate') FOR [GolemUser];
 GO
 
-declare @CodProv varchar(2) = '81';
-declare @Ambiente nvarchar(4) = N'PROD';
+declare @CodProv varchar(2) = '{cod_provincia}';
+declare @Ambiente nvarchar(4) = N'{tipologiaambiente}';
 
-INSERT [obs].[Md_Properties] ([Provincia], [Ambiente], [CragProv], [GolemUser], [GolemDb], [TipoMd], [Seroff], [Architettura], [ServizioCompPEC]) 
+INSERT [{observed.sqlschema}].[Md_Properties] ([Provincia], [Ambiente], [CragProv], [GolemUser], [GolemDb], [TipoMd], [Seroff], [Architettura], [ServizioCompPEC]) 
 VALUES (@CodProv, @Ambiente, N'000', N'Golem2MdUpdate', N'SIG063::MRS$'+ @Ambiente + '_'+ @CodProv + '$DB:DBDIST.RDB', N'full', 0, N'Completo', NULL)
 
 declare @nomeStaging varchar(16) = 'StagingPan' + substring(@Ambiente,1,1) + @CodProv;   -- es.'StagingPanA10'
@@ -305,37 +329,12 @@ select @descrStaging =
 	case when @Ambiente='PROD' then 'CNAStaging su \\broker1 (PagheMd,Pandora, ...)'
     else 'CNAStaging su \\broker2 (PagheMd,Pandora, ...)'
     end;
-if (not(exists(select * from obs.subscription where name=(@nomeStaging))))   
-	insert into obs.subscription 
+if (not(exists(select * from {observed.sqlschema}.subscription where name=(@nomeStaging))))   
+	insert into {observed.sqlschema}.subscription 
 	(name,description,batch_size,subs_log_last_oid,ops_log_last_oid,ops_log_sent_oid,is_ops_log_all) 
-	select @nomeStaging,@descrStaging,1,0,coalesce(cast((select MAX(oid) from obs.ops_log_all) as varchar(12)),0),0,1 
+	select @nomeStaging,@descrStaging,1,0,coalesce(cast((select MAX(oid) from {observed.sqlschema}.ops_log_all) as varchar(12)),0),0,1 
 
 
-select * from obs.subscription
+select * from {observed.sqlschema}.subscription
 --- fine Roba Pietro/Agnese  (eseguita su PandoraProd10_LauraC)
-
-
-/*
-	"PA12" = @{
-	
-		'provincia'			= "Frosinone"
-		'typeofprovincia'	= "Alfa"
-
-		'cod_provincia'		= "12"
-		'dbtag'				= "PA12"
-        'Pandora.dbtag'		= "Alfa12"
-        'Pandora.Staging.dbtag' = 'PanA12'
-		'tipologiaambiente'	= "ALFA"
-		'tipologiaamblower'	= "alfa"
-
-		'host'			= '\\broker2'
-		'Pandora.host'			= '\\broker2'
-        'observed.sqlschema'    = 'obs'
-
-        'servicefolderdisk'		= 'C$'
-		'localservicefolderdisk'= 'C:'
-
-	}
-	
---	PanP81_staging_pacchi
-*/
+ 

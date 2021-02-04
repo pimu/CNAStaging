@@ -1,4 +1,28 @@
 
+/*
+	"PA12" = @{
+	
+		'provincia'			= "Frosinone"
+		'typeofprovincia'	= "Alfa"
+												sostituire  obs con obs
+		'cod_provincia'		= "12"              sostituire  10
+		'dbtag'				= "PA12"            sostituire  PP10
+        'Pandora.dbtag'		= "Alfa12"
+        'Pandora.Staging.dbtag' = 'PanA12'
+		'tipologiaambiente'	= "ALFA"
+		'tipologiaamblower'	= "alfa"
+
+		'host'			= '\\broker2'
+		'Pandora.host'			= '\\broker2'
+        'observed.sqlschema'    = 'obs'
+
+        'servicefolderdisk'		= 'C$'
+		'localservicefolderdisk'= 'C:'
+
+	}
+	
+--	PanP10_staging_pacchi  MD_PP60   MD_PP10
+*/
 
 if (not(exists(select * from sys.schemas where name = 'obs')))
 	EXEC('CREATE SCHEMA [obs];');
@@ -293,7 +317,7 @@ GO
 ALTER TABLE [obs].[Md_Properties] ADD  CONSTRAINT [DF_Md_Properties_GolemUser] DEFAULT ('Golem2MdUpdate') FOR [GolemUser];
 GO
 
-declare @CodProv varchar(2) = '60';
+declare @CodProv varchar(2) = '10';
 declare @Ambiente nvarchar(4) = N'PROD';
 
 INSERT [obs].[Md_Properties] ([Provincia], [Ambiente], [CragProv], [GolemUser], [GolemDb], [TipoMd], [Seroff], [Architettura], [ServizioCompPEC]) 
@@ -313,29 +337,4 @@ if (not(exists(select * from obs.subscription where name=(@nomeStaging))))
 
 select * from obs.subscription
 --- fine Roba Pietro/Agnese  (eseguita su PandoraProd10_LauraC)
-
-
-/*
-	"PA12" = @{
-	
-		'provincia'			= "Frosinone"
-		'typeofprovincia'	= "Alfa"
-
-		'cod_provincia'		= "12"
-		'dbtag'				= "PA12"
-        'Pandora.dbtag'		= "Alfa12"
-        'Pandora.Staging.dbtag' = 'PanA12'
-		'tipologiaambiente'	= "ALFA"
-		'tipologiaamblower'	= "alfa"
-
-		'host'			= '\\broker2'
-		'Pandora.host'			= '\\broker2'
-        'observed.sqlschema'    = 'obs'
-
-        'servicefolderdisk'		= 'C$'
-		'localservicefolderdisk'= 'C:'
-
-	}
-	
---	PanP60_staging_pacchi
-*/
+ 
