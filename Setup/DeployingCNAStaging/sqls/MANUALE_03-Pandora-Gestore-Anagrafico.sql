@@ -6,6 +6,7 @@
 
        'provincia'		= "Frosinone"
        'typeofprovincia'	= "Alfa"
+                                                       sostituire {cod_azienda} con una scelta oculata su    SELECT TOP (1000) *  FROM [dbo].aziende
                                                         sostituire  {observed.sqlschema} con obs
        'cod_provincia'		= "12"              sostituire  {cod_provincia}
        'dbtag'			= "PA12"            sostituire  {dbtag}
@@ -351,9 +352,9 @@ INSERT INTO [dbo].[incaricati_cass_previdenziale]
            ,[nome])
      select
             '{cod_provincia}'   -- codice_part
-           ,'20210101'--<data_ins, datetime,>
+           ,getdate()--<data_ins, datetime,>
            ,'Sixtema' --ute_ins, varchar(30),>
-           ,'20210101'--<data_upd, datetime,>
+           ,getdate()--<data_upd, datetime,>
            ,'Sixtema' --<ute_upd, varchar(30),>
            ,inizio
            ,fine
@@ -726,12 +727,12 @@ INSERT INTO [dbo].[utenti]
            ,[id_pdc]
            ,[id_sottoconto_cassa])
      VALUES
-           ('AN_DECENTRA'
+           ('{cod_provincia}_DECENTRA'
            ,'cambiami'
            ,null --email
            ,'Utente' --nome
            ,'Decentramento' --cognome
-           ,'000A0191'--<codice_azienda, varchar(30),>
+           ,'{cod_azienda}'--<codice_azienda, varchar(30),>'000A0191'
            ,null --<id_anagrafica, numeric(12,0),>
            ,null --<codice_magazzino, varchar(20),>
            ,null --<id_divisione, numeric(12,0),>
@@ -760,98 +761,5 @@ GO
 
 --> Ott.2020 eseguito in PandoraProd60_Georgios
 
---Per le provincie che NON hanno MD : sql che legge la SL dall'anagraficaVr e crea Dati_indirizzi
-INSERT INTO [dbo].[dati_indirizzi]
-           ([codice_part]
-           ,[id_anagrafica]
-           ,[id_insed]
-           ,[cod_insed_md]
-           ,[data_ins]
-           ,[ute_ins]
-           ,[data_upd]
-           ,[ute_upd]
-           ,[toponimo]
-           ,[indirizzo]
-           ,[num_civico]
-           ,[codice_comune]
-           ,[localita]
-           ,[localita_estera]
-           ,[cap]
-           ,[codice_nazione]
-           ,[sl_re]
-           ,[inizio_sl_re]
-           ,[fine_sl_re]
-           ,[ue]
-           ,[inizio_ue]
-           ,[fine_ue]
-           ,[df]
-           ,[inizio_df]
-           ,[fine_df]
-           ,[rp]
-           ,[inizio_rp]
-           ,[fine_rp]
-           ,[ul]
-           ,[inizio_ul]
-           ,[fine_ul]
-           ,[up]
-           ,[inizio_up]
-           ,[fine_up])
-     select	
-	        ai.codice_part as codice_part
-           ,ai.id_anagrafica as id_anagrafica
-		   ,1 as id_insed
-		   ,null as cod_insed_md
-           ,getdate() as data_ins -- chiedere ad Ale se è meglio inizializzare a 1/1/2020
-           ,'Sixtema' as ute_ins
-           ,getdate() as data_upd
-           ,'Sixtema' as ute_upd
-		   --,CASE WHEN  (SUBSTRING(av.indirizzo,1,PATINDEX('% %', av.indirizzo)) 
-		   --             IN (select toponimo from toponimi)) 
-				 --THEN SUBSTRING(av.indirizzo,1,PATINDEX('% %', av.indirizzo))
-				 --END as toponimo
-		   ,null as toponimo		   
-           ,SUBSTRING(av.indirizzo,1,40) as indirizzo -- varchar(40),>
-           ,null as num_civico -- varchar(10),>		  
---	     ,PARSENAME(REPLACE(UPPER(av.indirizzo),' ','.'),3) as Toponimo
---	     ,PARSENAME(REPLACE(UPPER(av.indirizzo),' ','.'),2) as Indirizzo 
---          ,PARSENAME(REPLACE(av.indirizzo,' ','.'),1) as num_civico
-           ,SUBSTRING(av.codice_comune,1,6) as codice_comune --, varchar(6),>
-           ,SUBSTRING(av.localita,1,50) as localita -- varchar(50),>
-           ,null --<localita_estera, varchar(50),>
-           ,SUBSTRING(av.cap,1,5) as cap --, varchar(5),>
-           ,av.codice_nazione as codice_nazione -- varchar(3),>
-           ,'1' as sl_re -- char(1),>
-           ,'1900-01-01' as inizio_sl_re -- datetime,>
-           ,null --<fine_sl_re, datetime,>
-           ,'0' --<ue, char(1),>
-           ,null --<inizio_ue, datetime,>
-           ,null --<fine_ue, datetime,>
-           ,'0' --<df, char(1),>
-           ,null --<inizio_df, datetime,>
-           ,null --<fine_df, datetime,>
-           ,'0' --<rp, char(1),>
-           ,null --<inizio_rp, datetime,>
-           ,null --<fine_rp, datetime,>
-           ,'0' --<ul, char(1),>
-           ,null --<inizio_ul, datetime,>
-           ,null --<fine_ul, datetime,>
-           ,'0' --<up, char(1),>
-           ,null --<inizio_up, datetime,>
-           ,null --<fine_up, datetime,>
 
-	from anagrafiche_id ai 
-	join anagrafiche_vr av on ai.codice_part=av.codice_part  and ai.id_anagrafica=av.id_anagrafica and ai.prog_vr_corr=av.prog_vr
-	where not exists (select * from dati_indirizzi di1 
-	                  where di1.codice_part = ai.codice_part and di1.id_anagrafica=ai.id_anagrafica and di1.sl_re='1') 
-		  and av.indirizzo is not null 
-		  and NOT(av.indirizzo LIKE 'NON PRESENTE') 
-		  and NOT(av.indirizzo LIKE 'ASS%')
-		  and av.codice_comune is not null
-
- update anagrafiche_vr 
- set id_sl_re = DatiIndirizzi.id_insed 
-     from ( select id_insed,codice_part,id_anagrafica,sl_re from dati_indirizzi ) as DatiIndirizzi
-     where DatiIndirizzi.codice_part = anagrafiche_vr.codice_part 
-           and DatiIndirizzi.id_anagrafica=anagrafiche_vr.id_anagrafica 
-           and DatiIndirizzi.sl_re='1'
 GO
