@@ -6,6 +6,27 @@ SET QUOTED_IDENTIFIER ON
 GO
 
 
+
+ 
+ -- drop    FUNCTION [dbo].[Get_SeHaServizio]
+CREATE  FUNCTION [dbo].[Get_SeHaServizio](@codice_part varchar(20),@id_anagrafica numeric(12,0))  returns int
+as   
+begin 
+    declare @rv int =0;
+	declare @conta bigint;
+
+   select @conta= count(*) from  servizi_comprati sc join servizi_offerti so on so.codice_part=sc.codice_part and so.id_servizio_off=sc.id_servizio_off 
+   join servizi s on s.codice_part=sc.codice_part and s.id_servizio=so.id_servizio and sc.id_servizio=s.id_servizio 
+   where @codice_part=sc.codice_part and @id_anagrafica=sc.id_cliente and so.id_md is not null
+   if (@conta > 0 ) begin set @rv=1; end;
+	
+
+return  @rv 
+end
+
+go
+
+
 CREATE trigger [dbo].[anagrafiche_id_2Golem_iud_trg] on [dbo].[anagrafiche_id] after insert, update, delete 
 as
 begin
