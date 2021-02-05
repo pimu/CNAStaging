@@ -27,6 +27,7 @@ end
 go
 
 
+
 CREATE trigger [dbo].[anagrafiche_id_2Golem_iud_trg] on [dbo].[anagrafiche_id] after insert, update, delete 
 as
 begin
@@ -420,7 +421,7 @@ GO
 
 /*
 ---------------------------------
-arrivato qui
+arrivato qui..... gli script dopo sono per i trigger a gestore Anagrafico avviato
 ---------------------------------
 */
 
@@ -601,7 +602,7 @@ begin
     begin -- UPDATE
       -- Inserisco i dati nel Log
       insert into obs.ops_log_all(table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status,data_cre,ente_oid,persona_oid,before_version)
-      select @table_name, @oidTable, 'U', i.id, 0x000000000000000000000000, COLUMNS_UPDATED(), 0, getdate(),  ,null,null,null --i.ENTE --, i.PERSONA, befofev
+      select @table_name, @oidTable, 'U', i.id, 0x000000000000000000000000, COLUMNS_UPDATED(), 0, getdate(),  null,null,null --i.ENTE --, i.PERSONA, befofev
 	  from inserted i inner join deleted d on i.id=d.id;
     end;
    else if(@ci = 0)
