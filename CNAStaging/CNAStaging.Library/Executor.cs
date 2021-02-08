@@ -648,6 +648,7 @@ namespace CNAStaging.Library
 
             // TODO verificare cosa deve succedere in INSERT quando cols e' null 
             var cols = new int[] { };
+            bool extraColumnstest = true;
 
             // from bitmask (Binary) to list of int's (List<int>)
             if (op.ColsUpd != null)
@@ -657,28 +658,27 @@ namespace CNAStaging.Library
                     new List<int>(),
                     (l, c) => { int ib = c / 8; int m = 1 << (c % 8); if ((colsupd[ib] & m) != 0) l.Add(c); return l; },
                     l => l.ToArray());
-            }
 
 
-            bool extraColumnstest = true;
-            // info.OptionsForRecords deve contenere le TABLENAME per cui vale l'estensione legata alla column Extra, in tal caso va valutata anche la presenza dentro le colonne "realmente" modificate)
-            if (info.IsExtraColumnsInterestedInto(op.TableName))
-            {
-                var colsExtra = new int[] { };
-                if (!string.IsNullOrEmpty(op.Extra))
+                // info.OptionsForRecords deve contenere le TABLENAME per cui vale l'estensione legata alla column Extra, in tal caso va valutata anche la presenza dentro le colonne "realmente" modificate)
+                if (info.IsExtraColumnsInterestedInto(op.TableName))
                 {
-                    string[] extranames = op.Extra.Split(',');
-                    var listofcolsextra = GetColumnIds(extranames, op.TableName);
-                    colsExtra = listofcolsextra.ToArray();
-                    log.Debug("Executor::IsOperationOfInterest con nome pacco {0} e table {1}: {2}", info.Pacco, op.TableName, op.Extra);
+                    var colsExtra = new int[] { };
+                    if (!string.IsNullOrEmpty(op.Extra))
+                    {
+                        string[] extranames = op.Extra.Split(',');
+                        var listofcolsextra = GetColumnIds(extranames, op.TableName);
+                        colsExtra = listofcolsextra.ToArray();
+                        log.Debug("Executor::IsOperationOfInterest con nome pacco {0} e table {1}: {2}", info.Pacco, op.TableName, op.Extra);
+                    }
+                    extraColumnstest = info.IsColumsInList(colsExtra);
                 }
-                extraColumnstest = info.IsColumsInList(colsExtra);
             }
 
             // info.IsColumsInList(cols) == true se almeno un numero presente in cols e' tra le colonne "interessanti" (COLUPD/COLUPD_NOMI)
             return info.IsColumsInList(cols) && extraColumnstest;
         }
-        
+
         public bool HasInterestTo(OperationLogAll op)
         {
             // dice a quale table/oggetto si e' interessati
