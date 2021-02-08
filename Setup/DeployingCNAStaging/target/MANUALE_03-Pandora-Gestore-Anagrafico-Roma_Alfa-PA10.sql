@@ -693,6 +693,8 @@ INSERT INTO [dbo].[profili]
            ,null --<nome_profilo_doc, varchar(30),>
            ,null --<codice_part, varchar(20),>)
 GO
+
+
 -- creato utente nella neb.Utenti con nome <siglaProvincia>_DECENTRA con nome='Utente' e Cognome='Decentramento' 
 -- che servir?? per rendere modificabili : uff del servizioComprato e fine dei DatiIndirizzi   *** CAMBIARE PROV ***
 INSERT INTO [dbo].[utenti]

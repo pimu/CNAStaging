@@ -6,7 +6,7 @@
 
        'provincia'		= "Frosinone"
        'typeofprovincia'	= "Alfa"
-                                                       sostituire xxxxxxx con una scelta oculata su    SELECT TOP (1000) *  FROM [dbo].aziende
+                                                       sostituire G1000003 con una scelta oculata su    SELECT TOP (1000) *  FROM [dbo].aziende
                                                         sostituire  obs con obs
        'cod_provincia'		= "12"              sostituire  12
        'dbtag'			= "PA12"            sostituire  PP12
@@ -693,6 +693,8 @@ INSERT INTO [dbo].[profili]
            ,null --<nome_profilo_doc, varchar(30),>
            ,null --<codice_part, varchar(20),>)
 GO
+
+
 -- creato utente nella neb.Utenti con nome <siglaProvincia>_DECENTRA con nome='Utente' e Cognome='Decentramento' 
 -- che servir?? per rendere modificabili : uff del servizioComprato e fine dei DatiIndirizzi   *** CAMBIARE PROV ***
 INSERT INTO [dbo].[utenti]
@@ -732,7 +734,7 @@ INSERT INTO [dbo].[utenti]
            ,null --email
            ,'Utente' --nome
            ,'Decentramento' --cognome
-           ,'xxxxxxx'--<codice_azienda, varchar(30),>'000A0191'
+           ,'G1000003'--<codice_azienda, varchar(30),>'000A0191'
            ,null --<id_anagrafica, numeric(12,0),>
            ,null --<codice_magazzino, varchar(20),>
            ,null --<id_divisione, numeric(12,0),>
