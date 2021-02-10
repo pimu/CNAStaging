@@ -1,6 +1,7 @@
---Per le provincie che NON hanno MD : sql che legge la SL dall'anagraficaVr e crea Dati_indirizzi
-
 -- use PandoraProd10_LauraC
+
+-- select indirizzo from anagrafiche_vr where indirizzo is not null 
+-- and like '% N. [0-9]%' 
 
 update anagrafiche_vr 
 set indirizzo = UPPER(LTRIM(indirizzo))
@@ -20,19 +21,23 @@ where indirizzo is not null and indirizzo LIKE '%  %'
 
 update anagrafiche_vr 
 set indirizzo = REPLACE(indirizzo,'P.ZZA','PIAZZA')
-where indirizzo is not null
+where indirizzo is not null and indirizzo LIKE 'P.ZZA %'
 
 update anagrafiche_vr 
 set indirizzo = REPLACE(indirizzo,'V.LE','VIALE')
-where indirizzo is not null
+where indirizzo is not null and indirizzo LIKE 'V.LE %'
 
 update anagrafiche_vr 
 set indirizzo = REPLACE(indirizzo,'P.ZA ','PIAZZA')
-where indirizzo is not null
+where indirizzo is not null and indirizzo LIKE 'P.ZA %'
+
+update anagrafiche_vr 
+set indirizzo = REPLACE(indirizzo,'P.ZZALE ','PIAZZALE')
+where indirizzo is not null and indirizzo LIKE 'P.ZZALE %'
 
 update anagrafiche_vr 
 set indirizzo = REPLACE(indirizzo,'LOCALITA''','LOCALITA')
-where indirizzo is not null
+where indirizzo is not null and indirizzo LIKE 'LOCALITA'' %'
 
 update anagrafiche_vr 
 set indirizzo = REPLACE(indirizzo,'LOC. ','LOCALITA ')
@@ -53,6 +58,10 @@ where indirizzo is not null and indirizzo like 'LOC %'
 update anagrafiche_vr 
 set indirizzo = REPLACE(indirizzo,'LOCALIT? ','LOCALITA ')
 where indirizzo is not null and indirizzo like 'LOCALIT? %'
+
+update anagrafiche_vr 
+set indirizzo = REPLACE(indirizzo,'GAL. ','GALLERIA ')
+where indirizzo is not null and indirizzo like 'GAL. %'
 
 update anagrafiche_vr 
 set indirizzo = REPLACE(indirizzo,'V.LO ','VICOLO ')
@@ -134,7 +143,6 @@ update anagrafiche_vr
 set indirizzo = REPLACE(indirizzo,' DEI 4 VENTI',' DEI QUATTRO VENTI')
 where indirizzo is not null and indirizzo like '% DEI 4 VENTI%'
 
---select indirizzo,* from anagrafiche_vr  where indirizzo like '% N. [0-9]%' 
 -- delete from dati_indirizzi where 
 
 INSERT INTO [dbo].[dati_indirizzi]
@@ -250,6 +258,5 @@ INSERT INTO [dbo].[dati_indirizzi]
            and DatiIndirizzi.id_anagrafica=anagrafiche_vr.id_anagrafica 
            and DatiIndirizzi.sl_re='1'
 
-go
 
 --select * from dati_indirizzi where ute_ins like 'sx_iseppi' 
