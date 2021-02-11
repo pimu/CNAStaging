@@ -1,3 +1,8 @@
+
+
+-- queste select servono a DOMINO come autofill  di dati
+-- in questo modo le anagrafiche non restano su MD ma vengono automaticamente importate
+
 select distinct cfimd from teswebabb rm  
 join ente e on  e.cod_fiscale=rm.cfimd and  coalesce(e.partita_iva,'')=coalesce(rm.piva,'')
 join SERVIZIO_COMPRATO sc on sc.ente=e.oid 

@@ -1,4 +1,11 @@
 
+
+
+
+-- queste select servono a DOMINO come autofill  di dati
+-- in questo modo le anagrafiche non restano su MD ma vengono automaticamente importate
+
+
 begin transaction
 Declare @a int
 
@@ -71,8 +78,8 @@ select --p.cod_fiscale,
  null as sap, --p.SAP,
  null as sap_inps, --p.SAP_INPS,
  null as cod_delega, --d.COD_DELEGA,
- null as ANNO_ABBINAMENTO, -- case when i.IVS_ABB in('A','P') then SUBSTRING(i.IVS_AAAA_MM_INVIO,1,4) end, -- se è abbinato prendo la l'anno invio come anno_abbinamento
- null as ANNO_DIMISSIONI,  -- case when i.IVS_ABB ='E' then SUBSTRING(i.IVS_AAAA_MM_INVIO,1,4) end, -- se è eliminato prendo la l'anno invio come anno_dismissioni
+ null as ANNO_ABBINAMENTO, -- case when i.IVS_ABB in('A','P') then SUBSTRING(i.IVS_AAAA_MM_INVIO,1,4) end, -- se ï¿½ abbinato prendo la l'anno invio come anno_abbinamento
+ null as ANNO_DIMISSIONI,  -- case when i.IVS_ABB ='E' then SUBSTRING(i.IVS_AAAA_MM_INVIO,1,4) end, -- se ï¿½ eliminato prendo la l'anno invio come anno_dismissioni
  DELEGA_RACCOLTA_DA as DELEGA_RACCOLTA_DA,
  'creato 9 febbraio 2021  batch' as note
  from
