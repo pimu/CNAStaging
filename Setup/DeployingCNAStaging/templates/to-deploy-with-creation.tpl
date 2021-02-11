@@ -32,7 +32,7 @@ if NOT EXIST {Pandora.SQLFILE.servicefolder} mkdir {Pandora.SQLFILE.servicefolde
 copy src\SQLFILE\*.sql {Pandora.SQLFILE.servicefolder}
 
 rem ERRORLEVEL Ge 1 if string not found
-sc {Pandora.host} query {Pandora.servicename} | FINDSTR /I /C:"not exist"
+sc {Pandora.host} query {Pandora.servicename} | FINDSTR /I /C:"not exist" /C:"non esiste"
 IF ERRORLEVEL 1 GOTO ServiceAlreadyCreated
 
 {remoteexecutor} {Pandora.host} cmd /c "cd /d {Pandora.localservicefolder} &  {serviceinstaller} /name={Pandora.servicename} {Pandora.localserviceprogram}"

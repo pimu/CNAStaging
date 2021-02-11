@@ -32,7 +32,7 @@ if NOT EXIST \\broker2\Software\CnaStagingForPandora\PA12\SQLFILE mkdir \\broker
 copy src\SQLFILE\*.sql \\broker2\Software\CnaStagingForPandora\PA12\SQLFILE
 
 rem ERRORLEVEL Ge 1 if string not found
-sc \\broker2 query CnaStagingForPandora_PA12.Service | FINDSTR /I /C:"not exist"
+sc \\broker2 query CnaStagingForPandora_PA12.Service | FINDSTR /I /C:"not exist" /C:"non esiste"
 IF ERRORLEVEL 1 GOTO ServiceAlreadyCreated
 
 C:\Tools\SysinternalsSuite\PsExec.exe \\broker2 cmd /c "cd /d C:\Software\CnaStagingForPandora\PA12 &  C:\Windows\Microsoft.Net\Framework\v4.0.30319\InstallUtil.exe /name=CnaStagingForPandora_PA12.Service C:\Software\CnaStagingForPandora\PA12\CNAStaging.Service.exe"
