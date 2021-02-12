@@ -100,6 +100,8 @@ and  not exists (select * from tes_iscritto ti where ti.ente=e.oid)
 ) as f
 commit
 rollback
+
+
 select * from teswebtmp
 select * from abbinatimi
 select * from dittedominotmp

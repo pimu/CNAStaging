@@ -1,0 +1,17 @@
+pessi per l'aggiornamento notturno:
+
+PANDORA:
+di solito lo fa Riccardo Piccinini
+si sistemano alcuni pezzettini: sotto articoli c'e' la tabella- categorie commerciali -> voci servizi
+    ci deve essere una categoria commerciale (figlio) che si chiama TESSERA o simile 
+    ci deve avere il campo "VISIBILE SULLA FUNZIONE" impostata su "tesseramento"
+
+
+dalla scheda figlia si clicca su Articoli- ci devono essere solo articoli che riguardano DOMINO e non altri,
+è importante.
+
+su servizisiaer3 un processo lancia una stored procedure che prende i contenuti delle righe partitari che genera un XML che domino caricherà
+
+per includere una provincia in questo giro, dobbbiamo andare su servizisiaer3 nella cartella e:\wswpdTessera\
+    sistemare dentro BIN il file cofigurarione lista dei database
+    sistemare il file PArametri.xml che contiene le informazioni per ciascuna provincia.
