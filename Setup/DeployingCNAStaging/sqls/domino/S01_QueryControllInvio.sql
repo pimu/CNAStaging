@@ -15,10 +15,84 @@ join siaerdbpand.PandoraProd10.dbo.servizi_comprati sc on  sc.codice_part=ai.cod
  join siaerdbpand.PandoraProd10.dbo.servizi s on s.codice_part=sc.codice_part and s.id_servizio=so.id_servizio and sc.id_servizio=s.id_servizio
 left join sixdb1.md_pp10.dbo.ente e  on e.cod=ai.codice collate SQL_Latin1_General_CP1_CI_AS
 where e.cod is null)
+
+
+where av.codice in(
+'AP000084',
+'AP000124',
+'AP000197',
+'AP000340',
+'AP000383',
+'AP000391',
+'AP000576',
+'AP000608',
+'AP000609',
+'AP000611',
+'AP000732',
+'AP000818',
+'AP000830',
+'AP000849',
+'AP000852',
+'AP000921',
+'AP000991',
+'AP001059',
+'AP001781',
+'AP003012',
+'AP004217',
+'AP004219',
+'AP004222',
+'AP004225',
+'AP004227',
+'G0110099',
+'G0112376',
+'G0112717',
+'G0123328',
+'G0175543',
+'AP000042',
+'AP000044',
+'AP000085',
+'AP000088',
+'AP000835',
+'AP000836',
+'AP000087',
+'AP000605',
+'AP000838',
+'AP000841',
+'AP000037',
+'AP000790',
+'AP000813',
+'AP000832',
+'AP003726',
+'G0008638',
+'AP000036',
+'AP000038',
+'AP000039',
+'AP000603',
+'AP000668',
+'AP000854',
+'G0175223',
+'G0148098'
+))
 commit
 rollback
 
+salite su a spinta
+G0112376
+G0112717
+G0008638
+G0148098
+G0175223
+AP000042
+AP000383
+AP000340
+AP000576
+AP003012
+AP004227
+AP004222
+AP000084
 
+
+select top 10 * from obs.ops_log_all o
 
 
  /*
