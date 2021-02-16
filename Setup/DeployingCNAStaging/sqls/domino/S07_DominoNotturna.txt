@@ -13,5 +13,8 @@ dalla scheda figlia si clicca su Articoli- ci devono essere solo articoli che ri
 su servizisiaer3 un processo lancia una stored procedure che prende i contenuti delle righe partitari che genera un XML che domino caricherà
 
 per includere una provincia in questo giro, dobbbiamo andare su servizisiaer3 nella cartella e:\wswpdTessera\
-    sistemare dentro BIN il file cofigurarione lista dei database
+    sistemare dentro BIN il file cofigurazione lista dei database
     sistemare il file PArametri.xml che contiene le informazioni per ciascuna provincia.
+
+
+log delle importazioni su domino che sta in UTILITA-> LOG INTEGRAZIONE

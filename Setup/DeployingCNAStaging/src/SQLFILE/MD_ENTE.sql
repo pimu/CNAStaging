@@ -6,13 +6,13 @@ select ai.codice as 'ente/cod'
 ,ai.fine_iva as 'ente/data_fine_attiv_iva'
 ,ai.tipo_ente as 'ente/tipo_anagrafica'
 ,replicate('0', 16 - len(av.codice_fiscale)) +av.codice_fiscale as 'ente/cod_fiscale'
-,av.partita_iva as 'ente/partita_iva'
+,rtrim(av.partita_iva) as 'ente/partita_iva'
 ,case
 	when av.ragione_sociale is not null then av.ragione_sociale 
 	else av.dati_identificativi
 end as 'ente/ragione_sociale'
 ,av.omo_codice as 'ente/omo_codice'
-,av.codice_ateco as 'ente/cod_attiv_istat_2007'
+,rtrim(av.codice_ateco) as 'ente/cod_attiv_istat_2007'
 ,cc.telefono as 'ente/telefono'
 ,cc.fax as 'ente/fax'
 ,cc.cellulare as 'ente/cellulare'
@@ -58,8 +58,9 @@ end as 'ente/cliente_cna/stato_giuridico'
 		end as 'cod_comune'
 	,av.indirizzo as 'indirizzo_comp'
 	,av.localita as 'localita'
-	,av.cap as 'cap'
-	
+	,case when av.cap is null then '00000'
+		else av.cap
+	 end as 'cap'	
 for xml path('dati_sedi'),elements,Type) as 'ente/sedi_md'
 
 --- indipendenti
@@ -85,7 +86,9 @@ for xml path('dati_sedi'),elements,Type) as 'ente/sedi_md'
 	end as 'dati_ind/cod_comune'
 	,avp.indirizzo as 'dati_ind/indirizzo'
 	,avp.localita as 'dati_ind/localita' 
-	,avp.cap as 'dati_ind/cap'
+	,case when avp.cap is null then '00000'
+		else avp.cap
+	end as 'dati_ind/cap'
 	 from indipendenti i  join anagrafiche_id api  on api.id_anagrafica=i.id_indipendente and api.tipo_soggetto='P' and i.codice_part=api.codice_part
 join anagrafiche_vr avp on avp.codice_part=api.codice_part and avp.id_anagrafica=api.id_anagrafica and avp.prog_vr=api.prog_vr_corr
 where i.id_anagrafica=ai.id_anagrafica and i.codice_part=ai.codice_part 

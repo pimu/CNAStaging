@@ -20,7 +20,9 @@ select
 		end as 'cod_comune'
 	,av.indirizzo as 'indirizzo'
 	,av.localita as 'localita'
-	,av.cap as 'cap'
+	,case when av.cap is null then '00000'
+		else av.cap
+	end	as 'cap'
 	
 for xml path('dati_sedi'),elements,Type) as 'pers/sedi_md'
 	-- servizi comprati
