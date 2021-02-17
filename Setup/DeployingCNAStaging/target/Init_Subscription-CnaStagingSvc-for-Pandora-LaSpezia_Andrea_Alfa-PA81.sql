@@ -1,4 +1,4 @@
-use PandoraAlfa81
+use PandoraAlfa81_Andrea
 
 select * from obs.subscription
 

@@ -1,8 +1,8 @@
 
-SQLCMD -e -E -S SIAERDBPAND -d PandoraAlfa81 -i target\Create-User-for-Pandora-LaSpezia_Alfa-PA81.sql
-SQLCMD -e -E -S SIAERDBPAND -d PandoraAlfa81 -i target\Init_Subscription-CnaStagingSvc-for-Pandora-LaSpezia_Alfa-PA81.sql
+SQLCMD -e -E -S associativitest -d PandoraAlfa81_Andrea -i target\Create-User-for-Pandora-LaSpezia_Andrea_Alfa-PA81.sql
+SQLCMD -e -E -S associativitest -d PandoraAlfa81_Andrea -i target\Init_Subscription-CnaStagingSvc-for-Pandora-LaSpezia_Andrea_Alfa-PA81.sql
 
-SQLCMD -e -E -S CNAStagingDb -d CNAStagingForPandora -i target\BaseDefs-for-StagingDb-LaSpezia_Alfa-PA81.sql
+SQLCMD -e -E -S CNAStagingDb -d CNAStagingForPandora -i target\BaseDefs-for-StagingDb-LaSpezia_Andrea_Alfa-PA81.sql
 
 rem copy executable files in SQLFILE
 
@@ -25,7 +25,7 @@ copy src\OperationsSourceMapping.map	\\broker2\Software\CnaStagingForPandora\PA8
 copy src\StagingClassesMapping.map	    \\broker2\Software\CnaStagingForPandora\PA81
 
 rem copy customized file .config if present
-if EXIST target\CNAStagingForPandora_Service_exe-LaSpezia_Alfa-PA81.config (copy target\CNAStagingForPandora_Service_exe-LaSpezia_Alfa-PA81.config \\broker2\Software\CnaStagingForPandora\PA81\CNAStaging.Service.exe.config) ELSE (echo CNAStaging.Service.exe.config NOT copied!)
+if EXIST target\CNAStagingForPandora_Service_exe-LaSpezia_Andrea_Alfa-PA81.config (copy target\CNAStagingForPandora_Service_exe-LaSpezia_Andrea_Alfa-PA81.config \\broker2\Software\CnaStagingForPandora\PA81\CNAStaging.Service.exe.config) ELSE (echo CNAStaging.Service.exe.config NOT copied!)
 
 rem copy file .sql in SQLFILE
 if NOT EXIST \\broker2\Software\CnaStagingForPandora\PA81\SQLFILE mkdir \\broker2\Software\CnaStagingForPandora\PA81\SQLFILE

@@ -1,4 +1,4 @@
-USE PandoraAlfa81
+USE PandoraAlfa81_Andrea
 GO
 
 IF  NOT EXISTS (SELECT * FROM sys.syslogins WHERE name = N'CNAStageUser')

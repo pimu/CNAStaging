@@ -23,7 +23,7 @@ copy src\OperationsSourceMapping.map	\\broker2\Software\CnaStagingForPandora\PA8
 copy src\StagingClassesMapping.map	    \\broker2\Software\CnaStagingForPandora\PA81
 
 rem copy customized file .config if present
-if EXIST target\CNAStagingForPandora_Service_exe-LaSpezia_Alfa-PA81.config (copy target\CNAStagingForPandora_Service_exe-LaSpezia_Alfa-PA81.config \\broker2\Software\CnaStagingForPandora\PA81\CNAStaging.Service.exe.config) ELSE (echo CNAStaging.Service.exe.config NOT copied!)
+if EXIST target\CNAStagingForPandora_Service_exe-LaSpezia_Andrea_Alfa-PA81.config (copy target\CNAStagingForPandora_Service_exe-LaSpezia_Andrea_Alfa-PA81.config \\broker2\Software\CnaStagingForPandora\PA81\CNAStaging.Service.exe.config) ELSE (echo CNAStaging.Service.exe.config NOT copied!)
 
 sc \\broker2 start CnaStagingForPandora_PA81.Service 
 
