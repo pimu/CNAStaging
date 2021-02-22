@@ -43,12 +43,12 @@ merge2 -fileconfig .\config_data_CNAStagingForPandora.ps1 -filetemplate .\sqls\T
 ##  {Pandora.dbtag_prefix}      example: PanA10
 merge2 -fileconfig .\config_data_CNAStagingForPandora.ps1 -filetemplate .\sqls\Template-BaseDefs-for-StagingDb.sql -outfile "BaseDefs-for-StagingDb" -outfileextension ".sql" -outfiledir .\target
 
-merge2 -fileconfig .\config_data_CNAStagingForPandora.ps1 -filetemplate .\sqls\MANUALE_00-Pandora-obs-schemi.sql -outfile "MANUALE_00-Pandora-obs-schemi" -outfileextension ".sql" -outfiledir .\target
-merge2 -fileconfig .\config_data_CNAStagingForPandora.ps1 -filetemplate .\sqls\MANUALE_01-Pandora-triggers_pandora.sql -outfile "MANUALE_01-Pandora-triggers_pandora" -outfileextension ".sql" -outfiledir .\target
-merge2 -fileconfig .\config_data_CNAStagingForPandora.ps1 -filetemplate .\sqls\MANUALE_02-Pandora-localita-comuni-cap-listavalori.sql -outfile "MANUALE_02-Pandora-localita-comuni-cap-listavalori" -outfileextension ".sql" -outfiledir .\target
-merge2 -fileconfig .\config_data_CNAStagingForPandora.ps1 -filetemplate .\sqls\MANUALE_03-Pandora-Gestore-Anagrafico.sql -outfile "MANUALE_03-Pandora-Gestore-Anagrafico" -outfileextension ".sql" -outfiledir .\target
-merge2 -fileconfig .\config_data_CNAStagingForPandora.ps1 -filetemplate .\sqls\MANUALE_04-Pandora-Gestore-anagrafico-NO-MD.sql -outfile "MANUALE_04-Pandora-Gestore-anagrafico-NO-MD" -outfileextension ".sql" -outfiledir .\target
-merge2 -fileconfig .\config_data_CNAStagingForPandora.ps1 -filetemplate .\sqls\MANUALE_05-staging-dipendenze-pacchi-for-Pandora.sql -outfile "MANUALE_05-staging-dipendenze-pacchi-for-Pandora" -outfileextension ".sql" -outfiledir .\target
+merge2 -fileconfig .\config_data_CNAStagingForPandora.ps1 -filetemplate .\sqls\MANUALE_00-Pandora-obs-schemi.sql -outfile "manuali\MANUALE_00-Pandora-obs-schemi" -outfileextension ".sql" -outfiledir .\target
+merge2 -fileconfig .\config_data_CNAStagingForPandora.ps1 -filetemplate .\sqls\MANUALE_01-Pandora-triggers_pandora.sql -outfile "manuali\MANUALE_01-Pandora-triggers_pandora" -outfileextension ".sql" -outfiledir .\target
+merge2 -fileconfig .\config_data_CNAStagingForPandora.ps1 -filetemplate .\sqls\MANUALE_02-Pandora-localita-comuni-cap-listavalori.sql -outfile "manuali\MANUALE_02-Pandora-localita-comuni-cap-listavalori" -outfileextension ".sql" -outfiledir .\target
+merge2 -fileconfig .\config_data_CNAStagingForPandora.ps1 -filetemplate .\sqls\MANUALE_03-Pandora-Gestore-Anagrafico.sql -outfile "manuali\MANUALE_03-Pandora-Gestore-Anagrafico" -outfileextension ".sql" -outfiledir .\target
+merge2 -fileconfig .\config_data_CNAStagingForPandora.ps1 -filetemplate .\sqls\MANUALE_04-Pandora-Gestore-anagrafico-NO-MD.sql -outfile "manuali\MANUALE_04-Pandora-Gestore-anagrafico-NO-MD" -outfileextension ".sql" -outfiledir .\target
+merge2 -fileconfig .\config_data_CNAStagingForPandora.ps1 -filetemplate .\sqls\MANUALE_05-staging-dipendenze-pacchi-for-Pandora.sql -outfile "manuali\MANUALE_05-staging-dipendenze-pacchi-for-Pandora" -outfileextension ".sql" -outfiledir .\target
 
 
 
