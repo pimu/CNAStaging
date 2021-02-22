@@ -764,4 +764,14 @@ GO
 --> Ott.2020 eseguito in PandoraProd60_Georgios
 
 
+
+
+
+-- 2021-02-15 Laura Cavani
+    
+
+altertable anagrafiche_inf add a_cura_di varchar(35) NULL;
+altertable anagrafiche_vr add var_st_civile_aaaamm varchar(6) NULL;
+
+
 GO
