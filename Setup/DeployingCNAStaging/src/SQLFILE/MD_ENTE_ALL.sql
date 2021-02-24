@@ -208,7 +208,7 @@ for xml path('attivita_fiscale_2007_md'),elements,Type) as 'ente/attivita_fiscal
 	,api.cognome as 'pers/cognome'
 	,api.nome as 'pers/nome'
 	,api.nascita_data as 'pers/data_nascita'
-	,isnull(( select top 1  codice_comune from codice_comune where comuni.descrizione=api.nascita_luogo order by data_fine_validita
+	,isnull(( select top 1  codice_comune from comuni where comuni.descrizione=api.nascita_luogo order by data_fine_validita
 		--select codice_comune from comuni where comuni.descrizione=api.nascita_luogo
 		),'999999') as 'pers/comune_nascita'
 	,api.sesso as 'pers/sesso'
