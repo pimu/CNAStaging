@@ -70,7 +70,9 @@ for xml path('dati_sedi'),elements,Type) as 'ente/sedi_md'
 	,api.cognome as 'pers/cognome'
 	,api.nome as 'pers/nome'
 	,api.nascita_data as 'pers/data_nascita'
-	,( select codice_comune from comuni where comuni.descrizione=api.nascita_luogo) as 'pers/comune_nascita'
+	,isnull(( select top 1  codice_comune from codice_comune where comuni.descrizione=api.nascita_luogo order by data_fine_validita
+		--select codice_comune from comuni where comuni.descrizione=api.nascita_luogo
+	),'999999') as 'pers/comune_nascita'
 	,api.sesso as 'pers/sesso'
 	,i.cod_persona as 'indip/cod_persona'
 	,i.data_ingresso as 'indip/data_ingresso'

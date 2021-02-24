@@ -6,11 +6,9 @@ select
 	,ai.cognome as 'pers/cognome'
 	,ai.nome as 'pers/nome'
 	,ai.nascita_data as 'pers/data_nascita'
-	,( select 	case 
-		when codice_comune is not null then codice_comune
-		else '999999'
-	end as  codice_comune
-	from comuni where comuni.descrizione=ai.nascita_luogo) as 'pers/comune_nascita'
+	,isnull(( select top 1  codice_comune from codice_comune where comuni.descrizione=api.nascita_luogo order by data_fine_validita
+		--select codice_comune from comuni where comuni.descrizione=api.nascita_luogo
+		),'999999') as 'pers/comune_nascita'
 	,ai.sesso as 'pers/sesso'
 	,ai.cas_prev_cod_fiscale_incaricato as 'pers/cod_fiscale_incaricato' -- gestire la tabella cassetto_prevvidenziale legata alla persona in relazione uno a uno
 	,ai.cas_prev_data_firma_delega as 'pers/data_firma_delega'
