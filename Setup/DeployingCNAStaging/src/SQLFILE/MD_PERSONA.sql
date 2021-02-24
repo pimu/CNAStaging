@@ -5,7 +5,9 @@ select
 	,ai.cognome as 'pers/cognome'
 	,ai.nome as 'pers/nome'
 	,ai.nascita_data as 'pers/data_nascita'
-	,( select codice_comune from comuni where comuni.descrizione=ai.nascita_luogo) as 'pers/comune_nascita'
+	,isnull(( select top 1  codice_comune from codice_comune where comuni.descrizione=api.nascita_luogo order by data_fine_validita
+		--select codice_comune from comuni where comuni.descrizione=api.nascita_luogo
+		),'999999') as 'pers/comune_nascita'
 	,ai.sesso as 'pers/sesso'	
 	,ai.codice_nazionalita as 'pers/nazionalita'
 -- dati indirizzo
