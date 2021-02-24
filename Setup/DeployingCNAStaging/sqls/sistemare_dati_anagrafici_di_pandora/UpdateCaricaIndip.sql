@@ -1,4 +1,10 @@
- --titolari
+--- non fatto
+
+
+USE [PandoraAlfa81_Andrea]
+GO
+
+--titolari
  
  select av.codice_natura_giuridica,i.carica,i.data_ingresso,* from anagrafiche_id AI join anagrafiche_vr AV on ai.codice_part=av.codice_part and ai.id_anagrafica=av.id_anagrafica and ai.prog_vr_corr=av.prog_vr
 	

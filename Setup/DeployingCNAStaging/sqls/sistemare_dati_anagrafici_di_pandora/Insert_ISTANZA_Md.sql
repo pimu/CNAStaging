@@ -1,7 +1,8 @@
-select * from PERSONA
+--- non fatto
 
+select * from PERSONA
 SELECT LOCALITA,* FROM SEDE
-SELECT * FROM MD_PA10.DBO.ISTANZA 
+SELECT * FROM MD_PA81.DBO.ISTANZA 
 
 begin transaction
 

@@ -1,3 +1,6 @@
+USE [PandoraAlfa81_Andrea]
+GO
+
 select c_comune from comuni group by c_comune having count(*) > 1 --8486
 
 select * from comuni pc
