@@ -1,0 +1,366 @@
+<?xml version="1.0" encoding="Windows-1252"?>
+<xs:schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"	attributeFormDefault="unqualified" elementFormDefault="qualified"	xmlns:xs="http://www.w3.org/2001/XMLSchema">
+	<xs:element name="blob">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="ente">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="cod" type="xs:string" />
+							<xs:element name="natura_giuridica" nillable="true"	type="xs:string" />
+							<xs:element name="sigla" type="xs:string" />
+							<xs:element name="data_fine_attiv_iva" nillable="true"	type="xs:dateTime" />
+							<xs:element name="tipo_anagrafica" type="xs:string" />
+							<xs:element name="cod_fiscale" type="xs:string" />
+							<xs:element name="partita_iva" type="xs:string" />
+							<xs:element name="ragione_sociale" type="xs:string" />
+							<xs:element name="omo_codice" type="xs:string" />
+							<xs:element name="cod_attiv_istat_2007" type="xs:string" />
+							<xs:element name="telefono" type="xs:string" />
+							<xs:element name="fax" type="xs:string" />
+							<xs:element name="cellulare" type="xs:string" />
+							<xs:element name="email" type="xs:string" />
+							<xs:element name="sezione" type="xs:string" />
+
+							<xs:element name="tipo_ini_attiv" type="xs:string" />
+							<xs:element name="start_up" type="xs:int" /> <!-- ######## bit -->
+							<xs:element name="solo_iscritto_cciaa" type="xs:string" />
+							<xs:element name="no_impresa" type="xs:string" />
+							<xs:element name="pmi" type="xs:string" />
+							<xs:element name="pratiche_iscr_in_cna" type="xs:string" />
+							<xs:element name="data_adesione_consorzio" type="xs:dateTime" />
+							<xs:element name="ditte_no_profit" type="xs:string" />
+
+							<xs:element name="stato_societa" type="xs:string" />
+							<xs:element name="situazione_societa" type="xs:string" />
+							<xs:element name="data_costituzione_societa" type="xs:dateTime" />
+							<xs:element name="comune_costituzione_societa" type="xs:string" />
+							<xs:element name="data_scadenza_societa" type="xs:dateTime" />
+							<xs:element name="desc_attiv_complessiva" type="xs:string" />
+							<xs:element name="data_num_dip_inps" type="xs:dateTime" />
+							<xs:element name="num_dip_inps" type="xs:integer" />
+
+<!--,av.inizio_trasf_soc as 'ente/divisione_trasformazione/inizio_divisione_trasformazione'-->
+<!--,av.fine_trasf_soc as 'ente/divisione_trasformazione/fine_divisione_trasformazione'-->
+
+							<xs:element name="cliente_cna">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="cod_ufficio" type="xs:string" /> <!-- ######## obbligat -->
+										<xs:element name="tipo_contabilita" type="xs:string" />
+										<xs:element name="tipo_contabilita_ap" type="xs:string" />
+										<xs:element name="ini_cliente" type="xs:date" /> <!-- ######## obbligat -->
+					                    <xs:element name="fine_amministrazione" nillable="true" type="xs:date" /> <!-- ######## [FINE_AMMINISTRAZIONE] [datetime] NULL, --> 
+					                    <xs:element name="fine_cliente" nillable="true" type="xs:date" /> <!-- ######## [fine_cliente] [datetime] NULL, --> 
+					                    
+					                    <xs:element name="motivo_adesione" type="xs:string" />  <!-- ######## [MOTIVO_ADESIONE] [varchar](2) NULL, -->
+					                    <xs:element name="motivo_chiusura" type="xs:string" />  <!-- ######## 	[MOTIVO_CHIUSURA] [char](2) NULL, -->
+					                    <xs:element name="nota_1_2_3" type="xs:string" />  <!-- da nota_1_2_3 	[NOTA_1][NOTA_2][NOTA_3] [varchar](80) NULL, -->
+										<xs:element name="data_inizio_validita" type="xs:date" />  <!-- ######## obbligat -->
+										<xs:element name="data_fine_validita" type="xs:date" />
+
+                    					<xs:element name="righe_presunte" type="xs:integer" />
+										<xs:element name="volume_affari_presunto" type="xs:decimal" />
+										<xs:element name="delega_cassetto_fiscale" type="xs:int" />      <!-- ######## bit -->
+										<xs:element name="data_attivazione_cassetto_fisc" type="xs:dateTime" />
+										<xs:element name="data_revoca_cassetto_fiscale"	type="xs:dateTime" />
+										<xs:element name="delega_fatture_elettroniche"	type="xs:int" />  <!-- ######## bit -->
+										<xs:element name="data_attivazione_fatture_elettro"	type="xs:dateTime" />
+										<xs:element name="data_revoca_fatture_elettroniche"	type="xs:dateTime" />
+										<xs:element name="data_conf_delega_fe" type="xs:dateTime" />
+										<xs:element name="progressivo_fe" type="xs:integer" />
+										<xs:element name="conai_iscrizione" type="xs:string" />
+										<xs:element name="conai_data_iscrizione" type="xs:dateTime" />
+										<xs:element name="conai_importo_iscr_versato" type="xs:decimal" />
+										<xs:element name="conai_codice_socio" type="xs:string" />
+										<xs:element name="conai_descrizione" type="xs:string" />
+										<xs:element name="conai_importatore" type="xs:int" /> <!-- ######## bit -->
+										<xs:element name="conai_esportatore" type="xs:int" /> <!-- ######## bit -->
+										<xs:element name="conai_produttore" type="xs:int" /> <!-- ######## bit -->
+										<xs:element name="conai_utilizzatore" type="xs:int" /> <!-- ######## bit -->
+
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+
+
+							<xs:element name="impresa">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="num_iscriz_albo_coop" type="xs:string" />
+										<xs:element name="sezione_iscriz_albo_coop" type="xs:string" />
+										<xs:element name="num_prov_cciaa" type="xs:string" />
+										<xs:element name="data_iscrizione_cciaa" type="xs:dateTime" />
+										<xs:element name="data_ini_attiv" type="xs:date" />
+										<xs:element name="data_cessaz_cciaa" nillable="true" type="xs:date" />
+                    					<xs:element name="stato_attivita" nillable="true" type="xs:string" />
+
+										<xs:element   name="autotrasportatore">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="ini_autotrasp" type="xs:dateTime" />
+													<xs:element name="fine_autotrasp" type="xs:dateTime" />
+													<xs:element name="prov_autotrasp" type="xs:string" />
+													<xs:element name="num_autotrasp" type="xs:string" />
+													<xs:element name="portata_carroz_prev" type="xs:integer" />
+													<xs:element name="portata_carroz_sec" type="xs:integer" />
+													<xs:element name="totale_portata" type="xs:integer" />
+													<xs:element name="trasporti_internazionali"	type="xs:string" />
+													<xs:element name="tipo_carrozzeria_prev" type="xs:string" />
+													<xs:element name="tipo_carrozzeria_sec" type="xs:string" />
+													<xs:element name="rinnovo_iscriz_albo" type="xs:decimal" />
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+										
+										<xs:element name="artigiana">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="num_aa" type="xs:string" />
+													<xs:element name="data_ini_attiv_aa" type="xs:date" />
+													<xs:element name="data_delibera_aa" type="xs:date" />
+													<xs:element name="data_cessaz_aa" nillable="true" type="xs:date" />
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+										
+										<xs:element name="sepsez">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="num_ss" nillable="true" type="xs:string" />
+													<xs:element name="DATA_INI_ATTIV_SS" nillable="true" type="xs:date" />
+													<xs:element name="DATA_DELIBERA_SS" nillable="true"	type="xs:date" />
+													<xs:element name="data_cessaz_ss" nillable="true" type="xs:date" />
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+										
+										<xs:element name="commerciale">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="INI_COM" nillable="true" type="xs:date" />
+													<xs:element name="fine_com" nillable="true"	type="xs:date" />
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+                    
+                    					<xs:element name="pi"> <!-- deve esistere un ente ed una impresa -->
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="ini_pi" nillable="true" type="xs:date" />
+													<xs:element name="fine_pi" nillable="true"	type="xs:date" />
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+
+
+							<xs:element name="attivita_fiscale_md">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element maxOccurs="unbounded" name="attivita_fiscale_2007_md">
+											<xs:complexType>
+												<xs:sequence>
+
+													<xs:element name="id" type="xs:integer" />
+													<xs:element name="tipo_attivita" type="xs:string" />
+                                                    <xs:element name="codice" type="xs:string" />
+													
+													<xs:element name="data_inizio" type="xs:date" />
+													<xs:element name="data_fine" type="xs:date" />
+												
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+
+							
+							<xs:element name="sedi_md">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element maxOccurs="unbounded" name="dati_sedi">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="cod_insed" type="xs:string" />
+													<xs:element name="toponimo" type="xs:string" />
+                                                    <xs:element name="indirizzo" type="xs:string" />
+													<xs:element name="num_civico" type="xs:string" />
+													<xs:element name="cod_comune" type="xs:string" />
+													<xs:element name="localita" type="xs:string" />
+													<xs:element name="localita_estera" type="xs:string" />
+													<xs:element name="cap" type="xs:string" />
+													<xs:element name="nazione" type="xs:string" />
+
+													<xs:element name="SL" type="xs:int" /> <!-- ######## bit -->
+													<xs:element name="inizioSL" type="xs:date" />
+													<xs:element name="fineSL" type="xs:date" />
+												
+													<xs:element name="DF" type="xs:int" /> <!-- ######## bit -->
+													<xs:element name="inizioDF" type="xs:date" />
+													<xs:element name="fineDF" type="xs:date" />
+
+													<xs:element name="UE" type="xs:int" /> <!-- ######## bit -->
+													<xs:element name="inizioUE" type="xs:date" />
+													<xs:element name="fineUE" type="xs:date" />
+
+													<xs:element name="RP" type="xs:int" /> <!-- ######## bit -->
+													<xs:element name="inizioRP" type="xs:date" />
+													<xs:element name="fineRP" type="xs:date" />
+
+													<xs:element name="UL" type="xs:int" /> <!-- ######## bit -->
+													<xs:element name="inizioUL" type="xs:date" />
+													<xs:element name="fineUL" type="xs:date" />
+
+													<xs:element name="UP" type="xs:int" /> <!-- ######## bit -->
+													<xs:element name="inizioUP" type="xs:date" />
+													<xs:element name="fineUP" type="xs:date" />
+													
+													<xs:element name="SL_ATTUALE" type="xs:int" /> <!-- ######## bit -->
+													<xs:element name="DF_ATTUALE" type="xs:int" /> <!-- ######## bit -->
+													<xs:element name="UE_ATTUALE" type="xs:int" /> <!-- ######## bit -->
+													<xs:element name="RP_ATTUALE" type="xs:int" /> <!-- ######## bit -->
+													
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							
+							<xs:element name="indipendenti">
+								<xs:complexType>
+									<xs:sequence>
+									
+										<xs:element maxOccurs="unbounded" name="dati_indipendenti">
+											<xs:complexType>
+												<xs:sequence>
+												
+													<xs:element name="pers">
+														<xs:complexType>
+															<xs:sequence>
+																<xs:element name="codice" type="xs:string" />
+																<xs:element name="cod_fiscale" type="xs:string" />
+																<xs:element name="cognome" type="xs:string" />
+																<xs:element name="nome" type="xs:string" />
+																<xs:element name="data_nascita" type="xs:date" />
+																<xs:element name="comune_nascita" type="xs:string" />
+																<xs:element name="sesso" type="xs:string" />
+
+																<xs:element name="cod_fiscale_incaricato" type="xs:string" /> <!-- gestire la tabella cassetto_prevvidenziale legata alla persona in relazione uno a uno -->
+																<xs:element name="data_firma_delega" type="xs:date" />
+																<xs:element name="data_ritiro_delega" type="xs:date" /> <!-- fine cassetto prevvidenziale -->
+																<xs:element name="desc_attiv_complessiva" type="xs:string" /> <!-- inizio documento di riconoscimento -->
+																<xs:element name="tipo_doc_riconoscimento" type="xs:string" />
+																<xs:element name="numero_doc_riconoscimento" type="xs:string" />
+																<xs:element name="dt_rilascio_doc_riconoscimento" type="xs:date" />
+																<xs:element name="dt_fine_doc_riconoscimento" type="xs:date" />
+																<xs:element name="comune_ente_doc_riconoscimento" type="xs:string" />
+																<xs:element name="localita_ente_doc_riconoscimento" type="xs:string" /> <!-- fine documento di riconoscimento -->
+																<xs:element name="forzatura_cf" type="xs:integer" />
+																<xs:element name="stato_civile" type="xs:integer" /> <!-- valore ultimo dello stato civile, sull onpostStatoCivile di persona se pOld <> pNew e pOld diverso da null -> creo personaSto  -->
+
+															</xs:sequence>
+														</xs:complexType>
+													</xs:element>
+
+													<xs:element maxOccurs="unbounded" name="indirizzo_i">
+														<xs:complexType>
+															<xs:sequence>
+																<xs:element name="tipo" type="xs:string" />
+																<xs:element name="codice_part" type="xs:string" />
+																<xs:element name="id_anagrafica" type="xs:decimal" />
+																<xs:element name="prog_vr" type="xs:integer" />
+																<xs:element name="cod_indirizzo" type="xs:decimal" />
+																<xs:element name="toponimo" type="xs:string" />
+																<xs:element name="indirizzo" type="xs:string" />
+																<xs:element name="num_civico" type="xs:string" />
+																<xs:element name="cod_comune" type="xs:string" />
+																<xs:element name="localita" type="xs:string" />
+																<xs:element name="localita_estera" type="xs:string" /> <!--  va in localita quando estero -->
+																<xs:element name="cap" type="xs:string" />
+																<xs:element name="nazione" type="xs:string" /> <!--  varchar3 -->
+																<xs:element name="data_var_indirizzo" type="xs:date" />															
+															</xs:sequence>
+														</xs:complexType>
+													</xs:element>
+													
+													<xs:element name="indip">
+														<xs:complexType>
+															<xs:sequence>
+																<xs:element name="cod_persona" type="xs:integer" />			
+																<xs:element name="data_ingresso" type="xs:date" />
+																<xs:element name="data_recesso" type="xs:date" />
+																<xs:element name="carica" type="xs:string" /> <!-- char1  gestire indipendente sto -->  
+																<xs:element name="posizione" type="xs:string" /> <!-- char1 -->
+																<xs:element name="agricolo" type="xs:string" /> <!-- char1 -->
+																<xs:element name="titolare_per_delega" type="xs:string" /> <!-- char1 -->
+																<xs:element name="soggetto_inc_controllo" type="xs:string" /> <!-- char1 -->
+																<xs:element name="tipologia_associato" type="xs:string" /> <!-- char1 -->
+																<xs:element name="assicurazione_inail" type="xs:decimal" /> <!-- char1 -->
+																<xs:element name="data_inizio_inail" type="xs:date" />
+																<xs:element name="data_fine_inail" type="xs:date" />
+																<xs:element name="gruppo_voce_inail" type="xs:decimal" /> <!-- char1 -->
+															</xs:sequence>
+														</xs:complexType>
+													</xs:element>
+													
+													 
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							
+							<xs:element name="servizi_comprati">
+								<xs:complexType>
+									<xs:sequence>
+									
+										<xs:element maxOccurs="unbounded" name="dati_servizio_comprato">
+											<xs:complexType>
+											
+												<xs:sequence>
+													<xs:element name="codice_servizio" type="xs:string" />
+													<xs:element name="id_servizio_offerto" type="xs:string" />
+													<xs:element name="id_servizio_comprato" type="xs:string" />
+													<xs:element name="inizio_servizio" type="xs:date" />
+													<xs:element name="fine_servizio" type="xs:date" />
+													<xs:element name="coduff_servcomp" type="xs:string" />
+													<xs:element name="sc_motivo_inizio" type="xs:string" />
+													<xs:element name="sc_motivo_fine" type="xs:string" />
+													<xs:element name="a_cura_di_sc" type="xs:string" />
+													<xs:element name="tipo_servizio" type="xs:string" />
+													<xs:element name="tipo_compenso" type="xs:string" />
+													<xs:element name="campo_prov" type="xs:string" />
+													<xs:element name="campo_prov_2" type="xs:string" />
+													<xs:element name="nota_prov" type="xs:string" />
+													<xs:element name="nota_prov_2" type="xs:string" />
+													<xs:element name="riferimento_commerciale" type="xs:string" />
+												</xs:sequence>
+												
+											</xs:complexType>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+
+							</xs:element>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+			</xs:sequence>
+			<xs:attribute name="ambiente" type="xs:string" use="required" />
+			<xs:attribute name="classe" type="xs:string" use="required" />
+			<xs:attribute name="data_creazione" type="xs:dateTime"			use="required" />
+			<xs:attribute name="provincia" type="xs:string" use="required" />
+			<xs:attribute name="rootpacco" type="xs:string" use="required" />
+			<xs:attribute name="tipoevento" type="xs:string" use="required" />
+			<xs:attribute name="tipoxml" type="xs:string" use="required" />
+			<xs:attribute name="utente" type="xs:string" use="required" />
+		</xs:complexType>
+	</xs:element>
+</xs:schema>
