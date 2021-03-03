@@ -1,14 +1,9 @@
 
-/****** Object:  Trigger [dbo].[anagrafiche_id_2Golem_iud_trg]    Script Date: 21/01/2021 11:14:05 ******/
-SET ANSI_NULLS ON
-GO
-SET QUOTED_IDENTIFIER ON
-GO
-
 
 
  
  -- drop    FUNCTION [dbo].[Get_SeHaServizio]
+ go
 CREATE  FUNCTION [dbo].[Get_SeHaServizio](@codice_part varchar(20),@id_anagrafica numeric(12,0))  returns int
 as   
 begin 
@@ -25,9 +20,78 @@ return  @rv
 end
 
 go
+ 
+
+/****** Object:  UserDefinedFunction [obs].[columns_from_cols_upd]    Script Date: 03/03/2021 12:11:03 ******/
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+-- drop function [obs].[columns_from_cols_upd
+go
+CREATE function [obs].[columns_from_cols_upd](@table_name varchar(128), @cols_upd varbinary(128))
+returns varchar(max)
+as
+begin
+declare @retvalue varchar(max) = ''
+select @retvalue = @retvalue + c.[name] +';' from obs.bits_at_one_in_varbinary(@cols_upd) b 
+inner join sys.columns c on object_name(c.object_id)=@table_name and c.column_id=b.position
+return case when len(@retvalue) > 0 then substring(@retvalue,1,len(@retvalue)-1) else @retvalue end 
+end
+GO
 
 
 
+ 
+ -- drop  FUNCTION obs.aggiornamenti_ops_log_all
+ go
+
+CREATE  FUNCTION obs.aggiornamenti_ops_log_all(@cAzienda varchar(20))  returns table
+as   
+
+return
+with V as (
+select 'anagrafiche_vr' as table_name , av.id as record_oid from anagrafiche_vr av where av.codice = @cAzienda
+union all
+select 'anagrafiche_id' as tabella , ai.id as rec_oid from anagrafiche_id ai
+join anagrafiche_vr av on ai.codice_part=av.codice_part and ai.id_anagrafica=av.id_anagrafica and ai.prog_vr_corr=av.prog_vr
+where av.codice = @cAzienda
+union all
+select 'indipendenti' as tabella , i.id as rec_oid from indipendenti i
+join anagrafiche_id ai on i.codice_part = ai.codice_part and i.id_anagrafica = ai.id_anagrafica
+join anagrafiche_vr av on ai.codice_part=av.codice_part and ai.id_anagrafica=av.id_anagrafica and ai.prog_vr_corr=av.prog_vr
+where av.codice = @cAzienda
+union all
+select 'servizi_comprati' as tabella , sc.id as rec_oid from servizi_comprati sc
+join servizi_offerti so on so.codice_part=sc.codice_part and so.id_servizio_off=sc.id_servizio_off
+join servizi s on s.codice_part=sc.codice_part and s.id_servizio=so.id_servizio and sc.id_servizio=s.id_servizio
+join anagrafiche_id ai on sc.codice_part = ai.codice_part and sc.id_cliente = ai.id_anagrafica
+join anagrafiche_vr av on ai.codice_part=av.codice_part and ai.id_anagrafica=av.id_anagrafica and ai.prog_vr_corr=av.prog_vr
+where av.codice = @cAzienda
+union all
+select 'contatti' as tabella , c.id as rec_oid from contatti c
+join anagrafiche_id ai on c.codice_part = ai.codice_part and c.id_anagrafica = ai.id_anagrafica
+join anagrafiche_vr av on ai.codice_part=av.codice_part and ai.id_anagrafica=av.id_anagrafica and ai.prog_vr_corr=av.prog_vr
+where av.codice = @cAzienda
+)
+select [obs].[columns_from_cols_upd](o.table_name,cols_upd) cols , o.*, V.* from V
+join obs.ops_log_all o on o.table_name = v.table_name and o.record_oid = v.record_oid
+order by o.oid asc
+
+
+go
+
+
+
+/****** Object:  Trigger [dbo].[anagrafiche_id_2Golem_iud_trg]    Script Date: 21/01/2021 11:14:05 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+-- DROP trigger [dbo].[anagrafiche_id_2Golem_iud_trg]
+go
 CREATE trigger [dbo].[anagrafiche_id_2Golem_iud_trg] on [dbo].[anagrafiche_id] after insert, update, delete 
 as
 begin
@@ -57,7 +121,7 @@ begin
 							  ente_oid, 
 							  persona_oid, 
 							  before_version)
-      select @table_name, @oidTable, 'U', i.id, 0x000000000000000000000000, COLUMNS_UPDATED(), 0, getdate(),  i.id, NULL, --i.ENTE --, i.PERSONA, 
+      select @table_name, @oidTable, 'U', i.id, 0x000000000000000000000000, COLUMNS_UPDATED(), 0, getdate(),  i.id_anagrafica, NULL, --i.ENTE --, i.PERSONA, 
 	  NULL --cast(d.VERSION as binary(8))
       --from inserted i inner join deleted d on dbo.ToOID(i.codice_part,i.id_anagrafica) = dbo.ToOID(d.codice_part,d.id_anagrafica);
 	  from inserted i inner join deleted d on i.id=d.id;
@@ -68,7 +132,7 @@ begin
       insert into obs.ops_log_all(table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status
                               ,data_cre, ente_oid, persona_oid)
       --select @table_name, @oidTable, 'D', dbo.ToOID(i.codice_part,i.id_anagrafica), 0x000000000000000000000000, null, 0, getdate(),  dbo.ToOID(i.codice_part,i.id_anagrafica), NULL --i.PERSONA
-	  select @table_name, @oidTable, 'D', i.id, 0x000000000000000000000000, null, 0, getdate(),  i.id, NULL --i.PERSONA
+	  select @table_name, @oidTable, 'D', i.id, 0x000000000000000000000000, null, 0, getdate(),  i.id_anagrafica, NULL --i.PERSONA
       from deleted i;
     end;
   else if(@cd = 0)
@@ -84,7 +148,7 @@ begin
       insert into obs.ops_log_all(table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status
                               , data_cre, ente_oid, persona_oid)
       --select @table_name, @oidTable, 'I', dbo.ToOID(i.codice_part,i.id_anagrafica), 
-	  select @table_name, @oidTable, 'I', i.id,  0x0000000000000000000000,  null, 0 , getdate(),  i.id, NULL --i.PERSONA
+	  select @table_name, @oidTable, 'I', i.id,  0x0000000000000000000000,  null, 0 , getdate(),  i.id_anagrafica, NULL --i.PERSONA
      
       --case when (i.PKEY = 0x00)  or (SUBSTRING(CONVERT( varchar(32), PKEY, 2), 1, 16) = '0000000000000000')
       --then dbo.CreatePkey(@oidTable, @prov, @ambi, i.OID) else i.PKEY end, 
@@ -118,6 +182,8 @@ SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
 GO
+-- DROP trigger [dbo].[anagrafiche_vr_2Golem_iud_trg]
+go
 CREATE trigger [dbo].[anagrafiche_vr_2Golem_iud_trg] on [dbo].[anagrafiche_vr] after insert, update, delete 
 as
 begin
@@ -147,7 +213,7 @@ begin
 							  ente_oid, 
 							  persona_oid, 
 							  before_version)
-      select @table_name, @oidTable, 'U', i.id, 0x000000000000000000000000, COLUMNS_UPDATED(), 0, getdate(),  null, NULL, --i.ENTE --, i.PERSONA, 
+      select @table_name, @oidTable, 'U', i.id, 0x000000000000000000000000, COLUMNS_UPDATED(), 0, getdate(), i.id_anagrafica, NULL, --i.ENTE --, i.PERSONA, 
 	  NULL --cast(d.VERSION as binary(8))
       --from inserted i inner join deleted d on dbo.ToOID(i.codice_part,i.id_anagrafica) = dbo.ToOID(d.codice_part,d.id_anagrafica);
 	  from inserted i inner join deleted d on i.id=d.id;
@@ -158,7 +224,7 @@ begin
       insert into obs.ops_log_all(table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status
                               ,data_cre, ente_oid, persona_oid)
       --select @table_name, @oidTable, 'D', dbo.ToOID(i.codice_part,i.id_anagrafica), 0x000000000000000000000000, null, 0, getdate(),  dbo.ToOID(i.codice_part,i.id_anagrafica), NULL --i.PERSONA
-	  select @table_name, @oidTable, 'D', i.id, 0x000000000000000000000000, null, 0, getdate(),  null, NULL --i.PERSONA
+	  select @table_name, @oidTable, 'D', i.id, 0x000000000000000000000000, null, 0, getdate(),  i.id_anagrafica, NULL --i.PERSONA
       from deleted i;
     end;
   else if(@cd = 0)
@@ -179,7 +245,7 @@ begin
       --case when (i.PKEY = 0x00)  or (SUBSTRING(CONVERT( varchar(32), PKEY, 2), 1, 16) = '0000000000000000')
       --then dbo.CreatePkey(@oidTable, @prov, @ambi, i.OID) else i.PKEY end, 
 	  null, 0
-             , getdate(), null, NULL --i.PERSONA
+             , getdate(), i.id_anagrafica, NULL --i.PERSONA
       from inserted i;
     end;
     
@@ -191,14 +257,22 @@ end;
 GO
 ALTER TABLE [dbo].[anagrafiche_vr] ENABLE TRIGGER [anagrafiche_vr_2Golem_iud_trg]
 GO
+
+
+
+
+
+
+
+
+
 /****** Object:  Trigger [dbo].[contatti_2Golem_iud_trg]    Script Date: 21/01/2021 11:14:06 ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
 GO
-
-
-
+-- drop trigger [dbo].[contatti_2Golem_iud_trg] 
+go
 create trigger [dbo].[contatti_2Golem_iud_trg] on [dbo].[contatti] after insert, update, delete 
 as
 begin
@@ -229,7 +303,7 @@ begin
 							  persona_oid, 
 							  before_version)
       --select @table_name, @oidTable, 'U', dbo.ToOID(i.codice_part,i.id), 0x000000000000000000000000, COLUMNS_UPDATED(), 0, getdate(),  dbo.ToOID(i.codice_part,i.id_anagrafica),  dbo.ToOID(i.codice_part,i.id_indipendente), --i.ENTE --, i.PERSONA, 
-	  select @table_name, @oidTable, 'U', i.id, 0x000000000000000000000000, COLUMNS_UPDATED(), 0, getdate(),  null,  null, --i.ENTE --, i.PERSONA, 
+	  select @table_name, @oidTable, 'U', i.id, 0x000000000000000000000000, COLUMNS_UPDATED(), 0, getdate(),  i.id_anagrafica,  null, --i.ENTE --, i.PERSONA, 
 	  NULL --cast(d.VERSION as binary(8))
       from inserted i inner join deleted d on i.id=d.id;
     end;
@@ -239,7 +313,7 @@ begin
       insert into obs.ops_log_all(table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status
                               ,data_cre, ente_oid, persona_oid)
      -- select @table_name, @oidTable, 'D', dbo.ToOID(i.codice_part,i.id), 0x000000000000000000000000, null, 0, getdate(),  dbo.ToOID(i.codice_part,i.id_anagrafica),  dbo.ToOID(i.codice_part,i.id_indipendente) --i.PERSONA
-	  select @table_name, @oidTable, 'D', i.id, 0x000000000000000000000000, null, 0, getdate(), null, null --i.PERSONA
+	  select @table_name, @oidTable, 'D', i.id, 0x000000000000000000000000, null, 0, getdate(), i.id_anagrafica, null --i.PERSONA
       from deleted i;
     end;
   else if(@cd = 0)
@@ -258,7 +332,7 @@ begin
       select @table_name, @oidTable, 'I', i.id, 0x0000000000000000000000,
       --case when (i.PKEY = 0x00)  or (SUBSTRING(CONVERT( varchar(32), PKEY, 2), 1, 16) = '0000000000000000')
       --then dbo.CreatePkey(@oidTable, @prov, @ambi, i.OID) else i.PKEY end, 
-	  null, 0, getdate(), null, null --i.PERSONA
+	  null, 0, getdate(), i.id_anagrafica, null --i.PERSONA
       from inserted i;
     end;
     
@@ -278,6 +352,10 @@ GO
 
 
 
+
+
+-- drop   trigger [dbo].[indipendenti_2Golem_iud_trg]
+go
 create trigger [dbo].[indipendenti_2Golem_iud_trg] on [dbo].[indipendenti] after insert, update, delete 
 as
 begin
@@ -308,7 +386,7 @@ begin
 							  persona_oid, 
 							  before_version)
       --select @table_name, @oidTable, 'U', dbo.ToOID(i.codice_part,i.id), 0x000000000000000000000000, COLUMNS_UPDATED(), 0, getdate(),  dbo.ToOID(i.codice_part,i.id_anagrafica),  dbo.ToOID(i.codice_part,i.id_indipendente), --i.ENTE --, i.PERSONA, 
-	  select @table_name, @oidTable, 'U', i.id, 0x000000000000000000000000, COLUMNS_UPDATED(), 0, getdate(),  null , null , --i.ENTE --, i.PERSONA, 
+	  select @table_name, @oidTable, 'U', i.id, 0x000000000000000000000000, COLUMNS_UPDATED(), 0, getdate(),  i.id_anagrafica , null , --i.ENTE --, i.PERSONA, 
 	  NULL --cast(d.VERSION as binary(8))
       from inserted i inner join deleted d on i.id=d.id;
     end;
@@ -318,7 +396,7 @@ begin
       insert into obs.ops_log_all(table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status
                               ,data_cre, ente_oid, persona_oid)
      -- select @table_name, @oidTable, 'D', dbo.ToOID(i.codice_part,i.id), 0x000000000000000000000000, null, 0, getdate(),  dbo.ToOID(i.codice_part,i.id_anagrafica),  dbo.ToOID(i.codice_part,i.id_indipendente) --i.PERSONA
-	  select @table_name, @oidTable, 'D', i.id, 0x000000000000000000000000, null, 0, getdate(),  null,  null --i.PERSONA
+	  select @table_name, @oidTable, 'D', i.id, 0x000000000000000000000000, null, 0, getdate(),  i.id_anagrafica,  null --i.PERSONA
       from deleted i;
     end;
   else if(@cd = 0)
@@ -337,7 +415,7 @@ begin
       select @table_name, @oidTable, 'I', i.id, 0x0000000000000000000000,
       --case when (i.PKEY = 0x00)  or (SUBSTRING(CONVERT( varchar(32), PKEY, 2), 1, 16) = '0000000000000000')
       --then dbo.CreatePkey(@oidTable, @prov, @ambi, i.OID) else i.PKEY end, 
-	  null, 0, getdate(), null,null --i.PERSONA
+	  null, 0, getdate(), i.id_anagrafica,null --i.PERSONA
       from inserted i;
     end;
     
@@ -361,7 +439,8 @@ SET QUOTED_IDENTIFIER ON
 GO
 
 
-
+-- drop   trigger [dbo].[servizi_comprati_2Golem_iud_trg]
+go
 CREATE trigger [dbo].[servizi_comprati_2Golem_iud_trg] on [dbo].[servizi_comprati] after insert, update, delete 
 as
 begin
@@ -389,20 +468,20 @@ begin
     begin -- UPDATE
       -- Inserisco i dati nel Log
       insert into obs.ops_log_all(table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status,data_cre,ente_oid,persona_oid,before_version)
-      select @table_name, @oidTable, 'U', i.id, 0x000000000000000000000000, COLUMNS_UPDATED(), 0, getdate(),  null , null ,null --i.ENTE --, i.PERSONA, befofev
+      select @table_name, @oidTable, 'U', i.id, 0x000000000000000000000000, COLUMNS_UPDATED(), 0, getdate(),  i.id_cliente , null ,null --i.ENTE --, i.PERSONA, befofev
 	  from inserted i inner join deleted d on i.id=d.id;
     end;
    else if(@ci = 0)
     begin -- DELETE
       -- Inserisco i dati nel Log
       insert into obs.ops_log_all(table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status ,data_cre, ente_oid, persona_oid)
-	  select @table_name, @oidTable, 'D', i.id, 0x000000000000000000000000, null, 0, getdate(),   null , null  --i.ENTE --, i.PERSONA,
+	  select @table_name, @oidTable, 'D', i.id, 0x000000000000000000000000, null, 0, getdate(),    i.id_cliente , null  --i.ENTE --, i.PERSONA,
       from deleted i;
     end;
   else if(@cd = 0)
     begin -- INSERT
       insert into obs.ops_log_all(table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status, data_cre, ente_oid, persona_oid)
-	  select @table_name, @oidTable, 'I', i.id, 0x0000000000000000000000, null, 0 , getdate(),    null , null  --i.ENTE --, i.PERSONA,
+	  select @table_name, @oidTable, 'I', i.id, 0x0000000000000000000000, null, 0 , getdate(),    i.id_cliente , null  --i.ENTE --, i.PERSONA,
       from inserted i;
     end;
     
@@ -432,6 +511,8 @@ SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
 GO
+-- drop   trigger [dbo].[attivita_fiscale_2007_2Golem_iud_trg]
+go
 CREATE trigger [dbo].[attivita_fiscale_2007_2Golem_iud_trg] on [dbo].[attivita_fiscale_2007] after insert, update, delete 
 as
 begin
@@ -456,19 +537,19 @@ begin
   if(@ci = @cd)
     begin -- UPDATE
       insert into obs.ops_log_all(table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status ,data_cre, ente_oid, persona_oid, before_version)
-      select @table_name, @oidTable, 'U', i.id, 0x000000000000000000000000, COLUMNS_UPDATED(), 0, getdate(), NULL, NULL, NULL --i.ENTE --, i.PERSONA, --,before
+      select @table_name, @oidTable, 'U', i.id, 0x000000000000000000000000, COLUMNS_UPDATED(), 0, getdate(), i.id_anagrafica, NULL, NULL --i.ENTE --, i.PERSONA, --,before
 	  from inserted i inner join deleted d on i.id=d.id;
     end;
    else if(@ci = 0)
     begin -- DELETE
       insert into obs.ops_log_all(table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status ,data_cre, ente_oid, persona_oid)
-	  select @table_name, @oidTable, 'D', i.id, 0x000000000000000000000000, null, 0, getdate(),  NULL, NULL --i.PERSONA
+	  select @table_name, @oidTable, 'D', i.id, 0x000000000000000000000000, null, 0, getdate(),  i.id_anagrafica, NULL --i.PERSONA
       from deleted i;
     end;
   else if(@cd = 0)
     begin -- INSERT
       insert into obs.ops_log_all(table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status , data_cre, ente_oid, persona_oid)
-	  select @table_name, @oidTable, 'I', i.id,       0x0000000000000000000000,	  null, 0  , getdate(),  NULL, NULL --i.PERSONA
+	  select @table_name, @oidTable, 'I', i.id,       0x0000000000000000000000,	  null, 0  , getdate(),  i.id_anagrafica, NULL --i.PERSONA
       from inserted i;
     end;
     
@@ -511,6 +592,8 @@ SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
 GO
+-- drop  trigger [dbo].[dati_indirizzi_2Golem_iud_trg] on [dbo].[dati_indirizzi]
+go
 CREATE trigger [dbo].[dati_indirizzi_2Golem_iud_trg] on [dbo].[dati_indirizzi] after insert, update, delete 
 as
 begin
@@ -536,19 +619,19 @@ begin
   if(@ci = @cd)
     begin -- UPDATE
       insert into obs.ops_log_all(table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status ,data_cre, ente_oid, persona_oid, before_version)
-      select @table_name, @oidTable, 'U', i.id , 0x000000000000000000000000, COLUMNS_UPDATED(), 0, getdate(), null,null , NULL --i.ENTE --, i.PERSONA, --,before --TODO
+      select @table_name, @oidTable, 'U', i.id , 0x000000000000000000000000, COLUMNS_UPDATED(), 0, getdate(), i.id_anagrafica,null , NULL --i.ENTE --, i.PERSONA, --,before --TODO
 	  from inserted i inner join deleted d  on i.id=d.id;
     end;
    else if(@ci = 0)
     begin -- DELETE
       insert into obs.ops_log_all(table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status ,data_cre, ente_oid, persona_oid)
-	  select @table_name, @oidTable, 'D', i.id, 0x000000000000000000000000, null, 0, getdate(), null , NULL --i.PERSONA
+	  select @table_name, @oidTable, 'D', i.id, 0x000000000000000000000000, null, 0, getdate(), i.id_anagrafica , NULL --i.PERSONA
       from deleted i;
     end;
   else if(@cd = 0)
     begin -- INSERT
       insert into obs.ops_log_all(table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status , data_cre, ente_oid, persona_oid)
-	  select @table_name, @oidTable, 'I', i.id,       0x0000000000000000000000,	  null, 0  , getdate(),null , NULL
+	  select @table_name, @oidTable, 'I', i.id,       0x0000000000000000000000,	  null, 0  , getdate(),i.id_anagrafica , NULL
       from inserted i;
     end;
     
@@ -572,9 +655,7 @@ GO
 /****** Object:  Trigger [dbo].[anagrafiche_inf_2Golem_iud_trg]    Script Date: 21/01/2021 11:14:05 ******/
 
 -- drop trigger [anagrafiche_inf_2Golem_iud_trg]
-
- 
-
+go
 CREATE trigger [dbo].[anagrafiche_inf_2Golem_iud_trg] on [dbo].[anagrafiche_inf] after insert, update, delete 
 as
 begin
@@ -602,20 +683,20 @@ begin
     begin -- UPDATE
       -- Inserisco i dati nel Log
       insert into obs.ops_log_all(table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status,data_cre,ente_oid,persona_oid,before_version)
-      select @table_name, @oidTable, 'U', i.id, 0x000000000000000000000000, COLUMNS_UPDATED(), 0, getdate(),  null,null,null --i.ENTE --, i.PERSONA, befofev
+      select @table_name, @oidTable, 'U', i.id, 0x000000000000000000000000, COLUMNS_UPDATED(), 0, getdate(),  i.id_anagrafica,null,null --i.ENTE --, i.PERSONA, befofev
 	  from inserted i inner join deleted d on i.id=d.id;
     end;
    else if(@ci = 0)
     begin -- DELETE
       -- Inserisco i dati nel Log
       insert into obs.ops_log_all(table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status ,data_cre, ente_oid, persona_oid)
-	  select @table_name, @oidTable, 'D', i.id, 0x000000000000000000000000, null, 0, getdate(),  null,null--i.ENTE --, i.PERSONA,
+	  select @table_name, @oidTable, 'D', i.id, 0x000000000000000000000000, null, 0, getdate(),  i.id_anagrafica,null--i.ENTE --, i.PERSONA,
       from deleted i;
     end;
   else if(@cd = 0)
     begin -- INSERT
       insert into obs.ops_log_all(table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status, data_cre, ente_oid, persona_oid)
-	  select @table_name, @oidTable, 'I', i.id, 0x0000000000000000000000, null, 0 , getdate(),  null,null--i.ENTE --, i.PERSONA,
+	  select @table_name, @oidTable, 'I', i.id, 0x0000000000000000000000, null, 0 , getdate(),  i.id_anagrafica,null--i.ENTE --, i.PERSONA,
       from inserted i;
     end;
     

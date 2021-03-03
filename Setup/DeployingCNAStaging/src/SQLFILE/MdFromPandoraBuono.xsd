@@ -9,6 +9,7 @@
 							<xs:element name="cod" type="xs:string" />
 							<xs:element name="natura_giuridica" nillable="true"	type="xs:string" />
 							<xs:element name="sigla" type="xs:string" />
+							<xs:element name="data_inizio_iva" nillable="true"	type="xs:dateTime" /> <!-- ######## 202103 -->
 							<xs:element name="data_fine_attiv_iva" nillable="true"	type="xs:dateTime" />
 							<xs:element name="tipo_anagrafica" type="xs:string" />
 							<xs:element name="cod_fiscale" type="xs:string" />
@@ -30,6 +31,7 @@
 							<xs:element name="pratiche_iscr_in_cna" type="xs:string" />
 							<xs:element name="data_adesione_consorzio" type="xs:dateTime" />
 							<xs:element name="ditte_no_profit" type="xs:string" />
+							<xs:element name="note" type="xs:string" /> <!-- ######## 202103 -->
 
 							<xs:element name="stato_societa" type="xs:string" />
 							<xs:element name="situazione_societa" type="xs:string" />
@@ -40,12 +42,13 @@
 							<xs:element name="data_num_dip_inps" type="xs:dateTime" />
 							<xs:element name="num_dip_inps" type="xs:integer" />
 
-<!--,av.inizio_trasf_soc as 'ente/divisione_trasformazione/inizio_divisione_trasformazione'-->
+<!--,av.inizio_trasf_soc as 'ente/divisione_trasformazione/inizio_divisione_trasformazione'--> 
 <!--,av.fine_trasf_soc as 'ente/divisione_trasformazione/fine_divisione_trasformazione'-->
 
 							<xs:element name="cliente_cna">
 								<xs:complexType>
 									<xs:sequence>
+									    <xs:element name="codice" type="xs:string" />  <!-- ########## 202103 varchar20? -->
 										<xs:element name="cod_ufficio" type="xs:string" /> <!-- ######## obbligat -->
 										<xs:element name="tipo_contabilita" type="xs:string" />
 										<xs:element name="tipo_contabilita_ap" type="xs:string" />
@@ -55,6 +58,7 @@
 					                    
 					                    <xs:element name="motivo_adesione" type="xs:string" />  <!-- ######## [MOTIVO_ADESIONE] [varchar](2) NULL, -->
 					                    <xs:element name="motivo_chiusura" type="xs:string" />  <!-- ######## 	[MOTIVO_CHIUSURA] [char](2) NULL, -->
+										<xs:element name="a_cura_di" type="xs:string" />  <!-- ########## 202103 tab_cura_di varchar240 -->
 					                    <xs:element name="nota_1_2_3" type="xs:string" />  <!-- da nota_1_2_3 	[NOTA_1][NOTA_2][NOTA_3] [varchar](80) NULL, -->
 										<xs:element name="data_inizio_validita" type="xs:date" />  <!-- ######## obbligat -->
 										<xs:element name="data_fine_validita" type="xs:date" />

@@ -770,8 +770,9 @@ GO
 -- 2021-02-15 Laura Cavani
     
 
-altertable anagrafiche_inf add a_cura_di varchar(35) NULL;
-altertable anagrafiche_vr add var_st_civile_aaaamm varchar(6) NULL;
+-- alter table anagrafiche_inf add a_cura_di varchar(35) NULL;
+alter table anagrafiche_vr add var_st_civile_aaaamm varchar(6) NULL;
 
-
+-- 2021-03-03 Laura Cavani
+alter table anagrafiche_inf add codice_cura_di varchar(20) NULL
 GO
