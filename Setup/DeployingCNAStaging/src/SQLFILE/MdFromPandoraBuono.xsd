@@ -31,6 +31,7 @@
 							<xs:element name="pratiche_iscr_in_cna" type="xs:string" />
 							<xs:element name="data_adesione_consorzio" type="xs:dateTime" />
 							<xs:element name="ditte_no_profit" type="xs:string" />
+							<xs:element name="note" type="xs:string" /> <!-- ######## 202103 -->
 
 							<xs:element name="stato_societa" type="xs:string" />
 							<xs:element name="situazione_societa" type="xs:string" />
@@ -41,7 +42,7 @@
 							<xs:element name="data_num_dip_inps" type="xs:dateTime" />
 							<xs:element name="num_dip_inps" type="xs:integer" />
 
-<!--,av.inizio_trasf_soc as 'ente/divisione_trasformazione/inizio_divisione_trasformazione'-->
+<!--,av.inizio_trasf_soc as 'ente/divisione_trasformazione/inizio_divisione_trasformazione'--> 
 <!--,av.fine_trasf_soc as 'ente/divisione_trasformazione/fine_divisione_trasformazione'-->
 
 							<xs:element name="cliente_cna">
