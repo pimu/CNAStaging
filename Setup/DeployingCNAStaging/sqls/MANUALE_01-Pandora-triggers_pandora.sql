@@ -3,6 +3,7 @@
 
  
  -- drop    FUNCTION [dbo].[Get_SeHaServizio]
+ go
 CREATE  FUNCTION [dbo].[Get_SeHaServizio](@codice_part varchar(20),@id_anagrafica numeric(12,0))  returns int
 as   
 begin 
@@ -19,9 +20,67 @@ return  @rv
 end
 
 go
+ 
+
+/****** Object:  UserDefinedFunction [obs].[columns_from_cols_upd]    Script Date: 03/03/2021 12:11:03 ******/
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+-- drop function [obs].[columns_from_cols_upd
+go
+CREATE function [obs].[columns_from_cols_upd](@table_name varchar(128), @cols_upd varbinary(128))
+returns varchar(max)
+as
+begin
+declare @retvalue varchar(max) = ''
+select @retvalue = @retvalue + c.[name] +';' from obs.bits_at_one_in_varbinary(@cols_upd) b 
+inner join sys.columns c on object_name(c.object_id)=@table_name and c.column_id=b.position
+return case when len(@retvalue) > 0 then substring(@retvalue,1,len(@retvalue)-1) else @retvalue end 
+end
+GO
 
 
 
+ 
+ -- drop  FUNCTION obs.aggiornamenti_ops_log_all
+ go
+
+CREATE  FUNCTION obs.aggiornamenti_ops_log_all(@cAzienda varchar(20))  returns table
+as   
+
+return
+with V as (
+select 'anagrafiche_vr' as table_name , av.id as record_oid from anagrafiche_vr av where av.codice = @cAzienda
+union all
+select 'anagrafiche_id' as tabella , ai.id as rec_oid from anagrafiche_id ai
+join anagrafiche_vr av on ai.codice_part=av.codice_part and ai.id_anagrafica=av.id_anagrafica and ai.prog_vr_corr=av.prog_vr
+where av.codice = @cAzienda
+union all
+select 'indipendenti' as tabella , i.id as rec_oid from indipendenti i
+join anagrafiche_id ai on i.codice_part = ai.codice_part and i.id_anagrafica = ai.id_anagrafica
+join anagrafiche_vr av on ai.codice_part=av.codice_part and ai.id_anagrafica=av.id_anagrafica and ai.prog_vr_corr=av.prog_vr
+where av.codice = @cAzienda
+union all
+select 'servizi_comprati' as tabella , sc.id as rec_oid from servizi_comprati sc
+join servizi_offerti so on so.codice_part=sc.codice_part and so.id_servizio_off=sc.id_servizio_off
+join servizi s on s.codice_part=sc.codice_part and s.id_servizio=so.id_servizio and sc.id_servizio=s.id_servizio
+join anagrafiche_id ai on sc.codice_part = ai.codice_part and sc.id_cliente = ai.id_anagrafica
+join anagrafiche_vr av on ai.codice_part=av.codice_part and ai.id_anagrafica=av.id_anagrafica and ai.prog_vr_corr=av.prog_vr
+where av.codice = @cAzienda
+union all
+select 'contatti' as tabella , c.id as rec_oid from contatti c
+join anagrafiche_id ai on c.codice_part = ai.codice_part and c.id_anagrafica = ai.id_anagrafica
+join anagrafiche_vr av on ai.codice_part=av.codice_part and ai.id_anagrafica=av.id_anagrafica and ai.prog_vr_corr=av.prog_vr
+where av.codice = @cAzienda
+)
+select [obs].[columns_from_cols_upd](o.table_name,cols_upd) cols , o.*, V.* from V
+join obs.ops_log_all o on o.table_name = v.table_name and o.record_oid = v.record_oid
+order by o.oid asc
+
+
+go
 
 
 
