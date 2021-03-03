@@ -65,6 +65,7 @@ from   anagrafiche_id ai join anagrafiche_vr av
  commit
  
 
+---fino a qui a qui
 
 select NaturaGiuridica,* from EntiDaCaricare where codfiscale like '000%' and NaturaGiuridica='0'
 select NaturaGiuridica,* from EntiDaCaricare where codfiscale like '000%' and NaturaGiuridica is null

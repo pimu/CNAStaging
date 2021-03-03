@@ -21,3 +21,5 @@ begin transaction
 update comuni set NAZIONE_CHAR3=np.codice_nazione from siaerdbpand.Pandoraalfa10.dbo.nazioni np join  comuni c on c.comune=np.descrizione collate SQL_Latin1_General_CP1_CI_AS
 where c.nazione_char3 is null or NAZIONE_CHAR3 <> codice_nazione collate SQL_Latin1_General_CP1_CI_AS
 commit
+
+-- norecord 81

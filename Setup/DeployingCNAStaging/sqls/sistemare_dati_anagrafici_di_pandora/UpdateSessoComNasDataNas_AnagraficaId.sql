@@ -88,6 +88,10 @@ and ai.id_anagrafica=av.id_anagrafica and ai.prog_vr_corr=av.prog_vr
  rollback
  commit
  ----------------------- query
+
+
+
+
  select * from (
  select f.codice,convert (date,datanascita,112) as datanas, codice_fiscale ,f.sesso, codice_comune,ccfisc,f.id_anagrafica,f.codice_part
  from (

@@ -1,3 +1,5 @@
+--- 81 non fatto
+
 select top 100 id_md,codice_sede,* from servizi_comprati where id_md is not null
 
 select top 100 * from servizi_comprati where id_servizio=107 order by data_ins desc
@@ -16,7 +18,7 @@ from  anagrafiche_id ai join anagrafiche_vr av
 join servizi_comprati sc on  sc.codice_part=ai.codice_part and sc.id_cliente=ai.id_anagrafica 
  join servizi_offerti so on so.codice_part=sc.codice_part and so.id_servizio_off=sc.id_servizio_off and so.id_md is not null
  join servizi s on s.codice_part=sc.codice_part and s.id_servizio=so.id_servizio and sc.id_servizio=s.id_servizio
- where s.codice='A01000' and sc.id_md is null) 
+ where s.codice='C01000' and sc.id_md is null) 
  as f join servizi_comprati sc1  on   sc1.codice_part=f.codice_part and sc1.id_cliente=f.id_cliente  and sc1.id_servizio_comp=f.id_servizio_comp
   and sc1.id_md is null
  

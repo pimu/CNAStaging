@@ -1,4 +1,5 @@
-drop table #CodComuneTmp
+--drop table #CodComuneTmp
+
 select 
 codice_comune,
 comune,
@@ -6,7 +7,7 @@ comune,
 av.id_anagrafica
 ,av.codice_part
 ,av.prog_vr
-,av.codice
+,av.codice as av_codice
 ,av.ragione_sociale
 --into #CodComuneTmp
  from anagrafiche_vr av where codice_comune is null

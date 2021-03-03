@@ -53,6 +53,8 @@ commit
 -----------------------------
 --codici che non vengon oda bpoint
 
+
+
 select 'G'+replicate('0', 7 - len(codice))+codice,codice,* from anagrafiche_id ai where len(codice)<8 and codice <> '0' 
 
 

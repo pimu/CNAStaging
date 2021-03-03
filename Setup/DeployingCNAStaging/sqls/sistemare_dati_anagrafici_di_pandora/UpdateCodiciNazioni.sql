@@ -1,4 +1,7 @@
+--81 ok
+
 select * from nazioni
+
 select nazione_char3,denominazione,c_stato,C.FINE,c.cc_fisc,n.* 
 from sixdb1.md_tabelle.dbo.nazioni c join nazioni n on n.codice_nazione=c.nazione_char3 collate Latin1_General_CI_AS 
 where  nazione_char3 is not null and c.fine <> '2044-04-01'
@@ -50,8 +53,8 @@ where  nazione_char3 is not null and c.fine <> '2044-04-01' and  c.c_comune<> n.
 --rollback
 --commit
 
-select * from sixdb1.md_tabelle.dbo.comuni where c_comune like '000%' and nazione_char3 is not null 
-select * from sixdb1.md_tabelle.dbo.nazioni
+select * from sixdb1.md_tabelle.dbo.comuni where c_comune like '000%' and nazione_char3 is not null order by comune
+select * from sixdb1.md_tabelle.dbo.nazioni order by denominazione
 
 
 
