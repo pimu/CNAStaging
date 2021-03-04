@@ -776,3 +776,7 @@ alter table anagrafiche_vr add var_st_civile_aaaamm varchar(6) NULL;
 -- 2021-03-03 Laura Cavani
 alter table anagrafiche_inf add codice_cura_di varchar(20) NULL
 GO
+
+-- 2021-03-04 Laura Cavani
+ alter table attivita_fiscale_2007 add cod_sistemi numeric(12,0) NULL;
+ GO
