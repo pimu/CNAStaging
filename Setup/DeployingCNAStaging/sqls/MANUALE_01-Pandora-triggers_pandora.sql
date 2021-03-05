@@ -22,20 +22,65 @@ end
 go
  
 
+
+
+
+/****** Object:  UserDefinedFunction [dbo].[bits_at_one_in_varbinary]    Script Date: 03/03/2021 12:23:16 ******/
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+
+-- drop FUNCTION [dbo].[bits_at_one_in_varbinary]
+go
+CREATE FUNCTION [dbo].[bits_at_one_in_varbinary] (@param varbinary(128))
+RETURNS TABLE AS
+RETURN (
+	select n+(ind-1)*8 as position from (
+		values (1),(2),(3),(4),(5),(6),(7),(8)
+	) N(n) 
+	inner join 
+	(
+		select n as ind, substring(@param,n,1) as [value]
+		from (
+			select row_number() over (order by a1.i)  as dummycol 
+			from 
+			(values (1),(2),(3),(4),(5),(6),(7),(8)) a1(i), 
+			(values (1),(2),(3),(4),(5),(6),(7),(8)) a2(i), 
+			(values (1),(2)) a3(i)
+		) N(n) where n < datalength(@param)+1
+	) V
+	on power(2,n-1) & value > 0
+
+)
+
+GO
+
+
+
+
+
+
+
+
+
+
 /****** Object:  UserDefinedFunction [obs].[columns_from_cols_upd]    Script Date: 03/03/2021 12:11:03 ******/
 SET ANSI_NULLS ON
 GO
 
 SET QUOTED_IDENTIFIER ON
 GO
--- drop function [obs].[columns_from_cols_upd
+-- drop function [obs].[columns_from_cols_upd]
 go
 CREATE function [obs].[columns_from_cols_upd](@table_name varchar(128), @cols_upd varbinary(128))
 returns varchar(max)
 as
 begin
 declare @retvalue varchar(max) = ''
-select @retvalue = @retvalue + c.[name] +';' from obs.bits_at_one_in_varbinary(@cols_upd) b 
+select @retvalue = @retvalue + c.[name] +';' from dbo.bits_at_one_in_varbinary(@cols_upd) b 
 inner join sys.columns c on object_name(c.object_id)=@table_name and c.column_id=b.position
 return case when len(@retvalue) > 0 then substring(@retvalue,1,len(@retvalue)-1) else @retvalue end 
 end
@@ -43,11 +88,14 @@ GO
 
 
 
+
+
+
  
  -- drop  FUNCTION obs.aggiornamenti_ops_log_all
  go
 
-CREATE  FUNCTION obs.aggiornamenti_ops_log_all(@cAzienda varchar(20))  returns table
+CREATE  FUNCTION obs.aggiornamenti_ops_log_all(@cAzienda varchar(20), @nGiorniIndagine int)  returns table
 as   
 
 return
@@ -75,10 +123,9 @@ join anagrafiche_id ai on c.codice_part = ai.codice_part and c.id_anagrafica = a
 join anagrafiche_vr av on ai.codice_part=av.codice_part and ai.id_anagrafica=av.id_anagrafica and ai.prog_vr_corr=av.prog_vr
 where av.codice = @cAzienda
 )
-select [obs].[columns_from_cols_upd](o.table_name,cols_upd) cols , o.*, V.* from V
+select [obs].[columns_from_cols_upd](o.table_name,cols_upd) cols , o.* from V
 join obs.ops_log_all o on o.table_name = v.table_name and o.record_oid = v.record_oid
-order by o.oid asc
-
+where o.data_cre > GETDATE()-@nGiorniIndagine;
 
 go
 
