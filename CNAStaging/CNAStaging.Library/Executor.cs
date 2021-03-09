@@ -676,7 +676,7 @@ namespace CNAStaging.Library
             }
 
             // info.IsColumsInList(cols) == true se almeno un numero presente in cols e' tra le colonne "interessanti" (COLUPD/COLUPD_NOMI)
-            return info.IsColumsInList(cols) && extraColumnstest;
+            return op.Operation == 'I' || op.Operation == 'D' || (info.IsColumsInList(cols) && extraColumnstest);
         }
 
         public bool HasInterestTo(OperationLogAll op)
