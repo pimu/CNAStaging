@@ -175,7 +175,7 @@
 													
 													<xs:element name="data_inizio" type="xs:date" />
 													<xs:element name="data_fine" type="xs:date" />
-												
+													<xs:element name="cod_sistemi" type="xs:integer"> <!-- ########## 202103 numeric12,0 -->
 												</xs:sequence>
 											</xs:complexType>
 										</xs:element>
