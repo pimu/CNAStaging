@@ -1,0 +1,66 @@
+<blob ambiente="TEST" classe="servizi_comprati" data_creazione="2020-04-01T09:52:55" provincia="10" rootpacco="ente" tipoevento="I" tipoxml="Md.Ente" utente="CNAStaging">
+  <ente>
+    <cod>G0148791</cod>
+    <natura_giuridica>015</natura_giuridica>
+    <tipo_anagrafica>F</tipo_anagrafica>
+    <cod_fiscale>KSSSRB74P29Z332Q</cod_fiscale>
+    <partita_iva>12372751003</partita_iva>
+    <ragione_sociale>ART E STILE DI KOUSSA SAMEER ABDOOL</ragione_sociale>
+    <omo_codice>0</omo_codice>
+    <cod_attiv_istat_2007>960201</cod_attiv_istat_2007>
+    <telefono>3347922983</telefono>
+    <email>gige74@hotmail.it</email>
+    <cliente_cna>
+      <cod_ufficio>001</cod_ufficio>
+      <stato_giuridico>1</stato_giuridico>
+      <ini_cliente>2018-01-01</ini_cliente>
+    </cliente_cna>
+    <sedi_md>
+      <dati_sedi>
+        <tipo>SL</tipo>
+        <cod_insed>1</cod_insed>
+        <inizio>2018-01-01</inizio>
+        <cod_comune>058039</cod_comune>
+        <indirizzo_comp>VIA CARLO FADDA 33-35</indirizzo_comp>
+        <cap>00044</cap>
+      </dati_sedi>
+    </sedi_md>
+    <indipendenti>
+      <dati_indipendenti>
+        <pers>
+          <codice>P0148790</codice>
+          <cod_fiscale>KSSSRB74P29Z332Q</cod_fiscale>
+          <cognome>KOUSSA</cognome>
+          <nome>SAMEER ABDOOL</nome>
+          <data_nascita>1974-09-29</data_nascita>
+          <comune_nascita>999999</comune_nascita>
+          <sesso>M</sesso>
+        </pers>
+        <indip>
+          <cod_persona>1</cod_persona>
+          <carica>5</carica>
+        </indip>
+        <dati_ind>
+          <tipo>RE</tipo>
+          <cod_indirizzo>1</cod_indirizzo>
+          <nazione>ITA</nazione>
+          <cod_comune>999999</cod_comune>
+          <indirizzo>VIA GIUSEPPE LUZI, 45</indirizzo>
+          <cap>00044</cap>
+        </dati_ind>
+      </dati_indipendenti>
+    </indipendenti>
+    <servizi_comprati>
+      <dati_servizio_comprato>
+        <codice_servizio>A01000</codice_servizio>
+        <id_servizio_offerto>000018</id_servizio_offerto>
+        <id_servizio_comprato>000034</id_servizio_comprato>
+        <inizio_servizio>2013-04-17</inizio_servizio>
+        <coduff_servcomp>011</coduff_servcomp>
+        <tipo_compenso>6</tipo_compenso>
+        <CODICE_RAGGR_FATT>104</CODICE_RAGGR_FATT>
+        <DESCR_RAGGR_FATT>AREA,</DESCR_RAGGR_FATT>
+      </dati_servizio_comprato>
+    </servizi_comprati>
+  </ente>
+</blob>

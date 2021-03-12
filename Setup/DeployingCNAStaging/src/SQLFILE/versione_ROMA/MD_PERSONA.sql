@@ -51,8 +51,8 @@ for xml path('dati_sedi'),elements,Type) as 'pers/sedi_md'
 	,sc1.dec_prov_2 as 'prov_dec2' 
 	,sc1.codice_segmento as 'tipo_servizio'
 	,sc1.tipo_compenso as 'tipo_compenso'
-	,RF.codice as 'CODICE_RAGGR_FATT'
-	,RF.descrizione as 'DESCR_RAGGR_FATT'
+	,RF.codice as 'codice_raggr_fatt'
+	,RF.descrizione as 'descr_raggr_fatt'
 
 	from servizi_comprati sc1
 	join servizi_offerti so1 on so1.codice_part=sc1.codice_part and so1.id_servizio_off=sc1.id_servizio_off
@@ -72,9 +72,31 @@ for xml path('dati_sedi'),elements,Type) as 'pers/sedi_md'
 	where ai.tipo_soggetto='P' -- and so.id_md is not null
 	and ai.tipo_ente='P'
 
-	--and ai.id_anagrafica=47915
+	--and ai.id_anagrafica = 43448
 	and  ai.id_anagrafica=@id_anagrafica and  ai.codice_part=@codice_part
 	for xml path(''), elements xsinil),(
 	select @id_anagrafica as 'ente/oid',@codice_part as 'ente/codice_part' for xml path(''), elements xsinil
-	--select 47915 as 'pers/oid',10 as 'pers/codice_part' for xml path(''), elements xsinil
+	--select 43448 as 'pers/oid',10 as 'pers/codice_part' for xml path(''), elements xsinil
 )) as xml)
+
+
+-- 20515   43446   43447   43448
+
+/*
+select * 
+from  anagrafiche_ID ai 
+	join SERVIZI_COMPRATI av	on ai.codice_part=av.codice_part and ai.id_anagrafica=av.id_CLIENTE
+	join SERVIZI_OFFERTI SO  	on ai.codice_part=av.codice_part and ai.id_anagrafica=av.id_CLIENTE
+
+	where ai.tipo_soggetto='P' -- and so.id_md is not null
+	and ai.tipo_ente='P'
+
+select * from servizi_comprati sc
+ LEFT join servizi_offerti so on so.codice_part=sc.codice_part and so.id_servizio_off=sc.id_servizio_off and so.id_md is not null
+ LEFT join servizi s on s.codice_part=sc.codice_part and s.id_servizio=so.id_servizio and sc.id_servizio=s.id_servizio
+ LEFT join anagrafiche_id ai on sc.codice_part = ai.codice_part and sc.id_cliente = ai.id_anagrafica
+ where   ai.tipo_soggetto='P' and    sc.id_md is not null
+
+
+
+*/
