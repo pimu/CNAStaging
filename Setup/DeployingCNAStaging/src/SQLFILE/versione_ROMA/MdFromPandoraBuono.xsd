@@ -7,9 +7,9 @@
           <xs:complexType>
             <xs:sequence>
               <xs:element name="cod" type="xs:string" />
-              <xs:element name="natura_giuridica" nillable="true" type="xs:string"/>
+              <xs:element name="natura_giuridica" nillable="true" type="xs:string" />
               <xs:element name="sigla" type="xs:string" />
-              <xs:element name="data_fine_attiv_iva" nillable="true" type="xs:dateTime"/>
+              <xs:element name="data_fine_attiv_iva" nillable="true" type="xs:dateTime" />
               <xs:element name="tipo_anagrafica" type="xs:string" />
               <xs:element name="cod_fiscale" type="xs:string" />
               <xs:element name="partita_iva" type="xs:string" />
@@ -20,7 +20,7 @@
               <xs:element name="fax" type="xs:string" />
               <xs:element name="cellulare" type="xs:string" />
               <xs:element name="email" type="xs:string" />
-			  <xs:element name="sezione" type="xs:string" />
+              <xs:element name="sezione" type="xs:string" />
               <xs:element name="cliente_cna">
                 <xs:complexType>
                   <xs:sequence>
@@ -29,7 +29,7 @@
                     <xs:element name="tipo_contabilita" type="xs:string" />
                     <xs:element name="tipo_contabilita_ap" type="xs:string" />
                     <xs:element name="ini_cliente" type="xs:date" />
-                    <xs:element name="fine_amministrazione" nillable="true" type="xs:date"  />
+                    <xs:element name="fine_amministrazione" nillable="true" type="xs:date" />
                     <xs:element name="fine_cliente" nillable="true" type="xs:date" />
                   </xs:sequence>
                 </xs:complexType>
@@ -40,7 +40,7 @@
                     <xs:element name="num_prov_cciaa" type="xs:string" />
                     <xs:element name="data_iscrizione_cciaa" type="xs:dateTime" />
                     <xs:element name="data_ini_attiv" type="xs:date" />
-                    <xs:element name="stato_attivita" nillable="true" type="xs:string"/>
+                    <xs:element name="stato_attivita" nillable="true" type="xs:string" />
                     <xs:element name="data_cessaz_cciaa" nillable="true" type="xs:date" />
                     <xs:element name="artigiana">
                       <xs:complexType>
@@ -55,45 +55,45 @@
                     <xs:element name="sepsez">
                       <xs:complexType>
                         <xs:sequence>
-                          <xs:element name="num_ss" nillable="true" type="xs:string"/>
-                          <xs:element name="DATA_INI_ATTIV_SS" nillable="true" type="xs:date"/>
+                          <xs:element name="num_ss" nillable="true" type="xs:string" />
+                          <xs:element name="DATA_INI_ATTIV_SS" nillable="true" type="xs:date" />
                           <xs:element name="DATA_DELIBERA_SS" nillable="true" type="xs:date" />
-                          <xs:element name="data_cessaz_ss" nillable="true" type="xs:date"/>
+                          <xs:element name="data_cessaz_ss" nillable="true" type="xs:date" />
                         </xs:sequence>
                       </xs:complexType>
                     </xs:element>
                     <xs:element name="commerciale">
                       <xs:complexType>
                         <xs:sequence>
-                          <xs:element name="INI_COM" nillable="true" type="xs:date"/>
-                          <xs:element name="fine_com" nillable="true" type="xs:date"/>
+                          <xs:element name="INI_COM" nillable="true" type="xs:date" />
+                          <xs:element name="fine_com" nillable="true" type="xs:date" />
                         </xs:sequence>
                       </xs:complexType>
                     </xs:element>
                   </xs:sequence>
                 </xs:complexType>
               </xs:element>
-			  <xs:element name="sedi_md">
-				  <xs:complexType>
-					<xs:sequence>
-					  <xs:element  maxOccurs="unbounded" name="dati_sedi">
-						<xs:complexType>
-						  <xs:sequence>
-							<xs:element name="tipo" type="xs:string" />
-							<xs:element name="cod_insed" type="xs:string" />
-							<xs:element name="inizio" type="xs:date" />
-							<xs:element name="fine" type="xs:date" />
-							<xs:element name="cod_nazione" type="xs:string" />
-							<xs:element name="cod_comune" type="xs:string" />
-							<xs:element name="indirizzo_comp" type="xs:string" />
-							<xs:element name="localita" type="xs:string" />
-							<xs:element name="cap" type="xs:string" />
-						  </xs:sequence>
-						</xs:complexType>
-					  </xs:element>
-					</xs:sequence>
-				  </xs:complexType>
-				</xs:element>
+              <xs:element name="sedi_md">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element maxOccurs="unbounded" name="dati_sedi">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="tipo" type="xs:string" />
+                          <xs:element name="cod_insed" type="xs:string" />
+                          <xs:element name="inizio" type="xs:date" />
+                          <xs:element name="fine" type="xs:date" />
+                          <xs:element name="cod_nazione" type="xs:string" />
+                          <xs:element name="cod_comune" type="xs:string" />
+                          <xs:element name="indirizzo_comp" type="xs:string" />
+                          <xs:element name="localita" type="xs:string" />
+                          <xs:element name="cap" type="xs:string" />
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
               <xs:element name="indipendenti">
                 <xs:complexType>
                   <xs:sequence>
@@ -109,30 +109,30 @@
                                 <xs:element name="nome" type="xs:string" />
                                 <xs:element name="data_nascita" type="xs:date" />
                                 <xs:element name="comune_nascita" type="xs:string" />
-								<xs:element name="sesso" type="xs:string" />
+                                <xs:element name="sesso" type="xs:string" />
                               </xs:sequence>
                             </xs:complexType>
                           </xs:element>
                           <xs:element name="indip">
                             <xs:complexType>
                               <xs:sequence>
-							    <xs:element name="cod_persona" type="xs:string" />
+                                <xs:element name="cod_persona" type="xs:string" />
                                 <xs:element name="data_ingresso" type="xs:date" />
-								<xs:element name="data_recesso" type="xs:date" />                                
+                                <xs:element name="data_recesso" type="xs:date" />
                                 <xs:element name="carica" type="xs:string" />
                                 <xs:element name="posizione" type="xs:string" />
                               </xs:sequence>
                             </xs:complexType>
                           </xs:element>
-                          <xs:element  maxOccurs="unbounded" name="dati_ind">
+                          <xs:element maxOccurs="unbounded" name="dati_ind">
                             <xs:complexType>
                               <xs:sequence>
-								<xs:element name="tipo" type="xs:string" />
-								<xs:element name="cod_indirizzo" type="xs:string" />
+                                <xs:element name="tipo" type="xs:string" />
+                                <xs:element name="cod_indirizzo" type="xs:string" />
                                 <xs:element name="nazione" type="xs:string" />
                                 <xs:element name="cod_comune" type="xs:string" />
                                 <xs:element name="indirizzo" type="xs:string" />
-								 <xs:element name="localita" type="xs:string" />
+                                <xs:element name="localita" type="xs:string" />
                                 <xs:element name="cap" type="xs:string" />
                               </xs:sequence>
                             </xs:complexType>
@@ -143,39 +143,34 @@
                   </xs:sequence>
                 </xs:complexType>
               </xs:element>
-               <xs:element name="servizi_comprati">
+              <xs:element name="servizi_comprati">
                 <xs:complexType>
                   <xs:sequence>
-                    <xs:element   maxOccurs="unbounded" name="dati_servizio_comprato">
+                    <xs:element maxOccurs="unbounded" name="dati_servizio_comprato">
                       <xs:complexType>
                         <xs:sequence>
-						
-							  <xs:element name="codice_servizio" type="xs:string" />
-							  <xs:element name="id_servizio_offerto" type="xs:string" />
-							  <xs:element name="id_servizio_comprato" type="xs:string" />
-							  <xs:element name="inizio_servizio" type="xs:date" />
-							  <xs:element name="fine_servizio" type="xs:date" />
-							  <xs:element name="coduff_servcomp" type="xs:string" />
-							  <xs:element name="sc_motivo_inizio" type="xs:string" />
-							  <xs:element name="sc_motivo_fine" type="xs:string" />
-							  <xs:element name="a_cura_di_sc" type="xs:string" />
-							  <xs:element name="tipo_servizio" type="xs:string" />
-							  <xs:element name="tipo_compenso" type="xs:string" />
-							  <xs:element name="campo_prov" type="xs:string" />
-							  <xs:element name="campo_prov_2" type="xs:string" />
-							  <xs:element name="nota_prov" type="xs:string" />
-							  <xs:element name="nota_prov_2" type="xs:string" />
-                
-                <xs:element name="nota_prov" type="xs:string" />
-							  <xs:element name="nota_prov_2" type="xs:string" />
-							
-					  </xs:sequence>
-					  
-                     </xs:complexType>
+                          <xs:element name="codice_servizio" type="xs:string" />
+                          <xs:element name="id_servizio_offerto" type="xs:string" />
+                          <xs:element name="id_servizio_comprato" type="xs:string" />
+                          <xs:element name="inizio_servizio" type="xs:date" />
+                          <xs:element name="fine_servizio" type="xs:date" />
+                          <xs:element name="coduff_servcomp" type="xs:string" />
+                          <xs:element name="sc_motivo_inizio" type="xs:string" />
+                          <xs:element name="sc_motivo_fine" type="xs:string" />
+                          <xs:element name="a_cura_di_sc" type="xs:string" />
+                          <xs:element name="tipo_servizio" type="xs:string" />
+                          <xs:element name="tipo_compenso" type="xs:string" />
+                          <xs:element name="campo_prov" type="xs:string" />
+                          <xs:element name="campo_prov_2" type="xs:string" />
+                          <xs:element name="nota_prov" type="xs:string" />
+                          <xs:element name="nota_prov_2" type="xs:string" />
+                          <xs:element name="codice_raggr_fatt" type="xs:string" /> <!-- 20 caratteri x ROMA   -->
+                          <xs:element name="descr_raggr_fatt" type="xs:string" /> <!-- 240 caratteri x ROMA   -->
+                        </xs:sequence>
+                      </xs:complexType>
                     </xs:element>
                   </xs:sequence>
                 </xs:complexType>
-
               </xs:element>
             </xs:sequence>
           </xs:complexType>

@@ -14,11 +14,11 @@
               <xs:element name="comune_nascita" type="xs:string" />
               <xs:element name="sesso" type="xs:string" />
               <xs:element name="nazionalita" type="xs:string" />
-			  <xs:element name="cod_ufficio" type="xs:string" />
+              <xs:element name="cod_ufficio" type="xs:string" />
               <xs:element name="sedi_md">
                 <xs:complexType>
                   <xs:sequence>
-                    <xs:element maxOccurs="unbounded"  name="dati_sedi">
+                    <xs:element maxOccurs="unbounded" name="dati_sedi">
                       <xs:complexType>
                         <xs:sequence>
                           <xs:element name="tipo" type="xs:string" />
@@ -27,7 +27,7 @@
                           <xs:element name="nazione" type="xs:string" />
                           <xs:element name="cod_comune" type="xs:string" />
                           <xs:element name="indirizzo" type="xs:string" />
-                          <xs:element name="localita" nillable="true" type="xs:string"/>
+                          <xs:element name="localita" nillable="true" type="xs:string" />
                           <xs:element name="cap" type="xs:string" />
                         </xs:sequence>
                       </xs:complexType>
@@ -56,6 +56,8 @@
                           <xs:element name="campo_prov_2" type="xs:string" />
                           <xs:element name="nota_prov" type="xs:string" />
                           <xs:element name="nota_prov_2" type="xs:string" />
+                          <xs:element name="codice_raggr_fatt" type="xs:string" /> <!-- 20 caratteri x ROMA   -->
+                          <xs:element name="descr_raggr_fatt" type="xs:string" /> <!-- 240 caratteri x ROMA   -->
                         </xs:sequence>
                       </xs:complexType>
                     </xs:element>
