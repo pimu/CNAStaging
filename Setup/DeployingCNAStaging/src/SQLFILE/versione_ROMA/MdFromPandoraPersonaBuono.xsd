@@ -1,0 +1,79 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" attributeFormDefault="unqualified" elementFormDefault="qualified" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:element name="blob">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="pers">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="codice" type="xs:string" />
+              <xs:element name="cod_fiscale" type="xs:string" />
+              <xs:element name="cognome" type="xs:string" />
+              <xs:element name="nome" type="xs:string" />
+              <xs:element name="data_nascita" type="xs:date" />
+              <xs:element name="comune_nascita" type="xs:string" />
+              <xs:element name="sesso" type="xs:string" />
+              <xs:element name="nazionalita" type="xs:string" />
+			  <xs:element name="cod_ufficio" type="xs:string" />
+              <xs:element name="sedi_md">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element maxOccurs="unbounded"  name="dati_sedi">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="tipo" type="xs:string" />
+                          <xs:element name="cod_indirizzo" type="xs:string" />
+                          <xs:element name="inizio" type="xs:date" />
+                          <xs:element name="nazione" type="xs:string" />
+                          <xs:element name="cod_comune" type="xs:string" />
+                          <xs:element name="indirizzo" type="xs:string" />
+                          <xs:element name="localita" nillable="true" type="xs:string"/>
+                          <xs:element name="cap" type="xs:string" />
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="servizi_comprati">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element maxOccurs="unbounded" name="dati_servizio_comprato">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="codice_servizio" type="xs:string" />
+                          <xs:element name="id_servizio_offerto" type="xs:string" />
+                          <xs:element name="id_servizio_comprato" type="xs:string" />
+                          <xs:element name="sc_motivo_inizio" type="xs:string" />
+                          <xs:element name="sc_motivo_fine" type="xs:string" />
+                          <xs:element name="inizio_servizio" type="xs:date" />
+                          <xs:element name="fine_servizio" type="xs:date" />
+                          <xs:element name="coduff_servcomp" type="xs:string" />
+                          <xs:element name="a_cura_di" type="xs:string" />
+                          <xs:element name="tipo_servizio" type="xs:string" />
+                          <xs:element name="tipo_compenso" type="xs:string" />
+                          <xs:element name="campo_prov" type="xs:string" />
+                          <xs:element name="campo_prov_2" type="xs:string" />
+                          <xs:element name="nota_prov" type="xs:string" />
+                          <xs:element name="nota_prov_2" type="xs:string" />
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+      <xs:attribute name="ambiente" type="xs:string" use="required" />
+      <xs:attribute name="classe" type="xs:string" use="required" />
+      <xs:attribute name="data_creazione" type="xs:dateTime" use="required" />
+      <xs:attribute name="provincia" type="xs:string" use="required" />
+      <xs:attribute name="rootpacco" type="xs:string" use="required" />
+      <xs:attribute name="tipoevento" type="xs:string" use="required" />
+      <xs:attribute name="tipoxml" type="xs:string" use="required" />
+      <xs:attribute name="utente" type="xs:string" use="required" />
+    </xs:complexType>
+  </xs:element>
+</xs:schema>
