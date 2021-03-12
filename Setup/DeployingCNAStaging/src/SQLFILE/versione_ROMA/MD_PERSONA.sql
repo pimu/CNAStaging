@@ -45,31 +45,36 @@ for xml path('dati_sedi'),elements,Type) as 'pers/sedi_md'
 	end  as 'sc_motivo_fine'
 	,sc1.campo_prov as 'campo_prov'
 	,sc1.campo_prov_2 as 'campo_prov_2'
-	, sc1.nota_prov as 'nota_prov'
+	,sc1.nota_prov as 'nota_prov'
 	,sc1.nota_prov_2 as 'nota_prov_2'
 	,sc1.dec_prov  as 'prov_dec1'
 	,sc1.dec_prov_2 as 'prov_dec2' 
 	,sc1.codice_segmento as 'tipo_servizio'
 	,sc1.tipo_compenso as 'tipo_compenso'
+	,RF.codice as 'CODICE_RAGGR_FATT'
+	,RF.descrizione as 'DESCR_RAGGR_FATT'
+
 	from servizi_comprati sc1
- join servizi_offerti so1 on so1.codice_part=sc1.codice_part and so1.id_servizio_off=sc1.id_servizio_off
- join servizi s1 on s1.codice_part=sc1.codice_part and s1.id_servizio=so1.id_servizio and sc1.id_servizio=s1.id_servizio
-join centri_gestionali CG on sc1.codice_part=cg.codice_part and sc1.id_centro_gest=cg.id_centro_gest
+	join servizi_offerti so1 on so1.codice_part=sc1.codice_part and so1.id_servizio_off=sc1.id_servizio_off
+	join servizi s1 on s1.codice_part=sc1.codice_part and s1.id_servizio=so1.id_servizio and sc1.id_servizio=s1.id_servizio
+	join centri_gestionali CG on sc1.codice_part=cg.codice_part and sc1.id_centro_gest=cg.id_centro_gest
+	left JOIN raggruppamenti_fatture RF ON sc1.id_raggruppamento_fatture=RF.id_raggruppamento 
+	AND sc1.codice_azienda_erogante=RF.codice_azienda 	AND sc1.codice_part=RF.codice_part
 
-where  sc1.codice_part=ai.codice_part and sc1.id_cliente=ai.id_anagrafica and so1.id_md is not null 
-for xml path('dati_servizio_comprato'),elements ,Type) as 'pers/servizi_comprati'
+	where  sc1.codice_part=ai.codice_part and sc1.id_cliente=ai.id_anagrafica and so1.id_md is not null 
+	for xml path('dati_servizio_comprato'),elements ,Type) as 'pers/servizi_comprati'
 
-	
-from  anagrafiche_id ai join anagrafiche_vr av
- on ai.codice_part=av.codice_part and ai.id_anagrafica=av.id_anagrafica and ai.prog_vr_corr=av.prog_vr
- left join contatti cc on cc.codice_part=ai.codice_part and cc.id_anagrafica=ai.id_anagrafica
- 
- where ai.tipo_soggetto='P' -- and so.id_md is not null
- and ai.tipo_ente='P'
 
---and ai.id_anagrafica=47915
-and  ai.id_anagrafica=@id_anagrafica and  ai.codice_part=@codice_part
+	from  anagrafiche_id ai join anagrafiche_vr av
+	on ai.codice_part=av.codice_part and ai.id_anagrafica=av.id_anagrafica and ai.prog_vr_corr=av.prog_vr
+	left join contatti cc on cc.codice_part=ai.codice_part and cc.id_anagrafica=ai.id_anagrafica
+
+	where ai.tipo_soggetto='P' -- and so.id_md is not null
+	and ai.tipo_ente='P'
+
+	--and ai.id_anagrafica=47915
+	and  ai.id_anagrafica=@id_anagrafica and  ai.codice_part=@codice_part
 	for xml path(''), elements xsinil),(
-select @id_anagrafica as 'ente/oid',@codice_part as 'ente/codice_part' for xml path(''), elements xsinil
---select 47915 as 'pers/oid',10 as 'pers/codice_part' for xml path(''), elements xsinil
+	select @id_anagrafica as 'ente/oid',@codice_part as 'ente/codice_part' for xml path(''), elements xsinil
+	--select 47915 as 'pers/oid',10 as 'pers/codice_part' for xml path(''), elements xsinil
 )) as xml)
