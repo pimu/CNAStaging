@@ -135,8 +135,8 @@ for xml path('dati_servizio_comprato'),elements,Type) as 'ente/servizi_comprati'
  on ai.codice_part=av.codice_part and ai.id_anagrafica=av.id_anagrafica and ai.prog_vr_corr=av.prog_vr
  left join contatti cc on cc.codice_part=ai.codice_part and cc.id_anagrafica=ai.id_anagrafica
  where ai.tipo_soggetto='E' -- and so.id_md is not null
- and ai.id_anagrafica=38136
---and ai.id_anagrafica=@id_anagrafica and  ai.codice_part=@codice_part
+ --and ai.id_anagrafica=38136
+ and ai.id_anagrafica=@id_anagrafica and  ai.codice_part=@codice_part
  and exists (select * from servizi_comprati sc
  join servizi_offerti so on so.codice_part=sc.codice_part and so.id_servizio_off=sc.id_servizio_off and so.id_md is not null
  join servizi s on s.codice_part=sc.codice_part and s.id_servizio=so.id_servizio and sc.id_servizio=s.id_servizio
@@ -144,8 +144,8 @@ for xml path('dati_servizio_comprato'),elements,Type) as 'ente/servizi_comprati'
  
 
  	for xml path(''), elements ),(
-select 38136 as 'anagrafiche_id/oid' for xml path(''), elements xsinil
---select @id_anagrafica as 'ente/oid',@codice_part as 'ente/codice_part' for xml path(''), elements xsinil
+--select 38136 as 'anagrafiche_id/oid' for xml path(''), elements xsinil
+select @id_anagrafica as 'ente/oid',@codice_part as 'ente/codice_part' for xml path(''), elements xsinil
 )) as xml)
 
 
