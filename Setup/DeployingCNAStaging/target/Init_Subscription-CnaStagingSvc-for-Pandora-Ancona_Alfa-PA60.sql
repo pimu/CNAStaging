@@ -1,4 +1,4 @@
-use PandoraAlfa60
+use PandoraAlfa60GA
 
 select * from obs.subscription
 

@@ -1,6 +1,6 @@
 
-SQLCMD -e -E -S SIAERDBPAND -d PandoraAlfa60 -i target\Create-User-for-Pandora-Ancona_Alfa-PA60.sql
-SQLCMD -e -E -S SIAERDBPAND -d PandoraAlfa60 -i target\Init_Subscription-CnaStagingSvc-for-Pandora-Ancona_Alfa-PA60.sql
+SQLCMD -e -E -S SIAERDBPAND -d PandoraAlfa60GA -i target\Create-User-for-Pandora-Ancona_Alfa-PA60.sql
+SQLCMD -e -E -S SIAERDBPAND -d PandoraAlfa60GA -i target\Init_Subscription-CnaStagingSvc-for-Pandora-Ancona_Alfa-PA60.sql
 
 SQLCMD -e -E -S CNAStagingDb -d CNAStagingForPandora -i target\BaseDefs-for-StagingDb-Ancona_Alfa-PA60.sql
 

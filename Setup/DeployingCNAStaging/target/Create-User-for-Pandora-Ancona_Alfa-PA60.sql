@@ -1,4 +1,4 @@
-USE PandoraAlfa60
+USE PandoraAlfa60GA
 GO
 
 IF  NOT EXISTS (SELECT * FROM sys.syslogins WHERE name = N'CNAStageUser')
