@@ -52,3 +52,11 @@ INSERT [dbo].[{Pandora.stagingprefixtable}staging_dipendenze] ([OID], [PACCO], [
 GO
 SET IDENTITY_INSERT [dbo].[{Pandora.stagingprefixtable}staging_dipendenze] OFF
 GO
+
+
+/*
+ SELECT  cast(C.Colid-1 as varchar(12)) as colupd , C.Name
+FROM SYSCOLUMNS C
+INNER JOIN SYSOBJECTS O
+ON C.ID = O.ID WHERE O.NAME ='nometabella' order by 1 
+*/
