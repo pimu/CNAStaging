@@ -325,6 +325,23 @@ left join [tab_cura_di] tcd on tcd.codice_part=sc1.codice_part and sc1.codice_cu
 where  sc1.codice_part=ai.codice_part and sc1.id_cliente=ai.id_anagrafica and sc1.id_md is not null
 for xml path('dati_servizio_comprato'),elements,Type) as 'ente/servizi_comprati'
 
+,( 
+select vxr.ragione_sociale,
+vxr.codice as codicediAltroEnte,
+xi.carica,
+aixi.codice as CodiceEnte,
+aixi.cognome,
+aixi.nome,
+vyr.partita_iva 
+from anagrafiche_id axi
+join anagrafiche_vr vxr on axi.id_anagrafica=vxr.id_anagrafica and axi.[prog_vr_corr]=vxr.prog_vr
+join indipendenti xi on xi.id_anagrafica=axi.id_anagrafica
+join anagrafiche_id aixi on aixi.id_anagrafica=xi.id_indipendente
+join anagrafiche_vr vyr on aixi.id_anagrafica=vyr.id_anagrafica and aixi.[prog_vr_corr]=vyr.prog_vr
+where axi.tipo_soggetto='e' and aixi.tipo_soggetto='e'
+and  axi.codice_part=ai.codice_part and axi.id_anagrafica=ai.id_anagrafica 
+for xml path('dati_societa_socia'),elements,Type) as 'ente/societa_socie_md'
+
  from  anagrafiche_id ai join anagrafiche_vr av
  on ai.codice_part=av.codice_part and ai.id_anagrafica=av.id_anagrafica and ai.prog_vr_corr=av.prog_vr
  join anagrafiche_inf inf on inf.codice_part=ai.codice_part and inf.id_anagrafica =ai.id_anagrafica
@@ -342,3 +359,17 @@ for xml path('dati_servizio_comprato'),elements,Type) as 'ente/servizi_comprati'
 --select 22436 as 'anagrafiche_id/oid' for xml path(''), elements xsinil -- 22436
 select @id_anagrafica as 'ente/oid',@codice_part as 'ente/codice_part' for xml path(''), elements xsinil
 )) as xml)
+
+
+
+/*
+
+
+select vr.ragione_sociale,vr.codice as codicediAltroEnte,i.carica,aii.codice as CodiceEnte,aii.cognome,aii.nome,avv.partita_iva from anagrafiche_id ai
+join anagrafiche_vr vr on ai.id_anagrafica=vr.id_anagrafica and ai.[prog_vr_corr]=vr.prog_vr
+join indipendenti i on i.id_anagrafica=ai.id_anagrafica
+join anagrafiche_id aii on aii.id_anagrafica=i.id_indipendente
+join anagrafiche_vr avv on aii.id_anagrafica=avv.id_anagrafica and aii.[prog_vr_corr]=avv.prog_vr
+where ai.tipo_soggetto='e' and aii.tipo_soggetto='e'
+
+/*
