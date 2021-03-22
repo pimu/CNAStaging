@@ -195,6 +195,8 @@ SELECT
       ,codice
       ,inizio as data_inizio
       ,fine as data_fine
+	  ,descrizione_attivita1 
+	  ,descrizione_attivita2
 
 from attivita_fiscale_2007 atf
  where ai.codice_part = atf.codice_part and ai.id_anagrafica = atf.id_anagrafica  
@@ -305,7 +307,8 @@ for xml path('dati_indipendenti'),elements,Type) as 'ente/indipendenti'
 	,sc1.dec_prov_2 as 'prov_dec2' 
 	,sc1.codice_segmento as 'tipo_servizio'
 	,sc1.tipo_compenso as 'tipo_compenso'
-	
+	,RF.codice as 'codice_raggr_fatt'
+	,RF.descrizione as 'descr_raggr_fatt'
 	,case when tcd.descrizione is not null then tcd.descrizione
 		  else sc1.a_cura_di end as 'a_cura_di_sc'
 	--,(select codice from lista_valori lv where lv.id_lista_valori=sc1.id_motivo_inizio) as 'motivo_inizio_servizio'
@@ -316,6 +319,8 @@ for xml path('dati_indipendenti'),elements,Type) as 'ente/indipendenti'
  join servizi s1 on s1.codice_part=sc1.codice_part and s1.id_servizio=so1.id_servizio and sc1.id_servizio=s1.id_servizio
 left join centri_gestionali CG on sc1.codice_part=cg.codice_part and sc1.id_centro_gest=cg.id_centro_gest
 left join [tab_cura_di] tcd on tcd.codice_part=sc1.codice_part and sc1.codice_cura_di=tcd.[codice_cura_di]
+ left JOIN raggruppamenti_fatture RF ON sc1.id_raggruppamento_fatture=RF.id_raggruppamento 
+	   AND sc1.codice_azienda_erogante=RF.codice_azienda 	AND sc1.codice_part=RF.codice_part
 
 where  sc1.codice_part=ai.codice_part and sc1.id_cliente=ai.id_anagrafica and sc1.id_md is not null
 for xml path('dati_servizio_comprato'),elements,Type) as 'ente/servizi_comprati'

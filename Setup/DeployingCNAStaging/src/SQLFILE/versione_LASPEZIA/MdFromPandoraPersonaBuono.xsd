@@ -73,6 +73,8 @@
 													<xs:element name="nota_prov" type="xs:string" />
 													<xs:element name="nota_prov_2" type="xs:string" />
 													<xs:element name="riferimento_commerciale" type="xs:string" />
+                          <xs:element name="codice_raggr_fatt" type="xs:string" /> <!-- 20 caratteri x ROMA   -->
+                          <xs:element name="descr_raggr_fatt" type="xs:string" /> <!-- 240 caratteri x ROMA   -->
                         </xs:sequence>
                       </xs:complexType>
                     </xs:element>
@@ -96,10 +98,3 @@
     </xs:complexType>
   </xs:element>
 </xs:schema>
-
-
-
-
-
-
-
