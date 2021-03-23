@@ -328,7 +328,7 @@ for xml path('dati_servizio_comprato'),elements,Type) as 'ente/servizi_comprati'
 ,( 
 select distinct 
  AE.ragione_sociale as  ragione_socialeAltroEnte
-,AE.codice as codicediAltroEnte
+,AE.codice as CodiceAltroEnte
 ,AEI.cognome as cognomeAltroEnte
 ,AEI.nome as nomeAltroEnte
 ,AEII.carica
