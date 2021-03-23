@@ -39,17 +39,17 @@
         <cod_comune>011026</cod_comune>
         <cap>19037</cap>
         <nazione>ITA</nazione>
-        <SL>1</SL>
-        <inizioSL>1900-01-01T00:00:00</inizioSL>
-        <DF>0</DF>
-        <UE>0</UE>
-        <RP>0</RP>
-        <UL>0</UL>
-        <UP>0</UP>
-        <SL_ATTUALE>1</SL_ATTUALE>
-        <DF_ATTUALE>0</DF_ATTUALE>
-        <UE_ATTUALE>0</UE_ATTUALE>
-        <RP_ATTUALE>0</RP_ATTUALE>
+        <sl>1</sl>
+        <inizio_sl>1900-01-01T00:00:00</inizio_sl>
+        <df>0</df>
+        <ue>0</ue>
+        <rp>0</rp>
+        <ul>0</ul>
+        <up>0</up>
+        <sl_attuale>1</sl_attuale>
+        <df_attuale>0</df_attuale>
+        <ue_attuale>0</ue_attuale>
+        <rp_attuale>0</rp_attuale>
       </dati_sedi>
     </sedi_md>
     <servizi_comprati>
@@ -70,12 +70,12 @@
     </servizi_comprati>
     <societa_socie_md>
       <dati_societa_socia>
-        <ragione_socialeAltroEnte>RICCI SERGIO</ragione_socialeAltroEnte>
-        <CodiceAltroEnte>G0RICSER</CodiceAltroEnte>
-        <cognomeAltroEnte>RICCI</cognomeAltroEnte>
-        <nomeAltroEnte>SERGIO</nomeAltroEnte>
-        <Carica>1</Carica>
-        <CodiceEnte>G0HENADU</CodiceEnte>
+        <ragione_sociale_altro_ente>RICCI SERGIO</ragione_sociale_altro_ente>
+        <codice_altro_ente>G0RICSER</codice_altro_ente>
+        <cognome_altro_ente>RICCI</cognome_altro_ente>
+        <nome_altro_ente>SERGIO</nome_altro_ente>
+        <carica>1</carica>
+        <codice_ente>G0HENADU</codice_ente>
         <cognome>ADUBIAGBE</cognome>
         <nome>KOLAWOLE HENRY</nome>
         <ragione_sociale>HENRY ADUBIAGBE</ragione_sociale>
