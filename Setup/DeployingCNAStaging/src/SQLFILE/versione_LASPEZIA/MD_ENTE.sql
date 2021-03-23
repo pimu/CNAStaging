@@ -113,11 +113,11 @@ end as 'ente/impresa/stato_attivita'
 ,av.data_cessazione_albo_aa as 'ente/impresa/artigiana/data_cessaz_aa'
 
 ,av.numero_iscrizione_albo_sep as 'ente/impresa/sepsez/num_ss'
-,av.data_iscrizione_albo_sep as 'ente/impresa/sepsez/DATA_INI_ATTIV_SS'
-,av.data_delibera_albo_sep as 'ente/impresa/sepsez/DATA_DELIBERA_SS'
+,av.data_iscrizione_albo_sep as 'ente/impresa/sepsez/data_ini_attiv_ss'
+,av.data_delibera_albo_sep as 'ente/impresa/sepsez/data_delibera_ss'
 ,av.data_cessazione_albo_sep as 'ente/impresa/sepsez/data_cessaz_ss'
 
-,av.data_inizio_commerciale as 'ente/impresa/commerciale/INI_COM'
+,av.data_inizio_commerciale as 'ente/impresa/commerciale/ini_com'
 ,av.data_fine_commerciale as 'ente/impresa/commerciale/fine_com'
 
 ,av.inizio_piccola_impresa as 'ente/impresa/pi/ini_pi'
@@ -149,34 +149,34 @@ select
 ,dre.localita_estera as 'localita_estera'
 ,dre.cap as 'cap'
 ,dre.codice_nazione as 'nazione'
-,dre.sl_re as 'SL'
-,dre.inizio_sl_re as 'inizioSL'
-,dre.fine_sl_re as 'fineSL'
+,dre.sl_re as 'sl'
+,dre.inizio_sl_re as 'iniziosl'
+,dre.fine_sl_re as 'finesl'
 
-,dre.df as 'DF'
-,dre.inizio_df as 'inizioDF'
-,dre.inizio_df as 'fineDF'
+,dre.df as 'df'
+,dre.inizio_df as 'iniziodf'
+,dre.inizio_df as 'finedf'
 
-,dre.ue as 'UE'
-,dre.inizio_ue as 'inizioUE'
-,dre.fine_ue as 'fineUE'
+,dre.ue as 'ue'
+,dre.inizio_ue as 'inizioue'
+,dre.fine_ue as 'fineue'
 
-,dre.rp as 'RP'
-,dre.inizio_rp as 'inizioRP'
-,dre.fine_rp as 'fineRP'
+,dre.rp as 'rp'
+,dre.inizio_rp as 'iniziorp'
+,dre.fine_rp as 'finerp'
 
-,dre.ul as 'UL'
-,dre.inizio_ul as 'inizioUL'
-,dre.fine_ul as 'fineUL'
+,dre.ul as 'ul'
+,dre.inizio_ul as 'inizioul'
+,dre.fine_ul as 'fineul'
 
-,dre.up as 'UP'
-,dre.inizio_up as 'inizioUP'
-,dre.fine_up as 'fineUP'
+,dre.up as 'up'
+,dre.inizio_up as 'inizioup'
+,dre.fine_up as 'fineup'
 
-, case when av.id_sl_re = dre.id_insed then 1 else 0 end as SL_ATTUALE
-, case when av.id_df = dre.id_insed then 1 else 0 end as DF_ATTUALE
-, case when av.id_ue = dre.id_insed then 1 else 0 end as UE_ATTUALE
-, case when av.id_rp = dre.id_insed then 1 else 0 end as RP_ATTUALE
+, case when av.id_sl_re = dre.id_insed then 1 else 0 end as sl_attuale
+, case when av.id_df = dre.id_insed then 1 else 0 end as df_attuale
+, case when av.id_ue = dre.id_insed then 1 else 0 end as ue_attuale
+, case when av.id_rp = dre.id_insed then 1 else 0 end as rp_attuale
 
 
 from anagrafiche_vr av   
@@ -327,12 +327,12 @@ for xml path('dati_servizio_comprato'),elements,Type) as 'ente/servizi_comprati'
 
 ,( 
 select distinct 
- AE.ragione_sociale as  ragione_socialeAltroEnte
-,AE.codice as CodiceAltroEnte
-,AEI.cognome as cognomeAltroEnte
-,AEI.nome as nomeAltroEnte
+ AE.ragione_sociale as  ragione_sociale_altro_ente
+,AE.codice as codice_altro_ente
+,AEI.cognome as cognome_altro_ente
+,AEI.nome as nome_altro_ente
 ,AEII.carica
-,EEI.codice as CodiceEnte
+,EEI.codice as codice_ente
 ,EEI.cognome
 ,EEI.nome
 ,EE.ragione_sociale
