@@ -204,28 +204,28 @@
 													<xs:element name="nazione" type="xs:string" />
 
 													<xs:element name="sl" type="xs:int" /> <!-- ######## bit -->
-													<xs:element name="iniziosl" type="xs:date" />
-													<xs:element name="finesl" type="xs:date" />
+													<xs:element name="inizio_sl" type="xs:date" />
+													<xs:element name="fine_sl" type="xs:date" />
 
 													<xs:element name="df" type="xs:int" /> <!-- ######## bit -->
-													<xs:element name="iniziodf" type="xs:date" />
-													<xs:element name="finedf" type="xs:date" />
+													<xs:element name="inizio_df" type="xs:date" />
+													<xs:element name="fine_df" type="xs:date" />
 
 													<xs:element name="ue" type="xs:int" /> <!-- ######## bit -->
-													<xs:element name="inizioue" type="xs:date" />
-													<xs:element name="fineue" type="xs:date" />
+													<xs:element name="inizio_ue" type="xs:date" />
+													<xs:element name="fine_ue" type="xs:date" />
 
 													<xs:element name="rp" type="xs:int" /> <!-- ######## bit -->
-													<xs:element name="iniziorp" type="xs:date" />
-													<xs:element name="finerp" type="xs:date" />
+													<xs:element name="inizio_rp" type="xs:date" />
+													<xs:element name="fine_rp" type="xs:date" />
 
 													<xs:element name="ul" type="xs:int" /> <!-- ######## bit -->
-													<xs:element name="inizioul" type="xs:date" />
-													<xs:element name="fineul" type="xs:date" />
+													<xs:element name="inizio_ul" type="xs:date" />
+													<xs:element name="fine_ul" type="xs:date" />
 
 													<xs:element name="up" type="xs:int" /> <!-- ######## bit -->
-													<xs:element name="inizioup" type="xs:date" />
-													<xs:element name="fineup" type="xs:date" />
+													<xs:element name="inizio_up" type="xs:date" />
+													<xs:element name="fine_up" type="xs:date" />
 
 													<xs:element name="sl_attuale" type="xs:int" /> <!-- ######## bit -->
 													<xs:element name="df_attuale" type="xs:int" /> <!-- ######## bit -->
