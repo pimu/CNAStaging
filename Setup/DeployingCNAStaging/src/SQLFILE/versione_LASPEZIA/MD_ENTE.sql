@@ -150,28 +150,28 @@ select
 ,dre.cap as 'cap'
 ,dre.codice_nazione as 'nazione'
 ,dre.sl_re as 'sl'
-,dre.inizio_sl_re as 'iniziosl'
-,dre.fine_sl_re as 'finesl'
+,dre.inizio_sl_re as 'inizio_sl'
+,dre.fine_sl_re as 'fine_sl'
 
 ,dre.df as 'df'
-,dre.inizio_df as 'iniziodf'
-,dre.inizio_df as 'finedf'
+,dre.inizio_df as 'inizio_df'
+,dre.inizio_df as 'fine_df'
 
 ,dre.ue as 'ue'
-,dre.inizio_ue as 'inizioue'
-,dre.fine_ue as 'fineue'
+,dre.inizio_ue as 'inizio_ue'
+,dre.fine_ue as 'fine_ue'
 
 ,dre.rp as 'rp'
-,dre.inizio_rp as 'iniziorp'
-,dre.fine_rp as 'finerp'
+,dre.inizio_rp as 'inizio_rp'
+,dre.fine_rp as 'fine_rp'
 
 ,dre.ul as 'ul'
-,dre.inizio_ul as 'inizioul'
-,dre.fine_ul as 'fineul'
+,dre.inizio_ul as 'inizio_ul'
+,dre.fine_ul as 'fine_ul'
 
 ,dre.up as 'up'
-,dre.inizio_up as 'inizioup'
-,dre.fine_up as 'fineup'
+,dre.inizio_up as 'inizio_up'
+,dre.fine_up as 'fine_up'
 
 , case when av.id_sl_re = dre.id_insed then 1 else 0 end as sl_attuale
 , case when av.id_df = dre.id_insed then 1 else 0 end as df_attuale
