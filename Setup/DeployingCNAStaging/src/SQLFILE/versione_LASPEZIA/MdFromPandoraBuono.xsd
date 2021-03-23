@@ -326,10 +326,8 @@
 							<xs:element name="servizi_comprati">
 								<xs:complexType>
 									<xs:sequence>
-									
 										<xs:element maxOccurs="unbounded" name="dati_servizio_comprato">
 											<xs:complexType>
-											
 												<xs:sequence>
 													<xs:element name="codice_servizio" type="xs:string" />
 													<xs:element name="id_servizio_offerto" type="xs:string" />
@@ -350,13 +348,30 @@
 													<xs:element name="codice_raggr_fatt" type="xs:string" /> <!-- 20 caratteri x ROMA   -->
 													<xs:element name="descr_raggr_fatt" type="xs:string" /> <!-- 240 caratteri x ROMA   -->
 												</xs:sequence>
-												
 											</xs:complexType>
 										</xs:element>
 									</xs:sequence>
 								</xs:complexType>
-
 							</xs:element>
+
+							<xs:element name="societa_socie_md">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element maxOccurs="unbounded" name="dati_societa_socia">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="CodiceAltroEnte" type="xs:string" />
+													<xs:element name="CodiceEnte" type="xs:string" />
+													<xs:element name="Carica" type="xs:string" />
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+
+
+
 						</xs:sequence>
 					</xs:complexType>
 				</xs:element>
