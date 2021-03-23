@@ -326,20 +326,25 @@ where  sc1.codice_part=ai.codice_part and sc1.id_cliente=ai.id_anagrafica and sc
 for xml path('dati_servizio_comprato'),elements,Type) as 'ente/servizi_comprati'
 
 ,( 
-select vxr.ragione_sociale,
-vxr.codice as codicediAltroEnte,
-xi.carica,
-aixi.codice as CodiceEnte,
-aixi.cognome,
-aixi.nome,
-vyr.partita_iva 
-from anagrafiche_id axi
-join anagrafiche_vr vxr on axi.id_anagrafica=vxr.id_anagrafica and axi.[prog_vr_corr]=vxr.prog_vr
-join indipendenti xi on xi.id_anagrafica=axi.id_anagrafica
-join anagrafiche_id aixi on aixi.id_anagrafica=xi.id_indipendente
-join anagrafiche_vr vyr on aixi.id_anagrafica=vyr.id_anagrafica and aixi.[prog_vr_corr]=vyr.prog_vr
-where axi.tipo_soggetto='e' and aixi.tipo_soggetto='e'
-and  axi.codice_part=ai.codice_part and axi.id_anagrafica=ai.id_anagrafica 
+select distinct 
+ AE.ragione_sociale as  ragione_socialeAltroEnte
+,AE.codice as codicediAltroEnte
+,AEI.cognome as cognomeAltroEnte
+,AEI.nome as nomeAltroEnte
+,AEII.carica
+,EEI.codice as CodiceEnte
+,EEI.cognome
+,EEI.nome
+,EE.ragione_sociale
+,EE.partita_iva 
+from anagrafiche_id AEI
+join anagrafiche_vr AE on AEI.id_anagrafica=AE.id_anagrafica and AEI.[prog_vr_corr]=AE.prog_vr
+join indipendenti AEII on AEII.id_anagrafica=AEI.id_anagrafica
+join anagrafiche_id EEI on EEI.id_anagrafica=AEII.id_indipendente and AEI.codice_part=EEI.codice_part
+join anagrafiche_vr EE on EEI.id_anagrafica=EE.id_anagrafica and EEI.[prog_vr_corr]=EE.prog_vr
+where AEI.tipo_soggetto='e' and EEI.tipo_soggetto='e' 
+  and AEI.codice_part=ai.codice_part 
+  and   (  AEI.id_anagrafica=ai.id_anagrafica  OR  EEI.id_anagrafica=ai.id_anagrafica )
 for xml path('dati_societa_socia'),elements,Type) as 'ente/societa_socie_md'
 
  from  anagrafiche_id ai join anagrafiche_vr av
@@ -347,7 +352,7 @@ for xml path('dati_societa_socia'),elements,Type) as 'ente/societa_socie_md'
  join anagrafiche_inf inf on inf.codice_part=ai.codice_part and inf.id_anagrafica =ai.id_anagrafica
  left join contatti cc on cc.codice_part=ai.codice_part and cc.id_anagrafica=ai.id_anagrafica
  where ai.tipo_soggetto='E' -- and so.id_md is not null
- --and ai.id_anagrafica=22436
+ --and ai.id_anagrafica=674
  and ai.id_anagrafica=@id_anagrafica and  ai.codice_part=@codice_part
  and exists (select * from servizi_comprati sc
  join servizi_offerti so on so.codice_part=sc.codice_part and so.id_servizio_off=sc.id_servizio_off and so.id_md is not null
@@ -356,7 +361,7 @@ for xml path('dati_societa_socia'),elements,Type) as 'ente/societa_socie_md'
  
 
  	for xml path(''), elements ),(
---select 22436 as 'anagrafiche_id/oid' for xml path(''), elements xsinil -- 22436
+--select 674 as 'anagrafiche_id/oid' for xml path(''), elements xsinil -- 22436
 select @id_anagrafica as 'ente/oid',@codice_part as 'ente/codice_part' for xml path(''), elements xsinil
 )) as xml)
 
@@ -372,4 +377,4 @@ join anagrafiche_id aii on aii.id_anagrafica=i.id_indipendente
 join anagrafiche_vr avv on aii.id_anagrafica=avv.id_anagrafica and aii.[prog_vr_corr]=avv.prog_vr
 where ai.tipo_soggetto='e' and aii.tipo_soggetto='e'
 
-/*
+*/

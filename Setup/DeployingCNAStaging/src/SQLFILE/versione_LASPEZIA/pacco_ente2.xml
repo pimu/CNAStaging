@@ -1,0 +1,86 @@
+<blob ambiente="TEST" classe="servizi_comprati" data_creazione="2020-04-01T09:52:55" provincia="81" rootpacco="ente" tipoevento="I" tipoxml="Md.Ente" utente="CNAStaging">
+  <ente>
+    <cod>G0RICSER</cod>
+    <natura_giuridica>015</natura_giuridica>
+    <tipo_anagrafica>F</tipo_anagrafica>
+    <cod_fiscale>RCCSRG46R22L946Y</cod_fiscale>
+    <partita_iva>00181780115</partita_iva>
+    <ragione_sociale>RICCI SERGIO</ragione_sociale>
+    <omo_codice>0</omo_codice>
+    <cod_attiv_istat_2007>960201</cod_attiv_istat_2007>
+    <email>riccisergio46@pec.it</email>
+    <start_up>0</start_up>
+    <solo_iscritto_cciaa>0</solo_iscritto_cciaa>
+    <no_impresa>0</no_impresa>
+    <pmi>0</pmi>
+    <cliente_cna>
+      <cod_ufficio>008</cod_ufficio>
+      <ini_cliente>2019-01-01</ini_cliente>
+      <data_inizio_validita>2019-01-01</data_inizio_validita>
+      <delega_cassetto_fiscale>0</delega_cassetto_fiscale>
+      <delega_fatture_elettroniche>0</delega_fatture_elettroniche>
+      <conai_importatore>0</conai_importatore>
+      <conai_esportatore>0</conai_esportatore>
+      <conai_produttore>0</conai_produttore>
+      <conai_utilizzatore>0</conai_utilizzatore>
+    </cliente_cna>
+    <impresa>
+      <stato_attivita>1</stato_attivita>
+      <autotrasportatore>
+        <trasporti_internazionali>0</trasporti_internazionali>
+      </autotrasportatore>
+    </impresa>
+    <sedi_md>
+      <dati_sedi>
+        <cod_insed>1</cod_insed>
+        <toponimo>VIA </toponimo>
+        <indirizzo>CISA VECCHIA </indirizzo>
+        <num_civico>198</num_civico>
+        <cod_comune>011026</cod_comune>
+        <cap>19037</cap>
+        <nazione>ITA</nazione>
+        <SL>1</SL>
+        <inizioSL>1900-01-01T00:00:00</inizioSL>
+        <DF>0</DF>
+        <UE>0</UE>
+        <RP>0</RP>
+        <UL>0</UL>
+        <UP>0</UP>
+        <SL_ATTUALE>1</SL_ATTUALE>
+        <DF_ATTUALE>0</DF_ATTUALE>
+        <UE_ATTUALE>0</UE_ATTUALE>
+        <RP_ATTUALE>0</RP_ATTUALE>
+      </dati_sedi>
+    </sedi_md>
+    <servizi_comprati>
+      <dati_servizio_comprato>
+        <codice_servizio>C01000</codice_servizio>
+        <id_servizio_offerto>000007</id_servizio_offerto>
+        <id_servizio_comprato>00391</id_servizio_comprato>
+        <inizio_servizio>2020-01-01</inizio_servizio>
+        <coduff_servcomp>008</coduff_servcomp>
+      </dati_servizio_comprato>
+      <dati_servizio_comprato>
+        <codice_servizio>C01000</codice_servizio>
+        <id_servizio_offerto>000007</id_servizio_offerto>
+        <id_servizio_comprato>00392</id_servizio_comprato>
+        <inizio_servizio>2020-01-01</inizio_servizio>
+        <coduff_servcomp>008</coduff_servcomp>
+      </dati_servizio_comprato>
+    </servizi_comprati>
+    <societa_socie_md>
+      <dati_societa_socia>
+        <ragione_socialeAltroEnte>RICCI SERGIO</ragione_socialeAltroEnte>
+        <codicediAltroEnte>G0RICSER</codicediAltroEnte>
+        <cognomeAltroEnte>RICCI</cognomeAltroEnte>
+        <nomeAltroEnte>SERGIO</nomeAltroEnte>
+        <carica>1</carica>
+        <CodiceEnte>G0HENADU</CodiceEnte>
+        <cognome>ADUBIAGBE</cognome>
+        <nome>KOLAWOLE HENRY</nome>
+        <ragione_sociale>HENRY ADUBIAGBE</ragione_sociale>
+        <partita_iva>00984890111</partita_iva>
+      </dati_societa_socia>
+    </societa_socie_md>
+  </ente>
+</blob>
