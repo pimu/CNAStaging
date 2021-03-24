@@ -344,7 +344,8 @@ join anagrafiche_id EEI on EEI.id_anagrafica=AEII.id_indipendente and AEI.codice
 join anagrafiche_vr EE on EEI.id_anagrafica=EE.id_anagrafica and EEI.[prog_vr_corr]=EE.prog_vr
 where AEI.tipo_soggetto='e' and EEI.tipo_soggetto='e' 
   and AEI.codice_part=ai.codice_part 
-  and   (  AEI.id_anagrafica=ai.id_anagrafica  OR  EEI.id_anagrafica=ai.id_anagrafica )
+  and AEI.id_anagrafica=ai.id_anagrafica 
+  --and   (  AEI.id_anagrafica=ai.id_anagrafica  OR  EEI.id_anagrafica=ai.id_anagrafica ) # QUESTA RIGA SERVE PER FAR VEDERE LO SCHEMINO ANCHE QUANDO VIENE INTERROGATA LA AZIENDA MADRE (EE IN QUESTO CASO)
 for xml path('dati_societa_socia'),elements,Type) as 'ente/societa_socie_md'
 
  from  anagrafiche_id ai join anagrafiche_vr av
