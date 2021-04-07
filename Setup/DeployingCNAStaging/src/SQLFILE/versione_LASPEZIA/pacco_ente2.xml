@@ -33,21 +33,48 @@
     <sedi_md>
       <dati_sedi>
         <cod_insed>1</cod_insed>
-        <toponimo>VIA </toponimo>
-        <indirizzo>CISA VECCHIA</indirizzo>
-        <num_civico>198</num_civico>
-        <cod_comune>011026</cod_comune>
-        <cap>19037</cap>
+        <toponimo>VIA</toponimo>
+        <indirizzo>ROMA</indirizzo>
+        <num_civico>1</num_civico>
+        <cod_comune>042002</cod_comune>
+        <localita>PATERNO</localita>
+        <cap>60121</cap>
         <nazione>ITA</nazione>
         <sl>1</sl>
-        <inizio_sl>1900-01-01T00:00:00</inizio_sl>
-        <df>0</df>
+        <inizio_sl>2000-04-01T00:00:00</inizio_sl>
+        <fine_sl>2020-02-01T00:00:00</fine_sl>
+        <df>1</df>
+        <inizio_df>2020-02-01T00:00:00</inizio_df>
+        <fine_df>2020-02-01T00:00:00</fine_df>
+        <ue>0</ue>
+        <rp>0</rp>
+        <ul>0</ul>
+        <up>0</up>
+        <sl_attuale>0</sl_attuale>
+        <df_attuale>0</df_attuale>
+        <ue_attuale>0</ue_attuale>
+        <rp_attuale>0</rp_attuale>
+      </dati_sedi>
+      <dati_sedi>
+        <cod_insed>2</cod_insed>
+        <toponimo>VICOLO</toponimo>
+        <indirizzo>STRETTO</indirizzo>
+        <num_civico>2</num_civico>
+        <cod_comune>042002</cod_comune>
+        <localita>CASINE DI PATERNO</localita>
+        <cap>60121</cap>
+        <nazione>ITA</nazione>
+        <sl>1</sl>
+        <inizio_sl>2020-02-02T00:00:00</inizio_sl>
+        <df>1</df>
+        <inizio_df>2020-02-02T00:00:00</inizio_df>
+        <fine_df>2020-02-02T00:00:00</fine_df>
         <ue>0</ue>
         <rp>0</rp>
         <ul>0</ul>
         <up>0</up>
         <sl_attuale>1</sl_attuale>
-        <df_attuale>0</df_attuale>
+        <df_attuale>1</df_attuale>
         <ue_attuale>0</ue_attuale>
         <rp_attuale>0</rp_attuale>
       </dati_sedi>
