@@ -50,6 +50,7 @@
                           <xs:element name="fine_servizio" type="xs:date" />
                           <xs:element name="coduff_servcomp" type="xs:string" />
                           <xs:element name="a_cura_di" type="xs:string" />
+                          <xs:element name="riferimento_commerciale" type="xs:string" />
                           <xs:element name="tipo_servizio" type="xs:string" />
                           <xs:element name="tipo_compenso" type="xs:string" />
                           <xs:element name="campo_prov" type="xs:string" />

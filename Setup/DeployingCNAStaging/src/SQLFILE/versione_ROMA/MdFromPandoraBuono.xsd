@@ -158,6 +158,7 @@
                           <xs:element name="sc_motivo_inizio" type="xs:string" />
                           <xs:element name="sc_motivo_fine" type="xs:string" />
                           <xs:element name="a_cura_di_sc" type="xs:string" />
+                          <xs:element name="riferimento_commerciale" type="xs:string" />
                           <xs:element name="tipo_servizio" type="xs:string" />
                           <xs:element name="tipo_compenso" type="xs:string" />
                           <xs:element name="campo_prov" type="xs:string" />

@@ -1,0 +1,76 @@
+<blob ambiente="TEST" classe="servizi_comprati" data_creazione="2020-04-01T09:52:55" provincia="10" rootpacco="ente" tipoevento="I" tipoxml="Md.Ente" utente="CNAStaging">
+	<ente>
+		<cod>G0150360</cod>
+		<natura_giuridica>002</natura_giuridica>
+		<tipo_anagrafica>G</tipo_anagrafica>
+		<cod_fiscale>0000013034901002</cod_fiscale>
+		<partita_iva>13034901002</partita_iva>
+		<ragione_sociale>IMPRETECH INTERNATIONAL GROUP SRL</ragione_sociale>
+		<omo_codice>0</omo_codice>
+		<cod_attiv_istat_2007>72</cod_attiv_istat_2007>
+		<telefono>3487303558</telefono>
+		<cliente_cna>
+			<cod_ufficio>003</cod_ufficio>
+			<stato_giuridico>1</stato_giuridico>
+			<ini_cliente>2018-01-01</ini_cliente>
+		</cliente_cna>
+		<sedi_md>
+			<dati_sedi>
+				<tipo>SL</tipo>
+				<cod_insed>1</cod_insed>
+				<inizio>2018-01-01</inizio>
+				<cod_comune>058091</cod_comune>
+				<indirizzo_comp>VIALE ETTORE FRANCESCHINI 56</indirizzo_comp>
+				<cap>00156</cap>
+			</dati_sedi>
+		</sedi_md>
+		<indipendenti>
+			<dati_indipendenti>
+				<pers>
+					<codice>P0150359</codice>
+					<cod_fiscale>SCRNTN59L14A669K</cod_fiscale>
+					<cognome>SCARINGELLA</cognome>
+					<nome>ANTONIO</nome>
+					<data_nascita>1959-07-14</data_nascita>
+					<comune_nascita>110002</comune_nascita>
+					<sesso>M</sesso>
+				</pers>
+				<indip>
+					<cod_persona>1</cod_persona>
+					<carica>1</carica>
+				</indip>
+				<dati_ind>
+					<tipo>RE</tipo>
+					<cod_indirizzo>1</cod_indirizzo>
+					<nazione>ITA</nazione>
+					<cod_comune>999999</cod_comune>
+					<indirizzo>VIA IGINO GIORDANI 98</indirizzo>
+					<cap>00159</cap>
+				</dati_ind>
+			</dati_indipendenti>
+		</indipendenti>
+		<servizi_comprati>
+			<dati_servizio_comprato>
+				<codice_servizio>A01000</codice_servizio>
+				<id_servizio_offerto>000018</id_servizio_offerto>
+				<id_servizio_comprato>000037</id_servizio_comprato>
+				<inizio_servizio>2014-12-17</inizio_servizio>
+				<coduff_servcomp>003</coduff_servcomp>
+				<sc_motivo_inizio>2</sc_motivo_inizio>
+				<campo_prov>SI</campo_prov>
+				<tipo_compenso>6</tipo_compenso>
+				<codice_raggr_fatt>1</codice_raggr_fatt>
+				<descr_raggr_fatt>RESPONSABILE AREA,</descr_raggr_fatt>
+			</dati_servizio_comprato>
+			<dati_servizio_comprato>
+				<codice_servizio>A02000</codice_servizio>
+				<id_servizio_offerto>000023</id_servizio_offerto>
+				<id_servizio_comprato>019247</id_servizio_comprato>
+				<inizio_servizio>2016-02-02</inizio_servizio>
+				<coduff_servcomp>003</coduff_servcomp>
+				<codice_raggr_fatt>104</codice_raggr_fatt>
+				<descr_raggr_fatt>AREA,</descr_raggr_fatt>
+			</dati_servizio_comprato>
+		</servizi_comprati>
+	</ente>
+</blob>

@@ -1,0 +1,94 @@
+<blob ambiente="TEST" classe="servizi_comprati" data_creazione="2020-04-01T09:52:55" provincia="10" rootpacco="ente" tipoevento="I" tipoxml="Md.Ente" utente="CNAStaging">
+    <ente>
+        <cod>AP001506</cod>
+        <natura_giuridica>015</natura_giuridica>
+        <tipo_anagrafica>F</tipo_anagrafica>
+        <cod_fiscale>TTRTTR53E08H501Z</cod_fiscale>
+        <partita_iva>02275010581</partita_iva>
+        <ragione_sociale>HAIR RINO DI ETTORI ETTORE</ragione_sociale>
+        <omo_codice>0</omo_codice>
+        <cod_attiv_istat_2007>9602</cod_attiv_istat_2007>
+        <telefono>0644237406</telefono>
+        <cellulare>3356690320</cellulare>
+        <email>ettori.roberto@hotmail.it</email>
+        <cliente_cna>
+          <cod_ufficio>003</cod_ufficio>
+          <stato_giuridico>1</stato_giuridico>
+          <ini_cliente>2019-01-01</ini_cliente>
+        </cliente_cna>
+        <sedi_md>
+          <dati_sedi>
+            <tipo>SL</tipo>
+            <cod_insed>1</cod_insed>
+            <inizio>2019-01-01</inizio>
+            <cod_comune>058091</cod_comune>
+            <indirizzo_comp>VIA LIVORNO 18</indirizzo_comp>
+            <cap>00158</cap>
+          </dati_sedi>
+        </sedi_md>
+        <indipendenti>
+          <dati_indipendenti>
+            <pers>
+              <codice>AP001505</codice>
+              <cod_fiscale>TTRTTR53E08H501Z</cod_fiscale>
+              <cognome>ETTORI</cognome>
+              <nome>ETTORE</nome>
+              <data_nascita>1953-05-08</data_nascita>
+              <comune_nascita>058091</comune_nascita>
+              <sesso>M</sesso>
+            </pers>
+            <indip>
+              <cod_persona>1</cod_persona>
+              <carica>5</carica>
+            </indip>
+            <dati_ind>
+              <tipo>RE</tipo>
+              <cod_indirizzo>1</cod_indirizzo>
+              <nazione>ITA</nazione>
+              <cod_comune>058091</cod_comune>
+              <indirizzo>VIA FAUSTO GULLO 73</indirizzo>
+              <cap>00155</cap>
+            </dati_ind>
+          </dati_indipendenti>
+        </indipendenti>
+        <servizi_comprati>
+          <dati_servizio_comprato>
+            <codice_servizio>A01000</codice_servizio>
+            <id_servizio_offerto>000018</id_servizio_offerto>
+            <id_servizio_comprato>011259</id_servizio_comprato>
+            <inizio_servizio>2020-06-03</inizio_servizio>
+            <coduff_servcomp>003</coduff_servcomp>
+            <sc_motivo_inizio>9</sc_motivo_inizio>
+            <prov_dec1>4.0000</prov_dec1>
+            <codice_raggr_fatt>113</codice_raggr_fatt>
+            <descr_raggr_fatt>AGOSTINI, MARCO</descr_raggr_fatt>
+          </dati_servizio_comprato>
+          <dati_servizio_comprato>
+            <codice_servizio>P01000</codice_servizio>
+            <id_servizio_offerto>000019</id_servizio_offerto>
+            <id_servizio_comprato>013156</id_servizio_comprato>
+            <inizio_servizio>2020-07-01</inizio_servizio>
+            <coduff_servcomp>003</coduff_servcomp>
+            <sc_motivo_inizio>9</sc_motivo_inizio>
+            <prov_dec1>4.0000</prov_dec1>
+            <codice_raggr_fatt>113</codice_raggr_fatt>
+            <descr_raggr_fatt>AGOSTINI, MARCO</descr_raggr_fatt>
+            <a_cura_di_sc>BELLUCCI MIRIAM</a_cura_di_sc>
+            <riferimento_commerciale>AGOSTINI</riferimento_commerciale>
+          </dati_servizio_comprato>
+          <dati_servizio_comprato>
+            <codice_servizio>C01000</codice_servizio>
+            <id_servizio_offerto>000021</id_servizio_offerto>
+            <id_servizio_comprato>013157</id_servizio_comprato>
+            <inizio_servizio>2020-07-01</inizio_servizio>
+            <coduff_servcomp>003</coduff_servcomp>
+            <sc_motivo_inizio>9</sc_motivo_inizio>
+            <prov_dec1>150.0000</prov_dec1>
+            <codice_raggr_fatt>113</codice_raggr_fatt>
+            <descr_raggr_fatt>AGOSTINI, MARCO</descr_raggr_fatt>
+            <a_cura_di_sc>FELIZIANI PATRIZIA</a_cura_di_sc>
+            <riferimento_commerciale>AGOSTINI</riferimento_commerciale>
+          </dati_servizio_comprato>
+        </servizi_comprati>
+      </ente>
+</blob>

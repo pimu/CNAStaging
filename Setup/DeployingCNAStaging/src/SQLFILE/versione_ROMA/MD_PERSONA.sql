@@ -35,7 +35,7 @@ for xml path('dati_sedi'),elements,Type) as 'pers/sedi_md'
 	,sc1.data_inizio_validita as 'inizio_servizio'
 	,sc1.data_fine_validita as 'fine_servizio'
 	,sc1.codice_sede as 'coduff_servcomp'
-	,sc1.a_cura_di as 'a_cura_di'
+
 	
 	,case when sc1.id_motivo_inizio is not null then (select lv.codice from lista_valori lv where nome_campo='sc_motivo_inizio' and id_lista_valori=sc1.id_motivo_inizio)
 		else null
@@ -53,11 +53,14 @@ for xml path('dati_sedi'),elements,Type) as 'pers/sedi_md'
 	,sc1.tipo_compenso as 'tipo_compenso'
 	,RF.codice as 'codice_raggr_fatt'
 	,RF.descrizione as 'descr_raggr_fatt'
-
+	,case when tcd.descrizione is not null then tcd.descrizione		  else sc1.a_cura_di end as 'a_cura_di_sc'
+	,sc1.riferimento_commerciale as 'riferimento_commerciale'
+	
 	from servizi_comprati sc1
 	join servizi_offerti so1 on so1.codice_part=sc1.codice_part and so1.id_servizio_off=sc1.id_servizio_off
 	join servizi s1 on s1.codice_part=sc1.codice_part and s1.id_servizio=so1.id_servizio and sc1.id_servizio=s1.id_servizio
 	join centri_gestionali CG on sc1.codice_part=cg.codice_part and sc1.id_centro_gest=cg.id_centro_gest
+	left join [tab_cura_di] tcd on tcd.codice_part=sc1.codice_part and sc1.codice_cura_di=tcd.[codice_cura_di]
 	left JOIN raggruppamenti_fatture RF ON sc1.id_raggruppamento_fatture=RF.id_raggruppamento 
 	AND sc1.codice_azienda_erogante=RF.codice_azienda 	AND sc1.codice_part=RF.codice_part
 
