@@ -39,8 +39,11 @@ end as 'ente/ragione_sociale'
 ,inf.inps_data_num_dip as 'ente/data_num_dip_inps'  
 ,inf.inps_num_dip as 'ente/num_dip_inps' 
 
-,(select top 1 sc.codice_sede  from servizi_comprati sc 
-join servizi s on s.id_servizio=sc.id_servizio and not s.codice like 'cli%' where  sc.id_cliente=av.id_anagrafica) as 'ente/cliente_cna/cod_ufficio'
+, isnull(select top 1 sc.codice_sede  from servizi_comprati sc
+ join servizi s on s.id_servizio=sc.id_servizio and s.codice like 'cli%' 
+ where  sc.id_cliente=av.id_anagrafica ORDER BY SC.DATA_FINE_VALIDITA DESC,'000' ) as 'ente/cliente_cna/cod_ufficio'
+	
+	
 
 ,av.tipo_contabilita as 'ente/cliente_cna/tipo_contabilita'
 ,av.tipo_contabilita_ap as 'ente/cliente_cna/tipo_contabilita_ap'
