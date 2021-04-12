@@ -17,8 +17,11 @@ end as 'ente/ragione_sociale'
 ,cc.fax as 'ente/fax'
 ,cc.cellulare as 'ente/cellulare'
 ,cc.email as 'ente/email'
-,(select top 1 sc.codice_sede  from servizi_comprati sc 
-join servizi s on s.id_servizio=sc.id_servizio and not s.codice like 'cli%' where  sc.id_cliente=av.id_anagrafica) as 'ente/cliente_cna/cod_ufficio'
+
+, isnull(select top 1 sc.codice_sede  from servizi_comprati sc
+ join servizi s on s.id_servizio=sc.id_servizio and s.codice like 'cli%' 
+ where  sc.id_cliente=av.id_anagrafica ORDER BY SC.DATA_FINE_VALIDITA DESC,'000' ) as 'ente/cliente_cna/cod_ufficio'
+
 ,case 
 	when av.stato_giuridico='0' then '1'
 	when av.stato_giuridico=1 then 2
@@ -146,9 +149,10 @@ for xml path('dati_servizio_comprato'),elements,Type) as 'ente/servizi_comprati'
  --and ai.id_anagrafica=38136
  and ai.id_anagrafica=@id_anagrafica and  ai.codice_part=@codice_part
  and exists (select * from servizi_comprati sc
- join servizi_offerti so on so.codice_part=sc.codice_part and so.id_servizio_off=sc.id_servizio_off and so.id_md is not null
- join servizi s on s.codice_part=sc.codice_part and s.id_servizio=so.id_servizio and sc.id_servizio=s.id_servizio
- where   sc.codice_part=ai.codice_part and sc.id_cliente=ai.id_anagrafica  and  sc.id_md is not null)
+	left join servizi_offerti so on so.codice_part=sc.codice_part and so.id_servizio_off=sc.id_servizio_off -- and so.id_md is not null
+	left join servizi s on s.codice_part=sc.codice_part and s.id_servizio=so.id_servizio and sc.id_servizio=s.id_servizio
+	where   sc.codice_part=ai.codice_part and sc.id_cliente=ai.id_anagrafica  --and  sc.id_md is not null
+ )
  
 
  	for xml path(''), elements ),(
