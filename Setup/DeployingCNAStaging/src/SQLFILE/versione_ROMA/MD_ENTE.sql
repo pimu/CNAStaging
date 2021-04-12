@@ -148,7 +148,7 @@ for xml path('dati_servizio_comprato'),elements,Type) as 'ente/servizi_comprati'
  where ai.tipo_soggetto='E' -- and so.id_md is not null
  --and ai.id_anagrafica=38136
  and ai.id_anagrafica=@id_anagrafica and  ai.codice_part=@codice_part
- and exists (select * from servizi_comprati sc
+ and exists (select 1 from servizi_comprati sc
 	left join servizi_offerti so on so.codice_part=sc.codice_part and so.id_servizio_off=sc.id_servizio_off -- and so.id_md is not null
 	left join servizi s on s.codice_part=sc.codice_part and s.id_servizio=so.id_servizio and sc.id_servizio=s.id_servizio
 	where   sc.codice_part=ai.codice_part and sc.id_cliente=ai.id_anagrafica  --and  sc.id_md is not null
