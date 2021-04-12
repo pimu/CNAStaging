@@ -356,9 +356,10 @@ for xml path('dati_societa_socia'),elements,Type) as 'ente/societa_socie_md'
  --and ai.id_anagrafica=674
  and ai.id_anagrafica=@id_anagrafica and  ai.codice_part=@codice_part
  and exists (select * from servizi_comprati sc
- join servizi_offerti so on so.codice_part=sc.codice_part and so.id_servizio_off=sc.id_servizio_off and so.id_md is not null
- join servizi s on s.codice_part=sc.codice_part and s.id_servizio=so.id_servizio and sc.id_servizio=s.id_servizio
- where   sc.codice_part=ai.codice_part and sc.id_cliente=ai.id_anagrafica  and  sc.id_md is not null)
+ left join servizi_offerti so on so.codice_part=sc.codice_part and so.id_servizio_off=sc.id_servizio_off --and so.id_md is not null
+ left join servizi s on s.codice_part=sc.codice_part and s.id_servizio=so.id_servizio and sc.id_servizio=s.id_servizio
+ where   sc.codice_part=ai.codice_part and sc.id_cliente=ai.id_anagrafica -- and  sc.id_md is not null
+ )
  
 
  	for xml path(''), elements ),(
