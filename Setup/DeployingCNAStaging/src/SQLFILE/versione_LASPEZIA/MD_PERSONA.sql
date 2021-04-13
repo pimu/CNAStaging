@@ -26,6 +26,14 @@ select
 	,av.stato_civile as 'pers/stato_civile' -- valore ultimo dello stato civile, sull onpostStatoCivile di persona se pOld <> pNew e pOld diverso da null -> creo personaSto 
 	, ai.id_anagrafica as 'pers/ai_oid'
 
+	, (select top 1 sc.codice_sede  from servizi_comprati sc
+ join servizi s on s.id_servizio=sc.id_servizio and s.codice like 'cli%' 
+ where  sc.id_cliente=av.id_anagrafica ORDER BY SC.DATA_FINE_VALIDITA DESC ) as 'pers/clientep/cod_ufficio'
+	
+, (select top 1 sc.data_inizio_validita  from servizi_comprati sc
+ join servizi s on s.id_servizio=sc.id_servizio and s.codice like 'cli%' 
+ where  sc.id_cliente=av.id_anagrafica ORDER BY SC.data_inizio_validita DESC ) as 'pers/clientep/ini_cliente'
+
 -- dati indirizzo
 	,(select tipo as 'tipo'
 			,codice_part
@@ -115,7 +123,7 @@ for xml path('dati_servizio_comprato'),elements ,Type) as 'pers/servizi_comprati
 
 
 --and ai.id_anagrafica=47915
-	for xml path(''), elements xsinil),(
+	for xml path(''), elements ),(
 --select 33883 as 'anagrafiche_id/oid',10 as 'anagrafiche_id/codice_part' for xml path(''), elements xsinil
 select @id_anagrafica as 'anagrafiche_id/oid',@codice_part as 'anagrafiche_id/codice_part' for xml path(''), elements xsinil
 )) as xml)

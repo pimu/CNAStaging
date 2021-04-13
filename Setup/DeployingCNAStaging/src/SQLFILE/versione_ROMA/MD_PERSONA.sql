@@ -77,7 +77,7 @@ for xml path('dati_sedi'),elements,Type) as 'pers/sedi_md'
 
 	--and ai.id_anagrafica = 43448
 	and  ai.id_anagrafica=@id_anagrafica and  ai.codice_part=@codice_part
-	for xml path(''), elements xsinil),(
+	for xml path(''), elements ),(
 	select @id_anagrafica as 'ente/oid',@codice_part as 'ente/codice_part' for xml path(''), elements xsinil
 	--select 43448 as 'pers/oid',10 as 'pers/codice_part' for xml path(''), elements xsinil
 )) as xml)
