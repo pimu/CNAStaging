@@ -10,6 +10,15 @@ select
 		),'999999') as 'pers/comune_nascita'
 	,ai.sesso as 'pers/sesso'	
 	,ai.codice_nazionalita as 'pers/nazionalita'
+
+	, (select top 1 sc.codice_sede  from servizi_comprati sc
+ join servizi s on s.id_servizio=sc.id_servizio and s.codice like 'cli%' 
+ where  sc.id_cliente=av.id_anagrafica ORDER BY SC.DATA_FINE_VALIDITA DESC ) as 'pers/clientep/cod_ufficio'
+	
+, (select top 1 sc.data_inizio_validita  from servizi_comprati sc
+ join servizi s on s.id_servizio=sc.id_servizio and s.codice like 'cli%' 
+ where  sc.id_cliente=av.id_anagrafica ORDER BY SC.data_inizio_validita DESC ) as 'pers/clientep/ini_cliente'
+
 -- dati indirizzo
 ,(select
 	'RE' as 'tipo'
