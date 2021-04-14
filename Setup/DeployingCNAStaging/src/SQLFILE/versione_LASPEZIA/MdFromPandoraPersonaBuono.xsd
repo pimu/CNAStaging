@@ -25,6 +25,14 @@
               <xs:element name="localita_ente_doc_riconoscimento" type="xs:string" /> <!-- fine documento di riconoscimento -->
               <xs:element name="forzatura_cf" type="xs:integer" />
               <xs:element name="stato_civile" type="xs:integer" /> <!-- valore ultimo dello stato civile, sull onpostStatoCivile di persona se pOld <> pNew e pOld diverso da null -> creo personaSto  -->
+              <xs:element name="clientep">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="cod_ufficio" type="xs:string" /> <!-- ######## obbligat -->
+										<xs:element name="ini_cliente" type="xs:date" /> <!-- ######## obbligat -->
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
               <xs:element name="indirizzi">
                 <xs:complexType>
                   <xs:sequence>

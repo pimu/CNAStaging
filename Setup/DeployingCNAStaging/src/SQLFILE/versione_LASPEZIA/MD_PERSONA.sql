@@ -122,8 +122,8 @@ for xml path('dati_servizio_comprato'),elements ,Type) as 'pers/servizi_comprati
 */
 
 
---and ai.id_anagrafica=47915
+--and ai.id_anagrafica=99255
 	for xml path(''), elements ),(
---select 33883 as 'anagrafiche_id/oid',10 as 'anagrafiche_id/codice_part' for xml path(''), elements xsinil
+--select 99255 as 'anagrafiche_id/oid',10 as 'anagrafiche_id/codice_part' for xml path(''), elements xsinil
 select @id_anagrafica as 'anagrafiche_id/oid',@codice_part as 'anagrafiche_id/codice_part' for xml path(''), elements xsinil
 )) as xml)
