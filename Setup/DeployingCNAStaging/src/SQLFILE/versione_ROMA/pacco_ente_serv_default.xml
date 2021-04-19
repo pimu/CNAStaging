@@ -1,0 +1,54 @@
+<blob ambiente="TEST" classe="servizi_comprati" data_creazione="2020-04-01T09:52:55" provincia="10" rootpacco="ente" tipoevento="I" tipoxml="Md.Ente" utente="CNAStaging">
+    <ente>
+        <cod>G0173863</cod>
+        <natura_giuridica>002</natura_giuridica>
+        <tipo_anagrafica>G</tipo_anagrafica>
+        <cod_fiscale>0000000094920584</cod_fiscale>
+        <partita_iva>00872821004</partita_iva>
+        <ragione_sociale>GIUSEPPE TIRASSA SRL</ragione_sociale>
+        <omo_codice>0</omo_codice>
+        <cod_attiv_istat_2007>46660</cod_attiv_istat_2007>
+        <telefono>065010004</telefono>
+        <email>tirassag@tin.it</email>
+        <cliente_cna>
+            <cod_ufficio>000</cod_ufficio>
+            <ini_cliente>2018-01-01</ini_cliente>
+            <stato_giuridico>1</stato_giuridico>
+        </cliente_cna>
+        <sedi_md>
+            <dati_sedi>
+                <tipo>SL</tipo>
+                <cod_insed>1</cod_insed>
+                <inizio>2018-01-01</inizio>
+                <cod_comune>058091</cod_comune>
+                <indirizzo_comp>VIA EURIPIDE 112</indirizzo_comp>
+                <cap>00125</cap>
+            </dati_sedi>
+        </sedi_md>
+        <indipendenti>
+            <dati_indipendenti>
+                <pers>
+                    <codice>P0173862</codice>
+                    <cod_fiscale>TRSPLA59P54H501R</cod_fiscale>
+                    <cognome>TIRASSA</cognome>
+                    <nome>PAOLA</nome>
+                    <data_nascita>1959-09-14</data_nascita>
+                    <comune_nascita>058091</comune_nascita>
+                    <sesso>F</sesso>
+                </pers>
+                <indip>
+                    <cod_persona>1</cod_persona>
+                    <carica>1</carica>
+                </indip>
+                <dati_ind>
+                    <tipo>RE</tipo>
+                    <cod_indirizzo>1</cod_indirizzo>
+                    <nazione>ITA</nazione>
+                    <cod_comune>999999</cod_comune>
+                    <indirizzo>VIA EURIPIDE 112</indirizzo>
+                    <cap>00125</cap>
+                </dati_ind>
+            </dati_indipendenti>
+        </indipendenti>
+    </ente>
+</blob>

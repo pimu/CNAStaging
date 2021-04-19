@@ -1,0 +1,27 @@
+<blob ambiente="TEST" classe="servizi_comprati" data_creazione="2020-04-01T09:52:55" provincia="10" rootpacco="persona" tipoevento="I" tipoxml="Md.Persona" utente="CNAStaging">
+    <pers>
+        <codice>P0138170</codice>
+        <cod_fiscale>MRGMSM64D29L025G</cod_fiscale>
+        <cognome>MORGANTE</cognome>
+        <nome>MASSIMILIANO</nome>
+        <data_nascita>1964-04-29</data_nascita>
+        <comune_nascita>066099</comune_nascita>
+        <sesso>M</sesso>
+        <nazionalita>ITA</nazionalita>
+        <clientep>
+            <cod_ufficio>003</cod_ufficio>
+            <ini_cliente>2019-01-01</ini_cliente>
+        </clientep>
+        <sedi_md>
+            <dati_sedi>
+                <tipo>RE</tipo>
+                <cod_indirizzo>1</cod_indirizzo>
+                <inizio>2019-01-01</inizio>
+                <nazione>ITA</nazione>
+                <cod_comune>999999</cod_comune>
+                <indirizzo>VIA FRANCO SACCHETTI 52</indirizzo>
+                <cap>00156</cap>
+            </dati_sedi>
+        </sedi_md>
+    </pers>
+</blob>
