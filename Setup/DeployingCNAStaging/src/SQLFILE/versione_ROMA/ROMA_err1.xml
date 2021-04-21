@@ -1,0 +1,90 @@
+<blob ambiente="PROD" classe="servizi_comprati" data_creazione="2021-04-08T11:53:02" provincia="10" rootpacco="ente" tipoevento="U" tipoxml="Md.Ente" utente="CNAStaging">
+    <ente>
+        <cod>G0124881</cod>
+        <natura_giuridica>002</natura_giuridica>
+        <tipo_anagrafica>G</tipo_anagrafica>
+        <cod_fiscale>0000010969671006</cod_fiscale>
+        <partita_iva>10969671006</partita_iva>
+        <ragione_sociale>PIZZA COWBOY SRL</ragione_sociale>
+        <omo_codice>0</omo_codice>
+        <cod_attiv_istat_2007>477836</cod_attiv_istat_2007>
+        <telefono>0774 391138</telefono>
+        <fax>0774391442</fax>
+        <cellulare>3356458225</cellulare>
+        <email>luigi@pizzacowboy.it</email>
+        <cliente_cna>
+            <cod_ufficio>003</cod_ufficio>
+            <stato_giuridico>1</stato_giuridico>
+            <ini_cliente>2018-01-01</ini_cliente>
+        </cliente_cna>
+        <sedi_md>
+            <dati_sedi>
+                <tipo>SL</tipo>
+                <cod_insed>1</cod_insed>
+                <inizio>2018-01-01</inizio>
+                <cod_comune>058047</cod_comune>
+                <indirizzo_comp>PIAZZA TRILUSSA 15 SETTEVILLE</indirizzo_comp>
+                <cap>00012</cap>
+            </dati_sedi>
+        </sedi_md>
+        <indipendenti>
+            <dati_indipendenti>
+                <pers>
+                    <codice>P0137633</codice>
+                    <cod_fiscale>NZILGU62L16Z700I</cod_fiscale>
+                    <cognome>INZEO</cognome>
+                    <nome>LUIGI</nome>
+                    <data_nascita>1962-07-16</data_nascita>
+                    <comune_nascita>999999</comune_nascita>
+                    <sesso>M</sesso>
+                </pers>
+                <indip>
+                    <cod_persona>1</cod_persona>
+                    <carica>1</carica>
+                </indip>
+                <dati_ind>
+                    <tipo>RE</tipo>
+                    <cod_indirizzo>1</cod_indirizzo>
+                    <nazione>ITA</nazione>
+                    <cod_comune>999999</cod_comune>
+                    <indirizzo>PIAZZA TRILUSSA 15</indirizzo>
+                    <cap>00100</cap>
+                </dati_ind>
+            </dati_indipendenti>
+        </indipendenti>
+        <servizi_comprati>
+            <dati_servizio_comprato>
+                <codice_servizio>A01000</codice_servizio>
+                <id_servizio_offerto>000018</id_servizio_offerto>
+                <id_servizio_comprato>009829</id_servizio_comprato>
+                <inizio_servizio>2013-11-06</inizio_servizio>
+                <coduff_servcomp>003</coduff_servcomp>
+                <tipo_compenso>6</tipo_compenso>
+                <codice_raggr_fatt>104</codice_raggr_fatt>
+                <descr_raggr_fatt>AREA,</descr_raggr_fatt>
+            </dati_servizio_comprato>
+            <dati_servizio_comprato>
+                <codice_servizio>PRRMIG</codice_servizio>
+                <id_servizio_offerto>000032</id_servizio_offerto>
+                <id_servizio_comprato>013660</id_servizio_comprato>
+                <inizio_servizio>2011-05-11</inizio_servizio>
+                <coduff_servcomp>061</coduff_servcomp>
+                <nota_prov>SEMESTRALE</nota_prov>
+                <tipo_compenso>6</tipo_compenso>
+                <codice_raggr_fatt>00</codice_raggr_fatt>
+                <descr_raggr_fatt>NON PRESENTE,</descr_raggr_fatt>
+            </dati_servizio_comprato>
+            <dati_servizio_comprato>
+                <codice_servizio>S01000</codice_servizio>
+                <id_servizio_offerto>000024</id_servizio_offerto>
+                <id_servizio_comprato>015017</id_servizio_comprato>
+                <inizio_servizio>1997-01-15</inizio_servizio>
+                <coduff_servcomp>061</coduff_servcomp>
+                <nota_prov>Triennale</nota_prov>
+                <tipo_compenso>3</tipo_compenso>
+                <codice_raggr_fatt>00</codice_raggr_fatt>
+                <descr_raggr_fatt>NON PRESENTE,</descr_raggr_fatt>
+            </dati_servizio_comprato>
+        </servizi_comprati>
+    </ente>
+</blob>

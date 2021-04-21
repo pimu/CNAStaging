@@ -1,0 +1,64 @@
+<blob ambiente="PROD" classe="anagrafiche_vr" data_creazione="2021-03-25T17:33:58" provincia="10" rootpacco="ente" tipoevento="U" tipoxml="Md.Ente" utente="CNAStaging">
+    <ente>
+        <cod>AP000991</cod>
+        <natura_giuridica>002</natura_giuridica>
+        <tipo_anagrafica>G</tipo_anagrafica>
+        <cod_fiscale>0000012096221002</cod_fiscale>
+        <partita_iva>12096221002</partita_iva>
+        <ragione_sociale>IDM SRL</ragione_sociale>
+        <omo_codice>0</omo_codice>
+        <cod_attiv_istat_2007>702</cod_attiv_istat_2007>
+        <telefono>063700112 </telefono>
+        <cellulare>3316004862</cellulare>
+        <email>federicomorabito@gmail.com</email>
+        <cliente_cna>
+            <cod_ufficio>001</cod_ufficio>
+            <stato_giuridico>1</stato_giuridico>
+            <ini_cliente>2019-01-01</ini_cliente>
+        </cliente_cna>
+        <sedi_md>
+            <dati_sedi>
+                <tipo>SL</tipo>
+                <cod_insed>1</cod_insed>
+                <inizio>2019-01-01</inizio>
+                <cod_comune>058091</cod_comune>
+                <indirizzo_comp>VIALE MAZZINI 119</indirizzo_comp>
+                <cap>00195</cap>
+            </dati_sedi>
+        </sedi_md>
+        <indipendenti>
+            <dati_indipendenti>
+                <pers>
+                    <codice>AP000990</codice>
+                    <cognome>MORABITO</cognome>
+                    <nome>FEDERICO</nome>
+                    <comune_nascita>999999</comune_nascita>
+                    <sesso>M</sesso>
+                </pers>
+                <indip>
+                    <cod_persona>1</cod_persona>
+                    <carica>1</carica>
+                </indip>
+                <dati_ind>
+                    <tipo>RE</tipo>
+                    <cod_indirizzo>1</cod_indirizzo>
+                    <nazione>ITA</nazione>
+                    <cod_comune>999999</cod_comune>
+                    <cap>00000</cap>
+                </dati_ind>
+            </dati_indipendenti>
+        </indipendenti>
+        <servizi_comprati>
+            <dati_servizio_comprato>
+                <codice_servizio>A01000</codice_servizio>
+                <id_servizio_offerto>000018</id_servizio_offerto>
+                <id_servizio_comprato>011070</id_servizio_comprato>
+                <inizio_servizio>2020-04-24</inizio_servizio>
+                <coduff_servcomp>001</coduff_servcomp>
+                <sc_motivo_inizio>22</sc_motivo_inizio>
+                <codice_raggr_fatt>164</codice_raggr_fatt>
+                <descr_raggr_fatt>PARRELLI, ALESSANDRO</descr_raggr_fatt>
+            </dati_servizio_comprato>
+        </servizi_comprati>
+    </ente>
+</blob>

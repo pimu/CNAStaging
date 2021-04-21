@@ -1,0 +1,39 @@
+<blob ambiente="TEST" classe="servizi_comprati" data_creazione="2020-04-01T09:52:55" provincia="10" rootpacco="persona" tipoevento="I" tipoxml="Md.Persona" utente="CNAStaging">
+    <pers>
+        <codice>P0153509</codice>
+        <cod_fiscale>GSTMRC71H03H501B</cod_fiscale>
+        <cognome>AGOSTINI</cognome>
+        <nome>MARCO</nome>
+        <data_nascita>1971-06-03</data_nascita>
+        <comune_nascita>058091</comune_nascita>
+        <sesso>M</sesso>
+        <nazionalita>ITA</nazionalita>
+        <clientep>
+          <cod_ufficio>001</cod_ufficio>
+          <ini_cliente>2019-01-01</ini_cliente>
+        </clientep>
+        <sedi_md>
+          <dati_sedi>
+            <tipo>RE</tipo>
+            <cod_indirizzo>1</cod_indirizzo>
+            <inizio>2019-01-01</inizio>
+            <nazione>ITA</nazione>
+            <cod_comune>058091</cod_comune>
+            <indirizzo>VIA DAMETA 28</indirizzo>
+            <cap>00155</cap>
+          </dati_sedi>
+        </sedi_md>
+        <servizi_comprati>
+          <dati_servizio_comprato>
+            <codice_servizio>A02000</codice_servizio>
+            <id_servizio_offerto>000023</id_servizio_offerto>
+            <id_servizio_comprato>020336</id_servizio_comprato>
+            <inizio_servizio>2016-12-06</inizio_servizio>
+            <coduff_servcomp>001</coduff_servcomp>
+            <sc_motivo_inizio>1</sc_motivo_inizio>
+            <codice_raggr_fatt>104</codice_raggr_fatt>
+            <descr_raggr_fatt>AREA,</descr_raggr_fatt>
+          </dati_servizio_comprato>
+        </servizi_comprati>
+      </pers>
+</blob>

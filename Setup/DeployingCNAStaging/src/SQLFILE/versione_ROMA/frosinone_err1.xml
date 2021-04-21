@@ -1,0 +1,67 @@
+<blob ambiente="PROD" classe="servizi_comprati" data_creazione="2021-04-13T09:03:38" provincia="12" rootpacco="ente" tipoevento="U" tipoxml="Md.Ente" utente="CNAStaging">
+    <ente>
+        <cod>G0000890</cod>
+        <natura_giuridica>024</natura_giuridica>
+        <tipo_anagrafica>G</tipo_anagrafica>
+        <cod_fiscale>0000001678831007</cod_fiscale>
+        <partita_iva>01678831007</partita_iva>
+        <ragione_sociale>SFOA DI CALCATELLI ORIANO E C. SNC</ragione_sociale>
+        <omo_codice>0</omo_codice>
+        <telefono>069707492</telefono>
+        <cliente_cna>
+            <cod_ufficio>002</cod_ufficio>
+            <stato_giuridico>1</stato_giuridico>
+            <ini_cliente>2020-01-01</ini_cliente>
+        </cliente_cna>
+        <impresa>
+            <commerciale>
+                <INI_COM>1900-01-01</INI_COM>
+            </commerciale>
+        </impresa>
+        <sedi_md>
+            <dati_sedi>
+                <tipo>SL</tipo>
+                <cod_insed>1</cod_insed>
+                <inizio>2020-01-01</inizio>
+                <cod_comune>058062</cod_comune>
+                <indirizzo_comp>VIA COLLELUNGO 4</indirizzo_comp>
+                <cap>00030</cap>
+            </dati_sedi>
+        </sedi_md>
+        <indipendenti>
+            <dati_indipendenti>
+                <pers>
+                    <codice>P0003662</codice>
+                    <cod_fiscale>CLCRNO58P11C858M</cod_fiscale>
+                    <cognome>CALCATELLI</cognome>
+                    <nome>ORIANO</nome>
+                    <data_nascita>1958-09-11</data_nascita>
+                    <comune_nascita>058034</comune_nascita>
+                    <sesso>M</sesso>
+                </pers>
+                <indip>
+                    <cod_persona>1</cod_persona>
+                    <carica>6</carica>
+                </indip>
+                <dati_ind>
+                    <tipo>RE</tipo>
+                    <cod_indirizzo>1</cod_indirizzo>
+                    <nazione>ITA</nazione>
+                    <cod_comune>058062</cod_comune>
+                    <indirizzo>VIA COLLELUNGO 4</indirizzo>
+                    <cap>00030</cap>
+                </dati_ind>
+            </dati_indipendenti>
+        </indipendenti>
+        <servizi_comprati>
+            <dati_servizio_comprato>
+                <codice_servizio>A01000</codice_servizio>
+                <id_servizio_offerto>000018</id_servizio_offerto>
+                <id_servizio_comprato>003457</id_servizio_comprato>
+                <inizio_servizio>2020-01-01</inizio_servizio>
+                <coduff_servcomp>002</coduff_servcomp>
+                <sc_motivo_inizio>3</sc_motivo_inizio>
+            </dati_servizio_comprato>
+        </servizi_comprati>
+    </ente>
+</blob>

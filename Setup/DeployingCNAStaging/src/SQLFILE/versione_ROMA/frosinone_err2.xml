@@ -1,0 +1,23 @@
+<blob ambiente="PROD" classe="anagrafiche_vr" data_creazione="2021-03-29T17:47:44" provincia="12" rootpacco="pers" tipoevento="I" tipoxml="Md.Persona" utente="CNAStaging">
+    <pers>
+        <codice>P0002888</codice>
+        <cod_fiscale>GTTRSO41P58G778V</cod_fiscale>
+        <cognome>GATTI</cognome>
+        <nome>ROSA</nome>
+        <data_nascita>1941-09-18</data_nascita>
+        <comune_nascita>999048</comune_nascita>
+        <sesso>F</sesso>
+        <nazionalita>ITA</nazionalita>
+        <sedi_md>
+            <dati_sedi>
+                <tipo>RE</tipo>
+                <cod_indirizzo>1</cod_indirizzo>
+                <inizio>2020-01-01</inizio>
+                <nazione>ITA</nazione>
+                <cod_comune>060035</cod_comune>
+                <indirizzo>VIA SUPERSTRADA ANTICOLANA 15</indirizzo>
+                <cap>03014</cap>
+            </dati_sedi>
+        </sedi_md>
+    </pers>
+</blob>
