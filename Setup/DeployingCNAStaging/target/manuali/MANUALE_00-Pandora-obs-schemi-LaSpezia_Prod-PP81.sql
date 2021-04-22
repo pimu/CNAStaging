@@ -26,15 +26,16 @@
 
 if (not(exists(select * from sys.schemas where name = 'obs')))
 	EXEC('CREATE SCHEMA [obs];');
+go
 
-if (not(exists(select * from sys.sql_logins where name = 'observeruser')))
-	CREATE LOGIN [observeruser] WITH PASSWORD=N'userobserver', DEFAULT_DATABASE=[master], DEFAULT_LANGUAGE=[us_english], CHECK_EXPIRATION=OFF, CHECK_POLICY=OFF
+if (not(exists(select * from sys.sql_logins where name = 'observeruser'))) 	CREATE LOGIN [observeruser] WITH PASSWORD=N'userobserver', DEFAULT_DATABASE=[master], DEFAULT_LANGUAGE=[us_english], CHECK_EXPIRATION=OFF, CHECK_POLICY=OFF
 
-if (not(exists(select * from sys.sysusers where name = 'observeruser')))
-BEGIN
+if (not(exists(select * from sys.sysusers where name = 'observeruser'))) BEGIN
 	CREATE USER [observeruser] FOR LOGIN [observeruser] WITH DEFAULT_SCHEMA=[dbo]
 	ALTER ROLE [db_owner] ADD MEMBER [observeruser]
 END
+go
+
 
 IF  EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[obs].[spRegisterCurrentSubscriptionSend]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [obs].[spRegisterCurrentSubscriptionSend]
@@ -165,6 +166,8 @@ CREATE TABLE [obs].[subscription](
 (	[oid] ASC
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
 ) ON [PRIMARY]
+go
+
 
 ALTER TABLE [obs].[ops_log_all] ADD  DEFAULT ((0)) FOR [status]
 ALTER TABLE [obs].[ops_log_all] ADD  CONSTRAINT [DF_ops_log_all_data_cre]  DEFAULT (getdate()) FOR [data_cre]
@@ -288,7 +291,7 @@ begin
 	
 	select cast(scope_identity() AS bigint) as oid
 end
-
+go
 
 IF  NOT EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[obs].[Md_Properties]') AND type in (N'U'))
 	CREATE TABLE [obs].[Md_Properties](

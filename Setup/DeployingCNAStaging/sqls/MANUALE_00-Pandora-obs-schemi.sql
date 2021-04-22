@@ -27,6 +27,8 @@
 if (not(exists(select * from sys.schemas where name = '{observed.sqlschema}')))
 	EXEC('CREATE SCHEMA [{observed.sqlschema}];');
 
+GO
+--- qui ci vuole abbastanza potere per farlo
 if (not(exists(select * from sys.sql_logins where name = 'observeruser')))
 	CREATE LOGIN [observeruser] WITH PASSWORD=N'userobserver', DEFAULT_DATABASE=[master], DEFAULT_LANGUAGE=[us_english], CHECK_EXPIRATION=OFF, CHECK_POLICY=OFF
 
@@ -35,6 +37,7 @@ BEGIN
 	CREATE USER [observeruser] FOR LOGIN [observeruser] WITH DEFAULT_SCHEMA=[dbo]
 	ALTER ROLE [db_owner] ADD MEMBER [observeruser]
 END
+go
 
 IF  EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[{observed.sqlschema}].[spRegisterCurrentSubscriptionSend]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [{observed.sqlschema}].[spRegisterCurrentSubscriptionSend]
@@ -106,6 +109,7 @@ CREATE TABLE [{observed.sqlschema}].[ops_log_all](
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
 ) ON [PRIMARY]
 
+go
 CREATE TABLE [{observed.sqlschema}].[ops_log_all_old](
 	[oid] [bigint] NOT NULL,
 	[table_name] [varchar](64) NOT NULL,
@@ -123,6 +127,7 @@ CREATE TABLE [{observed.sqlschema}].[ops_log_all_old](
 	[before_version] [binary](8) NULL
 ) ON [PRIMARY]
 
+go
 CREATE TABLE [{observed.sqlschema}].[subs_log](
 	[oid] [bigint] IDENTITY(1,1) NOT NULL,
 	[subscription] [bigint] NOT NULL,
@@ -137,7 +142,7 @@ CREATE TABLE [{observed.sqlschema}].[subs_log](
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
 ) ON [PRIMARY]
 
-
+go
 CREATE TABLE [{observed.sqlschema}].[subs_log_old](
 	[oid] [bigint] NOT NULL,
 	[subscription] [bigint] NOT NULL,
@@ -149,7 +154,7 @@ CREATE TABLE [{observed.sqlschema}].[subs_log_old](
 	[peer_date] [datetime] NULL
 ) ON [PRIMARY]
 
-
+go
 CREATE TABLE [{observed.sqlschema}].[subscription](
 	[oid] [bigint] IDENTITY(1,1) NOT NULL,
 	[name] [varchar](32) NOT NULL,
@@ -165,6 +170,7 @@ CREATE TABLE [{observed.sqlschema}].[subscription](
 (	[oid] ASC
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
 ) ON [PRIMARY]
+go
 
 ALTER TABLE [{observed.sqlschema}].[ops_log_all] ADD  DEFAULT ((0)) FOR [status]
 ALTER TABLE [{observed.sqlschema}].[ops_log_all] ADD  CONSTRAINT [DF_ops_log_all_data_cre]  DEFAULT (getdate()) FOR [data_cre]
@@ -289,6 +295,7 @@ begin
 	select cast(scope_identity() AS bigint) as oid
 end
 
+go
 
 IF  NOT EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[{observed.sqlschema}].[Md_Properties]') AND type in (N'U'))
 	CREATE TABLE [{observed.sqlschema}].[Md_Properties](
