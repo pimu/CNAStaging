@@ -1,0 +1,37 @@
+<blob ambiente="PROD" classe="contatti" data_creazione="2021-02-16T10:28:02" provincia="12" rootpacco="ente" tipoevento="U" tipoxml="Md.Ente" utente="CNAStaging">
+    <ente>
+        <cod>G0GIZGIO</cod>
+        <natura_giuridica>015</natura_giuridica>
+        <tipo_anagrafica>F</tipo_anagrafica>
+        <cod_fiscale>GZZGNN73R09E236W</cod_fiscale>
+        <partita_iva>01997770605</partita_iva>
+        <ragione_sociale>TECNO GITI IMPIANTI DI GIZZI GIOVANNI</ragione_sociale>
+        <omo_codice>0</omo_codice>
+        <cellulare>3479134183</cellulare>
+        <email>gizzi.gianni@libero.it</email>
+        <cliente_cna>
+            <cod_ufficio>002</cod_ufficio>
+            <stato_giuridico>1</stato_giuridico>
+            <ini_cliente>2020-01-01</ini_cliente>
+        </cliente_cna>
+        <sedi_md>
+            <dati_sedi>
+                <tipo>SL</tipo>
+                <cod_insed>1</cod_insed>
+                <inizio>2020-01-01</inizio>
+                <cod_comune>060081</cod_comune>
+                <indirizzo_comp>VIA SASSOTELLO 31</indirizzo_comp>
+                <cap>03010</cap>
+            </dati_sedi>
+        </sedi_md>
+        <servizi_comprati>
+            <dati_servizio_comprato>
+                <codice_servizio>A01000</codice_servizio>
+                <id_servizio_offerto>000018</id_servizio_offerto>
+                <id_servizio_comprato>001187</id_servizio_comprato>
+                <inizio_servizio>2019-12-18</inizio_servizio>
+                <coduff_servcomp>002</coduff_servcomp>
+            </dati_servizio_comprato>
+        </servizi_comprati>
+    </ente>
+</blob>

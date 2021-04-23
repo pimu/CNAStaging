@@ -1,0 +1,24 @@
+<blob ambiente="PROD" classe="anagrafiche_id" data_creazione="2021-04-22T17:03:50" provincia="12" rootpacco="pers" tipoevento="U" tipoxml="Md.Persona" utente="CNAStaging">
+    <pers xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+        <codice>G0001206</codice>
+        <cod_fiscale>GLLMRA52P30H824F</cod_fiscale>
+        <cognome>GALLO</cognome>
+        <nome>MARIO</nome>
+        <data_nascita xsi:nil="true" />
+        <comune_nascita>060062</comune_nascita>
+        <sesso>M</sesso>
+        <nazionalita>ITA</nazionalita>
+        <sedi_md>
+            <dati_sedi>
+                <tipo>RE</tipo>
+                <cod_indirizzo>1</cod_indirizzo>
+                <inizio>2020-01-01</inizio>
+                <nazione>ITA</nazione>
+                <cod_comune>060062</cod_comune>
+                <indirizzo>VIA S.S. 509 KM 32</indirizzo>
+                <cap>03046</cap>
+            </dati_sedi>
+        </sedi_md>
+        <servizi_comprati xsi:nil="true" />
+    </pers>
+</blob>
