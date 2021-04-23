@@ -4,6 +4,7 @@
  
  -- drop    FUNCTION [dbo].[Get_SeHaServizio]
  go
+
 CREATE  FUNCTION [dbo].[Get_SeHaServizio](@codice_part varchar(20),@id_anagrafica numeric(12,0))  returns int
 as   
 begin 
@@ -30,6 +31,7 @@ begin
 
 	return  @rv 
 end
+
 
 
 go

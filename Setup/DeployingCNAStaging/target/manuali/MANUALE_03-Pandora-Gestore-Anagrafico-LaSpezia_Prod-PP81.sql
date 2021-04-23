@@ -6,7 +6,7 @@
 
        'provincia'		= "Frosinone"
        'typeofprovincia'	= "Alfa"
-                                                       sostituire xxxxxxx con una scelta oculata su    SELECT TOP (1000) *  FROM [dbo].aziende
+                                                       sostituire G1000003 con una scelta oculata su    SELECT TOP (1000) *  FROM [dbo].aziende
                                                         sostituire  obs con obs
        'cod_provincia'		= "12"              sostituire  81
        'dbtag'			= "PA12"            sostituire  PP81
@@ -734,7 +734,7 @@ INSERT INTO [dbo].[utenti]
            ,null --email
            ,'Utente' --nome
            ,'Decentramento' --cognome
-           ,'xxxxxxx'--<codice_azienda, varchar(30),>'000A0191'
+           ,'G1000003'--<codice_azienda, varchar(30),>'000A0191'
            ,null --<id_anagrafica, numeric(12,0),>
            ,null --<codice_magazzino, varchar(20),>
            ,null --<id_divisione, numeric(12,0),>
