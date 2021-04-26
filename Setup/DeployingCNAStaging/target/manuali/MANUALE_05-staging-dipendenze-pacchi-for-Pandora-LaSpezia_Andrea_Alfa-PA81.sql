@@ -2,7 +2,7 @@
 USE [CNAStagingForPandora]
 GO
 
-delete from [dbo].[PanA81_staging_dipendenze] where oid in (2,3,4,5,6,7,8,9,10);
+delete from [dbo].[PanA81_staging_dipendenze] where oid in (2,3,4,5,6,7,8,9,10,11,12,13,14,15,16);
 delete from [dbo].[PanA81_staging_pacchi] where oid in (101,102,103);
 
 INSERT [dbo].[PanA81_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (101, N'ANAGID', N'pacco per test Anagrafiche_Id', N'select cast ((SELECT @PARAM1, @PARAM3 as OIDx FROM @PARAM2 WHERE OID=@PARAM3  FOR XML AUTO,ELEMENTS XSINIL) as XML)', N'query zero', N'ANAGRAFICHE_ID')
@@ -17,7 +17,7 @@ SET IDENTITY_INSERT [dbo].[PanA81_staging_dipendenze] ON
 GO
 INSERT [dbo].[PanA81_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (2, N'ANAGID', N'Anagrafiche_id', N'Z', N'0', N'select {1} as [@PARAM3], ''Anagrafiche_id'' as [@PARAM2], ''*'' as [@PARAM1], CONVERT(VARCHAR(32),0x000000000000000000000000,1) as ''!Anagrafiche_id_PKEY?'' FROM Anagrafiche_id WHERE OID={1}', NULL, NULL)
 GO
-INSERT [dbo].[PanA81_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (3, N'MdEnte', N'servizi_comprati', N'*', N'0', N'select id_servizio_comp as ''@id_serv_comp'' ,sc.codice_part as ''@codice_part'',sc.id_cliente as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName from servizi_comprati sc join servizi_offerti so on so.codice_part=sc.codice_part and so.id_servizio_off=sc.id_servizio_off join servizi s on s.codice_part=sc.codice_part and s.id_servizio=so.id_servizio and sc.id_servizio=s.id_servizio where so.id_md is not null and sc.id={1}', N'Data_inizio_validita,Data_fine_validita,a_cura_di,id_centro_gest,codice_sede,campo_prov,campo_prov_2,nota_prov,nota_prov_2,dec_prov,dec_prov_2,id_motivo_inizio,id_motivo_fine,codice_segmento,id_raggruppamento_fatture', N'9,21,22,10,12,7,6,25,26,5,33,32,23,24,29')
+INSERT [dbo].[PanA81_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (3, N'MdEnte', N'servizi_comprati', N'*', N'0',  N'select id_servizio_comp as ''@id_serv_comp'' ,sc.codice_part as ''@codice_part'',sc.id_cliente as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName from servizi_comprati sc where    dbo.Get_SeHaServizio( i.codice_part,i.id_anagrafica ) >0     and sc.id={1}'  , N'Data_inizio_validita,Data_fine_validita,a_cura_di,id_centro_gest,codice_sede,campo_prov,campo_prov_2,nota_prov,nota_prov_2,dec_prov,dec_prov_2,id_motivo_inizio,id_motivo_fine,codice_segmento,id_raggruppamento_fatture', N'9,21,22,10,12,7,6,25,26,5,33,32,23,24,29')
 GO
 INSERT [dbo].[PanA81_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (4, N'MdEnte', N'indipendenti', N'*', N'0', N'select i.codice_part as ''@codice_part'',i.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName  
 from indipendenti i where dbo.Get_SeHaServizio( i.codice_part,i.id_anagrafica ) >0 and i.id={1}', N'data_ingresso, data_recesso , carica ,posizione, id_firmato_delega', N'5,3,4,7,6')
@@ -50,11 +50,42 @@ INSERT [dbo].[PanA81_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER],
 GO
 INSERT [dbo].[PanA81_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (10, N'MdPers', N'servizi_comprati', N'*', N'0', N'select id_servizio_comp as ''@id_serv_comp'' ,sc.codice_part as ''@codice_part'',sc.id_cliente as ''@id_anagrafica'',''!PERSONA_TABLE?'' as DummyName from anagrafiche_id ai join servizi_comprati sc on ai.codice_part=sc.codice_part and ai.id_anagrafica=sc.id_cliente join servizi_offerti so on so.codice_part=sc.codice_part and so.id_servizio_off=sc.id_servizio_off  join servizi s on s.codice_part=sc.codice_part and s.id_servizio=so.id_servizio and sc.id_servizio=s.id_servizio where  tipo_soggetto=''P'' AND TIPO_ENTE=''P'' and so.id_md is not null and sc.id={1} and sc.id_md is not null', N'Data_inizio_validita,Data_fine_validita,a_cura_di,id_centro_gest,codice_sede,campo_prov,campo_prov_2,nota_prov,nota_prov_2,dec_prov,dec_prov_2,id_motivo_inizio,id_motivo_fine,codice_segmento,id_raggruppamento_fatture', N'9,21,22,10,12,7,6,25,26,5,33,32,23,24,29')
 GO
-SET IDENTITY_INSERT [dbo].[PanA81_staging_dipendenze] OFF
+
+
+
+INSERT [dbo].[PanA81_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (11, N'MdEnte', N'attivita_fiscale_2007', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName from anagrafiche_id ai 
+  join attivita_fiscale_2007 c on ai.codice_part=c.codice_part and ai.id_anagrafica=c.id_anagrafica where tipo_soggetto=''E'' 
+  and dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0 and c.id={1}', NULL, NULL)
+GO
+INSERT [dbo].[PanA81_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (12, N'MdPers', N'dati_indirizzi', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!PERSONA_TABLE?''  as DummyName from anagrafiche_id ai 
+  join dati_indirizzi av on ai.codice_part=av.codice_part and ai.id_anagrafica = av.id_anagrafica  
+  where  tipo_soggetto=''P'' AND TIPO_ENTE=''P'' 
+  and  (  dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0 
+  OR EXISTS (SELECT 1 FROM indipendenti I    WHERE   i.codice_part=ai.codice_part and i.id_indipendente=ai.id_anagrafica 
+  AND dbo.Get_SeHaServizio ( i.codice_part, i.id_anagrafica ) >0  ) 
+  ) 
+  and  av.id={1}', NULL, NULL)
+GO
+INSERT [dbo].[PanA81_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (14, N'MdEnte', N'dati_indirizzi', N'*', N'0', N'  select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
+  from anagrafiche_id ai join dati_indirizzi av on ai.codice_part=av.codice_part and ai.id_anagrafica = av.id_anagrafica  
+  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  and  av.id={1}', NULL, NULL)
+GO
+INSERT [dbo].[PanA81_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (15, N'MdPers', N'anagrafiche_inf', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!PERSONA_TABLE?''  as DummyName from anagrafiche_id ai 
+  join anagrafiche_inf av on ai.codice_part=av.codice_part and ai.id_anagrafica = av.id_anagrafica  
+  where  tipo_soggetto=''P'' AND TIPO_ENTE=''P'' 
+  and  (  dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0 
+  OR EXISTS (SELECT 1 FROM indipendenti I    WHERE   i.codice_part=ai.codice_part and i.id_indipendente=ai.id_anagrafica 
+  AND dbo.Get_SeHaServizio ( i.codice_part, i.id_anagrafica ) >0  ) 
+  ) 
+  and  av.id={1}', NULL, NULL)
+GO
+INSERT [dbo].[PanA81_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (16, N'MdEnte', N'anagrafiche_inf', N'*', N'0', N'  select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
+  from anagrafiche_id ai join anagrafiche_inf av on ai.codice_part=av.codice_part and ai.id_anagrafica = av.id_anagrafica  
+  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  and  av.id={1}', NULL, NULL)
 GO
 
-
-
+SET IDENTITY_INSERT [dbo].[PanA81_staging_dipendenze] OFF
+GO
 
 
 
@@ -64,3 +95,6 @@ FROM SYSCOLUMNS C
 INNER JOIN SYSOBJECTS O
 ON C.ID = O.ID WHERE O.NAME ='nometabella' order by 1 
 */
+
+
+
