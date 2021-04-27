@@ -120,7 +120,7 @@
   	<camelContext xmlns="http://camel.apache.org/schema/spring" trace="false">
 			
 	
-		<route trace="false" autoStartup="false">
+		<route trace="false" autoStartup="true">
 			<from uri="jmsgbltx:PagheMD.PP81.privatequeue"/>
 			<transacted ref="PROPAGATION_REQUIRES_NEW"/>
 			
