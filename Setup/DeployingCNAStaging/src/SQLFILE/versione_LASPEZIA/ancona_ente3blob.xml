@@ -26,7 +26,7 @@
             <conai_utilizzatore>0</conai_utilizzatore>
         </cliente_cna>
         <impresa>
-            <num_cciaa>an124</num_cciaa>
+            <num_prov_cciaa>an000124</num_prov_cciaa>
             <data_iscrizione_cciaa>2021-04-11</data_iscrizione_cciaa>
             <stato_attivita>1</stato_attivita>
             <autotrasportatore>
@@ -37,7 +37,7 @@
             <dati_sedi>
                 <cod_insed>1</cod_insed>
                 <toponimo>VIA</toponimo>
-                <indirizzo>SASSI</indirizzo>
+                <indirizzo>SASSA</indirizzo>
                 <num_civico>13</num_civico>
                 <cod_comune>036023</cod_comune>
                 <cap>41125</cap>
@@ -58,7 +58,7 @@
             <dati_sedi>
                 <cod_insed>2</cod_insed>
                 <toponimo>VIA</toponimo>
-                <indirizzo>SASSI</indirizzo>
+                <indirizzo>SASSU</indirizzo>
                 <num_civico>13</num_civico>
                 <cod_comune>036023</cod_comune>
                 <cap>41125</cap>
