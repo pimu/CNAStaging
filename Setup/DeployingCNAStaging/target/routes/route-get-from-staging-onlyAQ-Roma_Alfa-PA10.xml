@@ -162,9 +162,9 @@ request.headers.get('TipoMessaggio')=='EREDE'</javaScript>
                             <javaScript>request.headers.get('TipoMessaggio').indexOf('F24.') > -1</javaScript> 
 								<to uri="jmsgbltx:F24.PA10.privatequeue"/>
 						</when>
-  
+ 
 						<when>
-							<javaScript>request.headers.get('TipoMessaggio').indexOf('TessWeb.') > -1</javaScript> 
+							<javaScript>request.headers.get('TipoMessaggio').indexOf('TessWeb') > -1</javaScript> 
 							<to uri="jmsgbltx:Tess.PA10.privatequeue"/>
 						</when>
 

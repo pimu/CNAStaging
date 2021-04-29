@@ -187,6 +187,7 @@
 			<multicast>
 				<to uri="file:\\\\broker1\\esbshr\\FuseEsbStorage\\Tess\\Prod\\PP10\\Msg?fileName=${date:now:yyyyMMdd}/Blob-${date:now:yyyyMMddHHmmssSSS}.Xml" />
 				<to uri="jmsgbltx:queue:Domino1.Prod.Out" />
+				<to uri="jmsgbltx:topic:Domin1.Prod.Out" />
 			</multicast>
 		</route>
 
