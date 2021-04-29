@@ -87,7 +87,7 @@ end as 'ente/ragione_sociale'
 
 ,inf.albo_coop_num_iscriz as 'ente/impresa/num_iscriz_albo_coop'
 ,inf.albo_coop_sezione_iscriz as 'ente/impresa/sezione_iscriz_albo_coop'
-,av.numero_cciaa as 'ente/impresa/num_cciaa'
+,av.numero_cciaa as 'ente/impresa/num_prov_cciaa'
 ,av.data_iscrizione_cciaa as 'ente/impresa/data_iscrizione_cciaa'
 ,av.data_inizio_attiv_cciaa as 'ente/impresa/data_ini_attiv'
 ,av.data_cessazione_cciaa as 'ente/impresa/data_cessaz_cciaa'
