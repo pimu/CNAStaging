@@ -161,7 +161,7 @@
 
 		</route>
 
-		<route trace="false" autoStartup="false">
+		<route trace="false" autoStartup="true">
 			<from uri="jmsgbltx:F24.PP10.privatequeue"/>
 			<transacted ref="PROPAGATION_REQUIRES_NEW"/>
 
@@ -174,7 +174,7 @@
 			<multicast>
 				<to uri="file:\\\\broker1\\esbshr\\FuseEsbStorage\\F24\\Prod\\PP10\\Msg?fileName=${date:now:yyyyMMdd}/Blob-${date:now:yyyyMMddHHmmssSSS}.Xml" />
 
-<!--	<to uri="targetactivemqF24:queue:F24.Prod.PP10.Out" /> -->
+    	<to uri="targetactivemqF24:queue:F24.Prod.PP10.Out" />    
 				
 			</multicast>
 

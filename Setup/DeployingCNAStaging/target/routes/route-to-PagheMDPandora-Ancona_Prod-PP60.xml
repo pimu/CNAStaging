@@ -120,7 +120,7 @@
   	<camelContext xmlns="http://camel.apache.org/schema/spring" trace="false">
 			
 	
-		<route trace="false" autoStartup="false">
+		<route trace="false" autoStartup="true">
 			<from uri="jmsgbltx:PagheMD.PP60.privatequeue"/>
 			<transacted ref="PROPAGATION_REQUIRES_NEW"/>
 			
@@ -140,7 +140,7 @@
 
 		</route>
 
-		<route trace="false" autoStartup="false">
+		<route trace="false" autoStartup="true">
 			<from uri="jmsgbltx:Pandora.PP60.privatequeue"/>
 			<transacted ref="PROPAGATION_REQUIRES_NEW"/>
 
@@ -161,7 +161,7 @@
 
 		</route>
 
-		<route trace="false" autoStartup="false">
+		<route trace="false" autoStartup="true">
 			<from uri="jmsgbltx:F24.PP60.privatequeue"/>
 			<transacted ref="PROPAGATION_REQUIRES_NEW"/>
 
@@ -174,7 +174,7 @@
 			<multicast>
 				<to uri="file:\\\\broker1\\esbshr\\FuseEsbStorage\\F24\\Prod\\PP60\\Msg?fileName=${date:now:yyyyMMdd}/Blob-${date:now:yyyyMMddHHmmssSSS}.Xml" />
 
-<!--	<to uri="targetactivemqF24:queue:F24.Prod.PP60.Out" /> -->
+    	<to uri="targetactivemqF24:queue:F24.Prod.PP60.Out" />    
 				
 			</multicast>
 
