@@ -1,0 +1,207 @@
+2021-04-23 12:03:19,512 - INFO [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Pacco trattato MdEnte [Oid=Op=U Classe=contatti Oid=61675 EnteOid= PersonaOid= RecordPkey="AAAAAAAAAAAAAAAA"]
+2021-04-23 12:03:19,512 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData start
+2021-04-23 12:03:19,512 - DEBUG [6] CNAStaging.Library.Executor - Executor:: query for key to be found: select ai.codice_part as '@codice_part',ai.id_anagrafica as '@id_anagrafica','!ENTE_TABLE?' as DummyName from anagrafiche_id ai 
+  join contatti c on ai.codice_part=c.codice_part and ai.id_anagrafica=c.id_anagrafica where tipo_soggetto='E' 
+  and dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0 and c.id=11218
+2021-04-23 12:03:19,621 - INFO [6] CNAStaging.Library.Executor - Executor::GetSchema Tabella contatti
+2021-04-23 12:03:19,824 - DEBUG [6] CNAStaging.Library.Executor - Executor:: ExecuteQuery con query SELECT CAST((select cast(coalesce((
+--select (
+select ai.codice as 'ente/cod'
+,av.codice_natura_giuridica as 'ente/natura_giuridica'
+,ai.sigla as 'ente/sigla'
+,ai.fine_iva as 'ente/data_fine_attiv_iva'
+,ai.tipo_ente as 'ente/tipo_anagrafica'
+,replicate('0', 16 - len(av.codice_fiscale)) +av.codice_fiscale as 'ente/cod_fiscale'
+,rtrim(av.partita_iva) as 'ente/partita_iva'
+,case
+	when av.ragione_sociale is not null then av.ragione_sociale 
+	else av.dati_identificativi
+end as 'ente/ragione_sociale'
+,av.omo_codice as 'ente/omo_codice'
+,rtrim(av.codice_ateco) as 'ente/cod_attiv_istat_2007'
+,cc.telefono as 'ente/telefono'
+,cc.fax as 'ente/fax'
+,cc.cellulare as 'ente/cellulare'
+,cc.email as 'ente/email'
+,(select top 1 sc.codice_sede  from servizi_comprati sc 
+join servizi s on s.id_servizio=sc.id_servizio and not s.codice like 'cli%' where  sc.id_cliente=av.id_anagrafica) as 'ente/cliente_cna/cod_ufficio'
+,case 
+	when av.stato_giuridico='0' then '1'
+	when av.stato_giuridico=1 then 2
+	when av.stato_giuridico=2 then 3
+	when av.stato_giuridico=5 then 4 
+
+end as 'ente/cliente_cna/stato_giuridico'
+,av.tipo_contabilita as 'ente/cliente_cna/tipo_contabilita'
+,av.tipo_contabilita_ap as 'ente/cliente_cna/tipo_contabilita_ap'
+,av.data_inizio_validita as 'ente/cliente_cna/ini_cliente'
+,av.data_fine_validita as 'ente/cliente_cna/fine_amministrazione'
+,av.data_cessazione_servizi as 'ente/cliente_cna/fine_cliente'
+,av.numero_cciaa as 'ente/impresa/num_prov_cciaa'
+,av.data_iscrizione_cciaa as 'ente/impresa/data_iscrizione_cciaa'
+,av.data_inizio_attiv_cciaa as 'ente/impresa/data_ini_attiv'
+,av.stato_attiv_cciaa as 'ente/impresa/stato_attivita'
+,av.data_cessazione_cciaa as 'ente/impresa/data_cessaz_cciaa'
+,av.numero_iscrizione_albo as 'ente/impresa/artigiana/num_aa'
+,av.data_iscrizione_albo_aa as 'ente/impresa/artigiana/data_ini_attiv_aa'
+,av.data_delibera_albo_aa as 'ente/impresa/artigiana/data_delibera_aa'
+,av.data_cessazione_albo_aa as 'ente/impresa/artigiana/data_cessaz_aa'
+,av.numero_iscrizione_albo_sep as 'ente/impresa/sepsez/num_ss'
+,av.data_iscrizione_albo_sep as 'ente/impresa/sepsez/DATA_INI_ATTIV_SS'
+,av.data_delibera_albo_sep as 'ente/impresa/sepsez/DATA_DELIBERA_SS'
+,av.data_cessazione_albo_sep as 'ente/impresa/sepsez/data_cessaz_ss'
+,av.data_inizio_commerciale as 'ente/impresa/commerciale/INI_COM'
+,av.data_fine_commerciale as 'ente/impresa/commerciale/fine_com'
+---sede 
+,(select
+	'SL' as 'tipo'
+	,'1' as 'cod_insed'
+	,av.data_inizio_validita as 'inizio'
+	,av.data_fine_validita as 'fine'
+	,case 
+		when av.codice_comune is not null then av.codice_comune 
+		else '999999'
+		end as 'cod_comune'
+	,av.indirizzo as 'indirizzo_comp'
+	,av.localita as 'localita'
+	,case when av.cap is null then '00000'
+		else av.cap
+	 end as 'cap'	
+for xml path('dati_sedi'),elements,Type) as 'ente/sedi_md'
+
+--- indipendenti
+,(select 
+	api.codice as 'pers/codice' 
+	,avp.codice_fiscale as 'pers/cod_fiscale'
+	,api.cognome as 'pers/cognome'
+	,api.nome as 'pers/nome'
+	,api.nascita_data as 'pers/data_nascita'
+	,isnull(( select top 1  codice_comune from comuni where comuni.descrizione=api.nascita_luogo order by data_fine_validita
+		--select codice_comune from comuni where comuni.descrizione=api.nascita_luogo
+	),'999999') as 'pers/comune_nascita'
+	,api.sesso as 'pers/sesso'
+	,i.cod_persona as 'indip/cod_persona'
+	,i.data_ingresso as 'indip/data_ingresso'
+	,i.data_recesso as 'indip/data_recesso'
+	,i.carica as 'indip/carica'
+	,i.posizione as 'indip/posizione'
+	,'RE' as 'dati_ind/tipo'
+	,'1' as 'dati_ind/cod_indirizzo'
+	, avp.codice_nazione as 'dati_ind/nazione'
+	,case 
+		when avp.codice_comune is not null then avp.codice_comune
+		else '999999'
+	end as 'dati_ind/cod_comune'
+	,avp.indirizzo as 'dati_ind/indirizzo'
+	,avp.localita as 'dati_ind/localita' 
+	,case when avp.cap is null then '00000'
+		else avp.cap
+	end as 'dati_ind/cap'
+	 from indipendenti i  join anagrafiche_id api  on api.id_anagrafica=i.id_indipendente and api.tipo_soggetto='P' and i.codice_part=api.codice_part
+join anagrafiche_vr avp on avp.codice_part=api.codice_part and avp.id_anagrafica=api.id_anagrafica and avp.prog_vr=api.prog_vr_corr
+where i.id_anagrafica=ai.id_anagrafica and i.codice_part=ai.codice_part 
+for xml path('dati_indipendenti'),elements,Type) as 'ente/indipendenti'
+
+,(select 
+	s1.codice as 'codice_servizio' 
+	,so1.id_md as 'id_servizio_offerto'
+	,sc1.id_md as 'id_servizio_comprato'
+	,sc1.data_inizio_validita as 'inizio_servizio'
+	,sc1.data_fine_validita as 'fine_servizio'
+	,sc1.codice_sede as 'coduff_servcomp'
+	,sc1.a_cura_di as 'a_cura_di_sc'
+	
+	,case when sc1.id_motivo_inizio is not null then (select lv.codice from lista_valori lv where nome_campo='sc_motivo_inizio' and id_lista_valori=sc1.id_motivo_inizio)
+		else null
+	end  as 'sc_motivo_inizio'
+	,case when sc1.id_motivo_inizio is not null then (select lv.codice from lista_valori lv where nome_campo='sc_motivo_fine' and id_lista_valori=sc1.id_motivo_inizio)
+		else null
+	end  as 'sc_motivo_fine'
+	,sc1.campo_prov as 'campo_prov'
+	,sc1.campo_prov_2 as 'campo_prov_2'
+	, sc1.nota_prov as 'nota_prov'
+	,sc1.nota_prov_2 as 'nota_prov_2'
+	,sc1.dec_prov  as 'prov_dec1'
+	,sc1.dec_prov_2 as 'prov_dec2' 
+	,sc1.codice_segmento as 'tipo_servizio'
+	,sc1.tipo_compenso as 'tipo_compenso'
+	,RF.codice as 'codice_raggr_fatt'
+	,RF.descrizione as 'descr_raggr_fatt'
+	from servizi_comprati sc1
+ join servizi_offerti so1 on so1.codice_part=sc1.codice_part and so1.id_servizio_off=sc1.id_servizio_off and so1.id_md is not null 
+ join servizi s1 on s1.codice_part=sc1.codice_part and s1.id_servizio=so1.id_servizio and sc1.id_servizio=s1.id_servizio
+ left join centri_gestionali CG on sc1.codice_part=cg.codice_part and sc1.id_centro_gest=cg.id_centro_gest
+ left JOIN raggruppamenti_fatture RF ON sc1.id_raggruppamento_fatture=RF.id_raggruppamento 
+	   AND sc1.codice_azienda_erogante=RF.codice_azienda 	AND sc1.codice_part=RF.codice_part
+
+where  sc1.codice_part=ai.codice_part and sc1.id_cliente=ai.id_anagrafica and sc1.id_md is not null
+for xml path('dati_servizio_comprato'),elements,Type) as 'ente/servizi_comprati'
+
+ from  anagrafiche_id ai join anagrafiche_vr av
+ on ai.codice_part=av.codice_part and ai.id_anagrafica=av.id_anagrafica and ai.prog_vr_corr=av.prog_vr
+ left join contatti cc on cc.codice_part=ai.codice_part and cc.id_anagrafica=ai.id_anagrafica
+ where ai.tipo_soggetto='E' -- and so.id_md is not null
+ --and ai.id_anagrafica=38136
+ and ai.id_anagrafica=25780 and  ai.codice_part=10
+ and exists (select * from servizi_comprati sc
+ join servizi_offerti so on so.codice_part=sc.codice_part and so.id_servizio_off=sc.id_servizio_off and so.id_md is not null
+ join servizi s on s.codice_part=sc.codice_part and s.id_servizio=so.id_servizio and sc.id_servizio=s.id_servizio
+ where   sc.codice_part=ai.codice_part and sc.id_cliente=ai.id_anagrafica  and  sc.id_md is not null)
+ 
+
+ 	for xml path(''), elements ),(
+--select 38136 as 'anagrafiche_id/oid' for xml path(''), elements xsinil
+select 25780 as 'ente/oid',10 as 'ente/codice_part' for xml path(''), elements xsinil
+)) as xml)
+
+
+-- 38136  21480   26866  32915 31319
+
+/*
+select * 
+from  anagrafiche_ID ai 
+	join SERVIZI_COMPRATI av	on ai.codice_part=av.codice_part and ai.id_anagrafica=av.id_CLIENTE
+	join SERVIZI_OFFERTI SO  	on ai.codice_part=av.codice_part and ai.id_anagrafica=av.id_CLIENTE
+
+	where ai.tipo_soggetto='P' -- and so.id_md is not null
+	and ai.tipo_ente='P'
+
+select * from servizi_comprati sc
+ LEFT join servizi_offerti so on so.codice_part=sc.codice_part and so.id_servizio_off=sc.id_servizio_off and so.id_md is not null
+ LEFT join servizi s on s.codice_part=sc.codice_part and s.id_servizio=so.id_servizio and sc.id_servizio=s.id_servizio
+ LEFT join anagrafiche_id ai on sc.codice_part = ai.codice_part and sc.id_cliente = ai.id_anagrafica
+ where   ai.tipo_soggetto='P' and    sc.id_md is not null
+
+
+
+*/) as Xml) as XmlResult e parametri (contatti,11218,0x000000000000000000000000) 
+2021-04-23 12:03:20,401 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData  pacchetto creato in 889 millisecondi
+2021-04-23 12:03:20,401 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData end
+2021-04-23 12:03:20,401 - INFO [6] CNAStaging.Library.XmlOptionHelper - using option None in DataSerializer::Write
+2021-04-23 12:03:20,401 - DEBUG [6] CNAStaging.Library.DbJMSDataSerializer - DbJMSDataSerializer::Write CNAStaging.Library.FullResultContainer
+2021-04-23 12:03:20,448 - DEBUG [6] CNAStaging.Library.DbJMSDataSerializer - DbJMSDataSerializer::Write - call SubmitChanges
+2021-04-23 23:19:38,926 - ERROR [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run Errore in process Op Oid=0 Classe= RefOid=0 viene settato lo stato di errore (loop 0)
+System.Data.SqlClient.SqlException (0x80131904): A transport-level error has occurred when receiving results from the server. (provider: TCP Provider, error: 0 - The semaphore timeout period has expired.) ---> System.ComponentModel.Win32Exception (0x80004005): The semaphore timeout period has expired
+   at System.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at System.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at System.Data.SqlClient.TdsParserStateObject.ReadSniError(TdsParserStateObject stateObj, UInt32 error)
+   at System.Data.SqlClient.TdsParserStateObject.ReadSniSyncOverAsync()
+   at System.Data.SqlClient.TdsParserStateObject.TryReadNetworkPacket()
+   at System.Data.SqlClient.TdsParserStateObject.TryPrepareBuffer()
+   at System.Data.SqlClient.TdsParserStateObject.TryReadByte(Byte& value)
+   at System.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at System.Data.SqlClient.SqlDataReader.TryConsumeMetaData()
+   at System.Data.SqlClient.SqlDataReader.get_MetaData()
+   at System.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString, Boolean isInternal, Boolean forDescribeParameterEncryption, Boolean shouldCacheForAlwaysEncrypted)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReaderTds(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, Boolean async, Int32 timeout, Task& task, Boolean asyncWrite, Boolean inRetry, SqlDataReader ds, Boolean describeParameterEncryptionRequest)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method, TaskCompletionSource`1 completion, Int32 timeout, Task& task, Boolean& usedCache, Boolean asyncWrite, Boolean inRetry)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method)
+   at System.Data.SqlClient.SqlCommand.ExecuteReader(CommandBehavior behavior, String method)
+   at System.Data.Linq.SqlClient.SqlProvider.Execute(Expression query, QueryInfo queryInfo, IObjectReaderFactory factory, Object[] parentArgs, Object[] userArgs, ICompiledSubQuery[] subQueries, Object lastResult)
+   at System.Data.Linq.SqlClient.SqlProvider.ExecuteAll(Expression query, QueryInfo[] queryInfos, IObjectReaderFactory factory, Object[] userArguments, ICompiledSubQuery[] subQueries)
+   at System.Data.Linq.SqlClient.SqlProvider.System.Data.Linq.Provider.IProvider.Execute(Expression query)
+   at CNAStaging.Library.OperationsSourceDataContext.spGetNextBatchForSubscription(String subs_name, Nullable`1 last_oid)
+   at CNAStaging.Library.Executor.get_NextOpsLogAll_NewGen(Nullable`1 oid, Nullable`1& logoid)
+   at CNAStaging.Library.DataSourceEndpoint.Run()
+ClientConnectionId:20b44cee-9a39-4342-9228-0005df78880d
+Error Number:121,State:0,Class:20

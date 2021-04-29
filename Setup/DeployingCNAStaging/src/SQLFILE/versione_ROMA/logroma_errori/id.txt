@@ -1,0 +1,2 @@
+from servizi_comprati sc where    dbo.Get_SeHaServizio( sc.codice_part,sc.id_anagrafica ) >0     and sc.id=58968
+from servizi_comprati sc where    dbo.Get_SeHaServizio( sc.codice_part,sc.id_anagrafica ) >0     and sc.id=91381

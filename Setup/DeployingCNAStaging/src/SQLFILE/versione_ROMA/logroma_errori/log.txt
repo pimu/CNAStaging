@@ -1,0 +1,2430 @@
+2021-04-29 09:42:49,470 - INFO [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Pacco trattato MdEnte [Oid=Op=U Classe=contatti Oid=62075 EnteOid= PersonaOid= RecordPkey="AAAAAAAAAAAAAAAA"]
+2021-04-29 09:42:49,470 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData start
+2021-04-29 09:42:49,470 - DEBUG [6] CNAStaging.Library.Executor - Executor:: query for key to be found: select ai.codice_part as '@codice_part',ai.id_anagrafica as '@id_anagrafica','!ENTE_TABLE?' as DummyName from anagrafiche_id ai 
+  join contatti c on ai.codice_part=c.codice_part and ai.id_anagrafica=c.id_anagrafica where tipo_soggetto='E' 
+  and dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0 and c.id=24738
+2021-04-29 09:42:49,548 - INFO [6] CNAStaging.Library.Executor - Executor::GetSchema Tabella contatti
+2021-04-29 09:42:49,642 - DEBUG [6] CNAStaging.Library.Executor - Executor:: ExecuteQuery con query SELECT CAST((select cast(coalesce((
+--select (
+select ai.codice as 'ente/cod'
+,av.codice_natura_giuridica as 'ente/natura_giuridica'
+,ai.sigla as 'ente/sigla'
+,ai.fine_iva as 'ente/data_fine_attiv_iva'
+,ai.tipo_ente as 'ente/tipo_anagrafica'
+,replicate('0', 16 - len(av.codice_fiscale)) +av.codice_fiscale as 'ente/cod_fiscale'
+,rtrim(av.partita_iva) as 'ente/partita_iva'
+,case
+	when av.ragione_sociale is not null then av.ragione_sociale 
+	else av.dati_identificativi
+end as 'ente/ragione_sociale'
+,av.omo_codice as 'ente/omo_codice'
+,rtrim(av.codice_ateco) as 'ente/cod_attiv_istat_2007'
+,cc.telefono as 'ente/telefono'
+,cc.fax as 'ente/fax'
+,cc.cellulare as 'ente/cellulare'
+,cc.email as 'ente/email'
+
+, isnull((select top 1 sc.codice_sede  from servizi_comprati sc
+ join servizi s on s.id_servizio=sc.id_servizio and s.codice like 'cli%' 
+ where  sc.id_cliente=av.id_anagrafica ORDER BY SC.DATA_FINE_VALIDITA DESC),'000' ) as 'ente/cliente_cna/cod_ufficio'
+
+, isnull((select top 1 sc.data_inizio_validita  from servizi_comprati sc
+ join servizi s on s.id_servizio=sc.id_servizio and s.codice like 'cli%' 
+ where  sc.id_cliente=av.id_anagrafica ORDER BY SC.data_inizio_validita DESC), CAST('1888-11-11' as datetime) ) as 'ente/cliente_cna/ini_cliente'
+
+,case 
+	when av.stato_giuridico='0' then '1'
+	when av.stato_giuridico=1 then 2
+	when av.stato_giuridico=2 then 3
+	when av.stato_giuridico=5 then 4 
+
+end as 'ente/cliente_cna/stato_giuridico'
+,av.tipo_contabilita as 'ente/cliente_cna/tipo_contabilita'
+,av.tipo_contabilita_ap as 'ente/cliente_cna/tipo_contabilita_ap'
+--,av.data_inizio_validita as 'ente/cliente_cna/ini_cliente'
+,av.data_fine_validita as 'ente/cliente_cna/fine_amministrazione'
+,av.data_cessazione_servizi as 'ente/cliente_cna/fine_cliente'
+,av.numero_cciaa as 'ente/impresa/num_prov_cciaa'
+,av.data_iscrizione_cciaa as 'ente/impresa/data_iscrizione_cciaa'
+,av.data_inizio_attiv_cciaa as 'ente/impresa/data_ini_attiv'
+,av.stato_attiv_cciaa as 'ente/impresa/stato_attivita'
+,av.data_cessazione_cciaa as 'ente/impresa/data_cessaz_cciaa'
+,av.numero_iscrizione_albo as 'ente/impresa/artigiana/num_aa'
+,av.data_iscrizione_albo_aa as 'ente/impresa/artigiana/data_ini_attiv_aa'
+,av.data_delibera_albo_aa as 'ente/impresa/artigiana/data_delibera_aa'
+,av.data_cessazione_albo_aa as 'ente/impresa/artigiana/data_cessaz_aa'
+,av.numero_iscrizione_albo_sep as 'ente/impresa/sepsez/num_ss'
+,av.data_iscrizione_albo_sep as 'ente/impresa/sepsez/DATA_INI_ATTIV_SS'
+,av.data_delibera_albo_sep as 'ente/impresa/sepsez/DATA_DELIBERA_SS'
+,av.data_cessazione_albo_sep as 'ente/impresa/sepsez/data_cessaz_ss'
+,av.data_inizio_commerciale as 'ente/impresa/commerciale/INI_COM'
+,av.data_fine_commerciale as 'ente/impresa/commerciale/fine_com'
+---sede 
+,(select
+	'SL' as 'tipo'
+	,'1' as 'cod_insed'
+	,av.data_inizio_validita as 'inizio'
+	,av.data_fine_validita as 'fine'
+	,case 
+		when av.codice_comune is not null then av.codice_comune 
+		else '999999'
+		end as 'cod_comune'
+	,av.indirizzo as 'indirizzo_comp'
+	,av.localita as 'localita'
+	,case when av.cap is null then '00000'
+		else av.cap
+	 end as 'cap'	
+for xml path('dati_sedi'),elements,Type) as 'ente/sedi_md'
+
+--- indipendenti
+,(select 
+	api.codice as 'pers/codice' 
+	,avp.codice_fiscale as 'pers/cod_fiscale'
+	,api.cognome as 'pers/cognome'
+	,api.nome as 'pers/nome'
+	,api.nascita_data as 'pers/data_nascita'
+	,isnull(( select top 1  codice_comune from comuni where comuni.descrizione=api.nascita_luogo order by data_fine_validita
+		--select codice_comune from comuni where comuni.descrizione=api.nascita_luogo
+	),'999999') as 'pers/comune_nascita'
+	,api.sesso as 'pers/sesso'
+	,i.cod_persona as 'indip/cod_persona'
+	,i.data_ingresso as 'indip/data_ingresso'
+	,i.data_recesso as 'indip/data_recesso'
+	,i.carica as 'indip/carica'
+	,i.posizione as 'indip/posizione'
+	,'RE' as 'dati_ind/tipo'
+	,'1' as 'dati_ind/cod_indirizzo'
+	, avp.codice_nazione as 'dati_ind/nazione'
+	,case 
+		when avp.codice_comune is not null then avp.codice_comune
+		else '999999'
+	end as 'dati_ind/cod_comune'
+	,avp.indirizzo as 'dati_ind/indirizzo'
+	,avp.localita as 'dati_ind/localita' 
+	,case when avp.cap is null then '00000'
+		else avp.cap
+	end as 'dati_ind/cap'
+	 from indipendenti i  join anagrafiche_id api  on api.id_anagrafica=i.id_indipendente and api.tipo_soggetto='P' and i.codice_part=api.codice_part
+join anagrafiche_vr avp on avp.codice_part=api.codice_part and avp.id_anagrafica=api.id_anagrafica and avp.prog_vr=api.prog_vr_corr
+where i.id_anagrafica=ai.id_anagrafica and i.codice_part=ai.codice_part 
+for xml path('dati_indipendenti'),elements,Type) as 'ente/indipendenti'
+
+,(select 
+	s1.codice as 'codice_servizio' 
+	,so1.id_md as 'id_servizio_offerto'
+	,sc1.id_md as 'id_servizio_comprato'
+	,sc1.data_inizio_validita as 'inizio_servizio'
+	,sc1.data_fine_validita as 'fine_servizio'
+	,sc1.codice_sede as 'coduff_servcomp'
+
+	,case when sc1.id_motivo_inizio is not null then (select lv.codice from lista_valori lv where nome_campo='sc_motivo_inizio' and id_lista_valori=sc1.id_motivo_inizio)
+		else null
+	end  as 'sc_motivo_inizio'
+	,case when sc1.id_motivo_inizio is not null then (select lv.codice from lista_valori lv where nome_campo='sc_motivo_fine' and id_lista_valori=sc1.id_motivo_inizio)
+		else null
+	end  as 'sc_motivo_fine'
+	,sc1.campo_prov as 'campo_prov'
+	,sc1.campo_prov_2 as 'campo_prov_2'
+	, sc1.nota_prov as 'nota_prov'
+	,sc1.nota_prov_2 as 'nota_prov_2'
+	,sc1.dec_prov  as 'prov_dec1'
+	,sc1.dec_prov_2 as 'prov_dec2' 
+	,sc1.codice_segmento as 'tipo_servizio'
+	,sc1.tipo_compenso as 'tipo_compenso'
+	,RF.codice as 'codice_raggr_fatt'
+	,RF.descrizione as 'descr_raggr_fatt'
+	,case when tcd.descrizione is not null then tcd.descrizione		  else sc1.a_cura_di end as 'a_cura_di_sc'
+	,sc1.riferimento_commerciale as 'riferimento_commerciale'
+	
+	from servizi_comprati sc1
+	join servizi_offerti so1 on so1.codice_part=sc1.codice_part and so1.id_servizio_off=sc1.id_servizio_off and so1.id_md > '000000'-- i servizi di default hanno id_md = '000000'   
+	join servizi s1 on s1.codice_part=sc1.codice_part and s1.id_servizio=so1.id_servizio and sc1.id_servizio=s1.id_servizio
+	left join centri_gestionali CG on sc1.codice_part=cg.codice_part and sc1.id_centro_gest=cg.id_centro_gest
+	left join [tab_cura_di] tcd on tcd.codice_part=sc1.codice_part and sc1.codice_cura_di=tcd.[codice_cura_di]
+	left JOIN raggruppamenti_fatture RF ON sc1.id_raggruppamento_fatture=RF.id_raggruppamento 
+	   AND sc1.codice_azienda_erogante=RF.codice_azienda 	AND sc1.codice_part=RF.codice_part
+
+where  sc1.codice_part=ai.codice_part and sc1.id_cliente=ai.id_anagrafica and sc1.id_md is not null
+for xml path('dati_servizio_comprato'),elements,Type) as 'ente/servizi_comprati'
+
+ from  anagrafiche_id ai join anagrafiche_vr av
+ on ai.codice_part=av.codice_part and ai.id_anagrafica=av.id_anagrafica and ai.prog_vr_corr=av.prog_vr
+ left join contatti cc on cc.codice_part=ai.codice_part and cc.id_anagrafica=ai.id_anagrafica
+ where ai.tipo_soggetto='E' -- and so.id_md is not null
+ --and ai.id_anagrafica=38136
+ and ai.id_anagrafica=39412 and  ai.codice_part=10
+ and exists (select 1 from servizi_comprati sc
+	left join servizi_offerti so on so.codice_part=sc.codice_part and so.id_servizio_off=sc.id_servizio_off -- and so.id_md is not null
+	left join servizi s on s.codice_part=sc.codice_part and s.id_servizio=so.id_servizio and sc.id_servizio=s.id_servizio
+	where   sc.codice_part=ai.codice_part and sc.id_cliente=ai.id_anagrafica  --and  sc.id_md is not null
+ )
+ 
+
+ 	for xml path(''), elements ),(
+--select 38136 as 'anagrafiche_id/oid' for xml path(''), elements xsinil
+select 39412 as 'ente/oid',10 as 'ente/codice_part' for xml path(''), elements xsinil
+)) as xml)
+
+
+-- 38136  21480   26866  32915 31319
+
+/*
+select * 
+from  anagrafiche_ID ai 
+	join SERVIZI_COMPRATI av	on ai.codice_part=av.codice_part and ai.id_anagrafica=av.id_CLIENTE
+	join SERVIZI_OFFERTI SO  	on ai.codice_part=av.codice_part and ai.id_anagrafica=av.id_CLIENTE
+
+	where ai.tipo_soggetto='P' -- and so.id_md is not null
+	and ai.tipo_ente='P'
+
+select * from servizi_comprati sc
+ LEFT join servizi_offerti so on so.codice_part=sc.codice_part and so.id_servizio_off=sc.id_servizio_off and so.id_md is not null
+ LEFT join servizi s on s.codice_part=sc.codice_part and s.id_servizio=so.id_servizio and sc.id_servizio=s.id_servizio
+ LEFT join anagrafiche_id ai on sc.codice_part = ai.codice_part and sc.id_cliente = ai.id_anagrafica
+ where   ai.tipo_soggetto='P' and    sc.id_md is not null
+
+
+
+*/) as Xml) as XmlResult e parametri (contatti,24738,0x000000000000000000000000) 
+2021-04-29 09:42:50,359 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData  pacchetto creato in 889 millisecondi
+2021-04-29 09:42:50,359 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData end
+2021-04-29 09:42:50,375 - INFO [6] CNAStaging.Library.XmlOptionHelper - using option None in DataSerializer::Write
+2021-04-29 09:42:50,375 - DEBUG [6] CNAStaging.Library.DbJMSDataSerializer - DbJMSDataSerializer::Write CNAStaging.Library.FullResultContainer
+2021-04-29 09:42:50,469 - DEBUG [6] CNAStaging.Library.DbJMSDataSerializer - DbJMSDataSerializer::Write - call SubmitChanges
+2021-04-29 09:45:49,729 - INFO [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Variazione scartata per mancato interesse MdEnte [Oid=Op=I Classe=servizi_comprati Oid=62076 EnteOid= PersonaOid= RecordPkey="AAAAAAAAAAAAAAAA"]
+2021-04-29 09:45:49,729 - INFO [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Variazione scartata per mancato interesse MdPers [Oid=Op=I Classe=servizi_comprati Oid=62076 EnteOid= PersonaOid= RecordPkey="AAAAAAAAAAAAAAAA"]
+2021-04-29 09:50:51,694 - INFO [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Pacco trattato MdEnte [Oid=Op=U Classe=anagrafiche_vr Oid=62077 EnteOid= PersonaOid= RecordPkey="AAAAAAAAAAAAAAAA"]
+2021-04-29 09:50:51,694 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData start
+2021-04-29 09:50:51,694 - DEBUG [6] CNAStaging.Library.Executor - Executor:: query for key to be found: select ai.codice_part as '@codice_part',ai.id_anagrafica as '@id_anagrafica','!ENTE_TABLE?'  as DummyName 
+  from anagrafiche_id ai join anagrafiche_vr av on ai.codice_part=av.codice_part and ai.id_anagrafica = av.id_anagrafica and ai.prog_vr_corr=av.prog_vr 
+  where ai.tipo_soggetto='E'   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  and  av.id=64801
+2021-04-29 09:50:51,725 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData  pacchetto creato in 31 millisecondi
+2021-04-29 09:50:51,725 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData end
+2021-04-29 09:50:51,725 - INFO [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Pacco trattato MdPers [Oid=Op=U Classe=anagrafiche_vr Oid=62077 EnteOid= PersonaOid= RecordPkey="AAAAAAAAAAAAAAAA"]
+2021-04-29 09:50:51,725 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData start
+2021-04-29 09:50:51,725 - DEBUG [6] CNAStaging.Library.Executor - Executor:: query for key to be found: select ai.codice_part as '@codice_part',ai.id_anagrafica as '@id_anagrafica','!PERSONA_TABLE?'  as DummyName from anagrafiche_id ai 
+  join anagrafiche_vr av on ai.codice_part=av.codice_part and ai.id_anagrafica = av.id_anagrafica and ai.prog_vr_corr=av.prog_vr where  tipo_soggetto='P' AND TIPO_ENTE='P' 
+  and  (  dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0 
+  OR EXISTS (SELECT 1 FROM indipendenti I    WHERE   i.codice_part=ai.codice_part and i.id_indipendente=ai.id_anagrafica AND dbo.Get_SeHaServizio ( i.codice_part, i.id_anagrafica ) >0  ) 
+  ) 
+  and  av.id=64801
+2021-04-29 09:50:51,881 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData  pacchetto creato in 156 millisecondi
+2021-04-29 09:50:51,881 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData end
+2021-04-29 09:51:03,972 - INFO [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Pacco trattato MdEnte [Oid=Op=U Classe=servizi_comprati Oid=62078 EnteOid= PersonaOid= RecordPkey="AAAAAAAAAAAAAAAA"]
+2021-04-29 09:51:03,972 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData start
+2021-04-29 09:51:03,972 - DEBUG [6] CNAStaging.Library.Executor - Executor:: query for key to be found: select id_servizio_comp as '@id_serv_comp' ,sc.codice_part as '@codice_part',sc.id_cliente as '@id_anagrafica','!ENTE_TABLE?' as DummyName 
+from servizi_comprati sc where    dbo.Get_SeHaServizio( i.codice_part,i.id_anagrafica ) >0     and sc.id=68970
+2021-04-29 09:51:03,972 - ERROR [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run Errore in processing Pacco=Md.Ente for Op Oid=62078 Classe=servizi_comprati RefOid=62078 
+System.Data.SqlClient.SqlException (0x80131904): The multi-part identifier "i.codice_part" could not be bound.
+The multi-part identifier "i.id_anagrafica" could not be bound.
+   at System.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at System.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at System.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at System.Data.SqlClient.SqlDataReader.TryConsumeMetaData()
+   at System.Data.SqlClient.SqlDataReader.get_MetaData()
+   at System.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString, Boolean isInternal, Boolean forDescribeParameterEncryption, Boolean shouldCacheForAlwaysEncrypted)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReaderTds(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, Boolean async, Int32 timeout, Task& task, Boolean asyncWrite, Boolean inRetry, SqlDataReader ds, Boolean describeParameterEncryptionRequest)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method, TaskCompletionSource`1 completion, Int32 timeout, Task& task, Boolean& usedCache, Boolean asyncWrite, Boolean inRetry)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method)
+   at System.Data.SqlClient.SqlCommand.ExecuteReader(CommandBehavior behavior, String method)
+   at CNAStaging.Library.Extensions.<ExecuteQuery>d__3.MoveNext()
+   at System.Collections.Generic.List`1..ctor(IEnumerable`1 collection)
+   at System.Linq.Enumerable.ToList[TSource](IEnumerable`1 source)
+   at CNAStaging.Library.Executor.CreateStagingData(PackageInfo info, OperationLogAll op)
+   at CNAStaging.Library.DataSourceEndpoint.Run()
+ClientConnectionId:907e2904-17d4-4538-a129-e18481fb0cd0
+Error Number:4104,State:1,Class:16
+2021-04-29 09:51:03,972 - INFO [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Pacco trattato MdPers [Oid=Op=U Classe=servizi_comprati Oid=62078 EnteOid= PersonaOid= RecordPkey="AAAAAAAAAAAAAAAA"]
+2021-04-29 09:51:03,972 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData start
+2021-04-29 09:51:03,972 - DEBUG [6] CNAStaging.Library.Executor - Executor:: query for key to be found:   select id_servizio_comp as '@id_serv_comp' ,sc.codice_part as '@codice_part',sc.id_cliente as '@id_anagrafica','!PERSONA_TABLE?' as DummyName 
+  from anagrafiche_id ai join servizi_comprati sc on ai.codice_part=sc.codice_part and ai.id_anagrafica=sc.id_cliente
+  where  tipo_soggetto='P' AND TIPO_ENTE='P'  and dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0 and sc.id=68970 
+2021-04-29 09:51:04,081 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData  pacchetto creato in 109 millisecondi
+2021-04-29 09:51:04,081 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData end
+2021-04-29 09:51:46,361 - INFO [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Pacco trattato MdEnte [Oid=Op=U Classe=servizi_comprati Oid=62079 EnteOid= PersonaOid= RecordPkey="AAAAAAAAAAAAAAAA"]
+2021-04-29 09:51:46,361 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData start
+2021-04-29 09:51:46,361 - DEBUG [6] CNAStaging.Library.Executor - Executor:: query for key to be found: select id_servizio_comp as '@id_serv_comp' ,sc.codice_part as '@codice_part',sc.id_cliente as '@id_anagrafica','!ENTE_TABLE?' as DummyName 
+from servizi_comprati sc where    dbo.Get_SeHaServizio( i.codice_part,i.id_anagrafica ) >0     and sc.id=33480
+2021-04-29 09:51:46,361 - ERROR [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run Errore in processing Pacco=Md.Ente for Op Oid=62079 Classe=servizi_comprati RefOid=62079 
+System.Data.SqlClient.SqlException (0x80131904): The multi-part identifier "i.codice_part" could not be bound.
+The multi-part identifier "i.id_anagrafica" could not be bound.
+   at System.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at System.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at System.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at System.Data.SqlClient.SqlDataReader.TryConsumeMetaData()
+   at System.Data.SqlClient.SqlDataReader.get_MetaData()
+   at System.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString, Boolean isInternal, Boolean forDescribeParameterEncryption, Boolean shouldCacheForAlwaysEncrypted)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReaderTds(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, Boolean async, Int32 timeout, Task& task, Boolean asyncWrite, Boolean inRetry, SqlDataReader ds, Boolean describeParameterEncryptionRequest)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method, TaskCompletionSource`1 completion, Int32 timeout, Task& task, Boolean& usedCache, Boolean asyncWrite, Boolean inRetry)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method)
+   at System.Data.SqlClient.SqlCommand.ExecuteReader(CommandBehavior behavior, String method)
+   at CNAStaging.Library.Extensions.<ExecuteQuery>d__3.MoveNext()
+   at System.Collections.Generic.List`1..ctor(IEnumerable`1 collection)
+   at System.Linq.Enumerable.ToList[TSource](IEnumerable`1 source)
+   at CNAStaging.Library.Executor.CreateStagingData(PackageInfo info, OperationLogAll op)
+   at CNAStaging.Library.DataSourceEndpoint.Run()
+ClientConnectionId:907e2904-17d4-4538-a129-e18481fb0cd0
+Error Number:4104,State:1,Class:16
+2021-04-29 09:51:46,361 - INFO [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Pacco trattato MdPers [Oid=Op=U Classe=servizi_comprati Oid=62079 EnteOid= PersonaOid= RecordPkey="AAAAAAAAAAAAAAAA"]
+2021-04-29 09:51:46,361 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData start
+2021-04-29 09:51:46,361 - DEBUG [6] CNAStaging.Library.Executor - Executor:: query for key to be found:   select id_servizio_comp as '@id_serv_comp' ,sc.codice_part as '@codice_part',sc.id_cliente as '@id_anagrafica','!PERSONA_TABLE?' as DummyName 
+  from anagrafiche_id ai join servizi_comprati sc on ai.codice_part=sc.codice_part and ai.id_anagrafica=sc.id_cliente
+  where  tipo_soggetto='P' AND TIPO_ENTE='P'  and dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0 and sc.id=33480 
+2021-04-29 09:51:46,377 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData  pacchetto creato in 15 millisecondi
+2021-04-29 09:51:46,377 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData end
+2021-04-29 09:54:35,465 - INFO [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Pacco trattato MdEnte [Oid=Op=U Classe=servizi_comprati Oid=62080 EnteOid= PersonaOid= RecordPkey="AAAAAAAAAAAAAAAA"]
+2021-04-29 09:54:35,465 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData start
+2021-04-29 09:54:35,465 - DEBUG [6] CNAStaging.Library.Executor - Executor:: query for key to be found: select id_servizio_comp as '@id_serv_comp' ,sc.codice_part as '@codice_part',sc.id_cliente as '@id_anagrafica','!ENTE_TABLE?' as DummyName 
+from servizi_comprati sc where    dbo.Get_SeHaServizio( i.codice_part,i.id_anagrafica ) >0     and sc.id=68970
+2021-04-29 09:54:35,465 - ERROR [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run Errore in processing Pacco=Md.Ente for Op Oid=62080 Classe=servizi_comprati RefOid=62080 
+System.Data.SqlClient.SqlException (0x80131904): The multi-part identifier "i.codice_part" could not be bound.
+The multi-part identifier "i.id_anagrafica" could not be bound.
+   at System.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at System.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at System.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at System.Data.SqlClient.SqlDataReader.TryConsumeMetaData()
+   at System.Data.SqlClient.SqlDataReader.get_MetaData()
+   at System.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString, Boolean isInternal, Boolean forDescribeParameterEncryption, Boolean shouldCacheForAlwaysEncrypted)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReaderTds(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, Boolean async, Int32 timeout, Task& task, Boolean asyncWrite, Boolean inRetry, SqlDataReader ds, Boolean describeParameterEncryptionRequest)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method, TaskCompletionSource`1 completion, Int32 timeout, Task& task, Boolean& usedCache, Boolean asyncWrite, Boolean inRetry)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method)
+   at System.Data.SqlClient.SqlCommand.ExecuteReader(CommandBehavior behavior, String method)
+   at CNAStaging.Library.Extensions.<ExecuteQuery>d__3.MoveNext()
+   at System.Collections.Generic.List`1..ctor(IEnumerable`1 collection)
+   at System.Linq.Enumerable.ToList[TSource](IEnumerable`1 source)
+   at CNAStaging.Library.Executor.CreateStagingData(PackageInfo info, OperationLogAll op)
+   at CNAStaging.Library.DataSourceEndpoint.Run()
+ClientConnectionId:907e2904-17d4-4538-a129-e18481fb0cd0
+Error Number:4104,State:1,Class:16
+2021-04-29 09:54:35,465 - INFO [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Pacco trattato MdPers [Oid=Op=U Classe=servizi_comprati Oid=62080 EnteOid= PersonaOid= RecordPkey="AAAAAAAAAAAAAAAA"]
+2021-04-29 09:54:35,465 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData start
+2021-04-29 09:54:35,465 - DEBUG [6] CNAStaging.Library.Executor - Executor:: query for key to be found:   select id_servizio_comp as '@id_serv_comp' ,sc.codice_part as '@codice_part',sc.id_cliente as '@id_anagrafica','!PERSONA_TABLE?' as DummyName 
+  from anagrafiche_id ai join servizi_comprati sc on ai.codice_part=sc.codice_part and ai.id_anagrafica=sc.id_cliente
+  where  tipo_soggetto='P' AND TIPO_ENTE='P'  and dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0 and sc.id=68970 
+2021-04-29 09:54:35,465 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData  pacchetto creato in 0 millisecondi
+2021-04-29 09:54:35,465 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData end
+2021-04-29 09:54:49,568 - INFO [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Pacco trattato MdEnte [Oid=Op=U Classe=servizi_comprati Oid=62081 EnteOid= PersonaOid= RecordPkey="AAAAAAAAAAAAAAAA"]
+2021-04-29 09:54:49,568 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData start
+2021-04-29 09:54:49,568 - DEBUG [6] CNAStaging.Library.Executor - Executor:: query for key to be found: select id_servizio_comp as '@id_serv_comp' ,sc.codice_part as '@codice_part',sc.id_cliente as '@id_anagrafica','!ENTE_TABLE?' as DummyName 
+from servizi_comprati sc where    dbo.Get_SeHaServizio( i.codice_part,i.id_anagrafica ) >0     and sc.id=68971
+2021-04-29 09:54:49,568 - ERROR [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run Errore in processing Pacco=Md.Ente for Op Oid=62081 Classe=servizi_comprati RefOid=62081 
+System.Data.SqlClient.SqlException (0x80131904): The multi-part identifier "i.codice_part" could not be bound.
+The multi-part identifier "i.id_anagrafica" could not be bound.
+   at System.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at System.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at System.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at System.Data.SqlClient.SqlDataReader.TryConsumeMetaData()
+   at System.Data.SqlClient.SqlDataReader.get_MetaData()
+   at System.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString, Boolean isInternal, Boolean forDescribeParameterEncryption, Boolean shouldCacheForAlwaysEncrypted)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReaderTds(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, Boolean async, Int32 timeout, Task& task, Boolean asyncWrite, Boolean inRetry, SqlDataReader ds, Boolean describeParameterEncryptionRequest)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method, TaskCompletionSource`1 completion, Int32 timeout, Task& task, Boolean& usedCache, Boolean asyncWrite, Boolean inRetry)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method)
+   at System.Data.SqlClient.SqlCommand.ExecuteReader(CommandBehavior behavior, String method)
+   at CNAStaging.Library.Extensions.<ExecuteQuery>d__3.MoveNext()
+   at System.Collections.Generic.List`1..ctor(IEnumerable`1 collection)
+   at System.Linq.Enumerable.ToList[TSource](IEnumerable`1 source)
+   at CNAStaging.Library.Executor.CreateStagingData(PackageInfo info, OperationLogAll op)
+   at CNAStaging.Library.DataSourceEndpoint.Run()
+ClientConnectionId:907e2904-17d4-4538-a129-e18481fb0cd0
+Error Number:4104,State:1,Class:16
+2021-04-29 09:54:49,568 - INFO [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Pacco trattato MdPers [Oid=Op=U Classe=servizi_comprati Oid=62081 EnteOid= PersonaOid= RecordPkey="AAAAAAAAAAAAAAAA"]
+2021-04-29 09:54:49,568 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData start
+2021-04-29 09:54:49,568 - DEBUG [6] CNAStaging.Library.Executor - Executor:: query for key to be found:   select id_servizio_comp as '@id_serv_comp' ,sc.codice_part as '@codice_part',sc.id_cliente as '@id_anagrafica','!PERSONA_TABLE?' as DummyName 
+  from anagrafiche_id ai join servizi_comprati sc on ai.codice_part=sc.codice_part and ai.id_anagrafica=sc.id_cliente
+  where  tipo_soggetto='P' AND TIPO_ENTE='P'  and dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0 and sc.id=68971 
+2021-04-29 09:54:49,568 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData  pacchetto creato in 0 millisecondi
+2021-04-29 09:54:49,568 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData end
+2021-04-29 09:56:48,451 - INFO [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Variazione scartata per mancato interesse MdEnte [Oid=Op=I Classe=servizi_comprati Oid=62082 EnteOid= PersonaOid= RecordPkey="AAAAAAAAAAAAAAAA"]
+2021-04-29 09:56:48,451 - INFO [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Variazione scartata per mancato interesse MdPers [Oid=Op=I Classe=servizi_comprati Oid=62082 EnteOid= PersonaOid= RecordPkey="AAAAAAAAAAAAAAAA"]
+2021-04-29 10:12:38,857 - INFO [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Pacco trattato MdEnte [Oid=Op=U Classe=anagrafiche_vr Oid=62083 EnteOid= PersonaOid= RecordPkey="AAAAAAAAAAAAAAAA"]
+2021-04-29 10:12:38,857 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData start
+2021-04-29 10:12:38,857 - DEBUG [6] CNAStaging.Library.Executor - Executor:: query for key to be found: select ai.codice_part as '@codice_part',ai.id_anagrafica as '@id_anagrafica','!ENTE_TABLE?'  as DummyName 
+  from anagrafiche_id ai join anagrafiche_vr av on ai.codice_part=av.codice_part and ai.id_anagrafica = av.id_anagrafica and ai.prog_vr_corr=av.prog_vr 
+  where ai.tipo_soggetto='E'   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  and  av.id=64998
+2021-04-29 10:12:38,873 - INFO [6] CNAStaging.Library.Executor - Executor::GetSchema Tabella anagrafiche_vr
+2021-04-29 10:12:38,966 - DEBUG [6] CNAStaging.Library.Executor - Executor:: ExecuteQuery con query SELECT CAST((select cast(coalesce((
+--select (
+select ai.codice as 'ente/cod'
+,av.codice_natura_giuridica as 'ente/natura_giuridica'
+,ai.sigla as 'ente/sigla'
+,ai.fine_iva as 'ente/data_fine_attiv_iva'
+,ai.tipo_ente as 'ente/tipo_anagrafica'
+,replicate('0', 16 - len(av.codice_fiscale)) +av.codice_fiscale as 'ente/cod_fiscale'
+,rtrim(av.partita_iva) as 'ente/partita_iva'
+,case
+	when av.ragione_sociale is not null then av.ragione_sociale 
+	else av.dati_identificativi
+end as 'ente/ragione_sociale'
+,av.omo_codice as 'ente/omo_codice'
+,rtrim(av.codice_ateco) as 'ente/cod_attiv_istat_2007'
+,cc.telefono as 'ente/telefono'
+,cc.fax as 'ente/fax'
+,cc.cellulare as 'ente/cellulare'
+,cc.email as 'ente/email'
+
+, isnull((select top 1 sc.codice_sede  from servizi_comprati sc
+ join servizi s on s.id_servizio=sc.id_servizio and s.codice like 'cli%' 
+ where  sc.id_cliente=av.id_anagrafica ORDER BY SC.DATA_FINE_VALIDITA DESC),'000' ) as 'ente/cliente_cna/cod_ufficio'
+
+, isnull((select top 1 sc.data_inizio_validita  from servizi_comprati sc
+ join servizi s on s.id_servizio=sc.id_servizio and s.codice like 'cli%' 
+ where  sc.id_cliente=av.id_anagrafica ORDER BY SC.data_inizio_validita DESC), CAST('1888-11-11' as datetime) ) as 'ente/cliente_cna/ini_cliente'
+
+,case 
+	when av.stato_giuridico='0' then '1'
+	when av.stato_giuridico=1 then 2
+	when av.stato_giuridico=2 then 3
+	when av.stato_giuridico=5 then 4 
+
+end as 'ente/cliente_cna/stato_giuridico'
+,av.tipo_contabilita as 'ente/cliente_cna/tipo_contabilita'
+,av.tipo_contabilita_ap as 'ente/cliente_cna/tipo_contabilita_ap'
+--,av.data_inizio_validita as 'ente/cliente_cna/ini_cliente'
+,av.data_fine_validita as 'ente/cliente_cna/fine_amministrazione'
+,av.data_cessazione_servizi as 'ente/cliente_cna/fine_cliente'
+,av.numero_cciaa as 'ente/impresa/num_prov_cciaa'
+,av.data_iscrizione_cciaa as 'ente/impresa/data_iscrizione_cciaa'
+,av.data_inizio_attiv_cciaa as 'ente/impresa/data_ini_attiv'
+,av.stato_attiv_cciaa as 'ente/impresa/stato_attivita'
+,av.data_cessazione_cciaa as 'ente/impresa/data_cessaz_cciaa'
+,av.numero_iscrizione_albo as 'ente/impresa/artigiana/num_aa'
+,av.data_iscrizione_albo_aa as 'ente/impresa/artigiana/data_ini_attiv_aa'
+,av.data_delibera_albo_aa as 'ente/impresa/artigiana/data_delibera_aa'
+,av.data_cessazione_albo_aa as 'ente/impresa/artigiana/data_cessaz_aa'
+,av.numero_iscrizione_albo_sep as 'ente/impresa/sepsez/num_ss'
+,av.data_iscrizione_albo_sep as 'ente/impresa/sepsez/DATA_INI_ATTIV_SS'
+,av.data_delibera_albo_sep as 'ente/impresa/sepsez/DATA_DELIBERA_SS'
+,av.data_cessazione_albo_sep as 'ente/impresa/sepsez/data_cessaz_ss'
+,av.data_inizio_commerciale as 'ente/impresa/commerciale/INI_COM'
+,av.data_fine_commerciale as 'ente/impresa/commerciale/fine_com'
+---sede 
+,(select
+	'SL' as 'tipo'
+	,'1' as 'cod_insed'
+	,av.data_inizio_validita as 'inizio'
+	,av.data_fine_validita as 'fine'
+	,case 
+		when av.codice_comune is not null then av.codice_comune 
+		else '999999'
+		end as 'cod_comune'
+	,av.indirizzo as 'indirizzo_comp'
+	,av.localita as 'localita'
+	,case when av.cap is null then '00000'
+		else av.cap
+	 end as 'cap'	
+for xml path('dati_sedi'),elements,Type) as 'ente/sedi_md'
+
+--- indipendenti
+,(select 
+	api.codice as 'pers/codice' 
+	,avp.codice_fiscale as 'pers/cod_fiscale'
+	,api.cognome as 'pers/cognome'
+	,api.nome as 'pers/nome'
+	,api.nascita_data as 'pers/data_nascita'
+	,isnull(( select top 1  codice_comune from comuni where comuni.descrizione=api.nascita_luogo order by data_fine_validita
+		--select codice_comune from comuni where comuni.descrizione=api.nascita_luogo
+	),'999999') as 'pers/comune_nascita'
+	,api.sesso as 'pers/sesso'
+	,i.cod_persona as 'indip/cod_persona'
+	,i.data_ingresso as 'indip/data_ingresso'
+	,i.data_recesso as 'indip/data_recesso'
+	,i.carica as 'indip/carica'
+	,i.posizione as 'indip/posizione'
+	,'RE' as 'dati_ind/tipo'
+	,'1' as 'dati_ind/cod_indirizzo'
+	, avp.codice_nazione as 'dati_ind/nazione'
+	,case 
+		when avp.codice_comune is not null then avp.codice_comune
+		else '999999'
+	end as 'dati_ind/cod_comune'
+	,avp.indirizzo as 'dati_ind/indirizzo'
+	,avp.localita as 'dati_ind/localita' 
+	,case when avp.cap is null then '00000'
+		else avp.cap
+	end as 'dati_ind/cap'
+	 from indipendenti i  join anagrafiche_id api  on api.id_anagrafica=i.id_indipendente and api.tipo_soggetto='P' and i.codice_part=api.codice_part
+join anagrafiche_vr avp on avp.codice_part=api.codice_part and avp.id_anagrafica=api.id_anagrafica and avp.prog_vr=api.prog_vr_corr
+where i.id_anagrafica=ai.id_anagrafica and i.codice_part=ai.codice_part 
+for xml path('dati_indipendenti'),elements,Type) as 'ente/indipendenti'
+
+,(select 
+	s1.codice as 'codice_servizio' 
+	,so1.id_md as 'id_servizio_offerto'
+	,sc1.id_md as 'id_servizio_comprato'
+	,sc1.data_inizio_validita as 'inizio_servizio'
+	,sc1.data_fine_validita as 'fine_servizio'
+	,sc1.codice_sede as 'coduff_servcomp'
+
+	,case when sc1.id_motivo_inizio is not null then (select lv.codice from lista_valori lv where nome_campo='sc_motivo_inizio' and id_lista_valori=sc1.id_motivo_inizio)
+		else null
+	end  as 'sc_motivo_inizio'
+	,case when sc1.id_motivo_inizio is not null then (select lv.codice from lista_valori lv where nome_campo='sc_motivo_fine' and id_lista_valori=sc1.id_motivo_inizio)
+		else null
+	end  as 'sc_motivo_fine'
+	,sc1.campo_prov as 'campo_prov'
+	,sc1.campo_prov_2 as 'campo_prov_2'
+	, sc1.nota_prov as 'nota_prov'
+	,sc1.nota_prov_2 as 'nota_prov_2'
+	,sc1.dec_prov  as 'prov_dec1'
+	,sc1.dec_prov_2 as 'prov_dec2' 
+	,sc1.codice_segmento as 'tipo_servizio'
+	,sc1.tipo_compenso as 'tipo_compenso'
+	,RF.codice as 'codice_raggr_fatt'
+	,RF.descrizione as 'descr_raggr_fatt'
+	,case when tcd.descrizione is not null then tcd.descrizione		  else sc1.a_cura_di end as 'a_cura_di_sc'
+	,sc1.riferimento_commerciale as 'riferimento_commerciale'
+	
+	from servizi_comprati sc1
+	join servizi_offerti so1 on so1.codice_part=sc1.codice_part and so1.id_servizio_off=sc1.id_servizio_off and so1.id_md > '000000'-- i servizi di default hanno id_md = '000000'   
+	join servizi s1 on s1.codice_part=sc1.codice_part and s1.id_servizio=so1.id_servizio and sc1.id_servizio=s1.id_servizio
+	left join centri_gestionali CG on sc1.codice_part=cg.codice_part and sc1.id_centro_gest=cg.id_centro_gest
+	left join [tab_cura_di] tcd on tcd.codice_part=sc1.codice_part and sc1.codice_cura_di=tcd.[codice_cura_di]
+	left JOIN raggruppamenti_fatture RF ON sc1.id_raggruppamento_fatture=RF.id_raggruppamento 
+	   AND sc1.codice_azienda_erogante=RF.codice_azienda 	AND sc1.codice_part=RF.codice_part
+
+where  sc1.codice_part=ai.codice_part and sc1.id_cliente=ai.id_anagrafica and sc1.id_md is not null
+for xml path('dati_servizio_comprato'),elements,Type) as 'ente/servizi_comprati'
+
+ from  anagrafiche_id ai join anagrafiche_vr av
+ on ai.codice_part=av.codice_part and ai.id_anagrafica=av.id_anagrafica and ai.prog_vr_corr=av.prog_vr
+ left join contatti cc on cc.codice_part=ai.codice_part and cc.id_anagrafica=ai.id_anagrafica
+ where ai.tipo_soggetto='E' -- and so.id_md is not null
+ --and ai.id_anagrafica=38136
+ and ai.id_anagrafica=70743 and  ai.codice_part=10
+ and exists (select 1 from servizi_comprati sc
+	left join servizi_offerti so on so.codice_part=sc.codice_part and so.id_servizio_off=sc.id_servizio_off -- and so.id_md is not null
+	left join servizi s on s.codice_part=sc.codice_part and s.id_servizio=so.id_servizio and sc.id_servizio=s.id_servizio
+	where   sc.codice_part=ai.codice_part and sc.id_cliente=ai.id_anagrafica  --and  sc.id_md is not null
+ )
+ 
+
+ 	for xml path(''), elements ),(
+--select 38136 as 'anagrafiche_id/oid' for xml path(''), elements xsinil
+select 70743 as 'ente/oid',10 as 'ente/codice_part' for xml path(''), elements xsinil
+)) as xml)
+
+
+-- 38136  21480   26866  32915 31319
+
+/*
+select * 
+from  anagrafiche_ID ai 
+	join SERVIZI_COMPRATI av	on ai.codice_part=av.codice_part and ai.id_anagrafica=av.id_CLIENTE
+	join SERVIZI_OFFERTI SO  	on ai.codice_part=av.codice_part and ai.id_anagrafica=av.id_CLIENTE
+
+	where ai.tipo_soggetto='P' -- and so.id_md is not null
+	and ai.tipo_ente='P'
+
+select * from servizi_comprati sc
+ LEFT join servizi_offerti so on so.codice_part=sc.codice_part and so.id_servizio_off=sc.id_servizio_off and so.id_md is not null
+ LEFT join servizi s on s.codice_part=sc.codice_part and s.id_servizio=so.id_servizio and sc.id_servizio=s.id_servizio
+ LEFT join anagrafiche_id ai on sc.codice_part = ai.codice_part and sc.id_cliente = ai.id_anagrafica
+ where   ai.tipo_soggetto='P' and    sc.id_md is not null
+
+
+
+*/) as Xml) as XmlResult e parametri (anagrafiche_vr,64998,0x000000000000000000000000) 
+2021-04-29 10:12:39,169 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData  pacchetto creato in 312 millisecondi
+2021-04-29 10:12:39,169 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData end
+2021-04-29 10:12:39,169 - INFO [6] CNAStaging.Library.XmlOptionHelper - using option None in DataSerializer::Write
+2021-04-29 10:12:39,169 - DEBUG [6] CNAStaging.Library.DbJMSDataSerializer - DbJMSDataSerializer::Write CNAStaging.Library.FullResultContainer
+2021-04-29 10:12:39,185 - DEBUG [6] CNAStaging.Library.DbJMSDataSerializer - DbJMSDataSerializer::Write - call SubmitChanges
+2021-04-29 10:12:39,185 - INFO [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Pacco trattato MdPers [Oid=Op=U Classe=anagrafiche_vr Oid=62083 EnteOid= PersonaOid= RecordPkey="AAAAAAAAAAAAAAAA"]
+2021-04-29 10:12:39,185 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData start
+2021-04-29 10:12:39,185 - DEBUG [6] CNAStaging.Library.Executor - Executor:: query for key to be found: select ai.codice_part as '@codice_part',ai.id_anagrafica as '@id_anagrafica','!PERSONA_TABLE?'  as DummyName from anagrafiche_id ai 
+  join anagrafiche_vr av on ai.codice_part=av.codice_part and ai.id_anagrafica = av.id_anagrafica and ai.prog_vr_corr=av.prog_vr where  tipo_soggetto='P' AND TIPO_ENTE='P' 
+  and  (  dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0 
+  OR EXISTS (SELECT 1 FROM indipendenti I    WHERE   i.codice_part=ai.codice_part and i.id_indipendente=ai.id_anagrafica AND dbo.Get_SeHaServizio ( i.codice_part, i.id_anagrafica ) >0  ) 
+  ) 
+  and  av.id=64998
+2021-04-29 10:12:39,200 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData  pacchetto creato in 15 millisecondi
+2021-04-29 10:12:39,200 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData end
+2021-04-29 10:13:57,738 - INFO [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Pacco trattato MdEnte [Oid=Op=U Classe=anagrafiche_vr Oid=62084 EnteOid= PersonaOid= RecordPkey="AAAAAAAAAAAAAAAA"]
+2021-04-29 10:13:57,738 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData start
+2021-04-29 10:13:57,738 - DEBUG [6] CNAStaging.Library.Executor - Executor:: query for key to be found: select ai.codice_part as '@codice_part',ai.id_anagrafica as '@id_anagrafica','!ENTE_TABLE?'  as DummyName 
+  from anagrafiche_id ai join anagrafiche_vr av on ai.codice_part=av.codice_part and ai.id_anagrafica = av.id_anagrafica and ai.prog_vr_corr=av.prog_vr 
+  where ai.tipo_soggetto='E'   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  and  av.id=65006
+2021-04-29 10:13:57,738 - INFO [6] CNAStaging.Library.Executor - Executor::GetSchema Tabella anagrafiche_vr
+2021-04-29 10:13:57,738 - DEBUG [6] CNAStaging.Library.Executor - Executor:: ExecuteQuery con query SELECT CAST((select cast(coalesce((
+--select (
+select ai.codice as 'ente/cod'
+,av.codice_natura_giuridica as 'ente/natura_giuridica'
+,ai.sigla as 'ente/sigla'
+,ai.fine_iva as 'ente/data_fine_attiv_iva'
+,ai.tipo_ente as 'ente/tipo_anagrafica'
+,replicate('0', 16 - len(av.codice_fiscale)) +av.codice_fiscale as 'ente/cod_fiscale'
+,rtrim(av.partita_iva) as 'ente/partita_iva'
+,case
+	when av.ragione_sociale is not null then av.ragione_sociale 
+	else av.dati_identificativi
+end as 'ente/ragione_sociale'
+,av.omo_codice as 'ente/omo_codice'
+,rtrim(av.codice_ateco) as 'ente/cod_attiv_istat_2007'
+,cc.telefono as 'ente/telefono'
+,cc.fax as 'ente/fax'
+,cc.cellulare as 'ente/cellulare'
+,cc.email as 'ente/email'
+
+, isnull((select top 1 sc.codice_sede  from servizi_comprati sc
+ join servizi s on s.id_servizio=sc.id_servizio and s.codice like 'cli%' 
+ where  sc.id_cliente=av.id_anagrafica ORDER BY SC.DATA_FINE_VALIDITA DESC),'000' ) as 'ente/cliente_cna/cod_ufficio'
+
+, isnull((select top 1 sc.data_inizio_validita  from servizi_comprati sc
+ join servizi s on s.id_servizio=sc.id_servizio and s.codice like 'cli%' 
+ where  sc.id_cliente=av.id_anagrafica ORDER BY SC.data_inizio_validita DESC), CAST('1888-11-11' as datetime) ) as 'ente/cliente_cna/ini_cliente'
+
+,case 
+	when av.stato_giuridico='0' then '1'
+	when av.stato_giuridico=1 then 2
+	when av.stato_giuridico=2 then 3
+	when av.stato_giuridico=5 then 4 
+
+end as 'ente/cliente_cna/stato_giuridico'
+,av.tipo_contabilita as 'ente/cliente_cna/tipo_contabilita'
+,av.tipo_contabilita_ap as 'ente/cliente_cna/tipo_contabilita_ap'
+--,av.data_inizio_validita as 'ente/cliente_cna/ini_cliente'
+,av.data_fine_validita as 'ente/cliente_cna/fine_amministrazione'
+,av.data_cessazione_servizi as 'ente/cliente_cna/fine_cliente'
+,av.numero_cciaa as 'ente/impresa/num_prov_cciaa'
+,av.data_iscrizione_cciaa as 'ente/impresa/data_iscrizione_cciaa'
+,av.data_inizio_attiv_cciaa as 'ente/impresa/data_ini_attiv'
+,av.stato_attiv_cciaa as 'ente/impresa/stato_attivita'
+,av.data_cessazione_cciaa as 'ente/impresa/data_cessaz_cciaa'
+,av.numero_iscrizione_albo as 'ente/impresa/artigiana/num_aa'
+,av.data_iscrizione_albo_aa as 'ente/impresa/artigiana/data_ini_attiv_aa'
+,av.data_delibera_albo_aa as 'ente/impresa/artigiana/data_delibera_aa'
+,av.data_cessazione_albo_aa as 'ente/impresa/artigiana/data_cessaz_aa'
+,av.numero_iscrizione_albo_sep as 'ente/impresa/sepsez/num_ss'
+,av.data_iscrizione_albo_sep as 'ente/impresa/sepsez/DATA_INI_ATTIV_SS'
+,av.data_delibera_albo_sep as 'ente/impresa/sepsez/DATA_DELIBERA_SS'
+,av.data_cessazione_albo_sep as 'ente/impresa/sepsez/data_cessaz_ss'
+,av.data_inizio_commerciale as 'ente/impresa/commerciale/INI_COM'
+,av.data_fine_commerciale as 'ente/impresa/commerciale/fine_com'
+---sede 
+,(select
+	'SL' as 'tipo'
+	,'1' as 'cod_insed'
+	,av.data_inizio_validita as 'inizio'
+	,av.data_fine_validita as 'fine'
+	,case 
+		when av.codice_comune is not null then av.codice_comune 
+		else '999999'
+		end as 'cod_comune'
+	,av.indirizzo as 'indirizzo_comp'
+	,av.localita as 'localita'
+	,case when av.cap is null then '00000'
+		else av.cap
+	 end as 'cap'	
+for xml path('dati_sedi'),elements,Type) as 'ente/sedi_md'
+
+--- indipendenti
+,(select 
+	api.codice as 'pers/codice' 
+	,avp.codice_fiscale as 'pers/cod_fiscale'
+	,api.cognome as 'pers/cognome'
+	,api.nome as 'pers/nome'
+	,api.nascita_data as 'pers/data_nascita'
+	,isnull(( select top 1  codice_comune from comuni where comuni.descrizione=api.nascita_luogo order by data_fine_validita
+		--select codice_comune from comuni where comuni.descrizione=api.nascita_luogo
+	),'999999') as 'pers/comune_nascita'
+	,api.sesso as 'pers/sesso'
+	,i.cod_persona as 'indip/cod_persona'
+	,i.data_ingresso as 'indip/data_ingresso'
+	,i.data_recesso as 'indip/data_recesso'
+	,i.carica as 'indip/carica'
+	,i.posizione as 'indip/posizione'
+	,'RE' as 'dati_ind/tipo'
+	,'1' as 'dati_ind/cod_indirizzo'
+	, avp.codice_nazione as 'dati_ind/nazione'
+	,case 
+		when avp.codice_comune is not null then avp.codice_comune
+		else '999999'
+	end as 'dati_ind/cod_comune'
+	,avp.indirizzo as 'dati_ind/indirizzo'
+	,avp.localita as 'dati_ind/localita' 
+	,case when avp.cap is null then '00000'
+		else avp.cap
+	end as 'dati_ind/cap'
+	 from indipendenti i  join anagrafiche_id api  on api.id_anagrafica=i.id_indipendente and api.tipo_soggetto='P' and i.codice_part=api.codice_part
+join anagrafiche_vr avp on avp.codice_part=api.codice_part and avp.id_anagrafica=api.id_anagrafica and avp.prog_vr=api.prog_vr_corr
+where i.id_anagrafica=ai.id_anagrafica and i.codice_part=ai.codice_part 
+for xml path('dati_indipendenti'),elements,Type) as 'ente/indipendenti'
+
+,(select 
+	s1.codice as 'codice_servizio' 
+	,so1.id_md as 'id_servizio_offerto'
+	,sc1.id_md as 'id_servizio_comprato'
+	,sc1.data_inizio_validita as 'inizio_servizio'
+	,sc1.data_fine_validita as 'fine_servizio'
+	,sc1.codice_sede as 'coduff_servcomp'
+
+	,case when sc1.id_motivo_inizio is not null then (select lv.codice from lista_valori lv where nome_campo='sc_motivo_inizio' and id_lista_valori=sc1.id_motivo_inizio)
+		else null
+	end  as 'sc_motivo_inizio'
+	,case when sc1.id_motivo_inizio is not null then (select lv.codice from lista_valori lv where nome_campo='sc_motivo_fine' and id_lista_valori=sc1.id_motivo_inizio)
+		else null
+	end  as 'sc_motivo_fine'
+	,sc1.campo_prov as 'campo_prov'
+	,sc1.campo_prov_2 as 'campo_prov_2'
+	, sc1.nota_prov as 'nota_prov'
+	,sc1.nota_prov_2 as 'nota_prov_2'
+	,sc1.dec_prov  as 'prov_dec1'
+	,sc1.dec_prov_2 as 'prov_dec2' 
+	,sc1.codice_segmento as 'tipo_servizio'
+	,sc1.tipo_compenso as 'tipo_compenso'
+	,RF.codice as 'codice_raggr_fatt'
+	,RF.descrizione as 'descr_raggr_fatt'
+	,case when tcd.descrizione is not null then tcd.descrizione		  else sc1.a_cura_di end as 'a_cura_di_sc'
+	,sc1.riferimento_commerciale as 'riferimento_commerciale'
+	
+	from servizi_comprati sc1
+	join servizi_offerti so1 on so1.codice_part=sc1.codice_part and so1.id_servizio_off=sc1.id_servizio_off and so1.id_md > '000000'-- i servizi di default hanno id_md = '000000'   
+	join servizi s1 on s1.codice_part=sc1.codice_part and s1.id_servizio=so1.id_servizio and sc1.id_servizio=s1.id_servizio
+	left join centri_gestionali CG on sc1.codice_part=cg.codice_part and sc1.id_centro_gest=cg.id_centro_gest
+	left join [tab_cura_di] tcd on tcd.codice_part=sc1.codice_part and sc1.codice_cura_di=tcd.[codice_cura_di]
+	left JOIN raggruppamenti_fatture RF ON sc1.id_raggruppamento_fatture=RF.id_raggruppamento 
+	   AND sc1.codice_azienda_erogante=RF.codice_azienda 	AND sc1.codice_part=RF.codice_part
+
+where  sc1.codice_part=ai.codice_part and sc1.id_cliente=ai.id_anagrafica and sc1.id_md is not null
+for xml path('dati_servizio_comprato'),elements,Type) as 'ente/servizi_comprati'
+
+ from  anagrafiche_id ai join anagrafiche_vr av
+ on ai.codice_part=av.codice_part and ai.id_anagrafica=av.id_anagrafica and ai.prog_vr_corr=av.prog_vr
+ left join contatti cc on cc.codice_part=ai.codice_part and cc.id_anagrafica=ai.id_anagrafica
+ where ai.tipo_soggetto='E' -- and so.id_md is not null
+ --and ai.id_anagrafica=38136
+ and ai.id_anagrafica=70754 and  ai.codice_part=10
+ and exists (select 1 from servizi_comprati sc
+	left join servizi_offerti so on so.codice_part=sc.codice_part and so.id_servizio_off=sc.id_servizio_off -- and so.id_md is not null
+	left join servizi s on s.codice_part=sc.codice_part and s.id_servizio=so.id_servizio and sc.id_servizio=s.id_servizio
+	where   sc.codice_part=ai.codice_part and sc.id_cliente=ai.id_anagrafica  --and  sc.id_md is not null
+ )
+ 
+
+ 	for xml path(''), elements ),(
+--select 38136 as 'anagrafiche_id/oid' for xml path(''), elements xsinil
+select 70754 as 'ente/oid',10 as 'ente/codice_part' for xml path(''), elements xsinil
+)) as xml)
+
+
+-- 38136  21480   26866  32915 31319
+
+/*
+select * 
+from  anagrafiche_ID ai 
+	join SERVIZI_COMPRATI av	on ai.codice_part=av.codice_part and ai.id_anagrafica=av.id_CLIENTE
+	join SERVIZI_OFFERTI SO  	on ai.codice_part=av.codice_part and ai.id_anagrafica=av.id_CLIENTE
+
+	where ai.tipo_soggetto='P' -- and so.id_md is not null
+	and ai.tipo_ente='P'
+
+select * from servizi_comprati sc
+ LEFT join servizi_offerti so on so.codice_part=sc.codice_part and so.id_servizio_off=sc.id_servizio_off and so.id_md is not null
+ LEFT join servizi s on s.codice_part=sc.codice_part and s.id_servizio=so.id_servizio and sc.id_servizio=s.id_servizio
+ LEFT join anagrafiche_id ai on sc.codice_part = ai.codice_part and sc.id_cliente = ai.id_anagrafica
+ where   ai.tipo_soggetto='P' and    sc.id_md is not null
+
+
+
+*/) as Xml) as XmlResult e parametri (anagrafiche_vr,65006,0x000000000000000000000000) 
+2021-04-29 10:13:57,894 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData  pacchetto creato in 156 millisecondi
+2021-04-29 10:13:57,894 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData end
+2021-04-29 10:13:57,894 - INFO [6] CNAStaging.Library.XmlOptionHelper - using option None in DataSerializer::Write
+2021-04-29 10:13:57,894 - DEBUG [6] CNAStaging.Library.DbJMSDataSerializer - DbJMSDataSerializer::Write CNAStaging.Library.FullResultContainer
+2021-04-29 10:13:57,909 - DEBUG [6] CNAStaging.Library.DbJMSDataSerializer - DbJMSDataSerializer::Write - call SubmitChanges
+2021-04-29 10:13:57,909 - INFO [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Pacco trattato MdPers [Oid=Op=U Classe=anagrafiche_vr Oid=62084 EnteOid= PersonaOid= RecordPkey="AAAAAAAAAAAAAAAA"]
+2021-04-29 10:13:57,909 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData start
+2021-04-29 10:13:57,909 - DEBUG [6] CNAStaging.Library.Executor - Executor:: query for key to be found: select ai.codice_part as '@codice_part',ai.id_anagrafica as '@id_anagrafica','!PERSONA_TABLE?'  as DummyName from anagrafiche_id ai 
+  join anagrafiche_vr av on ai.codice_part=av.codice_part and ai.id_anagrafica = av.id_anagrafica and ai.prog_vr_corr=av.prog_vr where  tipo_soggetto='P' AND TIPO_ENTE='P' 
+  and  (  dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0 
+  OR EXISTS (SELECT 1 FROM indipendenti I    WHERE   i.codice_part=ai.codice_part and i.id_indipendente=ai.id_anagrafica AND dbo.Get_SeHaServizio ( i.codice_part, i.id_anagrafica ) >0  ) 
+  ) 
+  and  av.id=65006
+2021-04-29 10:13:57,925 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData  pacchetto creato in 15 millisecondi
+2021-04-29 10:13:57,925 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData end
+2021-04-29 10:14:18,066 - INFO [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Pacco trattato MdEnte [Oid=Op=U Classe=anagrafiche_vr Oid=62085 EnteOid= PersonaOid= RecordPkey="AAAAAAAAAAAAAAAA"]
+2021-04-29 10:14:18,066 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData start
+2021-04-29 10:14:18,066 - DEBUG [6] CNAStaging.Library.Executor - Executor:: query for key to be found: select ai.codice_part as '@codice_part',ai.id_anagrafica as '@id_anagrafica','!ENTE_TABLE?'  as DummyName 
+  from anagrafiche_id ai join anagrafiche_vr av on ai.codice_part=av.codice_part and ai.id_anagrafica = av.id_anagrafica and ai.prog_vr_corr=av.prog_vr 
+  where ai.tipo_soggetto='E'   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  and  av.id=65006
+2021-04-29 10:14:18,066 - INFO [6] CNAStaging.Library.Executor - Executor::GetSchema Tabella anagrafiche_vr
+2021-04-29 10:14:18,066 - DEBUG [6] CNAStaging.Library.Executor - Executor:: ExecuteQuery con query SELECT CAST((select cast(coalesce((
+--select (
+select ai.codice as 'ente/cod'
+,av.codice_natura_giuridica as 'ente/natura_giuridica'
+,ai.sigla as 'ente/sigla'
+,ai.fine_iva as 'ente/data_fine_attiv_iva'
+,ai.tipo_ente as 'ente/tipo_anagrafica'
+,replicate('0', 16 - len(av.codice_fiscale)) +av.codice_fiscale as 'ente/cod_fiscale'
+,rtrim(av.partita_iva) as 'ente/partita_iva'
+,case
+	when av.ragione_sociale is not null then av.ragione_sociale 
+	else av.dati_identificativi
+end as 'ente/ragione_sociale'
+,av.omo_codice as 'ente/omo_codice'
+,rtrim(av.codice_ateco) as 'ente/cod_attiv_istat_2007'
+,cc.telefono as 'ente/telefono'
+,cc.fax as 'ente/fax'
+,cc.cellulare as 'ente/cellulare'
+,cc.email as 'ente/email'
+
+, isnull((select top 1 sc.codice_sede  from servizi_comprati sc
+ join servizi s on s.id_servizio=sc.id_servizio and s.codice like 'cli%' 
+ where  sc.id_cliente=av.id_anagrafica ORDER BY SC.DATA_FINE_VALIDITA DESC),'000' ) as 'ente/cliente_cna/cod_ufficio'
+
+, isnull((select top 1 sc.data_inizio_validita  from servizi_comprati sc
+ join servizi s on s.id_servizio=sc.id_servizio and s.codice like 'cli%' 
+ where  sc.id_cliente=av.id_anagrafica ORDER BY SC.data_inizio_validita DESC), CAST('1888-11-11' as datetime) ) as 'ente/cliente_cna/ini_cliente'
+
+,case 
+	when av.stato_giuridico='0' then '1'
+	when av.stato_giuridico=1 then 2
+	when av.stato_giuridico=2 then 3
+	when av.stato_giuridico=5 then 4 
+
+end as 'ente/cliente_cna/stato_giuridico'
+,av.tipo_contabilita as 'ente/cliente_cna/tipo_contabilita'
+,av.tipo_contabilita_ap as 'ente/cliente_cna/tipo_contabilita_ap'
+--,av.data_inizio_validita as 'ente/cliente_cna/ini_cliente'
+,av.data_fine_validita as 'ente/cliente_cna/fine_amministrazione'
+,av.data_cessazione_servizi as 'ente/cliente_cna/fine_cliente'
+,av.numero_cciaa as 'ente/impresa/num_prov_cciaa'
+,av.data_iscrizione_cciaa as 'ente/impresa/data_iscrizione_cciaa'
+,av.data_inizio_attiv_cciaa as 'ente/impresa/data_ini_attiv'
+,av.stato_attiv_cciaa as 'ente/impresa/stato_attivita'
+,av.data_cessazione_cciaa as 'ente/impresa/data_cessaz_cciaa'
+,av.numero_iscrizione_albo as 'ente/impresa/artigiana/num_aa'
+,av.data_iscrizione_albo_aa as 'ente/impresa/artigiana/data_ini_attiv_aa'
+,av.data_delibera_albo_aa as 'ente/impresa/artigiana/data_delibera_aa'
+,av.data_cessazione_albo_aa as 'ente/impresa/artigiana/data_cessaz_aa'
+,av.numero_iscrizione_albo_sep as 'ente/impresa/sepsez/num_ss'
+,av.data_iscrizione_albo_sep as 'ente/impresa/sepsez/DATA_INI_ATTIV_SS'
+,av.data_delibera_albo_sep as 'ente/impresa/sepsez/DATA_DELIBERA_SS'
+,av.data_cessazione_albo_sep as 'ente/impresa/sepsez/data_cessaz_ss'
+,av.data_inizio_commerciale as 'ente/impresa/commerciale/INI_COM'
+,av.data_fine_commerciale as 'ente/impresa/commerciale/fine_com'
+---sede 
+,(select
+	'SL' as 'tipo'
+	,'1' as 'cod_insed'
+	,av.data_inizio_validita as 'inizio'
+	,av.data_fine_validita as 'fine'
+	,case 
+		when av.codice_comune is not null then av.codice_comune 
+		else '999999'
+		end as 'cod_comune'
+	,av.indirizzo as 'indirizzo_comp'
+	,av.localita as 'localita'
+	,case when av.cap is null then '00000'
+		else av.cap
+	 end as 'cap'	
+for xml path('dati_sedi'),elements,Type) as 'ente/sedi_md'
+
+--- indipendenti
+,(select 
+	api.codice as 'pers/codice' 
+	,avp.codice_fiscale as 'pers/cod_fiscale'
+	,api.cognome as 'pers/cognome'
+	,api.nome as 'pers/nome'
+	,api.nascita_data as 'pers/data_nascita'
+	,isnull(( select top 1  codice_comune from comuni where comuni.descrizione=api.nascita_luogo order by data_fine_validita
+		--select codice_comune from comuni where comuni.descrizione=api.nascita_luogo
+	),'999999') as 'pers/comune_nascita'
+	,api.sesso as 'pers/sesso'
+	,i.cod_persona as 'indip/cod_persona'
+	,i.data_ingresso as 'indip/data_ingresso'
+	,i.data_recesso as 'indip/data_recesso'
+	,i.carica as 'indip/carica'
+	,i.posizione as 'indip/posizione'
+	,'RE' as 'dati_ind/tipo'
+	,'1' as 'dati_ind/cod_indirizzo'
+	, avp.codice_nazione as 'dati_ind/nazione'
+	,case 
+		when avp.codice_comune is not null then avp.codice_comune
+		else '999999'
+	end as 'dati_ind/cod_comune'
+	,avp.indirizzo as 'dati_ind/indirizzo'
+	,avp.localita as 'dati_ind/localita' 
+	,case when avp.cap is null then '00000'
+		else avp.cap
+	end as 'dati_ind/cap'
+	 from indipendenti i  join anagrafiche_id api  on api.id_anagrafica=i.id_indipendente and api.tipo_soggetto='P' and i.codice_part=api.codice_part
+join anagrafiche_vr avp on avp.codice_part=api.codice_part and avp.id_anagrafica=api.id_anagrafica and avp.prog_vr=api.prog_vr_corr
+where i.id_anagrafica=ai.id_anagrafica and i.codice_part=ai.codice_part 
+for xml path('dati_indipendenti'),elements,Type) as 'ente/indipendenti'
+
+,(select 
+	s1.codice as 'codice_servizio' 
+	,so1.id_md as 'id_servizio_offerto'
+	,sc1.id_md as 'id_servizio_comprato'
+	,sc1.data_inizio_validita as 'inizio_servizio'
+	,sc1.data_fine_validita as 'fine_servizio'
+	,sc1.codice_sede as 'coduff_servcomp'
+
+	,case when sc1.id_motivo_inizio is not null then (select lv.codice from lista_valori lv where nome_campo='sc_motivo_inizio' and id_lista_valori=sc1.id_motivo_inizio)
+		else null
+	end  as 'sc_motivo_inizio'
+	,case when sc1.id_motivo_inizio is not null then (select lv.codice from lista_valori lv where nome_campo='sc_motivo_fine' and id_lista_valori=sc1.id_motivo_inizio)
+		else null
+	end  as 'sc_motivo_fine'
+	,sc1.campo_prov as 'campo_prov'
+	,sc1.campo_prov_2 as 'campo_prov_2'
+	, sc1.nota_prov as 'nota_prov'
+	,sc1.nota_prov_2 as 'nota_prov_2'
+	,sc1.dec_prov  as 'prov_dec1'
+	,sc1.dec_prov_2 as 'prov_dec2' 
+	,sc1.codice_segmento as 'tipo_servizio'
+	,sc1.tipo_compenso as 'tipo_compenso'
+	,RF.codice as 'codice_raggr_fatt'
+	,RF.descrizione as 'descr_raggr_fatt'
+	,case when tcd.descrizione is not null then tcd.descrizione		  else sc1.a_cura_di end as 'a_cura_di_sc'
+	,sc1.riferimento_commerciale as 'riferimento_commerciale'
+	
+	from servizi_comprati sc1
+	join servizi_offerti so1 on so1.codice_part=sc1.codice_part and so1.id_servizio_off=sc1.id_servizio_off and so1.id_md > '000000'-- i servizi di default hanno id_md = '000000'   
+	join servizi s1 on s1.codice_part=sc1.codice_part and s1.id_servizio=so1.id_servizio and sc1.id_servizio=s1.id_servizio
+	left join centri_gestionali CG on sc1.codice_part=cg.codice_part and sc1.id_centro_gest=cg.id_centro_gest
+	left join [tab_cura_di] tcd on tcd.codice_part=sc1.codice_part and sc1.codice_cura_di=tcd.[codice_cura_di]
+	left JOIN raggruppamenti_fatture RF ON sc1.id_raggruppamento_fatture=RF.id_raggruppamento 
+	   AND sc1.codice_azienda_erogante=RF.codice_azienda 	AND sc1.codice_part=RF.codice_part
+
+where  sc1.codice_part=ai.codice_part and sc1.id_cliente=ai.id_anagrafica and sc1.id_md is not null
+for xml path('dati_servizio_comprato'),elements,Type) as 'ente/servizi_comprati'
+
+ from  anagrafiche_id ai join anagrafiche_vr av
+ on ai.codice_part=av.codice_part and ai.id_anagrafica=av.id_anagrafica and ai.prog_vr_corr=av.prog_vr
+ left join contatti cc on cc.codice_part=ai.codice_part and cc.id_anagrafica=ai.id_anagrafica
+ where ai.tipo_soggetto='E' -- and so.id_md is not null
+ --and ai.id_anagrafica=38136
+ and ai.id_anagrafica=70754 and  ai.codice_part=10
+ and exists (select 1 from servizi_comprati sc
+	left join servizi_offerti so on so.codice_part=sc.codice_part and so.id_servizio_off=sc.id_servizio_off -- and so.id_md is not null
+	left join servizi s on s.codice_part=sc.codice_part and s.id_servizio=so.id_servizio and sc.id_servizio=s.id_servizio
+	where   sc.codice_part=ai.codice_part and sc.id_cliente=ai.id_anagrafica  --and  sc.id_md is not null
+ )
+ 
+
+ 	for xml path(''), elements ),(
+--select 38136 as 'anagrafiche_id/oid' for xml path(''), elements xsinil
+select 70754 as 'ente/oid',10 as 'ente/codice_part' for xml path(''), elements xsinil
+)) as xml)
+
+
+-- 38136  21480   26866  32915 31319
+
+/*
+select * 
+from  anagrafiche_ID ai 
+	join SERVIZI_COMPRATI av	on ai.codice_part=av.codice_part and ai.id_anagrafica=av.id_CLIENTE
+	join SERVIZI_OFFERTI SO  	on ai.codice_part=av.codice_part and ai.id_anagrafica=av.id_CLIENTE
+
+	where ai.tipo_soggetto='P' -- and so.id_md is not null
+	and ai.tipo_ente='P'
+
+select * from servizi_comprati sc
+ LEFT join servizi_offerti so on so.codice_part=sc.codice_part and so.id_servizio_off=sc.id_servizio_off and so.id_md is not null
+ LEFT join servizi s on s.codice_part=sc.codice_part and s.id_servizio=so.id_servizio and sc.id_servizio=s.id_servizio
+ LEFT join anagrafiche_id ai on sc.codice_part = ai.codice_part and sc.id_cliente = ai.id_anagrafica
+ where   ai.tipo_soggetto='P' and    sc.id_md is not null
+
+
+
+*/) as Xml) as XmlResult e parametri (anagrafiche_vr,65006,0x000000000000000000000000) 
+2021-04-29 10:14:18,113 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData  pacchetto creato in 46 millisecondi
+2021-04-29 10:14:18,113 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData end
+2021-04-29 10:14:18,113 - INFO [6] CNAStaging.Library.XmlOptionHelper - using option None in DataSerializer::Write
+2021-04-29 10:14:18,113 - DEBUG [6] CNAStaging.Library.DbJMSDataSerializer - DbJMSDataSerializer::Write CNAStaging.Library.FullResultContainer
+2021-04-29 10:14:18,129 - DEBUG [6] CNAStaging.Library.DbJMSDataSerializer - DbJMSDataSerializer::Write - call SubmitChanges
+2021-04-29 10:14:18,129 - INFO [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Pacco trattato MdPers [Oid=Op=U Classe=anagrafiche_vr Oid=62085 EnteOid= PersonaOid= RecordPkey="AAAAAAAAAAAAAAAA"]
+2021-04-29 10:14:18,129 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData start
+2021-04-29 10:14:18,129 - DEBUG [6] CNAStaging.Library.Executor - Executor:: query for key to be found: select ai.codice_part as '@codice_part',ai.id_anagrafica as '@id_anagrafica','!PERSONA_TABLE?'  as DummyName from anagrafiche_id ai 
+  join anagrafiche_vr av on ai.codice_part=av.codice_part and ai.id_anagrafica = av.id_anagrafica and ai.prog_vr_corr=av.prog_vr where  tipo_soggetto='P' AND TIPO_ENTE='P' 
+  and  (  dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0 
+  OR EXISTS (SELECT 1 FROM indipendenti I    WHERE   i.codice_part=ai.codice_part and i.id_indipendente=ai.id_anagrafica AND dbo.Get_SeHaServizio ( i.codice_part, i.id_anagrafica ) >0  ) 
+  ) 
+  and  av.id=65006
+2021-04-29 10:14:18,129 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData  pacchetto creato in 0 millisecondi
+2021-04-29 10:14:18,129 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData end
+2021-04-29 10:15:20,550 - INFO [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Pacco trattato MdEnte [Oid=Op=U Classe=anagrafiche_vr Oid=62086 EnteOid= PersonaOid= RecordPkey="AAAAAAAAAAAAAAAA"]
+2021-04-29 10:15:20,550 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData start
+2021-04-29 10:15:20,550 - DEBUG [6] CNAStaging.Library.Executor - Executor:: query for key to be found: select ai.codice_part as '@codice_part',ai.id_anagrafica as '@id_anagrafica','!ENTE_TABLE?'  as DummyName 
+  from anagrafiche_id ai join anagrafiche_vr av on ai.codice_part=av.codice_part and ai.id_anagrafica = av.id_anagrafica and ai.prog_vr_corr=av.prog_vr 
+  where ai.tipo_soggetto='E'   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  and  av.id=65011
+2021-04-29 10:15:20,550 - INFO [6] CNAStaging.Library.Executor - Executor::GetSchema Tabella anagrafiche_vr
+2021-04-29 10:15:20,550 - DEBUG [6] CNAStaging.Library.Executor - Executor:: ExecuteQuery con query SELECT CAST((select cast(coalesce((
+--select (
+select ai.codice as 'ente/cod'
+,av.codice_natura_giuridica as 'ente/natura_giuridica'
+,ai.sigla as 'ente/sigla'
+,ai.fine_iva as 'ente/data_fine_attiv_iva'
+,ai.tipo_ente as 'ente/tipo_anagrafica'
+,replicate('0', 16 - len(av.codice_fiscale)) +av.codice_fiscale as 'ente/cod_fiscale'
+,rtrim(av.partita_iva) as 'ente/partita_iva'
+,case
+	when av.ragione_sociale is not null then av.ragione_sociale 
+	else av.dati_identificativi
+end as 'ente/ragione_sociale'
+,av.omo_codice as 'ente/omo_codice'
+,rtrim(av.codice_ateco) as 'ente/cod_attiv_istat_2007'
+,cc.telefono as 'ente/telefono'
+,cc.fax as 'ente/fax'
+,cc.cellulare as 'ente/cellulare'
+,cc.email as 'ente/email'
+
+, isnull((select top 1 sc.codice_sede  from servizi_comprati sc
+ join servizi s on s.id_servizio=sc.id_servizio and s.codice like 'cli%' 
+ where  sc.id_cliente=av.id_anagrafica ORDER BY SC.DATA_FINE_VALIDITA DESC),'000' ) as 'ente/cliente_cna/cod_ufficio'
+
+, isnull((select top 1 sc.data_inizio_validita  from servizi_comprati sc
+ join servizi s on s.id_servizio=sc.id_servizio and s.codice like 'cli%' 
+ where  sc.id_cliente=av.id_anagrafica ORDER BY SC.data_inizio_validita DESC), CAST('1888-11-11' as datetime) ) as 'ente/cliente_cna/ini_cliente'
+
+,case 
+	when av.stato_giuridico='0' then '1'
+	when av.stato_giuridico=1 then 2
+	when av.stato_giuridico=2 then 3
+	when av.stato_giuridico=5 then 4 
+
+end as 'ente/cliente_cna/stato_giuridico'
+,av.tipo_contabilita as 'ente/cliente_cna/tipo_contabilita'
+,av.tipo_contabilita_ap as 'ente/cliente_cna/tipo_contabilita_ap'
+--,av.data_inizio_validita as 'ente/cliente_cna/ini_cliente'
+,av.data_fine_validita as 'ente/cliente_cna/fine_amministrazione'
+,av.data_cessazione_servizi as 'ente/cliente_cna/fine_cliente'
+,av.numero_cciaa as 'ente/impresa/num_prov_cciaa'
+,av.data_iscrizione_cciaa as 'ente/impresa/data_iscrizione_cciaa'
+,av.data_inizio_attiv_cciaa as 'ente/impresa/data_ini_attiv'
+,av.stato_attiv_cciaa as 'ente/impresa/stato_attivita'
+,av.data_cessazione_cciaa as 'ente/impresa/data_cessaz_cciaa'
+,av.numero_iscrizione_albo as 'ente/impresa/artigiana/num_aa'
+,av.data_iscrizione_albo_aa as 'ente/impresa/artigiana/data_ini_attiv_aa'
+,av.data_delibera_albo_aa as 'ente/impresa/artigiana/data_delibera_aa'
+,av.data_cessazione_albo_aa as 'ente/impresa/artigiana/data_cessaz_aa'
+,av.numero_iscrizione_albo_sep as 'ente/impresa/sepsez/num_ss'
+,av.data_iscrizione_albo_sep as 'ente/impresa/sepsez/DATA_INI_ATTIV_SS'
+,av.data_delibera_albo_sep as 'ente/impresa/sepsez/DATA_DELIBERA_SS'
+,av.data_cessazione_albo_sep as 'ente/impresa/sepsez/data_cessaz_ss'
+,av.data_inizio_commerciale as 'ente/impresa/commerciale/INI_COM'
+,av.data_fine_commerciale as 'ente/impresa/commerciale/fine_com'
+---sede 
+,(select
+	'SL' as 'tipo'
+	,'1' as 'cod_insed'
+	,av.data_inizio_validita as 'inizio'
+	,av.data_fine_validita as 'fine'
+	,case 
+		when av.codice_comune is not null then av.codice_comune 
+		else '999999'
+		end as 'cod_comune'
+	,av.indirizzo as 'indirizzo_comp'
+	,av.localita as 'localita'
+	,case when av.cap is null then '00000'
+		else av.cap
+	 end as 'cap'	
+for xml path('dati_sedi'),elements,Type) as 'ente/sedi_md'
+
+--- indipendenti
+,(select 
+	api.codice as 'pers/codice' 
+	,avp.codice_fiscale as 'pers/cod_fiscale'
+	,api.cognome as 'pers/cognome'
+	,api.nome as 'pers/nome'
+	,api.nascita_data as 'pers/data_nascita'
+	,isnull(( select top 1  codice_comune from comuni where comuni.descrizione=api.nascita_luogo order by data_fine_validita
+		--select codice_comune from comuni where comuni.descrizione=api.nascita_luogo
+	),'999999') as 'pers/comune_nascita'
+	,api.sesso as 'pers/sesso'
+	,i.cod_persona as 'indip/cod_persona'
+	,i.data_ingresso as 'indip/data_ingresso'
+	,i.data_recesso as 'indip/data_recesso'
+	,i.carica as 'indip/carica'
+	,i.posizione as 'indip/posizione'
+	,'RE' as 'dati_ind/tipo'
+	,'1' as 'dati_ind/cod_indirizzo'
+	, avp.codice_nazione as 'dati_ind/nazione'
+	,case 
+		when avp.codice_comune is not null then avp.codice_comune
+		else '999999'
+	end as 'dati_ind/cod_comune'
+	,avp.indirizzo as 'dati_ind/indirizzo'
+	,avp.localita as 'dati_ind/localita' 
+	,case when avp.cap is null then '00000'
+		else avp.cap
+	end as 'dati_ind/cap'
+	 from indipendenti i  join anagrafiche_id api  on api.id_anagrafica=i.id_indipendente and api.tipo_soggetto='P' and i.codice_part=api.codice_part
+join anagrafiche_vr avp on avp.codice_part=api.codice_part and avp.id_anagrafica=api.id_anagrafica and avp.prog_vr=api.prog_vr_corr
+where i.id_anagrafica=ai.id_anagrafica and i.codice_part=ai.codice_part 
+for xml path('dati_indipendenti'),elements,Type) as 'ente/indipendenti'
+
+,(select 
+	s1.codice as 'codice_servizio' 
+	,so1.id_md as 'id_servizio_offerto'
+	,sc1.id_md as 'id_servizio_comprato'
+	,sc1.data_inizio_validita as 'inizio_servizio'
+	,sc1.data_fine_validita as 'fine_servizio'
+	,sc1.codice_sede as 'coduff_servcomp'
+
+	,case when sc1.id_motivo_inizio is not null then (select lv.codice from lista_valori lv where nome_campo='sc_motivo_inizio' and id_lista_valori=sc1.id_motivo_inizio)
+		else null
+	end  as 'sc_motivo_inizio'
+	,case when sc1.id_motivo_inizio is not null then (select lv.codice from lista_valori lv where nome_campo='sc_motivo_fine' and id_lista_valori=sc1.id_motivo_inizio)
+		else null
+	end  as 'sc_motivo_fine'
+	,sc1.campo_prov as 'campo_prov'
+	,sc1.campo_prov_2 as 'campo_prov_2'
+	, sc1.nota_prov as 'nota_prov'
+	,sc1.nota_prov_2 as 'nota_prov_2'
+	,sc1.dec_prov  as 'prov_dec1'
+	,sc1.dec_prov_2 as 'prov_dec2' 
+	,sc1.codice_segmento as 'tipo_servizio'
+	,sc1.tipo_compenso as 'tipo_compenso'
+	,RF.codice as 'codice_raggr_fatt'
+	,RF.descrizione as 'descr_raggr_fatt'
+	,case when tcd.descrizione is not null then tcd.descrizione		  else sc1.a_cura_di end as 'a_cura_di_sc'
+	,sc1.riferimento_commerciale as 'riferimento_commerciale'
+	
+	from servizi_comprati sc1
+	join servizi_offerti so1 on so1.codice_part=sc1.codice_part and so1.id_servizio_off=sc1.id_servizio_off and so1.id_md > '000000'-- i servizi di default hanno id_md = '000000'   
+	join servizi s1 on s1.codice_part=sc1.codice_part and s1.id_servizio=so1.id_servizio and sc1.id_servizio=s1.id_servizio
+	left join centri_gestionali CG on sc1.codice_part=cg.codice_part and sc1.id_centro_gest=cg.id_centro_gest
+	left join [tab_cura_di] tcd on tcd.codice_part=sc1.codice_part and sc1.codice_cura_di=tcd.[codice_cura_di]
+	left JOIN raggruppamenti_fatture RF ON sc1.id_raggruppamento_fatture=RF.id_raggruppamento 
+	   AND sc1.codice_azienda_erogante=RF.codice_azienda 	AND sc1.codice_part=RF.codice_part
+
+where  sc1.codice_part=ai.codice_part and sc1.id_cliente=ai.id_anagrafica and sc1.id_md is not null
+for xml path('dati_servizio_comprato'),elements,Type) as 'ente/servizi_comprati'
+
+ from  anagrafiche_id ai join anagrafiche_vr av
+ on ai.codice_part=av.codice_part and ai.id_anagrafica=av.id_anagrafica and ai.prog_vr_corr=av.prog_vr
+ left join contatti cc on cc.codice_part=ai.codice_part and cc.id_anagrafica=ai.id_anagrafica
+ where ai.tipo_soggetto='E' -- and so.id_md is not null
+ --and ai.id_anagrafica=38136
+ and ai.id_anagrafica=70762 and  ai.codice_part=10
+ and exists (select 1 from servizi_comprati sc
+	left join servizi_offerti so on so.codice_part=sc.codice_part and so.id_servizio_off=sc.id_servizio_off -- and so.id_md is not null
+	left join servizi s on s.codice_part=sc.codice_part and s.id_servizio=so.id_servizio and sc.id_servizio=s.id_servizio
+	where   sc.codice_part=ai.codice_part and sc.id_cliente=ai.id_anagrafica  --and  sc.id_md is not null
+ )
+ 
+
+ 	for xml path(''), elements ),(
+--select 38136 as 'anagrafiche_id/oid' for xml path(''), elements xsinil
+select 70762 as 'ente/oid',10 as 'ente/codice_part' for xml path(''), elements xsinil
+)) as xml)
+
+
+-- 38136  21480   26866  32915 31319
+
+/*
+select * 
+from  anagrafiche_ID ai 
+	join SERVIZI_COMPRATI av	on ai.codice_part=av.codice_part and ai.id_anagrafica=av.id_CLIENTE
+	join SERVIZI_OFFERTI SO  	on ai.codice_part=av.codice_part and ai.id_anagrafica=av.id_CLIENTE
+
+	where ai.tipo_soggetto='P' -- and so.id_md is not null
+	and ai.tipo_ente='P'
+
+select * from servizi_comprati sc
+ LEFT join servizi_offerti so on so.codice_part=sc.codice_part and so.id_servizio_off=sc.id_servizio_off and so.id_md is not null
+ LEFT join servizi s on s.codice_part=sc.codice_part and s.id_servizio=so.id_servizio and sc.id_servizio=s.id_servizio
+ LEFT join anagrafiche_id ai on sc.codice_part = ai.codice_part and sc.id_cliente = ai.id_anagrafica
+ where   ai.tipo_soggetto='P' and    sc.id_md is not null
+
+
+
+*/) as Xml) as XmlResult e parametri (anagrafiche_vr,65011,0x000000000000000000000000) 
+2021-04-29 10:15:20,690 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData  pacchetto creato in 140 millisecondi
+2021-04-29 10:15:20,690 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData end
+2021-04-29 10:15:20,690 - INFO [6] CNAStaging.Library.XmlOptionHelper - using option None in DataSerializer::Write
+2021-04-29 10:15:20,690 - DEBUG [6] CNAStaging.Library.DbJMSDataSerializer - DbJMSDataSerializer::Write CNAStaging.Library.FullResultContainer
+2021-04-29 10:15:20,706 - DEBUG [6] CNAStaging.Library.DbJMSDataSerializer - DbJMSDataSerializer::Write - call SubmitChanges
+2021-04-29 10:15:20,706 - INFO [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Pacco trattato MdPers [Oid=Op=U Classe=anagrafiche_vr Oid=62086 EnteOid= PersonaOid= RecordPkey="AAAAAAAAAAAAAAAA"]
+2021-04-29 10:15:20,706 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData start
+2021-04-29 10:15:20,706 - DEBUG [6] CNAStaging.Library.Executor - Executor:: query for key to be found: select ai.codice_part as '@codice_part',ai.id_anagrafica as '@id_anagrafica','!PERSONA_TABLE?'  as DummyName from anagrafiche_id ai 
+  join anagrafiche_vr av on ai.codice_part=av.codice_part and ai.id_anagrafica = av.id_anagrafica and ai.prog_vr_corr=av.prog_vr where  tipo_soggetto='P' AND TIPO_ENTE='P' 
+  and  (  dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0 
+  OR EXISTS (SELECT 1 FROM indipendenti I    WHERE   i.codice_part=ai.codice_part and i.id_indipendente=ai.id_anagrafica AND dbo.Get_SeHaServizio ( i.codice_part, i.id_anagrafica ) >0  ) 
+  ) 
+  and  av.id=65011
+2021-04-29 10:15:20,722 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData  pacchetto creato in 15 millisecondi
+2021-04-29 10:15:20,722 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData end
+2021-04-29 10:15:20,737 - INFO [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Variazione scartata per mancato interesse MdEnte [Oid=Op=U Classe=anagrafiche_id Oid=62087 EnteOid=64977 PersonaOid= RecordPkey="AAAAAAAAAAAAAAAA"]
+2021-04-29 10:15:20,737 - INFO [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Variazione scartata per mancato interesse MdPers [Oid=Op=U Classe=anagrafiche_id Oid=62087 EnteOid=64977 PersonaOid= RecordPkey="AAAAAAAAAAAAAAAA"]
+2021-04-29 10:15:20,737 - INFO [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Variazione scartata per mancato interesse MdEnte [Oid=Op=U Classe=contatti Oid=62088 EnteOid= PersonaOid= RecordPkey="AAAAAAAAAAAAAAAA"]
+2021-04-29 10:15:54,967 - INFO [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Pacco trattato MdEnte [Oid=Op=U Classe=anagrafiche_vr Oid=62089 EnteOid= PersonaOid= RecordPkey="AAAAAAAAAAAAAAAA"]
+2021-04-29 10:15:54,967 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData start
+2021-04-29 10:15:54,967 - DEBUG [6] CNAStaging.Library.Executor - Executor:: query for key to be found: select ai.codice_part as '@codice_part',ai.id_anagrafica as '@id_anagrafica','!ENTE_TABLE?'  as DummyName 
+  from anagrafiche_id ai join anagrafiche_vr av on ai.codice_part=av.codice_part and ai.id_anagrafica = av.id_anagrafica and ai.prog_vr_corr=av.prog_vr 
+  where ai.tipo_soggetto='E'   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  and  av.id=65011
+2021-04-29 10:15:54,967 - INFO [6] CNAStaging.Library.Executor - Executor::GetSchema Tabella anagrafiche_vr
+2021-04-29 10:15:54,967 - DEBUG [6] CNAStaging.Library.Executor - Executor:: ExecuteQuery con query SELECT CAST((select cast(coalesce((
+--select (
+select ai.codice as 'ente/cod'
+,av.codice_natura_giuridica as 'ente/natura_giuridica'
+,ai.sigla as 'ente/sigla'
+,ai.fine_iva as 'ente/data_fine_attiv_iva'
+,ai.tipo_ente as 'ente/tipo_anagrafica'
+,replicate('0', 16 - len(av.codice_fiscale)) +av.codice_fiscale as 'ente/cod_fiscale'
+,rtrim(av.partita_iva) as 'ente/partita_iva'
+,case
+	when av.ragione_sociale is not null then av.ragione_sociale 
+	else av.dati_identificativi
+end as 'ente/ragione_sociale'
+,av.omo_codice as 'ente/omo_codice'
+,rtrim(av.codice_ateco) as 'ente/cod_attiv_istat_2007'
+,cc.telefono as 'ente/telefono'
+,cc.fax as 'ente/fax'
+,cc.cellulare as 'ente/cellulare'
+,cc.email as 'ente/email'
+
+, isnull((select top 1 sc.codice_sede  from servizi_comprati sc
+ join servizi s on s.id_servizio=sc.id_servizio and s.codice like 'cli%' 
+ where  sc.id_cliente=av.id_anagrafica ORDER BY SC.DATA_FINE_VALIDITA DESC),'000' ) as 'ente/cliente_cna/cod_ufficio'
+
+, isnull((select top 1 sc.data_inizio_validita  from servizi_comprati sc
+ join servizi s on s.id_servizio=sc.id_servizio and s.codice like 'cli%' 
+ where  sc.id_cliente=av.id_anagrafica ORDER BY SC.data_inizio_validita DESC), CAST('1888-11-11' as datetime) ) as 'ente/cliente_cna/ini_cliente'
+
+,case 
+	when av.stato_giuridico='0' then '1'
+	when av.stato_giuridico=1 then 2
+	when av.stato_giuridico=2 then 3
+	when av.stato_giuridico=5 then 4 
+
+end as 'ente/cliente_cna/stato_giuridico'
+,av.tipo_contabilita as 'ente/cliente_cna/tipo_contabilita'
+,av.tipo_contabilita_ap as 'ente/cliente_cna/tipo_contabilita_ap'
+--,av.data_inizio_validita as 'ente/cliente_cna/ini_cliente'
+,av.data_fine_validita as 'ente/cliente_cna/fine_amministrazione'
+,av.data_cessazione_servizi as 'ente/cliente_cna/fine_cliente'
+,av.numero_cciaa as 'ente/impresa/num_prov_cciaa'
+,av.data_iscrizione_cciaa as 'ente/impresa/data_iscrizione_cciaa'
+,av.data_inizio_attiv_cciaa as 'ente/impresa/data_ini_attiv'
+,av.stato_attiv_cciaa as 'ente/impresa/stato_attivita'
+,av.data_cessazione_cciaa as 'ente/impresa/data_cessaz_cciaa'
+,av.numero_iscrizione_albo as 'ente/impresa/artigiana/num_aa'
+,av.data_iscrizione_albo_aa as 'ente/impresa/artigiana/data_ini_attiv_aa'
+,av.data_delibera_albo_aa as 'ente/impresa/artigiana/data_delibera_aa'
+,av.data_cessazione_albo_aa as 'ente/impresa/artigiana/data_cessaz_aa'
+,av.numero_iscrizione_albo_sep as 'ente/impresa/sepsez/num_ss'
+,av.data_iscrizione_albo_sep as 'ente/impresa/sepsez/DATA_INI_ATTIV_SS'
+,av.data_delibera_albo_sep as 'ente/impresa/sepsez/DATA_DELIBERA_SS'
+,av.data_cessazione_albo_sep as 'ente/impresa/sepsez/data_cessaz_ss'
+,av.data_inizio_commerciale as 'ente/impresa/commerciale/INI_COM'
+,av.data_fine_commerciale as 'ente/impresa/commerciale/fine_com'
+---sede 
+,(select
+	'SL' as 'tipo'
+	,'1' as 'cod_insed'
+	,av.data_inizio_validita as 'inizio'
+	,av.data_fine_validita as 'fine'
+	,case 
+		when av.codice_comune is not null then av.codice_comune 
+		else '999999'
+		end as 'cod_comune'
+	,av.indirizzo as 'indirizzo_comp'
+	,av.localita as 'localita'
+	,case when av.cap is null then '00000'
+		else av.cap
+	 end as 'cap'	
+for xml path('dati_sedi'),elements,Type) as 'ente/sedi_md'
+
+--- indipendenti
+,(select 
+	api.codice as 'pers/codice' 
+	,avp.codice_fiscale as 'pers/cod_fiscale'
+	,api.cognome as 'pers/cognome'
+	,api.nome as 'pers/nome'
+	,api.nascita_data as 'pers/data_nascita'
+	,isnull(( select top 1  codice_comune from comuni where comuni.descrizione=api.nascita_luogo order by data_fine_validita
+		--select codice_comune from comuni where comuni.descrizione=api.nascita_luogo
+	),'999999') as 'pers/comune_nascita'
+	,api.sesso as 'pers/sesso'
+	,i.cod_persona as 'indip/cod_persona'
+	,i.data_ingresso as 'indip/data_ingresso'
+	,i.data_recesso as 'indip/data_recesso'
+	,i.carica as 'indip/carica'
+	,i.posizione as 'indip/posizione'
+	,'RE' as 'dati_ind/tipo'
+	,'1' as 'dati_ind/cod_indirizzo'
+	, avp.codice_nazione as 'dati_ind/nazione'
+	,case 
+		when avp.codice_comune is not null then avp.codice_comune
+		else '999999'
+	end as 'dati_ind/cod_comune'
+	,avp.indirizzo as 'dati_ind/indirizzo'
+	,avp.localita as 'dati_ind/localita' 
+	,case when avp.cap is null then '00000'
+		else avp.cap
+	end as 'dati_ind/cap'
+	 from indipendenti i  join anagrafiche_id api  on api.id_anagrafica=i.id_indipendente and api.tipo_soggetto='P' and i.codice_part=api.codice_part
+join anagrafiche_vr avp on avp.codice_part=api.codice_part and avp.id_anagrafica=api.id_anagrafica and avp.prog_vr=api.prog_vr_corr
+where i.id_anagrafica=ai.id_anagrafica and i.codice_part=ai.codice_part 
+for xml path('dati_indipendenti'),elements,Type) as 'ente/indipendenti'
+
+,(select 
+	s1.codice as 'codice_servizio' 
+	,so1.id_md as 'id_servizio_offerto'
+	,sc1.id_md as 'id_servizio_comprato'
+	,sc1.data_inizio_validita as 'inizio_servizio'
+	,sc1.data_fine_validita as 'fine_servizio'
+	,sc1.codice_sede as 'coduff_servcomp'
+
+	,case when sc1.id_motivo_inizio is not null then (select lv.codice from lista_valori lv where nome_campo='sc_motivo_inizio' and id_lista_valori=sc1.id_motivo_inizio)
+		else null
+	end  as 'sc_motivo_inizio'
+	,case when sc1.id_motivo_inizio is not null then (select lv.codice from lista_valori lv where nome_campo='sc_motivo_fine' and id_lista_valori=sc1.id_motivo_inizio)
+		else null
+	end  as 'sc_motivo_fine'
+	,sc1.campo_prov as 'campo_prov'
+	,sc1.campo_prov_2 as 'campo_prov_2'
+	, sc1.nota_prov as 'nota_prov'
+	,sc1.nota_prov_2 as 'nota_prov_2'
+	,sc1.dec_prov  as 'prov_dec1'
+	,sc1.dec_prov_2 as 'prov_dec2' 
+	,sc1.codice_segmento as 'tipo_servizio'
+	,sc1.tipo_compenso as 'tipo_compenso'
+	,RF.codice as 'codice_raggr_fatt'
+	,RF.descrizione as 'descr_raggr_fatt'
+	,case when tcd.descrizione is not null then tcd.descrizione		  else sc1.a_cura_di end as 'a_cura_di_sc'
+	,sc1.riferimento_commerciale as 'riferimento_commerciale'
+	
+	from servizi_comprati sc1
+	join servizi_offerti so1 on so1.codice_part=sc1.codice_part and so1.id_servizio_off=sc1.id_servizio_off and so1.id_md > '000000'-- i servizi di default hanno id_md = '000000'   
+	join servizi s1 on s1.codice_part=sc1.codice_part and s1.id_servizio=so1.id_servizio and sc1.id_servizio=s1.id_servizio
+	left join centri_gestionali CG on sc1.codice_part=cg.codice_part and sc1.id_centro_gest=cg.id_centro_gest
+	left join [tab_cura_di] tcd on tcd.codice_part=sc1.codice_part and sc1.codice_cura_di=tcd.[codice_cura_di]
+	left JOIN raggruppamenti_fatture RF ON sc1.id_raggruppamento_fatture=RF.id_raggruppamento 
+	   AND sc1.codice_azienda_erogante=RF.codice_azienda 	AND sc1.codice_part=RF.codice_part
+
+where  sc1.codice_part=ai.codice_part and sc1.id_cliente=ai.id_anagrafica and sc1.id_md is not null
+for xml path('dati_servizio_comprato'),elements,Type) as 'ente/servizi_comprati'
+
+ from  anagrafiche_id ai join anagrafiche_vr av
+ on ai.codice_part=av.codice_part and ai.id_anagrafica=av.id_anagrafica and ai.prog_vr_corr=av.prog_vr
+ left join contatti cc on cc.codice_part=ai.codice_part and cc.id_anagrafica=ai.id_anagrafica
+ where ai.tipo_soggetto='E' -- and so.id_md is not null
+ --and ai.id_anagrafica=38136
+ and ai.id_anagrafica=70762 and  ai.codice_part=10
+ and exists (select 1 from servizi_comprati sc
+	left join servizi_offerti so on so.codice_part=sc.codice_part and so.id_servizio_off=sc.id_servizio_off -- and so.id_md is not null
+	left join servizi s on s.codice_part=sc.codice_part and s.id_servizio=so.id_servizio and sc.id_servizio=s.id_servizio
+	where   sc.codice_part=ai.codice_part and sc.id_cliente=ai.id_anagrafica  --and  sc.id_md is not null
+ )
+ 
+
+ 	for xml path(''), elements ),(
+--select 38136 as 'anagrafiche_id/oid' for xml path(''), elements xsinil
+select 70762 as 'ente/oid',10 as 'ente/codice_part' for xml path(''), elements xsinil
+)) as xml)
+
+
+-- 38136  21480   26866  32915 31319
+
+/*
+select * 
+from  anagrafiche_ID ai 
+	join SERVIZI_COMPRATI av	on ai.codice_part=av.codice_part and ai.id_anagrafica=av.id_CLIENTE
+	join SERVIZI_OFFERTI SO  	on ai.codice_part=av.codice_part and ai.id_anagrafica=av.id_CLIENTE
+
+	where ai.tipo_soggetto='P' -- and so.id_md is not null
+	and ai.tipo_ente='P'
+
+select * from servizi_comprati sc
+ LEFT join servizi_offerti so on so.codice_part=sc.codice_part and so.id_servizio_off=sc.id_servizio_off and so.id_md is not null
+ LEFT join servizi s on s.codice_part=sc.codice_part and s.id_servizio=so.id_servizio and sc.id_servizio=s.id_servizio
+ LEFT join anagrafiche_id ai on sc.codice_part = ai.codice_part and sc.id_cliente = ai.id_anagrafica
+ where   ai.tipo_soggetto='P' and    sc.id_md is not null
+
+
+
+*/) as Xml) as XmlResult e parametri (anagrafiche_vr,65011,0x000000000000000000000000) 
+2021-04-29 10:15:54,998 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData  pacchetto creato in 31 millisecondi
+2021-04-29 10:15:54,998 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData end
+2021-04-29 10:15:54,998 - INFO [6] CNAStaging.Library.XmlOptionHelper - using option None in DataSerializer::Write
+2021-04-29 10:15:54,998 - DEBUG [6] CNAStaging.Library.DbJMSDataSerializer - DbJMSDataSerializer::Write CNAStaging.Library.FullResultContainer
+2021-04-29 10:15:55,013 - DEBUG [6] CNAStaging.Library.DbJMSDataSerializer - DbJMSDataSerializer::Write - call SubmitChanges
+2021-04-29 10:15:55,013 - INFO [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Pacco trattato MdPers [Oid=Op=U Classe=anagrafiche_vr Oid=62089 EnteOid= PersonaOid= RecordPkey="AAAAAAAAAAAAAAAA"]
+2021-04-29 10:15:55,013 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData start
+2021-04-29 10:15:55,013 - DEBUG [6] CNAStaging.Library.Executor - Executor:: query for key to be found: select ai.codice_part as '@codice_part',ai.id_anagrafica as '@id_anagrafica','!PERSONA_TABLE?'  as DummyName from anagrafiche_id ai 
+  join anagrafiche_vr av on ai.codice_part=av.codice_part and ai.id_anagrafica = av.id_anagrafica and ai.prog_vr_corr=av.prog_vr where  tipo_soggetto='P' AND TIPO_ENTE='P' 
+  and  (  dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0 
+  OR EXISTS (SELECT 1 FROM indipendenti I    WHERE   i.codice_part=ai.codice_part and i.id_indipendente=ai.id_anagrafica AND dbo.Get_SeHaServizio ( i.codice_part, i.id_anagrafica ) >0  ) 
+  ) 
+  and  av.id=65011
+2021-04-29 10:15:55,013 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData  pacchetto creato in 0 millisecondi
+2021-04-29 10:15:55,013 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData end
+2021-04-29 10:15:55,029 - INFO [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Pacco trattato MdEnte [Oid=Op=U Classe=anagrafiche_id Oid=62090 EnteOid=64977 PersonaOid= RecordPkey="AAAAAAAAAAAAAAAA"]
+2021-04-29 10:15:55,029 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData start
+2021-04-29 10:15:55,029 - DEBUG [6] CNAStaging.Library.Executor - Executor:: query for key to be found: select ai.codice_part as '@codice_part',ai.id_anagrafica as '@id_anagrafica','!ENTE_TABLE?' as DummyName  from anagrafiche_id ai 
+  where tipo_soggetto='E'  AND dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0  and  ai.id=64977
+2021-04-29 10:15:55,076 - INFO [6] CNAStaging.Library.Executor - Executor::GetSchema Tabella anagrafiche_id
+2021-04-29 10:15:55,107 - DEBUG [6] CNAStaging.Library.Executor - Executor:: ExecuteQuery con query SELECT CAST((select cast(coalesce((
+--select (
+select ai.codice as 'ente/cod'
+,av.codice_natura_giuridica as 'ente/natura_giuridica'
+,ai.sigla as 'ente/sigla'
+,ai.fine_iva as 'ente/data_fine_attiv_iva'
+,ai.tipo_ente as 'ente/tipo_anagrafica'
+,replicate('0', 16 - len(av.codice_fiscale)) +av.codice_fiscale as 'ente/cod_fiscale'
+,rtrim(av.partita_iva) as 'ente/partita_iva'
+,case
+	when av.ragione_sociale is not null then av.ragione_sociale 
+	else av.dati_identificativi
+end as 'ente/ragione_sociale'
+,av.omo_codice as 'ente/omo_codice'
+,rtrim(av.codice_ateco) as 'ente/cod_attiv_istat_2007'
+,cc.telefono as 'ente/telefono'
+,cc.fax as 'ente/fax'
+,cc.cellulare as 'ente/cellulare'
+,cc.email as 'ente/email'
+
+, isnull((select top 1 sc.codice_sede  from servizi_comprati sc
+ join servizi s on s.id_servizio=sc.id_servizio and s.codice like 'cli%' 
+ where  sc.id_cliente=av.id_anagrafica ORDER BY SC.DATA_FINE_VALIDITA DESC),'000' ) as 'ente/cliente_cna/cod_ufficio'
+
+, isnull((select top 1 sc.data_inizio_validita  from servizi_comprati sc
+ join servizi s on s.id_servizio=sc.id_servizio and s.codice like 'cli%' 
+ where  sc.id_cliente=av.id_anagrafica ORDER BY SC.data_inizio_validita DESC), CAST('1888-11-11' as datetime) ) as 'ente/cliente_cna/ini_cliente'
+
+,case 
+	when av.stato_giuridico='0' then '1'
+	when av.stato_giuridico=1 then 2
+	when av.stato_giuridico=2 then 3
+	when av.stato_giuridico=5 then 4 
+
+end as 'ente/cliente_cna/stato_giuridico'
+,av.tipo_contabilita as 'ente/cliente_cna/tipo_contabilita'
+,av.tipo_contabilita_ap as 'ente/cliente_cna/tipo_contabilita_ap'
+--,av.data_inizio_validita as 'ente/cliente_cna/ini_cliente'
+,av.data_fine_validita as 'ente/cliente_cna/fine_amministrazione'
+,av.data_cessazione_servizi as 'ente/cliente_cna/fine_cliente'
+,av.numero_cciaa as 'ente/impresa/num_prov_cciaa'
+,av.data_iscrizione_cciaa as 'ente/impresa/data_iscrizione_cciaa'
+,av.data_inizio_attiv_cciaa as 'ente/impresa/data_ini_attiv'
+,av.stato_attiv_cciaa as 'ente/impresa/stato_attivita'
+,av.data_cessazione_cciaa as 'ente/impresa/data_cessaz_cciaa'
+,av.numero_iscrizione_albo as 'ente/impresa/artigiana/num_aa'
+,av.data_iscrizione_albo_aa as 'ente/impresa/artigiana/data_ini_attiv_aa'
+,av.data_delibera_albo_aa as 'ente/impresa/artigiana/data_delibera_aa'
+,av.data_cessazione_albo_aa as 'ente/impresa/artigiana/data_cessaz_aa'
+,av.numero_iscrizione_albo_sep as 'ente/impresa/sepsez/num_ss'
+,av.data_iscrizione_albo_sep as 'ente/impresa/sepsez/DATA_INI_ATTIV_SS'
+,av.data_delibera_albo_sep as 'ente/impresa/sepsez/DATA_DELIBERA_SS'
+,av.data_cessazione_albo_sep as 'ente/impresa/sepsez/data_cessaz_ss'
+,av.data_inizio_commerciale as 'ente/impresa/commerciale/INI_COM'
+,av.data_fine_commerciale as 'ente/impresa/commerciale/fine_com'
+---sede 
+,(select
+	'SL' as 'tipo'
+	,'1' as 'cod_insed'
+	,av.data_inizio_validita as 'inizio'
+	,av.data_fine_validita as 'fine'
+	,case 
+		when av.codice_comune is not null then av.codice_comune 
+		else '999999'
+		end as 'cod_comune'
+	,av.indirizzo as 'indirizzo_comp'
+	,av.localita as 'localita'
+	,case when av.cap is null then '00000'
+		else av.cap
+	 end as 'cap'	
+for xml path('dati_sedi'),elements,Type) as 'ente/sedi_md'
+
+--- indipendenti
+,(select 
+	api.codice as 'pers/codice' 
+	,avp.codice_fiscale as 'pers/cod_fiscale'
+	,api.cognome as 'pers/cognome'
+	,api.nome as 'pers/nome'
+	,api.nascita_data as 'pers/data_nascita'
+	,isnull(( select top 1  codice_comune from comuni where comuni.descrizione=api.nascita_luogo order by data_fine_validita
+		--select codice_comune from comuni where comuni.descrizione=api.nascita_luogo
+	),'999999') as 'pers/comune_nascita'
+	,api.sesso as 'pers/sesso'
+	,i.cod_persona as 'indip/cod_persona'
+	,i.data_ingresso as 'indip/data_ingresso'
+	,i.data_recesso as 'indip/data_recesso'
+	,i.carica as 'indip/carica'
+	,i.posizione as 'indip/posizione'
+	,'RE' as 'dati_ind/tipo'
+	,'1' as 'dati_ind/cod_indirizzo'
+	, avp.codice_nazione as 'dati_ind/nazione'
+	,case 
+		when avp.codice_comune is not null then avp.codice_comune
+		else '999999'
+	end as 'dati_ind/cod_comune'
+	,avp.indirizzo as 'dati_ind/indirizzo'
+	,avp.localita as 'dati_ind/localita' 
+	,case when avp.cap is null then '00000'
+		else avp.cap
+	end as 'dati_ind/cap'
+	 from indipendenti i  join anagrafiche_id api  on api.id_anagrafica=i.id_indipendente and api.tipo_soggetto='P' and i.codice_part=api.codice_part
+join anagrafiche_vr avp on avp.codice_part=api.codice_part and avp.id_anagrafica=api.id_anagrafica and avp.prog_vr=api.prog_vr_corr
+where i.id_anagrafica=ai.id_anagrafica and i.codice_part=ai.codice_part 
+for xml path('dati_indipendenti'),elements,Type) as 'ente/indipendenti'
+
+,(select 
+	s1.codice as 'codice_servizio' 
+	,so1.id_md as 'id_servizio_offerto'
+	,sc1.id_md as 'id_servizio_comprato'
+	,sc1.data_inizio_validita as 'inizio_servizio'
+	,sc1.data_fine_validita as 'fine_servizio'
+	,sc1.codice_sede as 'coduff_servcomp'
+
+	,case when sc1.id_motivo_inizio is not null then (select lv.codice from lista_valori lv where nome_campo='sc_motivo_inizio' and id_lista_valori=sc1.id_motivo_inizio)
+		else null
+	end  as 'sc_motivo_inizio'
+	,case when sc1.id_motivo_inizio is not null then (select lv.codice from lista_valori lv where nome_campo='sc_motivo_fine' and id_lista_valori=sc1.id_motivo_inizio)
+		else null
+	end  as 'sc_motivo_fine'
+	,sc1.campo_prov as 'campo_prov'
+	,sc1.campo_prov_2 as 'campo_prov_2'
+	, sc1.nota_prov as 'nota_prov'
+	,sc1.nota_prov_2 as 'nota_prov_2'
+	,sc1.dec_prov  as 'prov_dec1'
+	,sc1.dec_prov_2 as 'prov_dec2' 
+	,sc1.codice_segmento as 'tipo_servizio'
+	,sc1.tipo_compenso as 'tipo_compenso'
+	,RF.codice as 'codice_raggr_fatt'
+	,RF.descrizione as 'descr_raggr_fatt'
+	,case when tcd.descrizione is not null then tcd.descrizione		  else sc1.a_cura_di end as 'a_cura_di_sc'
+	,sc1.riferimento_commerciale as 'riferimento_commerciale'
+	
+	from servizi_comprati sc1
+	join servizi_offerti so1 on so1.codice_part=sc1.codice_part and so1.id_servizio_off=sc1.id_servizio_off and so1.id_md > '000000'-- i servizi di default hanno id_md = '000000'   
+	join servizi s1 on s1.codice_part=sc1.codice_part and s1.id_servizio=so1.id_servizio and sc1.id_servizio=s1.id_servizio
+	left join centri_gestionali CG on sc1.codice_part=cg.codice_part and sc1.id_centro_gest=cg.id_centro_gest
+	left join [tab_cura_di] tcd on tcd.codice_part=sc1.codice_part and sc1.codice_cura_di=tcd.[codice_cura_di]
+	left JOIN raggruppamenti_fatture RF ON sc1.id_raggruppamento_fatture=RF.id_raggruppamento 
+	   AND sc1.codice_azienda_erogante=RF.codice_azienda 	AND sc1.codice_part=RF.codice_part
+
+where  sc1.codice_part=ai.codice_part and sc1.id_cliente=ai.id_anagrafica and sc1.id_md is not null
+for xml path('dati_servizio_comprato'),elements,Type) as 'ente/servizi_comprati'
+
+ from  anagrafiche_id ai join anagrafiche_vr av
+ on ai.codice_part=av.codice_part and ai.id_anagrafica=av.id_anagrafica and ai.prog_vr_corr=av.prog_vr
+ left join contatti cc on cc.codice_part=ai.codice_part and cc.id_anagrafica=ai.id_anagrafica
+ where ai.tipo_soggetto='E' -- and so.id_md is not null
+ --and ai.id_anagrafica=38136
+ and ai.id_anagrafica=70762 and  ai.codice_part=10
+ and exists (select 1 from servizi_comprati sc
+	left join servizi_offerti so on so.codice_part=sc.codice_part and so.id_servizio_off=sc.id_servizio_off -- and so.id_md is not null
+	left join servizi s on s.codice_part=sc.codice_part and s.id_servizio=so.id_servizio and sc.id_servizio=s.id_servizio
+	where   sc.codice_part=ai.codice_part and sc.id_cliente=ai.id_anagrafica  --and  sc.id_md is not null
+ )
+ 
+
+ 	for xml path(''), elements ),(
+--select 38136 as 'anagrafiche_id/oid' for xml path(''), elements xsinil
+select 70762 as 'ente/oid',10 as 'ente/codice_part' for xml path(''), elements xsinil
+)) as xml)
+
+
+-- 38136  21480   26866  32915 31319
+
+/*
+select * 
+from  anagrafiche_ID ai 
+	join SERVIZI_COMPRATI av	on ai.codice_part=av.codice_part and ai.id_anagrafica=av.id_CLIENTE
+	join SERVIZI_OFFERTI SO  	on ai.codice_part=av.codice_part and ai.id_anagrafica=av.id_CLIENTE
+
+	where ai.tipo_soggetto='P' -- and so.id_md is not null
+	and ai.tipo_ente='P'
+
+select * from servizi_comprati sc
+ LEFT join servizi_offerti so on so.codice_part=sc.codice_part and so.id_servizio_off=sc.id_servizio_off and so.id_md is not null
+ LEFT join servizi s on s.codice_part=sc.codice_part and s.id_servizio=so.id_servizio and sc.id_servizio=s.id_servizio
+ LEFT join anagrafiche_id ai on sc.codice_part = ai.codice_part and sc.id_cliente = ai.id_anagrafica
+ where   ai.tipo_soggetto='P' and    sc.id_md is not null
+
+
+
+*/) as Xml) as XmlResult e parametri (anagrafiche_id,64977,0x000000000000000000000000) 
+2021-04-29 10:15:55,138 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData  pacchetto creato in 109 millisecondi
+2021-04-29 10:15:55,138 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData end
+2021-04-29 10:15:55,138 - INFO [6] CNAStaging.Library.XmlOptionHelper - using option None in DataSerializer::Write
+2021-04-29 10:15:55,138 - DEBUG [6] CNAStaging.Library.DbJMSDataSerializer - DbJMSDataSerializer::Write CNAStaging.Library.FullResultContainer
+2021-04-29 10:15:55,154 - DEBUG [6] CNAStaging.Library.DbJMSDataSerializer - DbJMSDataSerializer::Write - call SubmitChanges
+2021-04-29 10:15:55,154 - INFO [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Pacco trattato MdPers [Oid=Op=U Classe=anagrafiche_id Oid=62090 EnteOid=64977 PersonaOid= RecordPkey="AAAAAAAAAAAAAAAA"]
+2021-04-29 10:15:55,154 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData start
+2021-04-29 10:15:55,154 - DEBUG [6] CNAStaging.Library.Executor - Executor:: query for key to be found: select ai.codice_part as '@codice_part',ai.id_anagrafica as '@id_anagrafica','!PERSONA_TABLE?' as DummyName  
+  from anagrafiche_id ai where tipo_soggetto='P' AND TIPO_ENTE='P' 
+  and  (  dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0 
+  OR EXISTS (SELECT 1 FROM indipendenti I    WHERE   i.codice_part=ai.codice_part and i.id_indipendente=ai.id_anagrafica AND dbo.Get_SeHaServizio ( i.codice_part, i.id_anagrafica ) >0  ) 
+  ) 
+  and  ai.id=64977
+2021-04-29 10:15:55,154 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData  pacchetto creato in 0 millisecondi
+2021-04-29 10:15:55,154 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData end
+2021-04-29 10:15:55,154 - INFO [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Pacco trattato MdEnte [Oid=Op=U Classe=contatti Oid=62091 EnteOid= PersonaOid= RecordPkey="AAAAAAAAAAAAAAAA"]
+2021-04-29 10:15:55,154 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData start
+2021-04-29 10:15:55,154 - DEBUG [6] CNAStaging.Library.Executor - Executor:: query for key to be found: select ai.codice_part as '@codice_part',ai.id_anagrafica as '@id_anagrafica','!ENTE_TABLE?' as DummyName from anagrafiche_id ai 
+  join contatti c on ai.codice_part=c.codice_part and ai.id_anagrafica=c.id_anagrafica where tipo_soggetto='E' 
+  and dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0 and c.id=64975
+2021-04-29 10:15:55,169 - INFO [6] CNAStaging.Library.Executor - Executor::GetSchema Tabella contatti
+2021-04-29 10:15:55,169 - DEBUG [6] CNAStaging.Library.Executor - Executor:: ExecuteQuery con query SELECT CAST((select cast(coalesce((
+--select (
+select ai.codice as 'ente/cod'
+,av.codice_natura_giuridica as 'ente/natura_giuridica'
+,ai.sigla as 'ente/sigla'
+,ai.fine_iva as 'ente/data_fine_attiv_iva'
+,ai.tipo_ente as 'ente/tipo_anagrafica'
+,replicate('0', 16 - len(av.codice_fiscale)) +av.codice_fiscale as 'ente/cod_fiscale'
+,rtrim(av.partita_iva) as 'ente/partita_iva'
+,case
+	when av.ragione_sociale is not null then av.ragione_sociale 
+	else av.dati_identificativi
+end as 'ente/ragione_sociale'
+,av.omo_codice as 'ente/omo_codice'
+,rtrim(av.codice_ateco) as 'ente/cod_attiv_istat_2007'
+,cc.telefono as 'ente/telefono'
+,cc.fax as 'ente/fax'
+,cc.cellulare as 'ente/cellulare'
+,cc.email as 'ente/email'
+
+, isnull((select top 1 sc.codice_sede  from servizi_comprati sc
+ join servizi s on s.id_servizio=sc.id_servizio and s.codice like 'cli%' 
+ where  sc.id_cliente=av.id_anagrafica ORDER BY SC.DATA_FINE_VALIDITA DESC),'000' ) as 'ente/cliente_cna/cod_ufficio'
+
+, isnull((select top 1 sc.data_inizio_validita  from servizi_comprati sc
+ join servizi s on s.id_servizio=sc.id_servizio and s.codice like 'cli%' 
+ where  sc.id_cliente=av.id_anagrafica ORDER BY SC.data_inizio_validita DESC), CAST('1888-11-11' as datetime) ) as 'ente/cliente_cna/ini_cliente'
+
+,case 
+	when av.stato_giuridico='0' then '1'
+	when av.stato_giuridico=1 then 2
+	when av.stato_giuridico=2 then 3
+	when av.stato_giuridico=5 then 4 
+
+end as 'ente/cliente_cna/stato_giuridico'
+,av.tipo_contabilita as 'ente/cliente_cna/tipo_contabilita'
+,av.tipo_contabilita_ap as 'ente/cliente_cna/tipo_contabilita_ap'
+--,av.data_inizio_validita as 'ente/cliente_cna/ini_cliente'
+,av.data_fine_validita as 'ente/cliente_cna/fine_amministrazione'
+,av.data_cessazione_servizi as 'ente/cliente_cna/fine_cliente'
+,av.numero_cciaa as 'ente/impresa/num_prov_cciaa'
+,av.data_iscrizione_cciaa as 'ente/impresa/data_iscrizione_cciaa'
+,av.data_inizio_attiv_cciaa as 'ente/impresa/data_ini_attiv'
+,av.stato_attiv_cciaa as 'ente/impresa/stato_attivita'
+,av.data_cessazione_cciaa as 'ente/impresa/data_cessaz_cciaa'
+,av.numero_iscrizione_albo as 'ente/impresa/artigiana/num_aa'
+,av.data_iscrizione_albo_aa as 'ente/impresa/artigiana/data_ini_attiv_aa'
+,av.data_delibera_albo_aa as 'ente/impresa/artigiana/data_delibera_aa'
+,av.data_cessazione_albo_aa as 'ente/impresa/artigiana/data_cessaz_aa'
+,av.numero_iscrizione_albo_sep as 'ente/impresa/sepsez/num_ss'
+,av.data_iscrizione_albo_sep as 'ente/impresa/sepsez/DATA_INI_ATTIV_SS'
+,av.data_delibera_albo_sep as 'ente/impresa/sepsez/DATA_DELIBERA_SS'
+,av.data_cessazione_albo_sep as 'ente/impresa/sepsez/data_cessaz_ss'
+,av.data_inizio_commerciale as 'ente/impresa/commerciale/INI_COM'
+,av.data_fine_commerciale as 'ente/impresa/commerciale/fine_com'
+---sede 
+,(select
+	'SL' as 'tipo'
+	,'1' as 'cod_insed'
+	,av.data_inizio_validita as 'inizio'
+	,av.data_fine_validita as 'fine'
+	,case 
+		when av.codice_comune is not null then av.codice_comune 
+		else '999999'
+		end as 'cod_comune'
+	,av.indirizzo as 'indirizzo_comp'
+	,av.localita as 'localita'
+	,case when av.cap is null then '00000'
+		else av.cap
+	 end as 'cap'	
+for xml path('dati_sedi'),elements,Type) as 'ente/sedi_md'
+
+--- indipendenti
+,(select 
+	api.codice as 'pers/codice' 
+	,avp.codice_fiscale as 'pers/cod_fiscale'
+	,api.cognome as 'pers/cognome'
+	,api.nome as 'pers/nome'
+	,api.nascita_data as 'pers/data_nascita'
+	,isnull(( select top 1  codice_comune from comuni where comuni.descrizione=api.nascita_luogo order by data_fine_validita
+		--select codice_comune from comuni where comuni.descrizione=api.nascita_luogo
+	),'999999') as 'pers/comune_nascita'
+	,api.sesso as 'pers/sesso'
+	,i.cod_persona as 'indip/cod_persona'
+	,i.data_ingresso as 'indip/data_ingresso'
+	,i.data_recesso as 'indip/data_recesso'
+	,i.carica as 'indip/carica'
+	,i.posizione as 'indip/posizione'
+	,'RE' as 'dati_ind/tipo'
+	,'1' as 'dati_ind/cod_indirizzo'
+	, avp.codice_nazione as 'dati_ind/nazione'
+	,case 
+		when avp.codice_comune is not null then avp.codice_comune
+		else '999999'
+	end as 'dati_ind/cod_comune'
+	,avp.indirizzo as 'dati_ind/indirizzo'
+	,avp.localita as 'dati_ind/localita' 
+	,case when avp.cap is null then '00000'
+		else avp.cap
+	end as 'dati_ind/cap'
+	 from indipendenti i  join anagrafiche_id api  on api.id_anagrafica=i.id_indipendente and api.tipo_soggetto='P' and i.codice_part=api.codice_part
+join anagrafiche_vr avp on avp.codice_part=api.codice_part and avp.id_anagrafica=api.id_anagrafica and avp.prog_vr=api.prog_vr_corr
+where i.id_anagrafica=ai.id_anagrafica and i.codice_part=ai.codice_part 
+for xml path('dati_indipendenti'),elements,Type) as 'ente/indipendenti'
+
+,(select 
+	s1.codice as 'codice_servizio' 
+	,so1.id_md as 'id_servizio_offerto'
+	,sc1.id_md as 'id_servizio_comprato'
+	,sc1.data_inizio_validita as 'inizio_servizio'
+	,sc1.data_fine_validita as 'fine_servizio'
+	,sc1.codice_sede as 'coduff_servcomp'
+
+	,case when sc1.id_motivo_inizio is not null then (select lv.codice from lista_valori lv where nome_campo='sc_motivo_inizio' and id_lista_valori=sc1.id_motivo_inizio)
+		else null
+	end  as 'sc_motivo_inizio'
+	,case when sc1.id_motivo_inizio is not null then (select lv.codice from lista_valori lv where nome_campo='sc_motivo_fine' and id_lista_valori=sc1.id_motivo_inizio)
+		else null
+	end  as 'sc_motivo_fine'
+	,sc1.campo_prov as 'campo_prov'
+	,sc1.campo_prov_2 as 'campo_prov_2'
+	, sc1.nota_prov as 'nota_prov'
+	,sc1.nota_prov_2 as 'nota_prov_2'
+	,sc1.dec_prov  as 'prov_dec1'
+	,sc1.dec_prov_2 as 'prov_dec2' 
+	,sc1.codice_segmento as 'tipo_servizio'
+	,sc1.tipo_compenso as 'tipo_compenso'
+	,RF.codice as 'codice_raggr_fatt'
+	,RF.descrizione as 'descr_raggr_fatt'
+	,case when tcd.descrizione is not null then tcd.descrizione		  else sc1.a_cura_di end as 'a_cura_di_sc'
+	,sc1.riferimento_commerciale as 'riferimento_commerciale'
+	
+	from servizi_comprati sc1
+	join servizi_offerti so1 on so1.codice_part=sc1.codice_part and so1.id_servizio_off=sc1.id_servizio_off and so1.id_md > '000000'-- i servizi di default hanno id_md = '000000'   
+	join servizi s1 on s1.codice_part=sc1.codice_part and s1.id_servizio=so1.id_servizio and sc1.id_servizio=s1.id_servizio
+	left join centri_gestionali CG on sc1.codice_part=cg.codice_part and sc1.id_centro_gest=cg.id_centro_gest
+	left join [tab_cura_di] tcd on tcd.codice_part=sc1.codice_part and sc1.codice_cura_di=tcd.[codice_cura_di]
+	left JOIN raggruppamenti_fatture RF ON sc1.id_raggruppamento_fatture=RF.id_raggruppamento 
+	   AND sc1.codice_azienda_erogante=RF.codice_azienda 	AND sc1.codice_part=RF.codice_part
+
+where  sc1.codice_part=ai.codice_part and sc1.id_cliente=ai.id_anagrafica and sc1.id_md is not null
+for xml path('dati_servizio_comprato'),elements,Type) as 'ente/servizi_comprati'
+
+ from  anagrafiche_id ai join anagrafiche_vr av
+ on ai.codice_part=av.codice_part and ai.id_anagrafica=av.id_anagrafica and ai.prog_vr_corr=av.prog_vr
+ left join contatti cc on cc.codice_part=ai.codice_part and cc.id_anagrafica=ai.id_anagrafica
+ where ai.tipo_soggetto='E' -- and so.id_md is not null
+ --and ai.id_anagrafica=38136
+ and ai.id_anagrafica=70762 and  ai.codice_part=10
+ and exists (select 1 from servizi_comprati sc
+	left join servizi_offerti so on so.codice_part=sc.codice_part and so.id_servizio_off=sc.id_servizio_off -- and so.id_md is not null
+	left join servizi s on s.codice_part=sc.codice_part and s.id_servizio=so.id_servizio and sc.id_servizio=s.id_servizio
+	where   sc.codice_part=ai.codice_part and sc.id_cliente=ai.id_anagrafica  --and  sc.id_md is not null
+ )
+ 
+
+ 	for xml path(''), elements ),(
+--select 38136 as 'anagrafiche_id/oid' for xml path(''), elements xsinil
+select 70762 as 'ente/oid',10 as 'ente/codice_part' for xml path(''), elements xsinil
+)) as xml)
+
+
+-- 38136  21480   26866  32915 31319
+
+/*
+select * 
+from  anagrafiche_ID ai 
+	join SERVIZI_COMPRATI av	on ai.codice_part=av.codice_part and ai.id_anagrafica=av.id_CLIENTE
+	join SERVIZI_OFFERTI SO  	on ai.codice_part=av.codice_part and ai.id_anagrafica=av.id_CLIENTE
+
+	where ai.tipo_soggetto='P' -- and so.id_md is not null
+	and ai.tipo_ente='P'
+
+select * from servizi_comprati sc
+ LEFT join servizi_offerti so on so.codice_part=sc.codice_part and so.id_servizio_off=sc.id_servizio_off and so.id_md is not null
+ LEFT join servizi s on s.codice_part=sc.codice_part and s.id_servizio=so.id_servizio and sc.id_servizio=s.id_servizio
+ LEFT join anagrafiche_id ai on sc.codice_part = ai.codice_part and sc.id_cliente = ai.id_anagrafica
+ where   ai.tipo_soggetto='P' and    sc.id_md is not null
+
+
+
+*/) as Xml) as XmlResult e parametri (contatti,64975,0x000000000000000000000000) 
+2021-04-29 10:15:55,201 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData  pacchetto creato in 46 millisecondi
+2021-04-29 10:15:55,201 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData end
+2021-04-29 10:15:55,201 - INFO [6] CNAStaging.Library.XmlOptionHelper - using option None in DataSerializer::Write
+2021-04-29 10:15:55,201 - DEBUG [6] CNAStaging.Library.DbJMSDataSerializer - DbJMSDataSerializer::Write CNAStaging.Library.FullResultContainer
+2021-04-29 10:15:55,216 - DEBUG [6] CNAStaging.Library.DbJMSDataSerializer - DbJMSDataSerializer::Write - call SubmitChanges
+2021-04-29 10:17:32,163 - INFO [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Variazione scartata per mancato interesse MdEnte [Oid=Op=I Classe=anagrafiche_id Oid=62092 EnteOid=64987 PersonaOid= RecordPkey="AAAAAAAAAAAAAAAA"]
+2021-04-29 10:17:32,163 - INFO [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Variazione scartata per mancato interesse MdPers [Oid=Op=I Classe=anagrafiche_id Oid=62092 EnteOid=64987 PersonaOid= RecordPkey="AAAAAAAAAAAAAAAA"]
+2021-04-29 10:17:32,226 - INFO [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Variazione scartata per mancato interesse MdEnte [Oid=Op=I Classe=anagrafiche_vr Oid=62093 EnteOid= PersonaOid= RecordPkey="AAAAAAAAAAAAAAAA"]
+2021-04-29 10:17:32,226 - INFO [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Variazione scartata per mancato interesse MdPers [Oid=Op=I Classe=anagrafiche_vr Oid=62093 EnteOid= PersonaOid= RecordPkey="AAAAAAAAAAAAAAAA"]
+2021-04-29 10:17:32,273 - INFO [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Variazione scartata per mancato interesse MdEnte [Oid=Op=I Classe=contatti Oid=62094 EnteOid= PersonaOid= RecordPkey="AAAAAAAAAAAAAAAA"]
+2021-04-29 10:17:40,338 - INFO [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Variazione scartata per mancato interesse MdEnte [Oid=Op=I Classe=indipendenti Oid=62095 EnteOid= PersonaOid= RecordPkey="AAAAAAAAAAAAAAAA"]
+2021-04-29 10:18:26,659 - INFO [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Pacco trattato MdEnte [Oid=Op=U Classe=indipendenti Oid=62096 EnteOid= PersonaOid= RecordPkey="AAAAAAAAAAAAAAAA"]
+2021-04-29 10:18:26,659 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData start
+2021-04-29 10:18:26,659 - DEBUG [6] CNAStaging.Library.Executor - Executor:: query for key to be found: select i.codice_part as '@codice_part',i.id_anagrafica as '@id_anagrafica','!ENTE_TABLE?' as DummyName  
+from indipendenti i where dbo.Get_SeHaServizio( i.codice_part,i.id_anagrafica ) >0 and i.id=33243
+2021-04-29 10:18:26,659 - INFO [6] CNAStaging.Library.Executor - Executor::GetSchema Tabella indipendenti
+2021-04-29 10:18:26,737 - DEBUG [6] CNAStaging.Library.Executor - Executor:: ExecuteQuery con query SELECT CAST((select cast(coalesce((
+--select (
+select ai.codice as 'ente/cod'
+,av.codice_natura_giuridica as 'ente/natura_giuridica'
+,ai.sigla as 'ente/sigla'
+,ai.fine_iva as 'ente/data_fine_attiv_iva'
+,ai.tipo_ente as 'ente/tipo_anagrafica'
+,replicate('0', 16 - len(av.codice_fiscale)) +av.codice_fiscale as 'ente/cod_fiscale'
+,rtrim(av.partita_iva) as 'ente/partita_iva'
+,case
+	when av.ragione_sociale is not null then av.ragione_sociale 
+	else av.dati_identificativi
+end as 'ente/ragione_sociale'
+,av.omo_codice as 'ente/omo_codice'
+,rtrim(av.codice_ateco) as 'ente/cod_attiv_istat_2007'
+,cc.telefono as 'ente/telefono'
+,cc.fax as 'ente/fax'
+,cc.cellulare as 'ente/cellulare'
+,cc.email as 'ente/email'
+
+, isnull((select top 1 sc.codice_sede  from servizi_comprati sc
+ join servizi s on s.id_servizio=sc.id_servizio and s.codice like 'cli%' 
+ where  sc.id_cliente=av.id_anagrafica ORDER BY SC.DATA_FINE_VALIDITA DESC),'000' ) as 'ente/cliente_cna/cod_ufficio'
+
+, isnull((select top 1 sc.data_inizio_validita  from servizi_comprati sc
+ join servizi s on s.id_servizio=sc.id_servizio and s.codice like 'cli%' 
+ where  sc.id_cliente=av.id_anagrafica ORDER BY SC.data_inizio_validita DESC), CAST('1888-11-11' as datetime) ) as 'ente/cliente_cna/ini_cliente'
+
+,case 
+	when av.stato_giuridico='0' then '1'
+	when av.stato_giuridico=1 then 2
+	when av.stato_giuridico=2 then 3
+	when av.stato_giuridico=5 then 4 
+
+end as 'ente/cliente_cna/stato_giuridico'
+,av.tipo_contabilita as 'ente/cliente_cna/tipo_contabilita'
+,av.tipo_contabilita_ap as 'ente/cliente_cna/tipo_contabilita_ap'
+--,av.data_inizio_validita as 'ente/cliente_cna/ini_cliente'
+,av.data_fine_validita as 'ente/cliente_cna/fine_amministrazione'
+,av.data_cessazione_servizi as 'ente/cliente_cna/fine_cliente'
+,av.numero_cciaa as 'ente/impresa/num_prov_cciaa'
+,av.data_iscrizione_cciaa as 'ente/impresa/data_iscrizione_cciaa'
+,av.data_inizio_attiv_cciaa as 'ente/impresa/data_ini_attiv'
+,av.stato_attiv_cciaa as 'ente/impresa/stato_attivita'
+,av.data_cessazione_cciaa as 'ente/impresa/data_cessaz_cciaa'
+,av.numero_iscrizione_albo as 'ente/impresa/artigiana/num_aa'
+,av.data_iscrizione_albo_aa as 'ente/impresa/artigiana/data_ini_attiv_aa'
+,av.data_delibera_albo_aa as 'ente/impresa/artigiana/data_delibera_aa'
+,av.data_cessazione_albo_aa as 'ente/impresa/artigiana/data_cessaz_aa'
+,av.numero_iscrizione_albo_sep as 'ente/impresa/sepsez/num_ss'
+,av.data_iscrizione_albo_sep as 'ente/impresa/sepsez/DATA_INI_ATTIV_SS'
+,av.data_delibera_albo_sep as 'ente/impresa/sepsez/DATA_DELIBERA_SS'
+,av.data_cessazione_albo_sep as 'ente/impresa/sepsez/data_cessaz_ss'
+,av.data_inizio_commerciale as 'ente/impresa/commerciale/INI_COM'
+,av.data_fine_commerciale as 'ente/impresa/commerciale/fine_com'
+---sede 
+,(select
+	'SL' as 'tipo'
+	,'1' as 'cod_insed'
+	,av.data_inizio_validita as 'inizio'
+	,av.data_fine_validita as 'fine'
+	,case 
+		when av.codice_comune is not null then av.codice_comune 
+		else '999999'
+		end as 'cod_comune'
+	,av.indirizzo as 'indirizzo_comp'
+	,av.localita as 'localita'
+	,case when av.cap is null then '00000'
+		else av.cap
+	 end as 'cap'	
+for xml path('dati_sedi'),elements,Type) as 'ente/sedi_md'
+
+--- indipendenti
+,(select 
+	api.codice as 'pers/codice' 
+	,avp.codice_fiscale as 'pers/cod_fiscale'
+	,api.cognome as 'pers/cognome'
+	,api.nome as 'pers/nome'
+	,api.nascita_data as 'pers/data_nascita'
+	,isnull(( select top 1  codice_comune from comuni where comuni.descrizione=api.nascita_luogo order by data_fine_validita
+		--select codice_comune from comuni where comuni.descrizione=api.nascita_luogo
+	),'999999') as 'pers/comune_nascita'
+	,api.sesso as 'pers/sesso'
+	,i.cod_persona as 'indip/cod_persona'
+	,i.data_ingresso as 'indip/data_ingresso'
+	,i.data_recesso as 'indip/data_recesso'
+	,i.carica as 'indip/carica'
+	,i.posizione as 'indip/posizione'
+	,'RE' as 'dati_ind/tipo'
+	,'1' as 'dati_ind/cod_indirizzo'
+	, avp.codice_nazione as 'dati_ind/nazione'
+	,case 
+		when avp.codice_comune is not null then avp.codice_comune
+		else '999999'
+	end as 'dati_ind/cod_comune'
+	,avp.indirizzo as 'dati_ind/indirizzo'
+	,avp.localita as 'dati_ind/localita' 
+	,case when avp.cap is null then '00000'
+		else avp.cap
+	end as 'dati_ind/cap'
+	 from indipendenti i  join anagrafiche_id api  on api.id_anagrafica=i.id_indipendente and api.tipo_soggetto='P' and i.codice_part=api.codice_part
+join anagrafiche_vr avp on avp.codice_part=api.codice_part and avp.id_anagrafica=api.id_anagrafica and avp.prog_vr=api.prog_vr_corr
+where i.id_anagrafica=ai.id_anagrafica and i.codice_part=ai.codice_part 
+for xml path('dati_indipendenti'),elements,Type) as 'ente/indipendenti'
+
+,(select 
+	s1.codice as 'codice_servizio' 
+	,so1.id_md as 'id_servizio_offerto'
+	,sc1.id_md as 'id_servizio_comprato'
+	,sc1.data_inizio_validita as 'inizio_servizio'
+	,sc1.data_fine_validita as 'fine_servizio'
+	,sc1.codice_sede as 'coduff_servcomp'
+
+	,case when sc1.id_motivo_inizio is not null then (select lv.codice from lista_valori lv where nome_campo='sc_motivo_inizio' and id_lista_valori=sc1.id_motivo_inizio)
+		else null
+	end  as 'sc_motivo_inizio'
+	,case when sc1.id_motivo_inizio is not null then (select lv.codice from lista_valori lv where nome_campo='sc_motivo_fine' and id_lista_valori=sc1.id_motivo_inizio)
+		else null
+	end  as 'sc_motivo_fine'
+	,sc1.campo_prov as 'campo_prov'
+	,sc1.campo_prov_2 as 'campo_prov_2'
+	, sc1.nota_prov as 'nota_prov'
+	,sc1.nota_prov_2 as 'nota_prov_2'
+	,sc1.dec_prov  as 'prov_dec1'
+	,sc1.dec_prov_2 as 'prov_dec2' 
+	,sc1.codice_segmento as 'tipo_servizio'
+	,sc1.tipo_compenso as 'tipo_compenso'
+	,RF.codice as 'codice_raggr_fatt'
+	,RF.descrizione as 'descr_raggr_fatt'
+	,case when tcd.descrizione is not null then tcd.descrizione		  else sc1.a_cura_di end as 'a_cura_di_sc'
+	,sc1.riferimento_commerciale as 'riferimento_commerciale'
+	
+	from servizi_comprati sc1
+	join servizi_offerti so1 on so1.codice_part=sc1.codice_part and so1.id_servizio_off=sc1.id_servizio_off and so1.id_md > '000000'-- i servizi di default hanno id_md = '000000'   
+	join servizi s1 on s1.codice_part=sc1.codice_part and s1.id_servizio=so1.id_servizio and sc1.id_servizio=s1.id_servizio
+	left join centri_gestionali CG on sc1.codice_part=cg.codice_part and sc1.id_centro_gest=cg.id_centro_gest
+	left join [tab_cura_di] tcd on tcd.codice_part=sc1.codice_part and sc1.codice_cura_di=tcd.[codice_cura_di]
+	left JOIN raggruppamenti_fatture RF ON sc1.id_raggruppamento_fatture=RF.id_raggruppamento 
+	   AND sc1.codice_azienda_erogante=RF.codice_azienda 	AND sc1.codice_part=RF.codice_part
+
+where  sc1.codice_part=ai.codice_part and sc1.id_cliente=ai.id_anagrafica and sc1.id_md is not null
+for xml path('dati_servizio_comprato'),elements,Type) as 'ente/servizi_comprati'
+
+ from  anagrafiche_id ai join anagrafiche_vr av
+ on ai.codice_part=av.codice_part and ai.id_anagrafica=av.id_anagrafica and ai.prog_vr_corr=av.prog_vr
+ left join contatti cc on cc.codice_part=ai.codice_part and cc.id_anagrafica=ai.id_anagrafica
+ where ai.tipo_soggetto='E' -- and so.id_md is not null
+ --and ai.id_anagrafica=38136
+ and ai.id_anagrafica=70754 and  ai.codice_part=10
+ and exists (select 1 from servizi_comprati sc
+	left join servizi_offerti so on so.codice_part=sc.codice_part and so.id_servizio_off=sc.id_servizio_off -- and so.id_md is not null
+	left join servizi s on s.codice_part=sc.codice_part and s.id_servizio=so.id_servizio and sc.id_servizio=s.id_servizio
+	where   sc.codice_part=ai.codice_part and sc.id_cliente=ai.id_anagrafica  --and  sc.id_md is not null
+ )
+ 
+
+ 	for xml path(''), elements ),(
+--select 38136 as 'anagrafiche_id/oid' for xml path(''), elements xsinil
+select 70754 as 'ente/oid',10 as 'ente/codice_part' for xml path(''), elements xsinil
+)) as xml)
+
+
+-- 38136  21480   26866  32915 31319
+
+/*
+select * 
+from  anagrafiche_ID ai 
+	join SERVIZI_COMPRATI av	on ai.codice_part=av.codice_part and ai.id_anagrafica=av.id_CLIENTE
+	join SERVIZI_OFFERTI SO  	on ai.codice_part=av.codice_part and ai.id_anagrafica=av.id_CLIENTE
+
+	where ai.tipo_soggetto='P' -- and so.id_md is not null
+	and ai.tipo_ente='P'
+
+select * from servizi_comprati sc
+ LEFT join servizi_offerti so on so.codice_part=sc.codice_part and so.id_servizio_off=sc.id_servizio_off and so.id_md is not null
+ LEFT join servizi s on s.codice_part=sc.codice_part and s.id_servizio=so.id_servizio and sc.id_servizio=s.id_servizio
+ LEFT join anagrafiche_id ai on sc.codice_part = ai.codice_part and sc.id_cliente = ai.id_anagrafica
+ where   ai.tipo_soggetto='P' and    sc.id_md is not null
+
+
+
+*/) as Xml) as XmlResult e parametri (indipendenti,33243,0x000000000000000000000000) 
+2021-04-29 10:18:26,784 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData  pacchetto creato in 124 millisecondi
+2021-04-29 10:18:26,784 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData end
+2021-04-29 10:18:26,784 - INFO [6] CNAStaging.Library.XmlOptionHelper - using option None in DataSerializer::Write
+2021-04-29 10:18:26,784 - DEBUG [6] CNAStaging.Library.DbJMSDataSerializer - DbJMSDataSerializer::Write CNAStaging.Library.FullResultContainer
+2021-04-29 10:18:26,799 - DEBUG [6] CNAStaging.Library.DbJMSDataSerializer - DbJMSDataSerializer::Write - call SubmitChanges
+2021-04-29 10:22:40,400 - INFO [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Pacco trattato MdEnte [Oid=Op=U Classe=servizi_comprati Oid=62097 EnteOid= PersonaOid= RecordPkey="AAAAAAAAAAAAAAAA"]
+2021-04-29 10:22:40,400 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData start
+2021-04-29 10:22:40,400 - DEBUG [6] CNAStaging.Library.Executor - Executor:: query for key to be found: select id_servizio_comp as '@id_serv_comp' ,sc.codice_part as '@codice_part',sc.id_cliente as '@id_anagrafica','!ENTE_TABLE?' as DummyName 
+from servizi_comprati sc where    dbo.Get_SeHaServizio( i.codice_part,i.id_anagrafica ) >0     and sc.id=91378
+2021-04-29 10:22:40,400 - ERROR [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run Errore in processing Pacco=Md.Ente for Op Oid=62097 Classe=servizi_comprati RefOid=62097 
+System.Data.SqlClient.SqlException (0x80131904): The multi-part identifier "i.codice_part" could not be bound.
+The multi-part identifier "i.id_anagrafica" could not be bound.
+   at System.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at System.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at System.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at System.Data.SqlClient.SqlDataReader.TryConsumeMetaData()
+   at System.Data.SqlClient.SqlDataReader.get_MetaData()
+   at System.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString, Boolean isInternal, Boolean forDescribeParameterEncryption, Boolean shouldCacheForAlwaysEncrypted)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReaderTds(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, Boolean async, Int32 timeout, Task& task, Boolean asyncWrite, Boolean inRetry, SqlDataReader ds, Boolean describeParameterEncryptionRequest)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method, TaskCompletionSource`1 completion, Int32 timeout, Task& task, Boolean& usedCache, Boolean asyncWrite, Boolean inRetry)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method)
+   at System.Data.SqlClient.SqlCommand.ExecuteReader(CommandBehavior behavior, String method)
+   at CNAStaging.Library.Extensions.<ExecuteQuery>d__3.MoveNext()
+   at System.Collections.Generic.List`1..ctor(IEnumerable`1 collection)
+   at System.Linq.Enumerable.ToList[TSource](IEnumerable`1 source)
+   at CNAStaging.Library.Executor.CreateStagingData(PackageInfo info, OperationLogAll op)
+   at CNAStaging.Library.DataSourceEndpoint.Run()
+ClientConnectionId:907e2904-17d4-4538-a129-e18481fb0cd0
+Error Number:4104,State:1,Class:16
+2021-04-29 10:22:40,400 - INFO [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Pacco trattato MdPers [Oid=Op=U Classe=servizi_comprati Oid=62097 EnteOid= PersonaOid= RecordPkey="AAAAAAAAAAAAAAAA"]
+2021-04-29 10:22:40,400 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData start
+2021-04-29 10:22:40,400 - DEBUG [6] CNAStaging.Library.Executor - Executor:: query for key to be found:   select id_servizio_comp as '@id_serv_comp' ,sc.codice_part as '@codice_part',sc.id_cliente as '@id_anagrafica','!PERSONA_TABLE?' as DummyName 
+  from anagrafiche_id ai join servizi_comprati sc on ai.codice_part=sc.codice_part and ai.id_anagrafica=sc.id_cliente
+  where  tipo_soggetto='P' AND TIPO_ENTE='P'  and dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0 and sc.id=91378 
+2021-04-29 10:22:40,400 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData  pacchetto creato in 0 millisecondi
+2021-04-29 10:22:40,400 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData end
+2021-04-29 10:40:45,665 - INFO [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Variazione scartata per mancato interesse MdEnte [Oid=Op=U Classe=servizi_comprati Oid=62098 EnteOid= PersonaOid= RecordPkey="AAAAAAAAAAAAAAAA"]
+2021-04-29 10:40:45,665 - INFO [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Variazione scartata per mancato interesse MdPers [Oid=Op=U Classe=servizi_comprati Oid=62098 EnteOid= PersonaOid= RecordPkey="AAAAAAAAAAAAAAAA"]
+2021-04-29 10:41:09,831 - INFO [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Variazione scartata per mancato interesse MdEnte [Oid=Op=U Classe=servizi_comprati Oid=62099 EnteOid= PersonaOid= RecordPkey="AAAAAAAAAAAAAAAA"]
+2021-04-29 10:41:09,831 - INFO [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Variazione scartata per mancato interesse MdPers [Oid=Op=U Classe=servizi_comprati Oid=62099 EnteOid= PersonaOid= RecordPkey="AAAAAAAAAAAAAAAA"]
+2021-04-29 10:53:32,598 - INFO [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Pacco trattato MdEnte [Oid=Op=U Classe=servizi_comprati Oid=62100 EnteOid= PersonaOid= RecordPkey="AAAAAAAAAAAAAAAA"]
+2021-04-29 10:53:32,598 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData start
+2021-04-29 10:53:32,598 - DEBUG [6] CNAStaging.Library.Executor - Executor:: query for key to be found: select id_servizio_comp as '@id_serv_comp' ,sc.codice_part as '@codice_part',sc.id_cliente as '@id_anagrafica','!ENTE_TABLE?' as DummyName 
+from servizi_comprati sc where    dbo.Get_SeHaServizio( i.codice_part,i.id_anagrafica ) >0     and sc.id=57458
+2021-04-29 10:53:32,598 - ERROR [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run Errore in processing Pacco=Md.Ente for Op Oid=62100 Classe=servizi_comprati RefOid=62100 
+System.Data.SqlClient.SqlException (0x80131904): The multi-part identifier "i.codice_part" could not be bound.
+The multi-part identifier "i.id_anagrafica" could not be bound.
+   at System.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at System.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at System.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at System.Data.SqlClient.SqlDataReader.TryConsumeMetaData()
+   at System.Data.SqlClient.SqlDataReader.get_MetaData()
+   at System.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString, Boolean isInternal, Boolean forDescribeParameterEncryption, Boolean shouldCacheForAlwaysEncrypted)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReaderTds(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, Boolean async, Int32 timeout, Task& task, Boolean asyncWrite, Boolean inRetry, SqlDataReader ds, Boolean describeParameterEncryptionRequest)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method, TaskCompletionSource`1 completion, Int32 timeout, Task& task, Boolean& usedCache, Boolean asyncWrite, Boolean inRetry)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method)
+   at System.Data.SqlClient.SqlCommand.ExecuteReader(CommandBehavior behavior, String method)
+   at CNAStaging.Library.Extensions.<ExecuteQuery>d__3.MoveNext()
+   at System.Collections.Generic.List`1..ctor(IEnumerable`1 collection)
+   at System.Linq.Enumerable.ToList[TSource](IEnumerable`1 source)
+   at CNAStaging.Library.Executor.CreateStagingData(PackageInfo info, OperationLogAll op)
+   at CNAStaging.Library.DataSourceEndpoint.Run()
+ClientConnectionId:907e2904-17d4-4538-a129-e18481fb0cd0
+Error Number:4104,State:1,Class:16
+2021-04-29 10:53:32,598 - INFO [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Pacco trattato MdPers [Oid=Op=U Classe=servizi_comprati Oid=62100 EnteOid= PersonaOid= RecordPkey="AAAAAAAAAAAAAAAA"]
+2021-04-29 10:53:32,598 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData start
+2021-04-29 10:53:32,598 - DEBUG [6] CNAStaging.Library.Executor - Executor:: query for key to be found:   select id_servizio_comp as '@id_serv_comp' ,sc.codice_part as '@codice_part',sc.id_cliente as '@id_anagrafica','!PERSONA_TABLE?' as DummyName 
+  from anagrafiche_id ai join servizi_comprati sc on ai.codice_part=sc.codice_part and ai.id_anagrafica=sc.id_cliente
+  where  tipo_soggetto='P' AND TIPO_ENTE='P'  and dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0 and sc.id=57458 
+2021-04-29 10:53:32,645 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData  pacchetto creato in 31 millisecondi
+2021-04-29 10:53:32,645 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData end
+2021-04-29 10:55:53,541 - INFO [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Pacco trattato MdEnte [Oid=Op=U Classe=servizi_comprati Oid=62101 EnteOid= PersonaOid= RecordPkey="AAAAAAAAAAAAAAAA"]
+2021-04-29 10:55:53,541 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData start
+2021-04-29 10:55:53,541 - DEBUG [6] CNAStaging.Library.Executor - Executor:: query for key to be found: select id_servizio_comp as '@id_serv_comp' ,sc.codice_part as '@codice_part',sc.id_cliente as '@id_anagrafica','!ENTE_TABLE?' as DummyName 
+from servizi_comprati sc where    dbo.Get_SeHaServizio( i.codice_part,i.id_anagrafica ) >0     and sc.id=32947
+2021-04-29 10:55:53,541 - ERROR [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run Errore in processing Pacco=Md.Ente for Op Oid=62101 Classe=servizi_comprati RefOid=62101 
+System.Data.SqlClient.SqlException (0x80131904): The multi-part identifier "i.codice_part" could not be bound.
+The multi-part identifier "i.id_anagrafica" could not be bound.
+   at System.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at System.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at System.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at System.Data.SqlClient.SqlDataReader.TryConsumeMetaData()
+   at System.Data.SqlClient.SqlDataReader.get_MetaData()
+   at System.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString, Boolean isInternal, Boolean forDescribeParameterEncryption, Boolean shouldCacheForAlwaysEncrypted)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReaderTds(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, Boolean async, Int32 timeout, Task& task, Boolean asyncWrite, Boolean inRetry, SqlDataReader ds, Boolean describeParameterEncryptionRequest)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method, TaskCompletionSource`1 completion, Int32 timeout, Task& task, Boolean& usedCache, Boolean asyncWrite, Boolean inRetry)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method)
+   at System.Data.SqlClient.SqlCommand.ExecuteReader(CommandBehavior behavior, String method)
+   at CNAStaging.Library.Extensions.<ExecuteQuery>d__3.MoveNext()
+   at System.Collections.Generic.List`1..ctor(IEnumerable`1 collection)
+   at System.Linq.Enumerable.ToList[TSource](IEnumerable`1 source)
+   at CNAStaging.Library.Executor.CreateStagingData(PackageInfo info, OperationLogAll op)
+   at CNAStaging.Library.DataSourceEndpoint.Run()
+ClientConnectionId:907e2904-17d4-4538-a129-e18481fb0cd0
+Error Number:4104,State:1,Class:16
+2021-04-29 10:55:53,541 - INFO [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Pacco trattato MdPers [Oid=Op=U Classe=servizi_comprati Oid=62101 EnteOid= PersonaOid= RecordPkey="AAAAAAAAAAAAAAAA"]
+2021-04-29 10:55:53,541 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData start
+2021-04-29 10:55:53,541 - DEBUG [6] CNAStaging.Library.Executor - Executor:: query for key to be found:   select id_servizio_comp as '@id_serv_comp' ,sc.codice_part as '@codice_part',sc.id_cliente as '@id_anagrafica','!PERSONA_TABLE?' as DummyName 
+  from anagrafiche_id ai join servizi_comprati sc on ai.codice_part=sc.codice_part and ai.id_anagrafica=sc.id_cliente
+  where  tipo_soggetto='P' AND TIPO_ENTE='P'  and dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0 and sc.id=32947 
+2021-04-29 10:55:53,541 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData  pacchetto creato in 0 millisecondi
+2021-04-29 10:55:53,541 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData end
+2021-04-29 11:02:03,919 - INFO [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Variazione scartata per mancato interesse MdEnte [Oid=Op=U Classe=contatti Oid=62102 EnteOid= PersonaOid= RecordPkey="AAAAAAAAAAAAAAAA"]
+2021-04-29 11:11:29,854 - INFO [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Pacco trattato MdEnte [Oid=Op=U Classe=servizi_comprati Oid=62103 EnteOid= PersonaOid= RecordPkey="AAAAAAAAAAAAAAAA"]
+2021-04-29 11:11:29,854 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData start
+2021-04-29 11:11:29,854 - DEBUG [6] CNAStaging.Library.Executor - Executor:: query for key to be found: select id_servizio_comp as '@id_serv_comp' ,sc.codice_part as '@codice_part',sc.id_cliente as '@id_anagrafica','!ENTE_TABLE?' as DummyName 
+from servizi_comprati sc where    dbo.Get_SeHaServizio( i.codice_part,i.id_anagrafica ) >0     and sc.id=46974
+2021-04-29 11:11:29,854 - ERROR [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run Errore in processing Pacco=Md.Ente for Op Oid=62103 Classe=servizi_comprati RefOid=62103 
+System.Data.SqlClient.SqlException (0x80131904): The multi-part identifier "i.codice_part" could not be bound.
+The multi-part identifier "i.id_anagrafica" could not be bound.
+   at System.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at System.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at System.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at System.Data.SqlClient.SqlDataReader.TryConsumeMetaData()
+   at System.Data.SqlClient.SqlDataReader.get_MetaData()
+   at System.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString, Boolean isInternal, Boolean forDescribeParameterEncryption, Boolean shouldCacheForAlwaysEncrypted)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReaderTds(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, Boolean async, Int32 timeout, Task& task, Boolean asyncWrite, Boolean inRetry, SqlDataReader ds, Boolean describeParameterEncryptionRequest)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method, TaskCompletionSource`1 completion, Int32 timeout, Task& task, Boolean& usedCache, Boolean asyncWrite, Boolean inRetry)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method)
+   at System.Data.SqlClient.SqlCommand.ExecuteReader(CommandBehavior behavior, String method)
+   at CNAStaging.Library.Extensions.<ExecuteQuery>d__3.MoveNext()
+   at System.Collections.Generic.List`1..ctor(IEnumerable`1 collection)
+   at System.Linq.Enumerable.ToList[TSource](IEnumerable`1 source)
+   at CNAStaging.Library.Executor.CreateStagingData(PackageInfo info, OperationLogAll op)
+   at CNAStaging.Library.DataSourceEndpoint.Run()
+ClientConnectionId:907e2904-17d4-4538-a129-e18481fb0cd0
+Error Number:4104,State:1,Class:16
+2021-04-29 11:11:29,854 - INFO [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Pacco trattato MdPers [Oid=Op=U Classe=servizi_comprati Oid=62103 EnteOid= PersonaOid= RecordPkey="AAAAAAAAAAAAAAAA"]
+2021-04-29 11:11:29,854 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData start
+2021-04-29 11:11:29,854 - DEBUG [6] CNAStaging.Library.Executor - Executor:: query for key to be found:   select id_servizio_comp as '@id_serv_comp' ,sc.codice_part as '@codice_part',sc.id_cliente as '@id_anagrafica','!PERSONA_TABLE?' as DummyName 
+  from anagrafiche_id ai join servizi_comprati sc on ai.codice_part=sc.codice_part and ai.id_anagrafica=sc.id_cliente
+  where  tipo_soggetto='P' AND TIPO_ENTE='P'  and dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0 and sc.id=46974 
+2021-04-29 11:11:29,933 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData  pacchetto creato in 78 millisecondi
+2021-04-29 11:11:29,933 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData end
+2021-04-29 11:12:26,331 - INFO [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Pacco trattato MdEnte [Oid=Op=U Classe=servizi_comprati Oid=62104 EnteOid= PersonaOid= RecordPkey="AAAAAAAAAAAAAAAA"]
+2021-04-29 11:12:26,331 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData start
+2021-04-29 11:12:26,331 - DEBUG [6] CNAStaging.Library.Executor - Executor:: query for key to be found: select id_servizio_comp as '@id_serv_comp' ,sc.codice_part as '@codice_part',sc.id_cliente as '@id_anagrafica','!ENTE_TABLE?' as DummyName 
+from servizi_comprati sc where    dbo.Get_SeHaServizio( i.codice_part,i.id_anagrafica ) >0     and sc.id=33675
+2021-04-29 11:12:26,331 - ERROR [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run Errore in processing Pacco=Md.Ente for Op Oid=62104 Classe=servizi_comprati RefOid=62104 
+System.Data.SqlClient.SqlException (0x80131904): The multi-part identifier "i.codice_part" could not be bound.
+The multi-part identifier "i.id_anagrafica" could not be bound.
+   at System.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at System.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at System.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at System.Data.SqlClient.SqlDataReader.TryConsumeMetaData()
+   at System.Data.SqlClient.SqlDataReader.get_MetaData()
+   at System.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString, Boolean isInternal, Boolean forDescribeParameterEncryption, Boolean shouldCacheForAlwaysEncrypted)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReaderTds(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, Boolean async, Int32 timeout, Task& task, Boolean asyncWrite, Boolean inRetry, SqlDataReader ds, Boolean describeParameterEncryptionRequest)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method, TaskCompletionSource`1 completion, Int32 timeout, Task& task, Boolean& usedCache, Boolean asyncWrite, Boolean inRetry)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method)
+   at System.Data.SqlClient.SqlCommand.ExecuteReader(CommandBehavior behavior, String method)
+   at CNAStaging.Library.Extensions.<ExecuteQuery>d__3.MoveNext()
+   at System.Collections.Generic.List`1..ctor(IEnumerable`1 collection)
+   at System.Linq.Enumerable.ToList[TSource](IEnumerable`1 source)
+   at CNAStaging.Library.Executor.CreateStagingData(PackageInfo info, OperationLogAll op)
+   at CNAStaging.Library.DataSourceEndpoint.Run()
+ClientConnectionId:907e2904-17d4-4538-a129-e18481fb0cd0
+Error Number:4104,State:1,Class:16
+2021-04-29 11:12:26,331 - INFO [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Pacco trattato MdPers [Oid=Op=U Classe=servizi_comprati Oid=62104 EnteOid= PersonaOid= RecordPkey="AAAAAAAAAAAAAAAA"]
+2021-04-29 11:12:26,331 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData start
+2021-04-29 11:12:26,331 - DEBUG [6] CNAStaging.Library.Executor - Executor:: query for key to be found:   select id_servizio_comp as '@id_serv_comp' ,sc.codice_part as '@codice_part',sc.id_cliente as '@id_anagrafica','!PERSONA_TABLE?' as DummyName 
+  from anagrafiche_id ai join servizi_comprati sc on ai.codice_part=sc.codice_part and ai.id_anagrafica=sc.id_cliente
+  where  tipo_soggetto='P' AND TIPO_ENTE='P'  and dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0 and sc.id=33675 
+2021-04-29 11:12:26,362 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData  pacchetto creato in 31 millisecondi
+2021-04-29 11:12:26,362 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData end
+2021-04-29 11:44:51,229 - INFO [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Pacco trattato MdEnte [Oid=Op=U Classe=contatti Oid=62105 EnteOid= PersonaOid= RecordPkey="AAAAAAAAAAAAAAAA"]
+2021-04-29 11:44:51,229 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData start
+2021-04-29 11:44:51,229 - DEBUG [6] CNAStaging.Library.Executor - Executor:: query for key to be found: select ai.codice_part as '@codice_part',ai.id_anagrafica as '@id_anagrafica','!ENTE_TABLE?' as DummyName from anagrafiche_id ai 
+  join contatti c on ai.codice_part=c.codice_part and ai.id_anagrafica=c.id_anagrafica where tipo_soggetto='E' 
+  and dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0 and c.id=10169
+2021-04-29 11:44:51,229 - INFO [6] CNAStaging.Library.Executor - Executor::GetSchema Tabella contatti
+2021-04-29 11:44:51,245 - DEBUG [6] CNAStaging.Library.Executor - Executor:: ExecuteQuery con query SELECT CAST((select cast(coalesce((
+--select (
+select ai.codice as 'ente/cod'
+,av.codice_natura_giuridica as 'ente/natura_giuridica'
+,ai.sigla as 'ente/sigla'
+,ai.fine_iva as 'ente/data_fine_attiv_iva'
+,ai.tipo_ente as 'ente/tipo_anagrafica'
+,replicate('0', 16 - len(av.codice_fiscale)) +av.codice_fiscale as 'ente/cod_fiscale'
+,rtrim(av.partita_iva) as 'ente/partita_iva'
+,case
+	when av.ragione_sociale is not null then av.ragione_sociale 
+	else av.dati_identificativi
+end as 'ente/ragione_sociale'
+,av.omo_codice as 'ente/omo_codice'
+,rtrim(av.codice_ateco) as 'ente/cod_attiv_istat_2007'
+,cc.telefono as 'ente/telefono'
+,cc.fax as 'ente/fax'
+,cc.cellulare as 'ente/cellulare'
+,cc.email as 'ente/email'
+
+, isnull((select top 1 sc.codice_sede  from servizi_comprati sc
+ join servizi s on s.id_servizio=sc.id_servizio and s.codice like 'cli%' 
+ where  sc.id_cliente=av.id_anagrafica ORDER BY SC.DATA_FINE_VALIDITA DESC),'000' ) as 'ente/cliente_cna/cod_ufficio'
+
+, isnull((select top 1 sc.data_inizio_validita  from servizi_comprati sc
+ join servizi s on s.id_servizio=sc.id_servizio and s.codice like 'cli%' 
+ where  sc.id_cliente=av.id_anagrafica ORDER BY SC.data_inizio_validita DESC), CAST('1888-11-11' as datetime) ) as 'ente/cliente_cna/ini_cliente'
+
+,case 
+	when av.stato_giuridico='0' then '1'
+	when av.stato_giuridico=1 then 2
+	when av.stato_giuridico=2 then 3
+	when av.stato_giuridico=5 then 4 
+
+end as 'ente/cliente_cna/stato_giuridico'
+,av.tipo_contabilita as 'ente/cliente_cna/tipo_contabilita'
+,av.tipo_contabilita_ap as 'ente/cliente_cna/tipo_contabilita_ap'
+--,av.data_inizio_validita as 'ente/cliente_cna/ini_cliente'
+,av.data_fine_validita as 'ente/cliente_cna/fine_amministrazione'
+,av.data_cessazione_servizi as 'ente/cliente_cna/fine_cliente'
+,av.numero_cciaa as 'ente/impresa/num_prov_cciaa'
+,av.data_iscrizione_cciaa as 'ente/impresa/data_iscrizione_cciaa'
+,av.data_inizio_attiv_cciaa as 'ente/impresa/data_ini_attiv'
+,av.stato_attiv_cciaa as 'ente/impresa/stato_attivita'
+,av.data_cessazione_cciaa as 'ente/impresa/data_cessaz_cciaa'
+,av.numero_iscrizione_albo as 'ente/impresa/artigiana/num_aa'
+,av.data_iscrizione_albo_aa as 'ente/impresa/artigiana/data_ini_attiv_aa'
+,av.data_delibera_albo_aa as 'ente/impresa/artigiana/data_delibera_aa'
+,av.data_cessazione_albo_aa as 'ente/impresa/artigiana/data_cessaz_aa'
+,av.numero_iscrizione_albo_sep as 'ente/impresa/sepsez/num_ss'
+,av.data_iscrizione_albo_sep as 'ente/impresa/sepsez/DATA_INI_ATTIV_SS'
+,av.data_delibera_albo_sep as 'ente/impresa/sepsez/DATA_DELIBERA_SS'
+,av.data_cessazione_albo_sep as 'ente/impresa/sepsez/data_cessaz_ss'
+,av.data_inizio_commerciale as 'ente/impresa/commerciale/INI_COM'
+,av.data_fine_commerciale as 'ente/impresa/commerciale/fine_com'
+---sede 
+,(select
+	'SL' as 'tipo'
+	,'1' as 'cod_insed'
+	,av.data_inizio_validita as 'inizio'
+	,av.data_fine_validita as 'fine'
+	,case 
+		when av.codice_comune is not null then av.codice_comune 
+		else '999999'
+		end as 'cod_comune'
+	,av.indirizzo as 'indirizzo_comp'
+	,av.localita as 'localita'
+	,case when av.cap is null then '00000'
+		else av.cap
+	 end as 'cap'	
+for xml path('dati_sedi'),elements,Type) as 'ente/sedi_md'
+
+--- indipendenti
+,(select 
+	api.codice as 'pers/codice' 
+	,avp.codice_fiscale as 'pers/cod_fiscale'
+	,api.cognome as 'pers/cognome'
+	,api.nome as 'pers/nome'
+	,api.nascita_data as 'pers/data_nascita'
+	,isnull(( select top 1  codice_comune from comuni where comuni.descrizione=api.nascita_luogo order by data_fine_validita
+		--select codice_comune from comuni where comuni.descrizione=api.nascita_luogo
+	),'999999') as 'pers/comune_nascita'
+	,api.sesso as 'pers/sesso'
+	,i.cod_persona as 'indip/cod_persona'
+	,i.data_ingresso as 'indip/data_ingresso'
+	,i.data_recesso as 'indip/data_recesso'
+	,i.carica as 'indip/carica'
+	,i.posizione as 'indip/posizione'
+	,'RE' as 'dati_ind/tipo'
+	,'1' as 'dati_ind/cod_indirizzo'
+	, avp.codice_nazione as 'dati_ind/nazione'
+	,case 
+		when avp.codice_comune is not null then avp.codice_comune
+		else '999999'
+	end as 'dati_ind/cod_comune'
+	,avp.indirizzo as 'dati_ind/indirizzo'
+	,avp.localita as 'dati_ind/localita' 
+	,case when avp.cap is null then '00000'
+		else avp.cap
+	end as 'dati_ind/cap'
+	 from indipendenti i  join anagrafiche_id api  on api.id_anagrafica=i.id_indipendente and api.tipo_soggetto='P' and i.codice_part=api.codice_part
+join anagrafiche_vr avp on avp.codice_part=api.codice_part and avp.id_anagrafica=api.id_anagrafica and avp.prog_vr=api.prog_vr_corr
+where i.id_anagrafica=ai.id_anagrafica and i.codice_part=ai.codice_part 
+for xml path('dati_indipendenti'),elements,Type) as 'ente/indipendenti'
+
+,(select 
+	s1.codice as 'codice_servizio' 
+	,so1.id_md as 'id_servizio_offerto'
+	,sc1.id_md as 'id_servizio_comprato'
+	,sc1.data_inizio_validita as 'inizio_servizio'
+	,sc1.data_fine_validita as 'fine_servizio'
+	,sc1.codice_sede as 'coduff_servcomp'
+
+	,case when sc1.id_motivo_inizio is not null then (select lv.codice from lista_valori lv where nome_campo='sc_motivo_inizio' and id_lista_valori=sc1.id_motivo_inizio)
+		else null
+	end  as 'sc_motivo_inizio'
+	,case when sc1.id_motivo_inizio is not null then (select lv.codice from lista_valori lv where nome_campo='sc_motivo_fine' and id_lista_valori=sc1.id_motivo_inizio)
+		else null
+	end  as 'sc_motivo_fine'
+	,sc1.campo_prov as 'campo_prov'
+	,sc1.campo_prov_2 as 'campo_prov_2'
+	, sc1.nota_prov as 'nota_prov'
+	,sc1.nota_prov_2 as 'nota_prov_2'
+	,sc1.dec_prov  as 'prov_dec1'
+	,sc1.dec_prov_2 as 'prov_dec2' 
+	,sc1.codice_segmento as 'tipo_servizio'
+	,sc1.tipo_compenso as 'tipo_compenso'
+	,RF.codice as 'codice_raggr_fatt'
+	,RF.descrizione as 'descr_raggr_fatt'
+	,case when tcd.descrizione is not null then tcd.descrizione		  else sc1.a_cura_di end as 'a_cura_di_sc'
+	,sc1.riferimento_commerciale as 'riferimento_commerciale'
+	
+	from servizi_comprati sc1
+	join servizi_offerti so1 on so1.codice_part=sc1.codice_part and so1.id_servizio_off=sc1.id_servizio_off and so1.id_md > '000000'-- i servizi di default hanno id_md = '000000'   
+	join servizi s1 on s1.codice_part=sc1.codice_part and s1.id_servizio=so1.id_servizio and sc1.id_servizio=s1.id_servizio
+	left join centri_gestionali CG on sc1.codice_part=cg.codice_part and sc1.id_centro_gest=cg.id_centro_gest
+	left join [tab_cura_di] tcd on tcd.codice_part=sc1.codice_part and sc1.codice_cura_di=tcd.[codice_cura_di]
+	left JOIN raggruppamenti_fatture RF ON sc1.id_raggruppamento_fatture=RF.id_raggruppamento 
+	   AND sc1.codice_azienda_erogante=RF.codice_azienda 	AND sc1.codice_part=RF.codice_part
+
+where  sc1.codice_part=ai.codice_part and sc1.id_cliente=ai.id_anagrafica and sc1.id_md is not null
+for xml path('dati_servizio_comprato'),elements,Type) as 'ente/servizi_comprati'
+
+ from  anagrafiche_id ai join anagrafiche_vr av
+ on ai.codice_part=av.codice_part and ai.id_anagrafica=av.id_anagrafica and ai.prog_vr_corr=av.prog_vr
+ left join contatti cc on cc.codice_part=ai.codice_part and cc.id_anagrafica=ai.id_anagrafica
+ where ai.tipo_soggetto='E' -- and so.id_md is not null
+ --and ai.id_anagrafica=38136
+ and ai.id_anagrafica=24724 and  ai.codice_part=10
+ and exists (select 1 from servizi_comprati sc
+	left join servizi_offerti so on so.codice_part=sc.codice_part and so.id_servizio_off=sc.id_servizio_off -- and so.id_md is not null
+	left join servizi s on s.codice_part=sc.codice_part and s.id_servizio=so.id_servizio and sc.id_servizio=s.id_servizio
+	where   sc.codice_part=ai.codice_part and sc.id_cliente=ai.id_anagrafica  --and  sc.id_md is not null
+ )
+ 
+
+ 	for xml path(''), elements ),(
+--select 38136 as 'anagrafiche_id/oid' for xml path(''), elements xsinil
+select 24724 as 'ente/oid',10 as 'ente/codice_part' for xml path(''), elements xsinil
+)) as xml)
+
+
+-- 38136  21480   26866  32915 31319
+
+/*
+select * 
+from  anagrafiche_ID ai 
+	join SERVIZI_COMPRATI av	on ai.codice_part=av.codice_part and ai.id_anagrafica=av.id_CLIENTE
+	join SERVIZI_OFFERTI SO  	on ai.codice_part=av.codice_part and ai.id_anagrafica=av.id_CLIENTE
+
+	where ai.tipo_soggetto='P' -- and so.id_md is not null
+	and ai.tipo_ente='P'
+
+select * from servizi_comprati sc
+ LEFT join servizi_offerti so on so.codice_part=sc.codice_part and so.id_servizio_off=sc.id_servizio_off and so.id_md is not null
+ LEFT join servizi s on s.codice_part=sc.codice_part and s.id_servizio=so.id_servizio and sc.id_servizio=s.id_servizio
+ LEFT join anagrafiche_id ai on sc.codice_part = ai.codice_part and sc.id_cliente = ai.id_anagrafica
+ where   ai.tipo_soggetto='P' and    sc.id_md is not null
+
+
+
+*/) as Xml) as XmlResult e parametri (contatti,10169,0x000000000000000000000000) 
+2021-04-29 11:44:51,619 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData  pacchetto creato in 390 millisecondi
+2021-04-29 11:44:51,619 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData end
+2021-04-29 11:44:51,619 - INFO [6] CNAStaging.Library.XmlOptionHelper - using option None in DataSerializer::Write
+2021-04-29 11:44:51,619 - DEBUG [6] CNAStaging.Library.DbJMSDataSerializer - DbJMSDataSerializer::Write CNAStaging.Library.FullResultContainer
+2021-04-29 11:44:51,650 - DEBUG [6] CNAStaging.Library.DbJMSDataSerializer - DbJMSDataSerializer::Write - call SubmitChanges
+2021-04-29 12:03:39,226 - INFO [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Variazione scartata per mancato interesse MdEnte [Oid=Op=I Classe=servizi_comprati Oid=62106 EnteOid= PersonaOid= RecordPkey="AAAAAAAAAAAAAAAA"]
+2021-04-29 12:03:39,226 - INFO [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Variazione scartata per mancato interesse MdPers [Oid=Op=I Classe=servizi_comprati Oid=62106 EnteOid= PersonaOid= RecordPkey="AAAAAAAAAAAAAAAA"]
+2021-04-29 12:04:11,458 - INFO [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Variazione scartata per mancato interesse MdEnte [Oid=Op=I Classe=servizi_comprati Oid=62107 EnteOid= PersonaOid= RecordPkey="AAAAAAAAAAAAAAAA"]
+2021-04-29 12:04:11,458 - INFO [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Variazione scartata per mancato interesse MdPers [Oid=Op=I Classe=servizi_comprati Oid=62107 EnteOid= PersonaOid= RecordPkey="AAAAAAAAAAAAAAAA"]
+2021-04-29 12:06:24,367 - DEBUG [3] CNAStaging.Service.CnaStagingSvc - CnaStagingSvc::OnStop()
+2021-04-29 12:06:26,317 - INFO [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - il servizio viene arrestato in modo controllato
+2021-04-29 12:06:26,348 - INFO [3] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Dispose
+2021-04-29 12:06:26,348 - INFO [3] CNAStaging.Service.CnaStagingSvc - Server Stopped
+2021-04-29 12:06:57,005 - DEBUG [4] CNAStaging.Service.CnaStagingSvc - CnaStagingSvc::OnStart ...... avvio l' EndPoint DataSource
+2021-04-29 12:06:57,020 - INFO [4] CNAStaging.Service.CnaStagingSvc - Server Started
+2021-04-29 12:06:57,020 - INFO [6] CNAStaging.Library.GlobalContext - GlobalContext::ctor - entrata
+2021-04-29 12:06:57,020 - INFO [6] CNAStaging.Library.GlobalContext - Chiave database CNAStaging.Properties.Settings.CNAStagingForPandoraConnectionString
+2021-04-29 12:06:57,020 - INFO [6] CNAStaging.Library.GlobalContext - Chiave prefix PanP10_
+2021-04-29 12:06:57,020 - INFO [6] CNAStaging.Library.GlobalContext - Chiave observed database CNAStaging.Properties.Settings.PandoraProd10ConnectionString
+2021-04-29 12:06:57,020 - INFO [6] CNAStaging.Library.GlobalContext - Provincia 10
+2021-04-29 12:06:57,020 - INFO [6] CNAStaging.Library.GlobalContext - Ambiente PROD
+2021-04-29 12:06:57,020 - INFO [6] CNAStaging.Library.GlobalContext - WorkingFolder   
+2021-04-29 12:06:57,020 - INFO [6] CNAStaging.Library.GlobalContext - RejectedFolder  
+2021-04-29 12:06:57,020 - INFO [6] CNAStaging.Library.GlobalContext - UfficioProvinciale  
+2021-04-29 12:06:57,020 - INFO [6] CNAStaging.Library.GlobalContext - PollingSleepMilliseconds 2000
+2021-04-29 12:06:57,020 - INFO [6] CNAStaging.Library.GlobalContext - StagingPrefixTable PanP10_
+2021-04-29 12:06:57,020 - INFO [6] CNAStaging.Library.GlobalContext - OpsLogService StagingPanP10
+2021-04-29 12:06:57,020 - INFO [6] CNAStaging.Library.GlobalContext - GlobalContext::ctor - uscita
+2021-04-29 12:06:57,020 - INFO [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::ctor - Default Polling in millisecondi 2000
+2021-04-29 12:06:57,036 - INFO [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Tempo di Polling in millisecondi 2000
+2021-04-29 12:06:57,098 - DEBUG [6] CNAStaging.Library.PackageInfo - PackageInfo::static_ctor: AppDomain.CurrentDomain.BaseDirectory: D:\Software\CNaStagingForPandora\PP10\
+2021-04-29 12:06:57,098 - DEBUG [6] CNAStaging.Library.PackageInfo - PackageInfo::static_ctor: AppDomain.CurrentDomain.RelativeSearchPath: 
+2021-04-29 12:06:57,114 - DEBUG [6] CNAStaging.Library.PackageInfo - PackageInfo::ctor - pacco ANAGID con record(RANAGID,select cast  ..., ANAGID, ...)
+2021-04-29 12:06:57,114 - DEBUG [6] CNAStaging.Library.PackageInfo - PackageInfo::ctor - pacco MdEnte con record(RMdEnte,FILE:MD_ENTE ..., MdEnte, ...)
+2021-04-29 12:06:57,208 - DEBUG [6] CNAStaging.Library.PackageInfo - PackageInfo::ctor - pacco MdEnte con record(RMdEnte,FILE:MD_ENTE ..., MdEnte, ...)
+2021-04-29 12:06:57,208 - DEBUG [6] CNAStaging.Library.PackageInfo - PackageInfo::ctor - pacco MdEnte con record(RMdEnte,FILE:MD_ENTE ..., MdEnte, ...)
+2021-04-29 12:06:57,208 - DEBUG [6] CNAStaging.Library.PackageInfo - PackageInfo::ctor - pacco MdEnte con record(RMdEnte,FILE:MD_ENTE ..., MdEnte, ...)
+2021-04-29 12:06:57,208 - DEBUG [6] CNAStaging.Library.PackageInfo - PackageInfo::ctor - pacco MdEnte con record(RMdEnte,FILE:MD_ENTE ..., MdEnte, ...)
+2021-04-29 12:06:57,208 - DEBUG [6] CNAStaging.Library.PackageInfo - PackageInfo::ctor - pacco MdPers con record(RMdPers,FILE:MD_PERS ..., MdPers, ...)
+2021-04-29 12:06:57,239 - DEBUG [6] CNAStaging.Library.PackageInfo - PackageInfo::ctor - pacco MdPers con record(RMdPers,FILE:MD_PERS ..., MdPers, ...)
+2021-04-29 12:06:57,239 - DEBUG [6] CNAStaging.Library.PackageInfo - PackageInfo::ctor - pacco MdPers con record(RMdPers,FILE:MD_PERS ..., MdPers, ...)
+2021-04-29 12:06:57,551 - INFO [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Pacco trattato MdEnte [Oid=Op=U Classe=servizi_comprati Oid=62108 EnteOid= PersonaOid= RecordPkey="AAAAAAAAAAAAAAAA"]
+2021-04-29 12:06:57,551 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData start
+2021-04-29 12:06:57,551 - DEBUG [6] CNAStaging.Library.Executor - Executor:: query for key to be found: select id_servizio_comp as '@id_serv_comp' ,sc.codice_part as '@codice_part',sc.id_cliente as '@id_anagrafica','!ENTE_TABLE?' as DummyName 
+from servizi_comprati sc where    dbo.Get_SeHaServizio( sc.codice_part,sc.id_anagrafica ) >0     and sc.id=58968
+2021-04-29 12:06:57,551 - ERROR [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run Errore in processing Pacco=Md.Ente for Op Oid=62108 Classe=servizi_comprati RefOid=62108 
+System.Data.SqlClient.SqlException (0x80131904): Invalid column name 'id_anagrafica'.
+   at System.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at System.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at System.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at System.Data.SqlClient.SqlDataReader.TryConsumeMetaData()
+   at System.Data.SqlClient.SqlDataReader.get_MetaData()
+   at System.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString, Boolean isInternal, Boolean forDescribeParameterEncryption, Boolean shouldCacheForAlwaysEncrypted)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReaderTds(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, Boolean async, Int32 timeout, Task& task, Boolean asyncWrite, Boolean inRetry, SqlDataReader ds, Boolean describeParameterEncryptionRequest)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method, TaskCompletionSource`1 completion, Int32 timeout, Task& task, Boolean& usedCache, Boolean asyncWrite, Boolean inRetry)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method)
+   at System.Data.SqlClient.SqlCommand.ExecuteReader(CommandBehavior behavior, String method)
+   at CNAStaging.Library.Extensions.<ExecuteQuery>d__3.MoveNext()
+   at System.Collections.Generic.List`1..ctor(IEnumerable`1 collection)
+   at System.Linq.Enumerable.ToList[TSource](IEnumerable`1 source)
+   at CNAStaging.Library.Executor.CreateStagingData(PackageInfo info, OperationLogAll op)
+   at CNAStaging.Library.DataSourceEndpoint.Run()
+ClientConnectionId:b33d9d19-fedc-4c3e-99ea-c813ae880f8c
+Error Number:207,State:1,Class:16
+2021-04-29 12:06:57,800 - INFO [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Pacco trattato MdPers [Oid=Op=U Classe=servizi_comprati Oid=62108 EnteOid= PersonaOid= RecordPkey="AAAAAAAAAAAAAAAA"]
+2021-04-29 12:06:57,800 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData start
+2021-04-29 12:06:57,800 - DEBUG [6] CNAStaging.Library.Executor - Executor:: query for key to be found:   select id_servizio_comp as '@id_serv_comp' ,sc.codice_part as '@codice_part',sc.id_cliente as '@id_anagrafica','!PERSONA_TABLE?' as DummyName 
+  from anagrafiche_id ai join servizi_comprati sc on ai.codice_part=sc.codice_part and ai.id_anagrafica=sc.id_cliente
+  where  tipo_soggetto='P' AND TIPO_ENTE='P'  and dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0 and sc.id=58968 
+2021-04-29 12:06:57,832 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData  pacchetto creato in 31 millisecondi
+2021-04-29 12:06:57,832 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData end
+2021-04-29 12:07:15,134 - DEBUG [5] CNAStaging.Service.CnaStagingSvc - CnaStagingSvc::OnStop()
+2021-04-29 12:07:16,101 - INFO [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - il servizio viene arrestato in modo controllato
+2021-04-29 12:07:16,101 - INFO [5] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Dispose
+2021-04-29 12:07:16,101 - INFO [5] CNAStaging.Service.CnaStagingSvc - Server Stopped
+2021-04-29 12:07:24,682 - DEBUG [4] CNAStaging.Service.CnaStagingSvc - CnaStagingSvc::OnStart ...... avvio l' EndPoint DataSource
+2021-04-29 12:07:24,697 - INFO [4] CNAStaging.Service.CnaStagingSvc - Server Started
+2021-04-29 12:07:24,697 - INFO [6] CNAStaging.Library.GlobalContext - GlobalContext::ctor - entrata
+2021-04-29 12:07:24,697 - INFO [6] CNAStaging.Library.GlobalContext - Chiave database CNAStaging.Properties.Settings.CNAStagingForPandoraConnectionString
+2021-04-29 12:07:24,713 - INFO [6] CNAStaging.Library.GlobalContext - Chiave prefix PanP10_
+2021-04-29 12:07:24,713 - INFO [6] CNAStaging.Library.GlobalContext - Chiave observed database CNAStaging.Properties.Settings.PandoraProd10ConnectionString
+2021-04-29 12:07:24,713 - INFO [6] CNAStaging.Library.GlobalContext - Provincia 10
+2021-04-29 12:07:24,713 - INFO [6] CNAStaging.Library.GlobalContext - Ambiente PROD
+2021-04-29 12:07:24,713 - INFO [6] CNAStaging.Library.GlobalContext - WorkingFolder   
+2021-04-29 12:07:24,713 - INFO [6] CNAStaging.Library.GlobalContext - RejectedFolder  
+2021-04-29 12:07:24,713 - INFO [6] CNAStaging.Library.GlobalContext - UfficioProvinciale  
+2021-04-29 12:07:24,713 - INFO [6] CNAStaging.Library.GlobalContext - PollingSleepMilliseconds 2000
+2021-04-29 12:07:24,713 - INFO [6] CNAStaging.Library.GlobalContext - StagingPrefixTable PanP10_
+2021-04-29 12:07:24,713 - INFO [6] CNAStaging.Library.GlobalContext - OpsLogService StagingPanP10
+2021-04-29 12:07:24,713 - INFO [6] CNAStaging.Library.GlobalContext - GlobalContext::ctor - uscita
+2021-04-29 12:07:24,713 - INFO [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::ctor - Default Polling in millisecondi 2000
+2021-04-29 12:07:24,713 - INFO [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Tempo di Polling in millisecondi 2000
+2021-04-29 12:07:24,775 - DEBUG [6] CNAStaging.Library.PackageInfo - PackageInfo::static_ctor: AppDomain.CurrentDomain.BaseDirectory: D:\Software\CNaStagingForPandora\PP10\
+2021-04-29 12:07:24,775 - DEBUG [6] CNAStaging.Library.PackageInfo - PackageInfo::static_ctor: AppDomain.CurrentDomain.RelativeSearchPath: 
+2021-04-29 12:07:24,791 - DEBUG [6] CNAStaging.Library.PackageInfo - PackageInfo::ctor - pacco ANAGID con record(RANAGID,select cast  ..., ANAGID, ...)
+2021-04-29 12:07:24,791 - DEBUG [6] CNAStaging.Library.PackageInfo - PackageInfo::ctor - pacco MdEnte con record(RMdEnte,FILE:MD_ENTE ..., MdEnte, ...)
+2021-04-29 12:07:24,791 - DEBUG [6] CNAStaging.Library.PackageInfo - PackageInfo::ctor - pacco MdEnte con record(RMdEnte,FILE:MD_ENTE ..., MdEnte, ...)
+2021-04-29 12:07:24,791 - DEBUG [6] CNAStaging.Library.PackageInfo - PackageInfo::ctor - pacco MdEnte con record(RMdEnte,FILE:MD_ENTE ..., MdEnte, ...)
+2021-04-29 12:07:24,791 - DEBUG [6] CNAStaging.Library.PackageInfo - PackageInfo::ctor - pacco MdEnte con record(RMdEnte,FILE:MD_ENTE ..., MdEnte, ...)
+2021-04-29 12:07:24,791 - DEBUG [6] CNAStaging.Library.PackageInfo - PackageInfo::ctor - pacco MdEnte con record(RMdEnte,FILE:MD_ENTE ..., MdEnte, ...)
+2021-04-29 12:07:24,791 - DEBUG [6] CNAStaging.Library.PackageInfo - PackageInfo::ctor - pacco MdPers con record(RMdPers,FILE:MD_PERS ..., MdPers, ...)
+2021-04-29 12:07:24,791 - DEBUG [6] CNAStaging.Library.PackageInfo - PackageInfo::ctor - pacco MdPers con record(RMdPers,FILE:MD_PERS ..., MdPers, ...)
+2021-04-29 12:07:24,791 - DEBUG [6] CNAStaging.Library.PackageInfo - PackageInfo::ctor - pacco MdPers con record(RMdPers,FILE:MD_PERS ..., MdPers, ...)
+2021-04-29 12:11:12,478 - INFO [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Pacco trattato MdEnte [Oid=Op=U Classe=servizi_comprati Oid=62109 EnteOid= PersonaOid= RecordPkey="AAAAAAAAAAAAAAAA"]
+2021-04-29 12:11:12,478 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData start
+2021-04-29 12:11:12,478 - DEBUG [6] CNAStaging.Library.Executor - Executor:: query for key to be found: select id_servizio_comp as '@id_serv_comp' ,sc.codice_part as '@codice_part',sc.id_cliente as '@id_anagrafica','!ENTE_TABLE?' as DummyName 
+from servizi_comprati sc where    dbo.Get_SeHaServizio( sc.codice_part,sc.id_anagrafica ) >0     and sc.id=91381
+2021-04-29 12:11:12,478 - ERROR [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run Errore in processing Pacco=Md.Ente for Op Oid=62109 Classe=servizi_comprati RefOid=62109 
+System.Data.SqlClient.SqlException (0x80131904): Invalid column name 'id_anagrafica'.
+   at System.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at System.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at System.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at System.Data.SqlClient.SqlDataReader.TryConsumeMetaData()
+   at System.Data.SqlClient.SqlDataReader.get_MetaData()
+   at System.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString, Boolean isInternal, Boolean forDescribeParameterEncryption, Boolean shouldCacheForAlwaysEncrypted)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReaderTds(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, Boolean async, Int32 timeout, Task& task, Boolean asyncWrite, Boolean inRetry, SqlDataReader ds, Boolean describeParameterEncryptionRequest)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method, TaskCompletionSource`1 completion, Int32 timeout, Task& task, Boolean& usedCache, Boolean asyncWrite, Boolean inRetry)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method)
+   at System.Data.SqlClient.SqlCommand.ExecuteReader(CommandBehavior behavior, String method)
+   at CNAStaging.Library.Extensions.<ExecuteQuery>d__3.MoveNext()
+   at System.Collections.Generic.List`1..ctor(IEnumerable`1 collection)
+   at System.Linq.Enumerable.ToList[TSource](IEnumerable`1 source)
+   at CNAStaging.Library.Executor.CreateStagingData(PackageInfo info, OperationLogAll op)
+   at CNAStaging.Library.DataSourceEndpoint.Run()
+ClientConnectionId:278209ad-d015-4749-bc68-a687d68b3a3d
+Error Number:207,State:1,Class:16
+2021-04-29 12:11:12,493 - INFO [6] CNAStaging.Library.DataSourceEndpoint - DataSourceEndpoint:::Run - Pacco trattato MdPers [Oid=Op=U Classe=servizi_comprati Oid=62109 EnteOid= PersonaOid= RecordPkey="AAAAAAAAAAAAAAAA"]
+2021-04-29 12:11:12,493 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData start
+2021-04-29 12:11:12,493 - DEBUG [6] CNAStaging.Library.Executor - Executor:: query for key to be found:   select id_servizio_comp as '@id_serv_comp' ,sc.codice_part as '@codice_part',sc.id_cliente as '@id_anagrafica','!PERSONA_TABLE?' as DummyName 
+  from anagrafiche_id ai join servizi_comprati sc on ai.codice_part=sc.codice_part and ai.id_anagrafica=sc.id_cliente
+  where  tipo_soggetto='P' AND TIPO_ENTE='P'  and dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0 and sc.id=91381 
+2021-04-29 12:11:12,509 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData  pacchetto creato in 15 millisecondi
+2021-04-29 12:11:12,509 - INFO [6] CNAStaging.Library.Executor - Executor::CreateStagingData end
