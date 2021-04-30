@@ -53,7 +53,10 @@ namespace CNAStaging.Library
 
                 CachePackageInfo cache = new CachePackageInfo();
 
-
+                string apath2OpSourcemap = System.IO.Path.Combine(System.IO.Path.GetDirectoryName(System.Reflection.Assembly.GetExecutingAssembly().Location), "OperationsSourceMapping.map");
+                MappingSource anewmap2OpSourcefromXml = LinqDataHelper.OperationSourceContextMapping(GlobalContext.Instance.NewSchema, GlobalContext.Instance.DefaultSchema, apath2OpSourcemap);
+                OperationsSourceDataContext initobserveddc = new OperationsSourceDataContext(context.ObservedConnectionString, anewmap2OpSourcefromXml);
+                
                 // NOTABENE  memory consumption
                 //  i due DataContext sono dentro il loop causa consumo di memoria da parte di Linq con uso di Sql e XML:
                 //  con Dispose invece il consumo di memoria non cresce.
@@ -69,6 +72,10 @@ namespace CNAStaging.Library
                     string path2OpSourcemap = System.IO.Path.Combine(System.IO.Path.GetDirectoryName(System.Reflection.Assembly.GetExecutingAssembly().Location), "OperationsSourceMapping.map");
                     MappingSource newmap2OpSourcefromXml = LinqDataHelper.OperationSourceContextMapping(GlobalContext.Instance.NewSchema, GlobalContext.Instance.DefaultSchema, path2OpSourcemap);
 
+                    var numOfOpsLogService = initobserveddc.ExecuteQuery(typeof(int), "select count(*) FROM {0} WHERE NAME = '{1}'", GlobalContext.Instance.SubscriptionTablename ,GlobalContext.Instance.OpsLogService);
+                    if (numOfOpsLogService.Cast<int>().FirstOrDefault() != 1)
+                        throw new Exception(string.Format("OpsLogService {0} non definito in table {1}!!!", GlobalContext.Instance.OpsLogService, GlobalContext.Instance.SubscriptionTablename));
+                        
                     using (StagingClassesDataContext dc = new StagingClassesDataContext(context.ConnectionString, newmapfromXml))
                     {
                         using (OperationsSourceDataContext observeddc = new OperationsSourceDataContext(context.ObservedConnectionString, newmap2OpSourcefromXml))
