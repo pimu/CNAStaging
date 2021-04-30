@@ -35,6 +35,8 @@ namespace CNAStaging.Library
         public string NewSchema { get; private set; }
         public string DefaultSchema { get; private set; }
 
+        public string SubscriptionTablename { get; private set; }
+
         public string OpsLogService { get; private set; }
         public bool OpsLogUpdateAllColumns { get; private set; }
         
@@ -91,6 +93,8 @@ namespace CNAStaging.Library
                 // NB: default schema == "dbo"
                 DefaultSchema = string.IsNullOrEmpty(ConfigurationManager.AppSettings["OpsLog.DefaultSchema"])?"dbo" : ConfigurationManager.AppSettings["OpsLog.DefaultSchema"];
 
+                // NB: default subscription table == "subscription"
+                SubscriptionTablename = string.IsNullOrEmpty(ConfigurationManager.AppSettings["OpsLog.SubscriptionTablename"]) ? "SUBSCRIPTION" : ConfigurationManager.AppSettings["OpsLog.SubscriptionTablename"];
                 OpsLogService = "" + ConfigurationManager.AppSettings["OpsLog.Service"];
                 OpsLogUpdateAllColumns = (ConfigurationManager.AppSettings["OpsLog.UpdateAllColumns"]=="true");
 
