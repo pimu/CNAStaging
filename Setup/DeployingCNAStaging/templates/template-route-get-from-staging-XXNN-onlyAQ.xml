@@ -155,7 +155,7 @@
                             <javaScript>{Staging.route.F24.matchexpression}</javaScript> 
 								<to uri="jmsgbltx:{Staging.route.F24.outputqueue}"/>
 						</when>
-{F24.case.commentout.end} 
+{F24.case.commentout.end}{Ambiente.case0.full}{Sicurplan.case0.full}
 						<when>
 							<javaScript>{Staging.route.TessWeb.matchexpression}</javaScript> 
 							<to uri="jmsgbltx:{Staging.route.TessWeb.outputqueue}"/>
