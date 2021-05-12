@@ -1,0 +1,45 @@
+<blob ambiente="PROD" classe="anagrafiche_vr" data_creazione="2021-05-11T11:05:57" provincia="81" rootpacco="ente" tipoevento="U" tipoxml="Md.Ente" utente="CNAStaging">
+    <ente>
+        <cod>G0001023</cod>
+        <natura_giuridica>002</natura_giuridica>
+        <tipo_anagrafica>G</tipo_anagrafica>
+        <cod_fiscale>0000001181850114</cod_fiscale>
+        <partita_iva>01181850114</partita_iva>
+        <ragione_sociale>AUTOFFICINA M.B. SERVICE</ragione_sociale>
+        <omo_codice>0</omo_codice>
+        <cod_attiv_istat_2007>452010</cod_attiv_istat_2007>
+        <telefono>0187802026</telefono>
+        <fax>0187802026</fax>
+        <cellulare>3382783686</cellulare>
+        <email>benvenuto.moretto@libero.it</email>
+        <cliente_cna>
+            <cod_ufficio>000</cod_ufficio>
+            <ini_cliente>2020-01-01</ini_cliente>
+            <stato_giuridico>1</stato_giuridico>
+        </cliente_cna>
+        <impresa>
+            <artigiana>
+                <data_delibera_aa>1900-01-01</data_delibera_aa>
+            </artigiana>
+        </impresa>
+        <sedi_md>
+            <dati_sedi>
+                <tipo>SL</tipo>
+                <cod_insed>1</cod_insed>
+                <inizio>2020-01-01</inizio>
+                <cod_comune>011019</cod_comune>
+                <indirizzo_comp>VIA RONA 102</indirizzo_comp>
+                <cap>19016</cap>
+            </dati_sedi>
+        </sedi_md>
+        <servizi_comprati>
+            <dati_servizio_comprato>
+                <codice_servizio>A01000</codice_servizio>
+                <id_servizio_offerto>000006</id_servizio_offerto>
+                <id_servizio_comprato>002578</id_servizio_comprato>
+                <inizio_servizio>2008-01-25</inizio_servizio>
+                <coduff_servcomp>000</coduff_servcomp>
+            </dati_servizio_comprato>
+        </servizi_comprati>
+    </ente>
+</blob>

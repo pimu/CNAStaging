@@ -1,0 +1,43 @@
+<blob ambiente="PROD" classe="servizi_comprati" data_creazione="2021-05-11T11:06:40" provincia="81" rootpacco="ente" tipoevento="I" tipoxml="Md.Ente" utente="CNAStaging">
+    <ente>
+        <cod>G0001024</cod>
+        <natura_giuridica>015</natura_giuridica>
+        <tipo_anagrafica>F</tipo_anagrafica>
+        <cod_fiscale>FRLNCL69A11I449B</cod_fiscale>
+        <partita_iva>00942530114</partita_iva>
+        <ragione_sociale>FERULLI NICOLA</ragione_sociale>
+        <omo_codice>0</omo_codice>
+        <cod_attiv_istat_2007>16232</cod_attiv_istat_2007>
+        <cellulare>3388895752</cellulare>
+        <email>nicola60@alice.it</email>
+        <cliente_cna>
+            <cod_ufficio>000</cod_ufficio>
+            <ini_cliente>2020-01-01</ini_cliente>
+            <stato_giuridico>1</stato_giuridico>
+        </cliente_cna>
+        <impresa>
+            <artigiana>
+                <data_delibera_aa>1900-01-01</data_delibera_aa>
+            </artigiana>
+        </impresa>
+        <sedi_md>
+            <dati_sedi>
+                <tipo>SL</tipo>
+                <cod_insed>1</cod_insed>
+                <inizio>2020-01-01</inizio>
+                <cod_comune>011027</cod_comune>
+                <indirizzo_comp>VIA SAN GOTTARDO 5</indirizzo_comp>
+                <cap>19038</cap>
+            </dati_sedi>
+        </sedi_md>
+        <servizi_comprati>
+            <dati_servizio_comprato>
+                <codice_servizio>A01000</codice_servizio>
+                <id_servizio_offerto>000006</id_servizio_offerto>
+                <id_servizio_comprato>002580</id_servizio_comprato>
+                <inizio_servizio>2017-07-25</inizio_servizio>
+                <coduff_servcomp>000</coduff_servcomp>
+            </dati_servizio_comprato>
+        </servizi_comprati>
+    </ente>
+</blob>

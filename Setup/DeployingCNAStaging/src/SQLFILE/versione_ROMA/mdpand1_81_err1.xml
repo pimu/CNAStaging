@@ -1,0 +1,40 @@
+<blob ambiente="PROD" classe="anagrafiche_vr" data_creazione="2021-04-26T17:49:02" provincia="81" rootpacco="ente" tipoevento="U" tipoxml="Md.Ente" utente="CNAStaging">
+    <ente>
+        <cod>G0CERLOR</cod>
+        <natura_giuridica>015</natura_giuridica>
+        <tipo_anagrafica>F</tipo_anagrafica>
+        <cod_fiscale>CRSLNZ70C14E463S</cod_fiscale>
+        <partita_iva>01470130111</partita_iva>
+        <ragione_sociale>LC INSTRUMENTATION di Ceresa Lorenzo</ragione_sociale>
+        <omo_codice>0</omo_codice>
+        <cod_attiv_istat_2007>331309</cod_attiv_istat_2007>
+        <email>lore.oterman@gmail.com</email>
+        <cliente_cna>
+            <cod_ufficio>002</cod_ufficio>
+            <ini_cliente>2019-01-01</ini_cliente>
+            <stato_giuridico>1</stato_giuridico>
+        </cliente_cna>
+        <impresa>
+            <num_prov_cciaa>SP - 209838</num_prov_cciaa>
+        </impresa>
+        <sedi_md>
+            <dati_sedi>
+                <tipo>SL</tipo>
+                <cod_insed>1</cod_insed>
+                <inizio>2019-01-01</inizio>
+                <cod_comune>011026</cod_comune>
+                <indirizzo_comp>VIA CUCCALARA 11</indirizzo_comp>
+                <cap>19037</cap>
+            </dati_sedi>
+        </sedi_md>
+        <servizi_comprati>
+            <dati_servizio_comprato>
+                <codice_servizio>C01000</codice_servizio>
+                <id_servizio_offerto>000007</id_servizio_offerto>
+                <id_servizio_comprato>000117</id_servizio_comprato>
+                <inizio_servizio>2020-01-01</inizio_servizio>
+                <coduff_servcomp>002</coduff_servcomp>
+            </dati_servizio_comprato>
+        </servizi_comprati>
+    </ente>
+</blob>
