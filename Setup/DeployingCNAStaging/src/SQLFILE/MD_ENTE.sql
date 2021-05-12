@@ -114,7 +114,7 @@ for xml path('dati_indipendenti'),elements,Type) as 'ente/indipendenti'
 	,case when sc1.id_motivo_inizio is not null then (select lv.codice from lista_valori lv where nome_campo='sc_motivo_inizio' and id_lista_valori=sc1.id_motivo_inizio)
 		else null
 	end  as 'sc_motivo_inizio'
-	,case when sc1.id_motivo_inizio is not null then (select lv.codice from lista_valori lv where nome_campo='sc_motivo_fine' and id_lista_valori=sc1.id_motivo_inizio)
+	,case when sc1.id_motivo_fine is not null then (select lv.codice from lista_valori lv where nome_campo='sc_motivo_fine' and id_lista_valori=sc1.id_motivo_fine)
 		else null
 	end  as 'sc_motivo_fine'
 	,sc1.campo_prov as 'campo_prov'
