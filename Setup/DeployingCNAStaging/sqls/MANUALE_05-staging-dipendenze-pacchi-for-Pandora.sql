@@ -2,7 +2,7 @@
 USE [CNAStagingForPandora]
 GO
 
-delete from [dbo].[{Pandora.stagingprefixtable}staging_dipendenze] where oid in (2,3,4,5,6,7,8,9,10,11,12,13,14,15,16);
+delete from [dbo].[{Pandora.stagingprefixtable}staging_dipendenze] where oid in (2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17);
 delete from [dbo].[{Pandora.stagingprefixtable}staging_pacchi] where oid in (101,102,103);
 
 INSERT [dbo].[{Pandora.stagingprefixtable}staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (101, N'ANAGID', N'pacco per test Anagrafiche_Id', N'select cast ((SELECT @PARAM1, @PARAM3 as OIDx FROM @PARAM2 WHERE OID=@PARAM3  FOR XML AUTO,ELEMENTS XSINIL) as XML)', N'query zero', N'ANAGRAFICHE_ID')
@@ -82,6 +82,11 @@ GO
 INSERT [dbo].[{Pandora.stagingprefixtable}staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (16, N'MdEnte', N'anagrafiche_inf', N'*', N'0', N'  select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
   from anagrafiche_id ai join anagrafiche_inf av on ai.codice_part=av.codice_part and ai.id_anagrafica = av.id_anagrafica  
   where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  and  av.id={1}', NULL, NULL)
+GO
+
+INSERT [dbo].[{Pandora.stagingprefixtable}staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (17, N'MdPers', N'contatti', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!PERSONA_TABLE?'' as DummyName from anagrafiche_id ai 
+  join contatti c on ai.codice_part=c.codice_part and ai.id_anagrafica=c.id_anagrafica where tipo_soggetto=''P'' 
+  and dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0 and c.id={1}', N'telefono,fax,cellulare,email', N'9,11,7,5')
 GO
 
 SET IDENTITY_INSERT [dbo].[{Pandora.stagingprefixtable}staging_dipendenze] OFF
