@@ -25,6 +25,10 @@
               <xs:element name="localita_ente_doc_riconoscimento" type="xs:string" /> <!-- fine documento di riconoscimento -->
               <xs:element name="forzatura_cf" type="xs:integer" />
               <xs:element name="stato_civile" type="xs:integer" /> <!-- valore ultimo dello stato civile, sull onpostStatoCivile di persona se pOld <> pNew e pOld diverso da null -> creo personaSto  -->
+              <xs:element name="telefono" type="xs:string" />
+							<xs:element name="cellulare" type="xs:string" />
+							<xs:element name="email" type="xs:string" />
+							<xs:element name="sezione" type="xs:string" />
               <xs:element name="clientep">
 								<xs:complexType>
 									<xs:sequence>
