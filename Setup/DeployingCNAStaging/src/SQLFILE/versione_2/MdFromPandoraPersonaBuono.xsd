@@ -28,7 +28,6 @@
               <xs:element name="telefono" type="xs:string" />
 							<xs:element name="cellulare" type="xs:string" />
 							<xs:element name="email" type="xs:string" />
-							<xs:element name="sezione" type="xs:string" />
               <xs:element name="clientep">
 								<xs:complexType>
 									<xs:sequence>
