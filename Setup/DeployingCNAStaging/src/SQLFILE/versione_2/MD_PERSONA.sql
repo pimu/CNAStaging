@@ -23,8 +23,11 @@ select
 	,ainf.doc_ric_comune_ente as 'pers/comune_ente_doc_riconoscimento'
 	,ainf.doc_ric_localita_ente as 'pers/localita_ente_doc_riconoscimento' --fine documenti riconoscimento
 	,av.forzatura_cf as 'pers/forzatura_cf'
-	,av.stato_civile as 'pers/stato_civile' -- valore ultimo dello stato civile, sull onpostStatoCivile di persona se pOld <> pNew e pOld diverso da null -> creo personaSto 
+	,rtrim(av.stato_civile) as 'pers/stato_civile' -- valore ultimo dello stato civile, sull onpostStatoCivile di persona se pOld <> pNew e pOld diverso da null -> creo personaSto 
 	, ai.id_anagrafica as 'pers/ai_oid'
+	,cc.telefono as 'pers/telefono'
+	,cc.cellulare as 'pers/cellulare'
+	,cc.email as 'pers/email'
 
 	, (select top 1 sc.codice_sede  from servizi_comprati sc
  join servizi s on s.id_servizio=sc.id_servizio and s.codice like 'cli%' 
