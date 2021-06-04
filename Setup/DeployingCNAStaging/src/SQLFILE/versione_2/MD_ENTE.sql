@@ -355,7 +355,7 @@ where AEI.tipo_soggetto='e' and EEI.tipo_soggetto='e'
   --and   (  AEI.id_anagrafica=ai.id_anagrafica  OR  EEI.id_anagrafica=ai.id_anagrafica ) # QUESTA RIGA SERVE PER FAR VEDERE LO SCHEMINO ANCHE QUANDO VIENE INTERROGATA LA AZIENDA MADRE (EE IN QUESTO CASO)
 for xml path('dati_societa_socia'),elements,Type) as 'ente/societa_socie_md'
 
-,'2.210429' as 'ver/mdpand'
+,'2.210604' as 'ver/mdpand'
 
  from  anagrafiche_id ai join anagrafiche_vr av
  on ai.codice_part=av.codice_part and ai.id_anagrafica=av.id_anagrafica and ai.prog_vr_corr=av.prog_vr
