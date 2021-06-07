@@ -24,6 +24,8 @@ select
 	,ainf.doc_ric_localita_ente as 'pers/localita_ente_doc_riconoscimento' --fine documenti riconoscimento
 	,av.forzatura_cf as 'pers/forzatura_cf'
 	,rtrim(av.stato_civile) as 'pers/stato_civile' -- valore ultimo dello stato civile, sull onpostStatoCivile di persona se pOld <> pNew e pOld diverso da null -> creo personaSto 
+	,av.var_st_civile_aaaamm as 'pers/var_st_civile_aaaamm' -- per lo stato civile
+	,av.data_inizio_validita as 'pers/data_inizio_validita' -- per lo stato civile
 	, ai.id_anagrafica as 'pers/ai_oid'
 	,cc.telefono as 'pers/telefono'
 	,cc.cellulare as 'pers/cellulare'
