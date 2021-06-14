@@ -25,7 +25,7 @@
               <xs:element name="localita_ente_doc_riconoscimento" type="xs:string" /> <!-- fine documento di riconoscimento -->
               <xs:element name="forzatura_cf" type="xs:integer" />
               <xs:element name="stato_civile" type="xs:integer" /> <!-- valore ultimo dello stato civile, sull onpostStatoCivile di persona se pOld <> pNew e pOld diverso da null -> creo personaSto  -->
-              <xs:element name="var_st_civile_aaaamm" type="xs:integer" /> 
+              <xs:element name="var_st_civile_aaaamm" type="xs:string" /> 
               <xs:element name="data_inizio_validita" type="xs:date" />
               <xs:element name="telefono" type="xs:string" />
 							<xs:element name="cellulare" type="xs:string" />
