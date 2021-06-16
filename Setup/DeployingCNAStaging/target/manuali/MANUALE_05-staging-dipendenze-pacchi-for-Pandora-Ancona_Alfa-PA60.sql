@@ -105,7 +105,4 @@ FROM SYSCOLUMNS C
 INNER JOIN SYSOBJECTS O
 ON C.ID = O.ID WHERE O.NAME ='anagrafiche_vr' order by C.Colid
 */
-
-,stato_civile, var_st_civile_aaaamm
-,99,103	
-
+ 
