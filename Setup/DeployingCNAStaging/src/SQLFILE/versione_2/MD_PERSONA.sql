@@ -35,9 +35,11 @@ select
  join servizi s on s.id_servizio=sc.id_servizio and s.codice like 'cli%' 
  where  sc.id_cliente=av.id_anagrafica ORDER BY SC.DATA_FINE_VALIDITA DESC ) as 'pers/clientep/cod_ufficio'
 	
-, (select top 1 sc.data_inizio_validita  from servizi_comprati sc
- join servizi s on s.id_servizio=sc.id_servizio and s.codice like 'cli%' 
- where  sc.id_cliente=av.id_anagrafica ORDER BY SC.data_inizio_validita DESC ) as 'pers/clientep/ini_cliente'
+--, (select top 1 sc.data_inizio_validita  from servizi_comprati sc
+-- join servizi s on s.id_servizio=sc.id_servizio and s.codice like 'cli%' 
+-- where  sc.id_cliente=av.id_anagrafica ORDER BY SC.data_inizio_validita DESC ) as 'pers/clientep/ini_cliente'
+
+ , isnull(ai.inizio_cliente, CAST('1888-11-11' as datetime) ) as 'pers/clientep/ini_cliente'
 
 -- dati indirizzo
 	,(select tipo as 'tipo'

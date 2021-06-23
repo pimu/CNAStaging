@@ -43,11 +43,11 @@ end as 'ente/ragione_sociale'
  join servizi s on s.id_servizio=sc.id_servizio and s.codice like 'cli%' 
  where  sc.id_cliente=av.id_anagrafica ORDER BY SC.DATA_FINE_VALIDITA DESC),'000' ) as 'ente/cliente_cna/cod_ufficio'
 	
-, isnull((select top 1 sc.data_inizio_validita  from servizi_comprati sc
- join servizi s on s.id_servizio=sc.id_servizio and s.codice like 'cli%' 
- where  sc.id_cliente=av.id_anagrafica ORDER BY SC.data_inizio_validita DESC), CAST('1888-11-11' as datetime) ) as 'ente/cliente_cna/ini_cliente'
+--, isnull((select top 1 sc.data_inizio_validita  from servizi_comprati sc
+-- join servizi s on s.id_servizio=sc.id_servizio and s.codice like 'cli%' 
+-- where  sc.id_cliente=av.id_anagrafica ORDER BY SC.data_inizio_validita DESC), CAST('1888-11-11' as datetime) ) as 'ente/cliente_cna/ini_cliente'
 
- 
+, isnull(ai.inizio_cliente, CAST('1888-11-11' as datetime) ) as 'ente/cliente_cna/ini_cliente'
 
 ,av.tipo_contabilita as 'ente/cliente_cna/tipo_contabilita'
 ,av.tipo_contabilita_ap as 'ente/cliente_cna/tipo_contabilita_ap'
