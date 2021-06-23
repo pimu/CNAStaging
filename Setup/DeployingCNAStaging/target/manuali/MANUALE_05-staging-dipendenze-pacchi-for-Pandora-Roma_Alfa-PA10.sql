@@ -23,7 +23,7 @@ INSERT [dbo].[PanA10_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER],
 from indipendenti i where dbo.Get_SeHaServizio( i.codice_part,i.id_anagrafica ) >0 and i.id={1}', N'data_ingresso, data_recesso , carica ,posizione, id_firmato_delega', N'5,3,4,7,6')
 GO
 INSERT [dbo].[PanA10_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (5, N'MdEnte', N'anagrafiche_id', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName  from anagrafiche_id ai 
-  where tipo_soggetto=''E''  AND dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0  and  ai.id={1}', N'nascita_data, nascita_luogo , sigla ,sesso, cognome, nome, fine_iva, data_cessazione, comune_nascita, data_inizio_iva, codice_nazionalita', N'45,43,60,50,61,53,11,12,44,42,41
+  where tipo_soggetto=''E''  AND dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0  and  ai.id={1}', N'nascita_data, nascita_luogo , sigla ,sesso, cognome, nome, fine_iva, data_cessazione, comune_nascita, data_inizio_iva, codice_nazionalita,inizio_cliente', N'45,43,60,50,61,53,11,12,44,42,41,69
 ')
 GO
 INSERT [dbo].[PanA10_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (6, N'MdEnte', N'anagrafiche_vr', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
@@ -39,7 +39,7 @@ INSERT [dbo].[PanA10_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER],
   and  (  dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0 
   OR EXISTS (SELECT 1 FROM indipendenti I    WHERE   i.codice_part=ai.codice_part and i.id_indipendente=ai.id_anagrafica AND dbo.Get_SeHaServizio ( i.codice_part, i.id_anagrafica ) >0  ) 
   ) 
-  and  ai.id={1}', N'nascita_data, nascita_luogo , sigla ,sesso, cognome, nome, fine_iva, data_cessazione, comune_nascita, data_inizio_iva, codice_nazionalita', N'45,43,60,50,61,53,11,12,44,42,41')
+  and  ai.id={1}', N'nascita_data, nascita_luogo , sigla ,sesso, cognome, nome, fine_iva, data_cessazione, comune_nascita, data_inizio_iva, codice_nazionalita,inizio_cliente', N'45,43,60,50,61,53,11,12,44,42,41,69')
 GO
 INSERT [dbo].[PanA10_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (9, N'MdPers', N'anagrafiche_vr', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!PERSONA_TABLE?''  as DummyName from anagrafiche_id ai 
   join anagrafiche_vr av on ai.codice_part=av.codice_part and ai.id_anagrafica = av.id_anagrafica and ai.prog_vr_corr=av.prog_vr where  tipo_soggetto=''P'' AND TIPO_ENTE=''P'' 
