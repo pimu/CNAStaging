@@ -91,14 +91,15 @@ end as 'ente/ragione_sociale'
 ,av.data_iscrizione_cciaa as 'ente/impresa/data_iscrizione_cciaa'
 ,av.data_inizio_attiv_cciaa as 'ente/impresa/data_ini_attiv'
 ,av.data_cessazione_cciaa as 'ente/impresa/data_cessaz_cciaa'
---,av.stato_attiv_cciaa as 'ente/impresa/stato_attivita'  -- ########################################
-,case 
-	when av.stato_giuridico='0' then '1'
-	when av.stato_giuridico=1 then 2
-	when av.stato_giuridico=2 then 3
-	when av.stato_giuridico=5 then 4 
-end as 'ente/impresa/stato_attivita'
-
+--,av.stato_attiv_cciaa as 'ente/impresa/stato_attivita'  -- ######################################## DOPO AVER SISTEMATO PANDORA E' PIU CORRETTO MANDARE QUESTO
+-- ANALISI SBAGLIATA DI AGNESE
+-- ,case 
+	-- when av.stato_giuridico='0' then '1'
+	-- when av.stato_giuridico=1 then 2
+	-- when av.stato_giuridico=2 then 3
+	-- when av.stato_giuridico=5 then 4 
+-- end as 'ente/impresa/stato_attivita'
+,av.stato_giuridico as 'ente/impresa/stato_attivita'
 --ente/impresa/autotrasportatore
 -- da [doc_ric_tipo] fibo a [doc_ric_localita_ente] sono di persona e non vanno presi
 ,inf.autotrasp_inizio  as 'ente/impresa/autotrasportatore/ini_autotrasp'
