@@ -1,0 +1,35 @@
+<blob ambiente="PROD" classe="anagrafiche_vr" data_creazione="2021-07-15T15:10:02" provincia="10" rootpacco="pers" tipoevento="U" tipoxml="Md.Persona" utente="CNAStaging">
+    <pers>
+        <codice>AP004640</codice>
+        <cod_fiscale>BRSNIO60E29Z129O</cod_fiscale>
+        <cognome>BORS</cognome>
+        <nome>IOAN</nome>
+        <data_nascita>1960-05-29</data_nascita>
+        <comune_nascita>999999</comune_nascita>
+        <sesso>M</sesso>
+        <forzatura_cf>0</forzatura_cf>
+        <data_inizio_validita>2020-01-01</data_inizio_validita>
+        <ai_oid>70375</ai_oid>
+        <telefono>3465153000</telefono>
+        <clientep>
+            <ini_cliente>1888-11-11T00:00:00</ini_cliente>
+        </clientep>
+        <indirizzi>
+            <indirizzo_i>
+                <tipo>RE</tipo>
+                <codice_part>10</codice_part>
+                <id_anagrafica>70375</id_anagrafica>
+                <prog_vr>1</prog_vr>
+                <cod_indirizzo>1</cod_indirizzo>
+                <toponimo>VIA </toponimo>
+                <indirizzo>AMILCARE PAOLUCCI </indirizzo>
+                <num_civico>10</num_civico>
+                <cod_comune>058091</cod_comune>
+                <cap>00123</cap>
+                <nazione>ITA</nazione>
+                <data_var_indirizzo>1900-01-01T00:00:00</data_var_indirizzo>
+            </indirizzo_i>
+        </indirizzi>
+        <ver_mdpand>2.210623</ver_mdpand>
+    </pers>
+</blob>
