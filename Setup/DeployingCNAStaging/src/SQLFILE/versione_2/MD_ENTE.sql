@@ -130,6 +130,24 @@ end as 'ente/ragione_sociale'
 
 ,av.inizio_piccola_impresa as 'ente/impresa/pi/ini_pi'
 ,av.fine_piccola_impresa as 'ente/impresa/pi/fine_pi'
+
+,ina.sede_inail_comp as 'ente/clienteinail/sede_inail_comp'
+,ina.numero_rate as 'ente/clienteinail/numero_rate'
+,ina.mese_decor_autoliq as 'ente/clienteinail/mese_decor_autoliq'
+,ina.controcodice_cliente as 'ente/clienteinail/controcodice_cliente'
+,ina.codice_pin as 'ente/clienteinail/codice_pin'
+,ina.acconto_sul_versamento as 'ente/clienteinail/acconto_sul_versamento'
+,ina.inizio_servizio as 'ente/clienteinail/inizio_servizio'
+,ina.ritiro_servizio as 'ente/clienteinail/ritiro_servizio'
+,ina.dt_stampa_delega as 'ente/clienteinail/dt_stampa_delega'
+,ina.dt_stampa_revoca as 'ente/clienteinail/dt_stampa_revoca'
+,ina.data_cessazione_inail as 'ente/clienteinail/data_cessazione_inail'
+,ina.codice_cura_di as 'ente/clienteinail/codice_cura_di'
+,ina.a_cura_di as 'ente/clienteinail/a_cura_di'
+,ina.autoriz_vidimazione_mono as 'ente/clienteinail/autoriz_vidimazione_mono'
+,ina.numero_autorizzazione_mono as 'ente/clienteinail/numero_autorizzazione_mono'
+,ina.data_autorizzazione_mono as 'ente/clienteinail/data_autorizzazione_mono'
+
 ---sede 
 -- IN INSERT:
 -- 1) se il record non esiste bisogna inserire applicando i dati dell'indirizzo presenti e i flag cosi come sono. 
@@ -356,7 +374,7 @@ where AEI.tipo_soggetto='e' and EEI.tipo_soggetto='e'
   --and   (  AEI.id_anagrafica=ai.id_anagrafica  OR  EEI.id_anagrafica=ai.id_anagrafica ) # QUESTA RIGA SERVE PER FAR VEDERE LO SCHEMINO ANCHE QUANDO VIENE INTERROGATA LA AZIENDA MADRE (EE IN QUESTO CASO)
 for xml path('dati_societa_socia'),elements,Type) as 'ente/societa_socie_md'
 
-,'2.210907' as 'ente/ver_mdpand'
+,'2.210909' as 'ente/ver_mdpand'
 
  from  anagrafiche_id ai join anagrafiche_vr av
  on ai.codice_part=av.codice_part and ai.id_anagrafica=av.id_anagrafica and ai.prog_vr_corr=av.prog_vr

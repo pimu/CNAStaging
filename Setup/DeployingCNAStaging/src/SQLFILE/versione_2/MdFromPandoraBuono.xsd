@@ -162,6 +162,31 @@
 								</xs:complexType>
 							</xs:element>
 
+							<xs:element name="clienteinail">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="sede_inail_comp" type="xs:string" />
+                                        <xs:element name="numero_rate" type="xs:string" />
+                                        <xs:element name="mese_decor_autoliq" type="xs:string" />
+                                        <xs:element name="controcodice_cliente" type="xs:integer" />
+                                        <xs:element name="codice_pin" type="xs:integer" />
+                                        <xs:element name="acconto_sul_versamento" type="xs:decimal" />
+                                        <xs:element name="inizio_servizio" type="xs:dateTime" />
+                                        <xs:element name="ritiro_servizio" type="xs:dateTime" />
+                                        <xs:element name="dt_stampa_delega" type="xs:dateTime" />
+                                        <xs:element name="dt_stampa_revoca" type="xs:dateTime" />
+                                        <xs:element name="data_cessazione_inail" type="xs:dateTime" />
+                                        <xs:element name="codice_cura_di" type="xs:string" />
+                                        <xs:element name="a_cura_di" type="xs:string" />
+
+                                        <xs:element name="autoriz_vidimazione_mono" type="xs:int" />  <!-- ######## bit -->
+                                        <xs:element name="numero_autorizzazione_mono" type="xs:string" />
+                                        <xs:element name="data_autorizzazione_mono" type="xs:dateTime" />
+
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+
 
 							<xs:element name="attivita_fiscale_md">
 								<xs:complexType>
