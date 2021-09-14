@@ -24,7 +24,7 @@ Facendo un esempio, dato un ambiente di cui fare il rollout, diciamo PA12 (ambie
 
 - preparare  la configurazione nello script **config_data_CNAStagingForPandora.ps1** andando a definire in pratica una chiave "PA12" con relativo Hash (insieme di coppie chiavi-valore, simile a Dictionary di C# per fare un esempio) 
 
-- eseguire script to-refresh-local-artifacts.ps1
+- eseguire script **to-refresh-local-artifacts.ps1**
 
 - verificare che siano stati generati "correttamente" i seguenti file:
     
