@@ -91,8 +91,7 @@ end as 'ente/ragione_sociale'
 ,av.data_iscrizione_cciaa as 'ente/impresa/data_iscrizione_cciaa'
 ,av.data_inizio_attiv_cciaa as 'ente/impresa/data_ini_attiv'
 ,av.data_cessazione_cciaa as 'ente/impresa/data_cessaz_cciaa'
---,av.stato_attiv_cciaa as 'ente/impresa/stato_attivita'  -- ######################################## DOPO AVER SISTEMATO PANDORA E' PIU CORRETTO MANDARE QUESTO
--- ANALISI SBAGLIATA DI AGNESE
+--,av.stato_attiv_cciaa as 'ente/impresa/stato_attivita'  -- ####################################### AGNESE:  DOPO AVER SISTEMATO PANDORA E' PIU CORRETTO MANDARE QUESTO
 -- ,case 
 	-- when av.stato_giuridico='0' then '1'
 	-- when av.stato_giuridico=1 then 2
@@ -134,6 +133,7 @@ end as 'ente/ragione_sociale'
 ,ina.sede_inail_comp as 'ente/clienteinail/sede_inail_comp'
 ,ina.numero_rate as 'ente/clienteinail/numero_rate'
 ,ina.mese_decor_autoliq as 'ente/clienteinail/mese_decor_autoliq'
+,ina.codice_cliente as 'ente/clienteinail/codice_cliente'
 ,ina.controcodice_cliente as 'ente/clienteinail/controcodice_cliente'
 ,ina.codice_pin as 'ente/clienteinail/codice_pin'
 ,ina.acconto_sul_versamento as 'ente/clienteinail/acconto_sul_versamento'
