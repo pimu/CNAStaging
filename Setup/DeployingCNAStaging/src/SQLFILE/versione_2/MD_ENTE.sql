@@ -380,6 +380,7 @@ for xml path('dati_societa_socia'),elements,Type) as 'ente/societa_socie_md'
  on ai.codice_part=av.codice_part and ai.id_anagrafica=av.id_anagrafica and ai.prog_vr_corr=av.prog_vr
  join anagrafiche_inf inf on inf.codice_part=ai.codice_part and inf.id_anagrafica =ai.id_anagrafica
  left join contatti cc on cc.codice_part=ai.codice_part and cc.id_anagrafica=ai.id_anagrafica
+  left join inail ina on ina.codice_part=ai.codice_part and ina.id_anagrafica=ai.id_anagrafica
  where ai.tipo_soggetto='E' -- and so.id_md is not null
 -- and ai.id_anagrafica=99267
  and ai.id_anagrafica=@id_anagrafica and  ai.codice_part=@codice_part
