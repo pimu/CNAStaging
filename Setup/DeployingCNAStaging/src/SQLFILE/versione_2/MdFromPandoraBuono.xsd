@@ -162,12 +162,13 @@
 								</xs:complexType>
 							</xs:element>
 
-							<xs:element name="clienteinail">
+							<xs:element name="cliente_inail_md">
 								<xs:complexType>
 									<xs:sequence>
 										<xs:element name="sede_inail_comp" type="xs:string" />
                                         <xs:element name="numero_rate" type="xs:string" />
                                         <xs:element name="mese_decor_autoliq" type="xs:string" />
+                                        <xs:element name="codice_cliente" type="xs:decimal" />
                                         <xs:element name="controcodice_cliente" type="xs:integer" />
                                         <xs:element name="codice_pin" type="xs:integer" />
                                         <xs:element name="acconto_sul_versamento" type="xs:decimal" />
@@ -396,6 +397,56 @@
 									</xs:sequence>
 								</xs:complexType>
 							</xs:element>
+
+							<xs:element name="inps_md">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element maxOccurs="unbounded" name="dati_inps_md">
+											<xs:complexType>
+												<xs:sequence>
+
+													<xs:element name="data_apertura" type="xs:date" />
+													<xs:element name="data_chiusura" type="xs:date" />
+													<xs:element name="motivo_chiusura" type="xs:string" />
+													<xs:element name="matricola" type="xs:string" />
+
+													<xs:element name="csc" type="xs:string" />
+													<xs:element name="cod_autorizzazione" type="xs:string" />
+													<xs:element name="zona" type="xs:string" />
+													<xs:element name="cod_attivita" type="xs:string" />
+
+													<xs:element name="id" type="xs:integer" />
+													<xs:element name="cod_particolarita" type="xs:string" />
+													<xs:element name="cod_fiscalizzazione" type="xs:string" />
+													<xs:element name="tipo_azienda" type="xs:string" />
+
+													<xs:element name="num_apprendisti" type="xs:decimal" />
+													<xs:element name="num_impiegati" type="xs:decimal" />
+													<xs:element name="num_operai" type="xs:decimal" />
+
+													<xs:element name="cod_settore" type="xs:string" />
+													<xs:element name="cod_settore_aa_prec" type="xs:string" />
+													<xs:element name="no_supporto_magnetico_01M" type="xs:string" />
+													<xs:element name="elaborazione_01M" type="xs:string" />
+													<xs:element name="no_supporto_magnetico_dm" type="xs:string" />
+
+													<xs:element name="posizione" type="xs:decimal" />
+													<xs:element name="cida" type="xs:string" />
+													<xs:element name="zona_tariffaria" type="xs:string" />
+													<xs:element name="tipologia_agricola" type="xs:decimal" />
+													<xs:element name="contribuzione_agricola" type="xs:decimal" />
+
+													<xs:element name="artigianato_indotto" type="xs:string" />
+													<xs:element name="inibisci_cigs" type="xs:string" />
+													<xs:element name="inibisce_sgravio_edilizia" type="xs:string" />
+
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+
 
 						</xs:sequence>
 					</xs:complexType>
