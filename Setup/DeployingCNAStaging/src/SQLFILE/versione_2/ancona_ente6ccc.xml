@@ -39,7 +39,7 @@
             <data_cessaz_aa>2021-03-03</data_cessaz_aa>
           </artigiana>
         </impresa>
-        <clienteinail>
+        <cliente_inail_md>
           <sede_inail_comp>21700</sede_inail_comp>
           <numero_rate>2</numero_rate>
           <mese_decor_autoliq>12</mese_decor_autoliq>
@@ -53,7 +53,7 @@
           <autoriz_vidimazione_mono>1</autoriz_vidimazione_mono>
           <numero_autorizzazione_mono>1234567AU</numero_autorizzazione_mono>
           <data_autorizzazione_mono>2020-07-01T00:00:00</data_autorizzazione_mono>
-        </clienteinail>
+        </cliente_inail_md>
         <sedi_md>
           <dati_sedi>
             <cod_insed>1</cod_insed>

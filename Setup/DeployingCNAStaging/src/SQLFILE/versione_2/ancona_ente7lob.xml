@@ -27,7 +27,7 @@
                 <trasporti_internazionali>0</trasporti_internazionali>
             </autotrasportatore>
         </impresa>
-        <clienteinail>
+        <cliente_inail_md>
             <sede_inail_comp>11500</sede_inail_comp>
             <numero_rate>2</numero_rate>
             <mese_decor_autoliq>12</mese_decor_autoliq>
@@ -42,7 +42,7 @@
             <autoriz_vidimazione_mono>1</autoriz_vidimazione_mono>
             <numero_autorizzazione_mono>123456789</numero_autorizzazione_mono>
             <data_autorizzazione_mono>2021-09-02T00:00:00</data_autorizzazione_mono>
-        </clienteinail>
+        </cliente_inail_md>
         <sedi_md>
             <dati_sedi>
                 <cod_insed>1</cod_insed>
