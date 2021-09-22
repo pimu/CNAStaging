@@ -374,6 +374,45 @@ where AEI.tipo_soggetto='e' and EEI.tipo_soggetto='e'
   --and   (  AEI.id_anagrafica=ai.id_anagrafica  OR  EEI.id_anagrafica=ai.id_anagrafica ) # QUESTA RIGA SERVE PER FAR VEDERE LO SCHEMINO ANCHE QUANDO VIENE INTERROGATA LA AZIENDA MADRE (EE IN QUESTO CASO)
 for xml path('dati_societa_socia'),elements,Type) as 'ente/societa_socie_md'
 
+--- inps
+,(
+	SELECT 
+ 	  posizione
+      ,data_apertura    
+      ,data_chiusura
+      ,motivo_chiusura
+      ,matricola
+      ,csc
+      ,cod_autorizzazione
+      ,zona
+      ,cod_attivita
+      ,id_cod_attivita
+      ,cod_particolarita
+      ,cod_fiscalizzazione
+      ,tipo_azienda
+      ,num_apprendisti
+      ,num_impiegati
+      ,num_operai
+      ,cod_settore
+      ,cod_settore_aa_prec
+      ,no_supporto_magnetico_01M
+      ,elaborazione_01M
+      ,no_supporto_magnetico_dm
+      ,cida
+      ,zona_tariffaria
+      ,tipologia_agricola
+      ,contribuzione_agricola
+      ,artigianato_indotto
+      ,inibisci_cigs
+      ,inibisce_sgravio_edilizia
+      ,id_sedi_inps
+  FROM inps i
+ where ai.codice_part = i.codice_part and ai.id_anagrafica = i.id_anagrafica  
+
+for xml path('dati_inps_md'),elements,Type) as 'ente/inps_md'
+ 
+
+
 ,'2.210909' as 'ente/ver_mdpand'
 
  from  anagrafiche_id ai join anagrafiche_vr av
