@@ -58,6 +58,8 @@ select
 			,localita_estera as 'localita_estera'
 			,cap as 'cap'
 			,codice_nazione as 'nazione'
+			,recapito_dmag as 'recapito_dmag'
+			,sede_fondo_dmag as 'sede_fondo_dmag'
 			,data_var_indirizzo as 'data_var_indirizzo'			
 			  from (
 	select 'RE' as tipo, av.codice_part,av.id_anagrafica,av.prog_vr,id_insed,toponimo,dre.indirizzo,num_civico,dre.codice_comune,dre.localita,localita_estera,dre.cap,dre.codice_nazione,inizio_sl_re as data_var_indirizzo 
@@ -112,7 +114,7 @@ select
 where  sc1.codice_part=ai.codice_part and sc1.id_cliente=ai.id_anagrafica  and sc1.id_md is not null
 for xml path('dati_servizio_comprato'),elements ,Type) as 'pers/servizi_comprati'
 	
-,'2.210623' as 'pers/ver_mdpand'
+,'2.210928' as 'ente/ver_mdpand'
 
  from  anagrafiche_id ai join anagrafiche_vr av
  on ai.codice_part=av.codice_part and ai.id_anagrafica=av.id_anagrafica and ai.prog_vr_corr=av.prog_vr

@@ -175,6 +175,8 @@ select
 ,dre.localita_estera as 'localita_estera'
 ,dre.cap as 'cap'
 ,dre.codice_nazione as 'nazione'
+,dre.recapito_dmag as 'recapito_dmag'
+,dre.sede_fondo_dmag as 'sede_fondo_dmag'
 ,dre.sl_re as 'sl'
 ,dre.inizio_sl_re as 'inizio_sl'
 ,dre.fine_sl_re as 'fine_sl'
@@ -285,6 +287,8 @@ for xml path('attivita_fiscale_2007_md'),elements,Type) as 'ente/attivita_fiscal
 			,localita_estera as 'localita_estera'
 			,cap as 'cap'
 			,codice_nazione as 'nazione'
+			,recapito_dmag as 'recapito_dmag'
+			,sede_fondo_dmag as 'sede_fondo_dmag'
 			,data_var_indirizzo as 'data_var_indirizzo'			
 			  from (
 	select 'RE' as tipo, av.codice_part,av.id_anagrafica,av.prog_vr,id_insed,toponimo,dre.indirizzo,num_civico,dre.codice_comune,dre.localita,localita_estera,dre.cap,dre.codice_nazione,inizio_sl_re as data_var_indirizzo 
@@ -413,7 +417,7 @@ for xml path('dati_inps_md'),elements,Type) as 'ente/inps_md'
  
 
 
-,'2.210927' as 'ente/ver_mdpand'
+,'2.210928' as 'ente/ver_mdpand'
 
  from  anagrafiche_id ai join anagrafiche_vr av
  on ai.codice_part=av.codice_part and ai.id_anagrafica=av.id_anagrafica and ai.prog_vr_corr=av.prog_vr
