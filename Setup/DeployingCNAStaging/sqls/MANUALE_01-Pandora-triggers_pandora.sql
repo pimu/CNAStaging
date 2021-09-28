@@ -856,10 +856,9 @@ GO
 
 
 
-/****** Object:  Trigger [dbo].[inail_2Golem_iud_trg]    Script Date: 22/09/2021 15:49:36 ******/
+/****** Object:  Trigger [dbo].[inps_2Golem_iud_trg]    Script Date: 28/09/2021 17:06:44 ******/
 SET ANSI_NULLS ON
 GO
-
 SET QUOTED_IDENTIFIER ON
 GO
 
@@ -901,10 +900,10 @@ begin
     begin -- DELETE
       -- Inserisco i dati nel Log
       insert into obs.ops_log_all(table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status
-                              ,data_cre, ente_oid, persona_oid)
+                              ,data_cre, ente_oid, persona_oid,extra)
       --select @table_name, @oidTable, 'D', dbo.ToOID(i.codice_part,i.id_anagrafica), 0x000000000000000000000000, null, 0, getdate(),  dbo.ToOID(i.codice_part,i.id_anagrafica), NULL --i.PERSONA
-	  select @table_name, @oidTable, 'D', i.id, 0x000000000000000000000000, null, 0, getdate(),  i.id_anagrafica, NULL --i.PERSONA
-      from deleted i;
+	  select @table_name, @oidTable, 'D', ai.id, 0x000000000000000000000000, null, 0, getdate(),  i.id_anagrafica, NULL, 'DEL ID=' + cast(i.id as varchar(20))  --i.PERSONA
+      from deleted i join anagrafiche_id ai on i.codice_part = ai.codice_part and i.id_anagrafica = ai.id_anagrafica;
     end;
   else if(@cd = 0)
     begin -- INSERT
