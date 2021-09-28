@@ -229,6 +229,9 @@
 													<xs:element name="cap" type="xs:string" />
 													<xs:element name="nazione" type="xs:string" />
 
+													<xs:element name="recapito_dmag" type="xs:int" /> <!-- ######## bit -->
+													<xs:element name="sede_fondo_dmag" type="xs:int" /> <!-- ######## bit -->
+
 													<xs:element name="sl" type="xs:int" /> <!-- ######## bit -->
 													<xs:element name="inizio_sl" type="xs:date" />
 													<xs:element name="fine_sl" type="xs:date" />

@@ -287,8 +287,7 @@ for xml path('attivita_fiscale_2007_md'),elements,Type) as 'ente/attivita_fiscal
 			,localita_estera as 'localita_estera'
 			,cap as 'cap'
 			,codice_nazione as 'nazione'
-			,recapito_dmag as 'recapito_dmag'
-			,sede_fondo_dmag as 'sede_fondo_dmag'
+			 
 			,data_var_indirizzo as 'data_var_indirizzo'			
 			  from (
 	select 'RE' as tipo, av.codice_part,av.id_anagrafica,av.prog_vr,id_insed,toponimo,dre.indirizzo,num_civico,dre.codice_comune,dre.localita,localita_estera,dre.cap,dre.codice_nazione,inizio_sl_re as data_var_indirizzo 
