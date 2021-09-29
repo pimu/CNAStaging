@@ -415,6 +415,18 @@ for xml path('dati_societa_socia'),elements,Type) as 'ente/societa_socie_md'
 for xml path('dati_inps_md'),elements,Type) as 'ente/inps_md'
  
 
+,(
+	SELECT 
+ 	   codice_ditta_divisione
+      , tipo_divisione
+      , alias
+      , codice_attivita
+  FROM divisione_art36 i
+ where ai.codice_part = i.codice_part and ai.id_anagrafica = i.id_anagrafica  
+
+for xml path('dati_art36_md'),elements,Type) as 'ente/divisioni_md'
+ 
+
 
 ,'2.210929' as 'ente/ver_mdpand'
 
