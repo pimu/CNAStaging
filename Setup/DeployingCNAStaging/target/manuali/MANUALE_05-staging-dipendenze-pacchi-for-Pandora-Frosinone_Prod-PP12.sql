@@ -2,7 +2,7 @@
 USE [CNAStagingForPandora]
 GO
 
-delete from [dbo].[PanP12_staging_dipendenze] where oid in (2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17);
+delete from [dbo].[PanP12_staging_dipendenze] where oid in (2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22);
 delete from [dbo].[PanP12_staging_pacchi] where oid in (101,102,103);
 
 INSERT [dbo].[PanP12_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (101, N'ANAGID', N'pacco per test Anagrafiche_Id', N'select cast ((SELECT @PARAM1, @PARAM3 as OIDx FROM @PARAM2 WHERE OID=@PARAM3  FOR XML AUTO,ELEMENTS XSINIL) as XML)', N'query zero', N'ANAGRAFICHE_ID')
@@ -88,6 +88,33 @@ INSERT [dbo].[PanP12_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER],
   join contatti c on ai.codice_part=c.codice_part and ai.id_anagrafica=c.id_anagrafica where tipo_soggetto=''P'' 
   and dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0 and c.id={1}', N'telefono,fax,cellulare,email', N'9,11,7,5')
 GO
+
+
+INSERT [dbo].[PanP12_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (18, N'MdEnte', N'inail', N'*', N'0', N'  select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
+  from anagrafiche_id ai join inail av on ai.codice_part=av.codice_part and ai.id_anagrafica = av.id_anagrafica  
+  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  and  av.id={1}', NULL, NULL)
+GO
+
+INSERT [dbo].[PanP12_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (19, N'MdEnte', N'inps', N'U', N'0', N'  select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
+  from anagrafiche_id ai join inps av on ai.codice_part=av.codice_part and ai.id_anagrafica = av.id_anagrafica  
+  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  and  av.id={1}', NULL, NULL)
+GO
+
+INSERT [dbo].[PanP12_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (20, N'MdEnte', N'inps', N'I', N'0', N'  select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
+  from anagrafiche_id ai join inps av on ai.codice_part=av.codice_part and ai.id_anagrafica = av.id_anagrafica  
+  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  and  av.id={1}', NULL, NULL)
+GO
+
+INSERT [dbo].[PanP12_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (21, N'MdEnte', N'inps', N'D', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName  from anagrafiche_id ai 
+  where tipo_soggetto=''E''  AND dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0  and  ai.id={1}'  , NULL, NULL)
+GO
+ 
+INSERT [dbo].[PanP12_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (22, N'MdEnte', N'divisioni_art36', N'*', N'0', N'  select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
+  from anagrafiche_id ai join divisioni_art36 av on ai.codice_part=av.codice_part and ai.id_anagrafica = av.id_anagrafica  
+  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  and  av.id={1}', NULL, NULL)
+GO
+
+
 
 SET IDENTITY_INSERT [dbo].[PanP12_staging_dipendenze] OFF
 GO
