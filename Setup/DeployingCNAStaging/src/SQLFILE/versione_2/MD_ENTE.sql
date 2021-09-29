@@ -416,7 +416,7 @@ for xml path('dati_inps_md'),elements,Type) as 'ente/inps_md'
  
 
 
-,'2.210928' as 'ente/ver_mdpand'
+,'2.210929' as 'ente/ver_mdpand'
 
  from  anagrafiche_id ai join anagrafiche_vr av
  on ai.codice_part=av.codice_part and ai.id_anagrafica=av.id_anagrafica and ai.prog_vr_corr=av.prog_vr
