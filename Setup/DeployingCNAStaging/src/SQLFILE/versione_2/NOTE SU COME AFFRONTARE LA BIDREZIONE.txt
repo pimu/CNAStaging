@@ -1,0 +1,36 @@
+
+
+(persona) PANDORA -> MD -> MONDO SERVIZI -> PWCLIENT -> PANDORA   ---- non esiste
+
+A) (azienda) PANDORA -> MD -> MONDO SERVIZI (ANCHE PWCLIENT) ( NO PANDORA ) non manda messaggi
+B) (persona) PANDORA -> MD -> MONDO SERVIZI (ANCHE PWCLIENT) ( NO PANDORA )
+C) (persona) PWCLIENT -> MD -> PANDORA -------  si manda messaggi
+
+punti di intervento
+1) trigger (che scrive su OPSLOGALL) che parte DOPO l'aggiornamento
+2) dipendenze su staging (che scrive il pacco)
+3) Processo di acquisizione (che mangia il pacco)
+
+FATTI:
+USER_UPD resta in MD dopo una importazione da pandora come 60AMM - questo lo fa la acquisizione [3]
+
+IPOTESI:
+il trigger di MD può scrivere USER_UPD in nuovo campo AGENT di OPSLOGALL
+staging può leggere AGENT e scriverlo in pacco oppure semplicemente non inviare il pacco
+
+IPOTESI 2:
+il trigger di MD può scrivere UTENTE_SQLSERVER in nuovo campo AGENT di OPSLOGALL
+staging può leggere AGENT e scriverlo in pacco oppure semplicemente non inviare il pacco
+
+
+
+
+STAGINGMD DOPO ACQUISIZIONE DA MD: se AGENT è PWCLIENT mando la persona. se no nulla
+PANDORA: esiste la persona la aggiorno, non esiste la persona non la inserisco. mette agent PIPPO
+STAGING4PANDORA DOPO ACQUISIZIONE DA MD: se AGENT non è PIPPO mando la persona. se lo è nulla
+
+
+
+
+
+
