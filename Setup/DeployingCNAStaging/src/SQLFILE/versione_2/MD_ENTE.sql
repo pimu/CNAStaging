@@ -130,6 +130,18 @@ end as 'ente/ragione_sociale'
 ,av.inizio_piccola_impresa as 'ente/impresa/pi/ini_pi'
 ,av.fine_piccola_impresa as 'ente/impresa/pi/fine_pi'
 
+,av.codice_ditta_divisione as 'ente/divisione_md/codice_ditta_divisione'
+,av.tipo_divisione as 'ente/divisione_md/tipo_divisione'
+--ragione_sociale
+--natura_giuridica
+,av.data_inizio  as 'ente/divisione_md/data_inizio'
+,av.data_fine  as 'ente/divisione_md/data_fine'
+,av.alias as 'ente/divisione_md/alias'
+
+
+
+
+
 ,ina.sede_inail_comp as 'ente/cliente_inail_md/sede_inail_comp'
 ,ina.numero_rate as 'ente/cliente_inail_md/numero_rate'
 ,ina.mese_decor_autoliq as 'ente/cliente_inail_md/mese_decor_autoliq'
@@ -425,6 +437,33 @@ for xml path('dati_inps_md'),elements,Type) as 'ente/inps_md'
  where ai.codice_part = i.codice_part and ai.id_anagrafica = i.id_anagrafica  
 
 for xml path('dati_art36_md'),elements,Type) as 'ente/divisioni_md'
+ 
+
+ ,(
+	SELECT 
+	  id
+      ,nome
+      ,data_richiesta
+      ,data_attivazione
+      ,id_rilasciata_da
+      ,pubblicata_su_registro_imprese
+      ,anno_promozione
+      ,data_ultimo_rinnovo
+      ,data_disdetta
+      ,nota
+      ,invio_informazioni
+      ,firma_digitale
+      ,tipo_casella
+      ,data_scadenza
+      ,procura
+      ,canone_omaggio
+      ,pubblicazione_ri_omaggio
+	  from pec  p
+ where ai.codice_part = p.codice_part and ai.id_anagrafica = p.id_anagrafica  
+
+for xml path('dati_pec_md'),elements,Type) as 'ente/pec_md'
+
+ 
  
 
 
