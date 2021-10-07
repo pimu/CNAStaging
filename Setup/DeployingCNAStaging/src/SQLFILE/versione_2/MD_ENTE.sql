@@ -475,7 +475,7 @@ for xml path('dati_pec_md'),elements,Type) as 'ente/pec_md'
  
 
 
-,'2.210929' as 'ente/ver_mdpand'
+,'2.211007' as 'ente/ver_mdpand'
 
  from  anagrafiche_id ai join anagrafiche_vr av
  on ai.codice_part=av.codice_part and ai.id_anagrafica=av.id_anagrafica and ai.prog_vr_corr=av.prog_vr
@@ -496,25 +496,3 @@ for xml path('dati_pec_md'),elements,Type) as 'ente/pec_md'
 --select 99267 as 'anagrafiche_id/oid' for xml path(''), elements xsinil -- 22436
 select @id_anagrafica as 'ente/oid',@codice_part as 'ente/codice_part' for xml path(''), elements xsinil
 )) as xml)
-
-
-
-/*
-
-
-select vr.ragione_sociale,vr.codice as codicediAltroEnte,i.carica,aii.codice as CodiceEnte,aii.cognome,aii.nome,avv.partita_iva from anagrafiche_id ai
-join anagrafiche_vr vr on ai.id_anagrafica=vr.id_anagrafica and ai.[prog_vr_corr]=vr.prog_vr
-join indipendenti i on i.id_anagrafica=ai.id_anagrafica
-join anagrafiche_id aii on aii.id_anagrafica=i.id_indipendente
-join anagrafiche_vr avv on aii.id_anagrafica=avv.id_anagrafica and aii.[prog_vr_corr]=avv.prog_vr
-where ai.tipo_soggetto='e' and aii.tipo_soggetto='e'
-
-
-select ai.* from anagrafiche_id ai where ai.codice = 'AP005760'
-
-
-
-
-select * from dati_indirizzi where inizio_sl_re = fine_sl_re
-
-*/
