@@ -188,6 +188,20 @@
 								</xs:complexType>
 							</xs:element>
 
+							<xs:element name="divisione_trasf_liq">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="codice_ditta_divisione" type="xs:string" />
+                                        <xs:element name="tipo_divisione" type="xs:string" />
+                                        <xs:element name="ragione_sociale" type="xs:string" />
+                                        <xs:element name="natura_giuridica" type="xs:string" />
+                                        <xs:element name="data_inizio" type="xs:dateTime" />
+                                        <xs:element name="data_fine" type="xs:dateTime" />
+                                        <xs:element name="alias" type="xs:string" />
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+
 
 							<xs:element name="attivita_fiscale_md">
 								<xs:complexType>
@@ -452,7 +466,7 @@
 
 							 
 
-							<xs:element name="divisioni_md">
+							<xs:element name="divisioni_art36_md">
 								<xs:complexType>
 									<xs:sequence>
 										<xs:element maxOccurs="unbounded" name="dati_art36_md">
@@ -462,6 +476,37 @@
 													<xs:element name="tipo_divisione" type="xs:string" />
 													<xs:element name="codice_attivita" type="xs:string" />
 													<xs:element name="alias" type="xs:string" />
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+
+
+							<xs:element name="pec_md">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element maxOccurs="unbounded" name="dati_pec_md">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="id" type="xs:decimal" />
+													<xs:element name="nome" type="xs:string" />
+													<xs:element name="data_richiesta" type="xs:date" />
+													<xs:element name="data_attivazione" type="xs:date" />
+													<xs:element name="rilasciata_da" type="xs:string" />
+													<xs:element name="pubblicata_su_registro_imprese" type="xs:string" /> <!-- bit -->
+													<xs:element name="anno_promozione" type="xs:decimal" />
+													<xs:element name="data_ultimo_rinnovo" type="xs:date" />
+													<xs:element name="data_disdetta" type="xs:date" />
+													<xs:element name="nota" type="xs:string" />
+													<xs:element name="invio_informazioni" type="xs:string" /> <!-- bit -->
+													<xs:element name="firma_digitale" type="xs:string" /> <!-- bit -->
+													<xs:element name="tipo_casella" type="xs:string" /> <!-- 25 caratteri -->
+													<xs:element name="data_scadenza" type="xs:date" />
+													<xs:element name="tipo_casella" type="xs:string" /> <!-- 2 caratteri -->
+													<xs:element name="canone_omaggio" type="xs:string" /> <!-- bit -->
+													<xs:element name="pubblicazione_ri_omaggio" type="xs:string" /> <!-- bit -->
 												</xs:sequence>
 											</xs:complexType>
 										</xs:element>
