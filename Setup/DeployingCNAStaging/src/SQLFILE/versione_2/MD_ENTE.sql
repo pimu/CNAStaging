@@ -130,16 +130,21 @@ end as 'ente/ragione_sociale'
 ,av.inizio_piccola_impresa as 'ente/impresa/pi/ini_pi'
 ,av.fine_piccola_impresa as 'ente/impresa/pi/fine_pi'
 
---,av.codice_ditta_divisione as 'ente/divisione_trasf_liq/codice_ditta_divisione'
---,av.tipo_divisione as 'ente/divisione_trasf_liq/tipo_divisione'
 --ragione_sociale
---natura_giuridica
---,av.data_inizio  as 'ente/divisione_trasf_liq/data_inizio'
---,av.data_fine  as 'ente/divisione_trasf_liq/data_fine'
---,av.alias as 'ente/divisione_trasf_liq/alias'
+--natura_giuridica  -- gestione trasformazione
+,av.cod_ditta_div_trasf_soc as 'ente/divisione_trasf/cod_ditta_div_trasf_soc'
+,av.tipo_div_trasf_soc as 'ente/divisione_trasf/tipo_div_trasf_soc'
+,av.inizio_trasf_soc as 'ente/divisione_trasf/inizio_trasf_soc'
+,av.fine_trasf_soc as 'ente/divisione_trasf/fine_trasf_soc'
+,av.alias_trasf_soc as 'ente/divisione_trasf/alias_trasf_soc'
 
-
-
+--ragione_sociale
+--natura_giuridica -- gestione liquidazione
+,av.cod_ditta_div_liquidazione as 'ente/divisione_liq/cod_ditta_div_liquidazione'
+,av.tipo_div_liquidazione as 'ente/divisione_liq/tipo_div_liquidazione'
+,av.inizio_liquidazione as 'ente/divisione_liq/inizio_liquidazione'
+,av.fine_liquidazione as 'ente/divisione_liq/fine_liquidazione'
+,av.alias_liquidazione as 'ente/divisione_liq/alias_liquidazione'
 
 
 ,ina.sede_inail_comp as 'ente/cliente_inail_md/sede_inail_comp'

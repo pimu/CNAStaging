@@ -87,6 +87,29 @@
 								</xs:complexType>
 							</xs:element>
 
+							<xs:element name="divisione_trasf"><!-- divisione trasformazione -->
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="cod_ditta_div_trasf_soc" type="xs:string" />  
+										<xs:element name="tipo_div_trasf_soc" type="xs:string" />  
+										<xs:element name="inizio_trasf_soc" type="xs:date" />
+										<xs:element name="fine_trasf_soc" type="xs:date" />
+										<xs:element name="alias_trasf_soc" type="xs:string" />
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+
+							<xs:element name="divisione_liq">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="cod_ditta_div_liquidazione" type="xs:string" />  
+										<xs:element name="tipo_div_liquidazione" type="xs:string" />  
+										<xs:element name="inizio_liquidazione" type="xs:date" />
+										<xs:element name="fine_liquidazione" type="xs:date" />
+										<xs:element name="alias_liquidazione" type="xs:string" />
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
 
 							<xs:element name="impresa">
 								<xs:complexType>
