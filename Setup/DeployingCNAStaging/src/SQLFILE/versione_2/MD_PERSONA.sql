@@ -113,6 +113,35 @@ select
 where  sc1.codice_part=ai.codice_part and sc1.id_cliente=ai.id_anagrafica  and sc1.id_md is not null
 for xml path('dati_servizio_comprato'),elements ,Type) as 'pers/servizi_comprati'
 	
+
+--pec
+ ,(
+	SELECT 
+	  id
+      ,nome
+      ,data_richiesta
+      ,data_attivazione
+      ,id_rilasciata_da
+	  ,lv.codice as rilasciata_da
+      ,pubblicata_su_registro_imprese
+      ,anno_promozione
+      ,data_ultimo_rinnovo
+      ,data_disdetta
+      ,nota
+      ,invio_informazioni
+      ,firma_digitale
+      ,tipo_casella
+      ,data_scadenza
+      ,procura
+      ,canone_omaggio
+      ,pubblicazione_ri_omaggio
+	  from pec  p
+	  left join ( select * from lista_valori where nome_campo = 'rilasciata_da' and codice_part= ai.codice_part ) lv 
+	  		on p.codice_part = lv.codice_part and p.id_rilasciata_da = lv.id_lista_valori
+	 where ai.codice_part = p.codice_part and ai.id_anagrafica = p.id_anagrafica  
+
+for xml path('dati_pec_md'),elements,Type) as 'persona/pec_md'
+
 ,'2.210928' as 'ente/ver_mdpand'
 
  from  anagrafiche_id ai join anagrafiche_vr av

@@ -130,13 +130,13 @@ end as 'ente/ragione_sociale'
 ,av.inizio_piccola_impresa as 'ente/impresa/pi/ini_pi'
 ,av.fine_piccola_impresa as 'ente/impresa/pi/fine_pi'
 
-,av.codice_ditta_divisione as 'ente/divisione_md/codice_ditta_divisione'
-,av.tipo_divisione as 'ente/divisione_md/tipo_divisione'
+--,av.codice_ditta_divisione as 'ente/divisione_trasf_liq/codice_ditta_divisione'
+--,av.tipo_divisione as 'ente/divisione_trasf_liq/tipo_divisione'
 --ragione_sociale
 --natura_giuridica
-,av.data_inizio  as 'ente/divisione_md/data_inizio'
-,av.data_fine  as 'ente/divisione_md/data_fine'
-,av.alias as 'ente/divisione_md/alias'
+--,av.data_inizio  as 'ente/divisione_trasf_liq/data_inizio'
+--,av.data_fine  as 'ente/divisione_trasf_liq/data_fine'
+--,av.alias as 'ente/divisione_trasf_liq/alias'
 
 
 
@@ -436,9 +436,9 @@ for xml path('dati_inps_md'),elements,Type) as 'ente/inps_md'
   FROM divisione_art36 i
  where ai.codice_part = i.codice_part and ai.id_anagrafica = i.id_anagrafica  
 
-for xml path('dati_art36_md'),elements,Type) as 'ente/divisioni_md'
+for xml path('dati_art36_md'),elements,Type) as 'ente/divisioni_art36_md'
  
-
+--pec
  ,(
 	SELECT 
 	  id
@@ -446,6 +446,7 @@ for xml path('dati_art36_md'),elements,Type) as 'ente/divisioni_md'
       ,data_richiesta
       ,data_attivazione
       ,id_rilasciata_da
+	  ,lv.codice as rilasciata_da
       ,pubblicata_su_registro_imprese
       ,anno_promozione
       ,data_ultimo_rinnovo
@@ -459,7 +460,9 @@ for xml path('dati_art36_md'),elements,Type) as 'ente/divisioni_md'
       ,canone_omaggio
       ,pubblicazione_ri_omaggio
 	  from pec  p
- where ai.codice_part = p.codice_part and ai.id_anagrafica = p.id_anagrafica  
+	  left join ( select * from lista_valori where nome_campo = 'rilasciata_da' and codice_part= ai.codice_part ) lv 
+	  		on p.codice_part = lv.codice_part and p.id_rilasciata_da = lv.id_lista_valori
+	 where ai.codice_part = p.codice_part and ai.id_anagrafica = p.id_anagrafica  
 
 for xml path('dati_pec_md'),elements,Type) as 'ente/pec_md'
 
