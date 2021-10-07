@@ -43,9 +43,6 @@ end as 'ente/ragione_sociale'
  join servizi s on s.id_servizio=sc.id_servizio and s.codice like 'cli%' 
  where  sc.id_cliente=av.id_anagrafica ORDER BY SC.DATA_FINE_VALIDITA DESC),'000' ) as 'ente/cliente_cna/cod_ufficio'
 	
---, isnull((select top 1 sc.data_inizio_validita  from servizi_comprati sc
--- join servizi s on s.id_servizio=sc.id_servizio and s.codice like 'cli%' 
--- where  sc.id_cliente=av.id_anagrafica ORDER BY SC.data_inizio_validita DESC), CAST('1888-11-11' as datetime) ) as 'ente/cliente_cna/ini_cliente'
 
 , isnull(ai.inizio_cliente, CAST('1888-11-11' as datetime) ) as 'ente/cliente_cna/ini_cliente'
 
@@ -91,13 +88,6 @@ end as 'ente/ragione_sociale'
 ,av.data_iscrizione_cciaa as 'ente/impresa/data_iscrizione_cciaa'
 ,av.data_inizio_attiv_cciaa as 'ente/impresa/data_ini_attiv'
 ,av.data_cessazione_cciaa as 'ente/impresa/data_cessaz_cciaa'
---,av.stato_attiv_cciaa as 'ente/impresa/stato_attivita'  -- ####################################### AGNESE:  DOPO AVER SISTEMATO PANDORA E' PIU CORRETTO MANDARE QUESTO
--- ,case 
-	-- when av.stato_giuridico='0' then '1'
-	-- when av.stato_giuridico=1 then 2
-	-- when av.stato_giuridico=2 then 3
-	-- when av.stato_giuridico=5 then 4 
--- end as 'ente/impresa/stato_attivita'
 ,av.stato_giuridico as 'ente/impresa/stato_attivita'
 --ente/impresa/autotrasportatore
 -- da [doc_ric_tipo] fibo a [doc_ric_localita_ente] sono di persona e non vanno presi
@@ -130,16 +120,14 @@ end as 'ente/ragione_sociale'
 ,av.inizio_piccola_impresa as 'ente/impresa/pi/ini_pi'
 ,av.fine_piccola_impresa as 'ente/impresa/pi/fine_pi'
 
---ragione_sociale
---natura_giuridica  -- gestione trasformazione
+-- gestione trasformazione -- con ragione_sociale e natura_giuridica 
 ,av.cod_ditta_div_trasf_soc as 'ente/divisione_trasf/cod_ditta_div_trasf_soc'
 ,av.tipo_div_trasf_soc as 'ente/divisione_trasf/tipo_div_trasf_soc'
 ,av.inizio_trasf_soc as 'ente/divisione_trasf/inizio_trasf_soc'
 ,av.fine_trasf_soc as 'ente/divisione_trasf/fine_trasf_soc'
 ,av.alias_trasf_soc as 'ente/divisione_trasf/alias_trasf_soc'
 
---ragione_sociale
---natura_giuridica -- gestione liquidazione
+-- gestione liquidazione --  con ragione_sociale e natura_giuridica 
 ,av.cod_ditta_div_liquidazione as 'ente/divisione_liq/cod_ditta_div_liquidazione'
 ,av.tipo_div_liquidazione as 'ente/divisione_liq/tipo_div_liquidazione'
 ,av.inizio_liquidazione as 'ente/divisione_liq/inizio_liquidazione'
@@ -165,20 +153,6 @@ end as 'ente/ragione_sociale'
 ,ina.numero_autorizzazione_mono as 'ente/cliente_inail_md/numero_autorizzazione_mono'
 ,ina.data_autorizzazione_mono as 'ente/cliente_inail_md/data_autorizzazione_mono'
 
----sede 
--- IN INSERT:
--- 1) se il record non esiste bisogna inserire applicando i dati dell'indirizzo presenti e i flag cosi come sono. 
---2) Per la data di inizio prenderei la data minore fra quelle presenti nel blocco. Se la data di inizio � uguale a 1-1-1900 trasformare in 11-11-1888
---3) per la data di fine se esiste una o piu date di fine compilate prenderei quella maggiore, se non ce ne sono di compilate 01-04-2044
--- FASE DI UPDATE: HO TROVATO UN RECORD DI SEDE PER QUELLA DITTA CON LO STESSO VALORE DI CON_INSED DI PANROA
--- 1) in fase di update l'inizio non si tocca
--- CORREZZIONE se un flag pandora � diverso da md ma non c'� una data di fine compilata vuol dire che hanno corretto il dato in pandora non si storicizzaq ma si applica il valore di pandora e la data di inizio non viene usata
--- STORICIZZAZZIONE: mi accorgo che un flag � stato storicizzato perch� � compilata la sua data di fine
- 
--- 2) ho un record pandora con sl compilato e fine compilata  arrivo in md e la sl � compilata  allora credo che si debba storicizzare . La regola per decidere se storicizzare potrebeb essere , del mio record prendo la fine maggiore ( se c'�) e verifico se in sede_sto esiste un record con lo stesso valore in sto_fine. Se esiste vbuol dire che avevo gi� storicizzato � al massimo verifico la coerenza tra iflag di pandora e dell'md e correggo di conseguenza. Se non esiste inserisco
--- Si potrebbe leggere Sto_sede della ditta ordinato per sto_inizio decrescente, 
-	--	a) in sede_sto non esiste neanche un record di sotricizzazione - devo inserire il primo. Significa creare un record in sede_sto con tutti i flag dell'md (prima di fare l'update) , refoid � l�'oid della sede che sto aggiornando ,sto_inizio :11-11-1888 e sto_fine � uguale alla data di fine del flag. Su sede tolgo quel flag e in realt� generalizzando toglieri tutti i flag che hanno la data di fine compilata.
-	-- b) se esiste un altro record di sede_sto per quella sede che sto trattando: sto_inizio = sto_fine+1 ( del record piu recente) e sto_fine=data di finedelflag di pandora.
 
 ,(
 
@@ -316,16 +290,7 @@ for xml path('attivita_fiscale_2007_md'),elements,Type) as 'ente/attivita_fiscal
 	and ddf.id_insed=av.id_df
 	) as g where g.codice_part=avp.codice_part and g.id_anagrafica=avp.id_anagrafica and g.prog_vr=avp.prog_vr
 	  for xml path('indirizzo_i'), Type, elements)
-	--,'RE' as 'dati_ind/tipo'
-	--,'1' as 'dati_ind/cod_indirizzo'
-	--, avp.codice_nazione as 'dati_ind/nazione'
-	--,case 
-	--	when avp.codice_comune is not null then avp.codice_comune
-	--	else '999999'
-	--end as 'dati_ind/cod_comune'
-	--,avp.indirizzo as 'dati_ind/indirizzo'
-	--,avp.localita as 'dati_ind/localita' 
-	--,avp.cap as 'dati_ind/cap'
+
 	 from indipendenti i  join anagrafiche_id api  on api.id_anagrafica=i.id_indipendente and api.tipo_soggetto='P' and i.codice_part=api.codice_part
 join anagrafiche_vr avp on avp.codice_part=api.codice_part and avp.id_anagrafica=api.id_anagrafica and avp.prog_vr=api.prog_vr_corr
 left join anagrafiche_inf aip on aip.codice_part=api.codice_part and aip.id_anagrafica=api.id_anagrafica
