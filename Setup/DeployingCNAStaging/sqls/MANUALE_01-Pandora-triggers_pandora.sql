@@ -1021,6 +1021,95 @@ GO
 ALTER TABLE [dbo].[divisione_art36] ENABLE TRIGGER [divisione_art36_2Golem_iud_trg]
 GO
 
+
+
+
+/****** Object:  Trigger [dbo].[pec_2Golem_iud_trg]    Script Date: 28/09/2021 17:06:44 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+CREATE trigger [dbo].[pec_2Golem_iud_trg] on [dbo].[pec] after insert, update, delete 
+as
+begin
+  SET NOCOUNT ON;
+  declare @table_name nvarchar(64);
+  declare @op char(1);
+  declare @ci int;
+  declare @cd int;
+  declare @ambi nchar(4);
+  declare @prov tinyint;
+  declare @oidTable int;
+  declare @golemUser varchar(50);
+
+  set @oidTable = 0;
+  set @table_name = 'pec';
+  select top 1 @ambi=Ambiente, @prov=Provincia, @golemUser=GolemUser from obs.Md_Properties;
+  
+  select @ci = count(*) from inserted;
+  select @cd = count(*) from deleted;
+  
+  -- Inserisco tutte le operazioni in ops_log_all
+  if(@ci = @cd)
+    begin -- UPDATE
+      -- Inserisco i dati nel Log
+      insert into obs.ops_log_all(table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status
+                              ,data_cre, 
+							  ente_oid, 
+							  persona_oid, 
+							  before_version)
+      select @table_name, @oidTable, 'U', i.id, 0x000000000000000000000000, COLUMNS_UPDATED(), 0, getdate(),  i.id_anagrafica, NULL, --i.ENTE --, i.PERSONA, 
+	  NULL --cast(d.VERSION as binary(8))
+      --from inserted i inner join deleted d on dbo.ToOID(i.codice_part,i.id_anagrafica) = dbo.ToOID(d.codice_part,d.id_anagrafica);
+	  from inserted i inner join deleted d on i.id=d.id;
+    end;
+   else if(@ci = 0)
+    begin -- DELETE
+      -- Inserisco i dati nel Log
+      insert into obs.ops_log_all(table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status
+                              ,data_cre, ente_oid, persona_oid,extra)
+      --select @table_name, @oidTable, 'D', dbo.ToOID(i.codice_part,i.id_anagrafica), 0x000000000000000000000000, null, 0, getdate(),  dbo.ToOID(i.codice_part,i.id_anagrafica), NULL --i.PERSONA
+	  select @table_name, @oidTable, 'D', ai.id, 0x000000000000000000000000, null, 0, getdate(),  i.id_anagrafica, NULL, 'DEL ID=' + cast(i.id as varchar(20))  --i.PERSONA
+      from deleted i join anagrafiche_id ai on i.codice_part = ai.codice_part and i.id_anagrafica = ai.id_anagrafica;
+    end;
+  else if(@cd = 0)
+    begin -- INSERT
+      -- Calcolo le PKEY per le righe inserite
+  --    update pec set PKEY=dbo.CreatePkey(@oidTable, @prov, @ambi, OID) where OID in 
+  --      (
+		--	select inserted.OID 
+		--	from inserted 
+		--	where (PKEY = 0x00) or (SUBSTRING(CONVERT( varchar(32), PKEY, 2), 1, 16) = '0000000000000000')
+		--);
+      -- Inserisco i dati nel Log
+      insert into obs.ops_log_all(table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status
+                              , data_cre, ente_oid, persona_oid)
+      --select @table_name, @oidTable, 'I', dbo.ToOID(i.codice_part,i.id_anagrafica), 
+	  select @table_name, @oidTable, 'I', i.id,  0x0000000000000000000000,  null, 0 , getdate(),  i.id_anagrafica, NULL --i.PERSONA
+     
+      --case when (i.PKEY = 0x00)  or (SUBSTRING(CONVERT( varchar(32), PKEY, 2), 1, 16) = '0000000000000000')
+      --then dbo.CreatePkey(@oidTable, @prov, @ambi, i.OID) else i.PKEY end, 
+	
+            
+      from inserted i;
+    end;
+    
+ -- Inserisco solo le operazioni di MD in ops_log
+ 
+ if SYSTEM_USER = @golemUser return;
+      
+end;
+GO
+
+ALTER TABLE [dbo].[pec] ENABLE TRIGGER [pec_2Golem_iud_trg]
+GO
+
+
+
+
+
+
 /*
 select i.codice_part as '@codice_part',i.id_anagrafica as '@id_anagrafica','!ENTE_TABLE?' as DummyName  
 from indipendenti i where 
