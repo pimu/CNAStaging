@@ -101,7 +101,7 @@
 										<xs:element maxOccurs="unbounded" name="dati_pec_md">
 											<xs:complexType>
 												<xs:sequence>
-													<xs:element name="id" type="xs:decimal" />
+													<xs:element name="id_pandora" type="xs:decimal" />
 													<xs:element name="nome" type="xs:string" />
 													<xs:element name="data_richiesta" type="xs:date" />
 													<xs:element name="data_attivazione" type="xs:date" />
@@ -115,7 +115,7 @@
 													<xs:element name="firma_digitale" type="xs:string" /> <!-- bit -->
 													<xs:element name="tipo_casella" type="xs:string" /> <!-- 25 caratteri -->
 													<xs:element name="data_scadenza" type="xs:date" />
-													<xs:element name="tipo_casella" type="xs:string" /> <!-- 2 caratteri -->
+													<xs:element name="procura" type="xs:string" /> <!-- 2 caratteri -->
 													<xs:element name="canone_omaggio" type="xs:string" /> <!-- bit -->
 													<xs:element name="pubblicazione_ri_omaggio" type="xs:string" /> <!-- bit -->
 												</xs:sequence>
