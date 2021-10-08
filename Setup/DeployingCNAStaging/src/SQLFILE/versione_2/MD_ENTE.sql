@@ -411,7 +411,7 @@ for xml path('dati_art36_md'),elements,Type) as 'ente/divisioni_art36_md'
 --pec
  ,(
 	SELECT 
-	  id
+	  id as id_pandora
       ,nome
       ,data_richiesta
       ,data_attivazione

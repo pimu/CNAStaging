@@ -487,33 +487,13 @@
 								</xs:complexType>
 							</xs:element>
 
-							 
-
-							<xs:element name="divisioni_art36_md">
-								<xs:complexType>
-									<xs:sequence>
-										<xs:element maxOccurs="unbounded" name="dati_art36_md">
-											<xs:complexType>
-												<xs:sequence>
-													<xs:element name="codice_ditta_divisione" type="xs:string" />
-													<xs:element name="tipo_divisione" type="xs:string" />
-													<xs:element name="codice_attivita" type="xs:string" />
-													<xs:element name="alias" type="xs:string" />
-												</xs:sequence>
-											</xs:complexType>
-										</xs:element>
-									</xs:sequence>
-								</xs:complexType>
-							</xs:element>
-
-
 							<xs:element name="pec_md">
 								<xs:complexType>
 									<xs:sequence>
 										<xs:element maxOccurs="unbounded" name="dati_pec_md">
 											<xs:complexType>
 												<xs:sequence>
-													<xs:element name="id" type="xs:decimal" />
+													<xs:element name="id_pandora" type="xs:decimal" />
 													<xs:element name="nome" type="xs:string" />
 													<xs:element name="data_richiesta" type="xs:date" />
 													<xs:element name="data_attivazione" type="xs:date" />
@@ -536,6 +516,26 @@
 									</xs:sequence>
 								</xs:complexType>
 							</xs:element>
+
+							<xs:element name="divisioni_art36_md">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element maxOccurs="unbounded" name="dati_art36_md">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="codice_ditta_divisione" type="xs:string" />
+													<xs:element name="tipo_divisione" type="xs:string" />
+													<xs:element name="codice_attivita" type="xs:string" />
+													<xs:element name="alias" type="xs:string" />
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+
+
+							
 
 						</xs:sequence>
 					</xs:complexType>

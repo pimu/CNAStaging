@@ -115,7 +115,7 @@ for xml path('dati_servizio_comprato'),elements ,Type) as 'pers/servizi_comprati
 --pec
  ,(
 	SELECT 
-	  id
+	   id as id_pandora
       ,nome
       ,data_richiesta
       ,data_attivazione
