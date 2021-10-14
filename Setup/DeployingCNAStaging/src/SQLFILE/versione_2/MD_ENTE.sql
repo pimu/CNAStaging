@@ -120,6 +120,7 @@ end as 'ente/ragione_sociale'
 ,av.inizio_piccola_impresa as 'ente/impresa/pi/ini_pi'
 ,av.fine_piccola_impresa as 'ente/impresa/pi/fine_pi'
 
+/*
 -- gestione trasformazione -- con ragione_sociale e natura_giuridica 
 ,av.cod_ditta_div_trasf_soc as 'ente/divisione_trasf/cod_ditta_div_trasf_soc'
 ,av.tipo_div_trasf_soc as 'ente/divisione_trasf/tipo_div_trasf_soc'
@@ -133,7 +134,7 @@ end as 'ente/ragione_sociale'
 ,av.inizio_liquidazione as 'ente/divisione_liq/inizio_liquidazione'
 ,av.fine_liquidazione as 'ente/divisione_liq/fine_liquidazione'
 ,av.alias_liquidazione as 'ente/divisione_liq/alias_liquidazione'
-
+*/
 
 ,ina.sede_inail_comp as 'ente/cliente_inail_md/sede_inail_comp'
 ,ina.numero_rate as 'ente/cliente_inail_md/numero_rate'
@@ -396,7 +397,7 @@ for xml path('dati_societa_socia'),elements,Type) as 'ente/societa_socie_md'
 
 for xml path('dati_inps_md'),elements,Type) as 'ente/inps_md'
  
-
+--art36
 ,(
 	SELECT 
  	   codice_ditta_divisione
@@ -408,6 +409,36 @@ for xml path('dati_inps_md'),elements,Type) as 'ente/inps_md'
 
 for xml path('dati_art36_md'),elements,Type) as 'ente/divisioni_art36_md'
  
+
+--div_trasf
+,(
+ select DISTINCT
+  LAST_VALUE(ragione_sociale) over (partition by cod_ditta_div_trasf_soc order by prog_vr) as ragione_sociale
+  ,LAST_VALUE(codice_natura_giuridica) over (partition by cod_ditta_div_trasf_soc order by prog_vr) as codice_natura_giuridica
+ ,av.cod_ditta_div_trasf_soc 
+,av.tipo_div_trasf_soc 
+,av.inizio_trasf_soc 
+,av.fine_trasf_soc  
+,av.alias_trasf_soc  
+from anagrafiche_vr iii where cod_ditta_div_trasf_soc is not null
+and ai.codice_part = iii.codice_part and ai.id_anagrafica = iii.id_anagrafica  
+for xml path('dati_divtrasf_md'),elements,Type) as 'ente/divtrasf_md'
+
+--div_liq
+,(
+ select DISTINCT
+  LAST_VALUE(ragione_sociale) over (partition by cod_ditta_div_trasf_soc order by prog_vr) as ragione_sociale
+  ,LAST_VALUE(codice_natura_giuridica) over (partition by cod_ditta_div_trasf_soc order by prog_vr) as codice_natura_giuridica
+,av.cod_ditta_div_liquidazione 
+,av.tipo_div_liquidazione
+,av.inizio_liquidazione
+,av.fine_liquidazione 
+,av.alias_liquidazione 
+from anagrafiche_vr iii where cod_ditta_div_trasf_soc is not null
+and ai.codice_part = iii.codice_part and ai.id_anagrafica = iii.id_anagrafica  
+for xml path('dati_divliq_md'),elements,Type) as 'ente/divliq_md'
+
+
 --pec
  ,(
 	SELECT 
@@ -461,3 +492,22 @@ for xml path('dati_pec_md'),elements,Type) as 'ente/pec_md'
 --select 99267 as 'anagrafiche_id/oid' for xml path(''), elements xsinil -- 22436
 select @id_anagrafica as 'ente/oid',@codice_part as 'ente/codice_part' for xml path(''), elements xsinil
 )) as xml)
+
+
+/*
+
+
+
+
+ select 
+  LAST_VALUE(ragione_sociale) over (partition by cod_ditta_div_trasf_soc order by prog_vr) as ragione_sociale
+  ,LAST_VALUE(codice_natura_giuridica) over (partition by cod_ditta_div_trasf_soc order by prog_vr) as codice_natura_giuridica
+ ,av.cod_ditta_div_trasf_soc 
+,av.tipo_div_trasf_soc 
+,av.inizio_trasf_soc 
+,av.fine_trasf_soc  
+,av.alias_trasf_soc  
+from anagrafiche_vr av where codice = 'AP005788' and cod_ditta_div_trasf_soc is not null
+
+
+*/
