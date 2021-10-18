@@ -427,14 +427,14 @@ for xml path('dati_divtrasf_md'),elements,Type) as 'ente/divtrasf_md'
 --div_liq
 ,(
  select DISTINCT
-  LAST_VALUE(ragione_sociale) over (partition by cod_ditta_div_trasf_soc order by prog_vr) as ragione_sociale
-  ,LAST_VALUE(codice_natura_giuridica) over (partition by cod_ditta_div_trasf_soc order by prog_vr) as codice_natura_giuridica
+  LAST_VALUE(ragione_sociale) over (partition by cod_ditta_div_liquidazione order by prog_vr) as ragione_sociale
+  ,LAST_VALUE(codice_natura_giuridica) over (partition by cod_ditta_div_liquidazione order by prog_vr) as codice_natura_giuridica
 ,av.cod_ditta_div_liquidazione 
 ,av.tipo_div_liquidazione
 ,av.inizio_liquidazione
 ,av.fine_liquidazione 
 ,av.alias_liquidazione 
-from anagrafiche_vr iii where cod_ditta_div_trasf_soc is not null
+from anagrafiche_vr iii where cod_ditta_div_liquidazione is not null
 and ai.codice_part = iii.codice_part and ai.id_anagrafica = iii.id_anagrafica  
 for xml path('dati_divliq_md'),elements,Type) as 'ente/divliq_md'
 
