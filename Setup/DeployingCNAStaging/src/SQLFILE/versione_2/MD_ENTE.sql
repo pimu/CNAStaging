@@ -412,28 +412,28 @@ for xml path('dati_art36_md'),elements,Type) as 'ente/divisioni_art36_md'
 
 --div_trasf
 ,(
- select DISTINCT
-  LAST_VALUE(ragione_sociale) over (partition by cod_ditta_div_trasf_soc order by prog_vr) as ragione_sociale
-  ,LAST_VALUE(codice_natura_giuridica) over (partition by cod_ditta_div_trasf_soc order by prog_vr) as codice_natura_giuridica
- ,av.cod_ditta_div_trasf_soc 
-,av.tipo_div_trasf_soc 
-,av.inizio_trasf_soc 
-,av.fine_trasf_soc  
-,av.alias_trasf_soc  
+select DISTINCT
+ LAST_VALUE(iii.ragione_sociale) over (partition by iii.cod_ditta_div_trasf_soc order by iii.prog_vr) as ragione_sociale
+,LAST_VALUE(iii.codice_natura_giuridica) over (partition by iii.cod_ditta_div_trasf_soc order by iii.prog_vr) as codice_natura_giuridica
+,iii.cod_ditta_div_trasf_soc 
+,iii.tipo_div_trasf_soc  
+,iii.inizio_trasf_soc 
+,iii.fine_trasf_soc  
+,iii.alias_trasf_soc  
 from anagrafiche_vr iii where cod_ditta_div_trasf_soc is not null
 and ai.codice_part = iii.codice_part and ai.id_anagrafica = iii.id_anagrafica  
 for xml path('dati_divTrasf_md'),elements,Type) as 'ente/divTrasf_md'
 
 --div_liq
 ,(
- select DISTINCT
-  LAST_VALUE(ragione_sociale) over (partition by cod_ditta_div_liquidazione order by prog_vr) as ragione_sociale
-  ,LAST_VALUE(codice_natura_giuridica) over (partition by cod_ditta_div_liquidazione order by prog_vr) as codice_natura_giuridica
-,av.cod_ditta_div_liquidazione 
-,av.tipo_div_liquidazione
-,av.inizio_liquidazione
-,av.fine_liquidazione 
-,av.alias_liquidazione 
+select DISTINCT
+ LAST_VALUE(iii.ragione_sociale) over (partition by iii.cod_ditta_div_liquidazione order by iii.prog_vr) as ragione_sociale
+,LAST_VALUE(iii.codice_natura_giuridica) over (partition by iii.cod_ditta_div_liquidazione order by iii.prog_vr) as codice_natura_giuridica
+,iii.cod_ditta_div_liquidazione 
+,iii.tipo_div_liquidazione
+,iii.inizio_liquidazione
+,iii.fine_liquidazione 
+,iii.alias_liquidazione 
 from anagrafiche_vr iii where cod_ditta_div_liquidazione is not null
 and ai.codice_part = iii.codice_part and ai.id_anagrafica = iii.id_anagrafica  
 for xml path('dati_divLiq_md'),elements,Type) as 'ente/divLiq_md'
