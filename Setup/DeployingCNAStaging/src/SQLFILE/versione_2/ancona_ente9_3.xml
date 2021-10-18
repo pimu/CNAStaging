@@ -107,9 +107,9 @@
           <dati_divLiq_md>
             <ragione_sociale>Cliente di prova</ragione_sociale>
             <codice_natura_giuridica>002</codice_natura_giuridica>
-            <cod_ditta_div_liquidazione>DIV00002</cod_ditta_div_liquidazione>
-            <tipo_div_liquidazione>P</tipo_div_liquidazione>
-            <inizio_liquidazione>2021-10-02</inizio_liquidazione>
+            <cod_ditta_div_liquidazione>AP002036</cod_ditta_div_liquidazione>
+            <tipo_div_liquidazione>S</tipo_div_liquidazione>
+            <fine_liquidazione>2021-10-01</fine_liquidazione>
           </dati_divLiq_md>
           <dati_divLiq_md>
             <ragione_sociale>Cliente di prova IN LIQUIDAZIONE</ragione_sociale>
