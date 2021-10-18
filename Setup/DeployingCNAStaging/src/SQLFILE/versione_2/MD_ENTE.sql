@@ -422,7 +422,7 @@ for xml path('dati_art36_md'),elements,Type) as 'ente/divisioni_art36_md'
 ,av.alias_trasf_soc  
 from anagrafiche_vr iii where cod_ditta_div_trasf_soc is not null
 and ai.codice_part = iii.codice_part and ai.id_anagrafica = iii.id_anagrafica  
-for xml path('dati_divtrasf_md'),elements,Type) as 'ente/divtrasf_md'
+for xml path('dati_divTrasf_md'),elements,Type) as 'ente/divTrasf_md'
 
 --div_liq
 ,(
@@ -436,7 +436,7 @@ for xml path('dati_divtrasf_md'),elements,Type) as 'ente/divtrasf_md'
 ,av.alias_liquidazione 
 from anagrafiche_vr iii where cod_ditta_div_liquidazione is not null
 and ai.codice_part = iii.codice_part and ai.id_anagrafica = iii.id_anagrafica  
-for xml path('dati_divliq_md'),elements,Type) as 'ente/divliq_md'
+for xml path('dati_divLiq_md'),elements,Type) as 'ente/divLiq_md'
 
 
 --pec

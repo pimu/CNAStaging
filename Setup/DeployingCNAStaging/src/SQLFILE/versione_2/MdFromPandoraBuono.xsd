@@ -498,10 +498,10 @@
 							</xs:element>
 
 
-							<xs:element name="divtrasf_md">								<!-- divisione trasformazione con storia -->
+							<xs:element name="divTrasf_md">								<!-- divisione trasformazione con storia -->
 								<xs:complexType>
 									<xs:sequence>
-										<xs:element maxOccurs="unbounded" name="dati_divtrasf_md">
+										<xs:element maxOccurs="unbounded" name="dati_divTrasf_md">
 											<xs:complexType>
 												<xs:sequence>
 													<xs:element name="ragione_sociale" type="xs:string" />
@@ -519,11 +519,11 @@
 							</xs:element>
 
 
-							<xs:element name="divliq_md">
-								<!-- divisione trasformazione con storia -->
+							<xs:element name="divLiq_md">
+								<!-- divisione liquidazione con storia -->
 								<xs:complexType>
 									<xs:sequence>
-										<xs:element maxOccurs="unbounded" name="dati_divliq_md">
+										<xs:element maxOccurs="unbounded" name="dati_divLiq_md">
 											<xs:complexType>
 												<xs:sequence>
 													<xs:element name="ragione_sociale" type="xs:string" />
