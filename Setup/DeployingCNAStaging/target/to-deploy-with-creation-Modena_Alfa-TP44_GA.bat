@@ -1,6 +1,6 @@
 
-SQLCMD -e -E -S associativitest -d PandoraProd44GA -i target\Create-User-for-Pandora-Modena_Alfa-TP44_GA.sql
-SQLCMD -e -E -S associativitest -d PandoraProd44GA -i target\Init_Subscription-CnaStagingSvc-for-Pandora-Modena_Alfa-TP44_GA.sql
+SQLCMD -e -E -S associativitest -d PandoraProd44_GA -i target\Create-User-for-Pandora-Modena_Alfa-TP44_GA.sql
+SQLCMD -e -E -S associativitest -d PandoraProd44_GA -i target\Init_Subscription-CnaStagingSvc-for-Pandora-Modena_Alfa-TP44_GA.sql
 
 SQLCMD -e -E -S CNAStagingDb -d CNAStagingForPandora -i target\BaseDefs-for-StagingDb-Modena_Alfa-TP44_GA.sql
 

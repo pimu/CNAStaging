@@ -176,7 +176,7 @@ request.headers.get('TipoMessaggio')=='EREDE'</javaScript>
 
 		<route id="fromCNAStagingPandoraTP44_GA" trace="false" autoStartup="true" >
 
-			<from uri="targetactivemq1:Alfa.PanTP44GA_Staging.Local"/>
+			<from uri="targetactivemq1:Alfa.PanTP44_GA_Staging.Local"/>
 				
 			<setHeader headerName="TipoMessaggio">
 				<xpath resultType="java.lang.String">/blob/@tipoxml</xpath>

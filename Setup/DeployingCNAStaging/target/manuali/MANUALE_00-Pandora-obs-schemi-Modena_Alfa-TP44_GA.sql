@@ -21,7 +21,7 @@
 
 	}
 	
---	PanTP44GA_staging_pacchi  MD_PP60   MD_TP44_GA
+--	PanTP44_GA_staging_pacchi  MD_PP60   MD_TP44_GA
 */
 
 if (not(exists(select * from sys.schemas where name = 'obs')))
