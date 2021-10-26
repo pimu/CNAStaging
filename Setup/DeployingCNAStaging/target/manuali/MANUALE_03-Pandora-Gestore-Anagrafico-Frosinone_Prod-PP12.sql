@@ -1,0 +1,784 @@
+-- script relativi al Gestore Anagrafico     (LauraCavani - Agosto 2020)
+
+
+/*
+       "PA12" = @{
+
+       'provincia'		= "Frosinone"
+       'typeofprovincia'	= "Alfa"
+                                                       sostituire G1000003 con una scelta oculata su    SELECT TOP (1000) *  FROM [dbo].aziende
+                                                        sostituire  obs con obs
+       'cod_provincia'		= "12"              sostituire  12
+       'dbtag'			= "PA12"            sostituire  PP12
+       'Pandora.dbtag'		= "Alfa12"
+       'Pandora.Staging.dbtag' = 'PanA12'
+       'tipologiaambiente'	= "ALFA"
+       'tipologiaamblower'	= "alfa"
+
+       'host'			= '\\broker2'
+       'Pandora.host'			= '\\broker2'
+       'observed.sqlschema'    = 'obs'
+
+       'servicefolderdisk'		= 'C$'
+       'localservicefolderdisk'= 'C:'
+
+       }
+	
+--	PanP12_staging_pacchi  MD_PP60   MD_PP12
+*/
+
+
+declare @CodProv varchar(2) = '12';
+
+alter table anagrafiche_id add  cas_prev_cod_fiscale_incaricato varchar(16) NULL;
+alter table anagrafiche_id add 	cas_prev_data_firma_delega datetime NULL;
+alter table anagrafiche_id add 	cas_prev_data_ritiro_delega datetime NULL;
+alter table anagrafiche_id add  note varchar(max) NULL;
+alter table anagrafiche_id add 	inizio_cliente datetime NULL;
+
+CREATE TABLE [dbo].[anagrafiche_inf](
+	[codice_part] [varchar](20) NOT NULL,
+	[id_anagrafica] [numeric](12, 0) NOT NULL,
+	id numeric(12, 0) IDENTITY(1,1) NOT NULL,
+	[data_ins] [datetime] NOT NULL,
+	[data_upd] [datetime] NOT NULL,
+	[ute_ins] [varchar](30) NOT NULL,
+	[ute_upd] [varchar](30) NOT NULL,
+	[progressivo] [numeric](12, 0) NOT NULL,
+	[righe_presunte] [numeric](12, 0) NULL,
+	[volume_affari_presunto] [numeric](12, 2) NULL,
+	[cas_fisc_delega] [char](1) NOT NULL DEFAULT ('0'),
+	[cas_fisc_data_attivazione] [datetime] NULL,
+	[cas_fisc_data_revoca] [datetime] NULL,
+	[fat_elet_delega] [char](1) NOT NULL DEFAULT ('0'),
+	[fat_elet_data_attivazione] [datetime] NULL,
+	[fat_elet_data_revoca] [datetime] NULL,
+	[fat_elet_data_conf_delega] [datetime] NULL,
+	[fat_elet_progressivo] [numeric](12, 0) NULL,
+	[conai_iscrizione] [varchar](2) NULL,
+	[conai_data_iscrizione] [datetime] NULL,
+	[conai_importo_iscr_versato] [numeric](12, 2) NULL,
+	[conai_codice_socio] [varchar](8) NULL,
+	[conai_descrizione] [varchar](20) NULL,
+	[conai_importatore] [char](1) NOT NULL  DEFAULT ('0'),
+	[conai_esportatore] [char](1) NOT NULL DEFAULT ('0'),
+	[conai_produttore] [char](1) NOT NULL DEFAULT ('0'),
+	[conai_utilizzatore] [char](1) NOT NULL DEFAULT ('0'),
+	[tipo_ini_attiv] [char](1) NULL,
+	[start_up] [char](1) NOT NULL DEFAULT ('0'),
+	[solo_iscritto_cciaa] [char](1) NOT NULL DEFAULT ('0'),
+	[sezione] [char](1) NULL,
+	[no_impresa] [char](1) NOT NULL DEFAULT ('0'),
+	[pmi] [char](1) NOT NULL DEFAULT ('0'),
+	[pratiche_iscr_in_cna] [char](1) NULL,
+	[data_adesione_consorzio] [datetime] NULL,
+	[id_ditte_no_profit] numeric(12,0) NULL,
+	[autotrasp_inizio] [datetime] NULL,
+	[autotrasp_fine] [datetime] NULL,
+	[autotrasp_prov] [varchar](2) NULL,
+	[autotrasp_num] [varchar](8) NULL,
+	[autotrasp_portata_carrozz_prev] [numeric](12, 0) NULL,
+	[autotrasp_portata_carrozz_sec] [numeric](12, 0) NULL,
+	[autotrasp_totale_portata] [numeric](12, 0) NULL,
+	[autotrasp_trasporti_internazionali] [char](1) NOT NULL DEFAULT ('0'),
+	[autotrasp_tipo_carrozzeria_prev] [varchar](2) NULL,
+	[autotrasp_tipo_carrozzeria_sec] [varchar](2) NULL,
+	[autotrasp_rinnovo_iscriz_albo] [numeric](12, 2) NULL,
+	[societa_stato] [char](1) NULL,
+	[societa_situazione] [char](1) NULL,
+	[societa_data_costituzione] [datetime] NULL,
+	[societa_comune_costituzione] [varchar](6) NULL,
+	[societa_data_scadenza] [datetime] NULL,
+	[desc_attiv_complessiva] [varchar](80) NULL,
+	[doc_ric_tipo] [varchar](2) NULL,
+	[doc_ric_numero] [varchar](15) NULL,
+	[doc_ric_data_rilascio] [datetime] NULL,
+	[doc_ric_data_scadenza] [datetime] NULL,
+	[doc_ric_localita_nascita] [varchar](30) NULL,
+	[doc_ric_ente_rilascio] [varchar](2) NULL,
+	[doc_ric_comune_ente] [varchar](6) NULL,
+	[doc_ric_localita_ente] [varchar](30) NULL,
+	[inps_data_num_dip] [datetime] NULL,
+	[inps_num_dip] [numeric](12, 0) NULL,
+	[albo_coop_num_iscriz] [varchar](7) NULL,
+	[albo_coop_sezione_iscriz] [char](1) NULL,
+ CONSTRAINT [anin_pk] PRIMARY KEY CLUSTERED 
+(	[codice_part] ASC,
+	[id_anagrafica] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+
+ALTER TABLE dbo.anagrafiche_inf WITH CHECK ADD CONSTRAINT [aninf_com_soc_fk] 
+FOREIGN KEY (societa_comune_costituzione)
+REFERENCES [dbo].[comuni] ([codice_comune])
+GO
+ALTER TABLE dbo.anagrafiche_inf WITH CHECK ADD CONSTRAINT [aninf_com_doc_fk] 
+FOREIGN KEY (doc_ric_comune_ente)
+REFERENCES [dbo].[comuni] ([codice_comune])
+GO
+
+alter table anagrafiche_vr add 	inizio_trasf_soc date NULL;
+alter table anagrafiche_vr add 	fine_trasf_soc   date NULL;
+alter table anagrafiche_vr add 	inizio_piccola_impresa date NULL;
+alter table anagrafiche_vr add 	fine_piccola_impresa   date NULL;
+alter table anagrafiche_vr add 	forzatura_cf char(1) NOT NULL DEFAULT ('0');
+alter table anagrafiche_vr add 	stato_civile char(2) NULL ;
+alter table anagrafiche_vr add 	inizio_liquidazione date NULL;
+alter table anagrafiche_vr add 	fine_liquidazione   date NULL;
+alter table anagrafiche_vr add  cod_attiv_sind_prev varchar(6) NULL ;
+GO 
+
+CREATE TABLE [dbo].dati_indirizzi(
+	codice_part varchar(20) NOT NULL,
+	id_anagrafica numeric(12, 0) NOT NULL,
+	id_insed numeric(12, 0) NOT NULL,
+	id numeric(12, 0) IDENTITY(1,1) NOT NULL,
+	cod_insed_md int NULL,
+	data_ins datetime NOT NULL,
+	ute_ins varchar(30) NOT NULL,
+	data_upd datetime NOT NULL,
+	ute_upd varchar(30) NOT NULL,
+	toponimo varchar(20) NULL,
+	indirizzo varchar(40) NULL,
+	num_civico varchar(10) NULL,
+	codice_comune varchar(6) NOT NULL,
+	localita varchar(50) NULL,
+	localita_estera varchar(50) NULL,
+	cap varchar(5) NULL,
+	codice_nazione varchar(3) NULL,
+	sl_re char(1) NOT NULL DEFAULT(0),
+	inizio_sl_re datetime null,
+	fine_sl_re datetime null,
+	ue char(1)  NOT NULL DEFAULT(0),
+	inizio_ue datetime null,
+	fine_ue datetime null,
+	df char(1)  NOT NULL DEFAULT(0),
+	inizio_df datetime null,
+	fine_df datetime null,
+	rp char(1)  NOT NULL DEFAULT(0),
+	inizio_rp datetime null,
+	fine_rp datetime null,
+	ul char(1)  NOT NULL DEFAULT(0),
+	inizio_ul datetime null,
+	fine_ul datetime null,
+	up char(1)  NOT NULL DEFAULT(0),
+	inizio_up datetime null,
+	fine_up datetime null,
+ CONSTRAINT [indi_pk] PRIMARY KEY CLUSTERED 
+(	codice_part ASC,
+	id_anagrafica ASC,
+	id_insed ASC
+) WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+
+) ON [PRIMARY] 
+GO
+
+alter table anagrafiche_vr add id_sl_re numeric(12, 0) NULL ;
+alter table anagrafiche_vr add id_ue numeric(12, 0) NULL ;
+alter table anagrafiche_vr add id_df numeric(12, 0) NULL ;
+alter table anagrafiche_vr add id_rp numeric(12, 0) NULL ;
+GO
+
+CREATE TABLE [dbo].toponimi(
+	toponimo varchar(20) NOT NULL,
+    cod_toponimo varchar(4) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(	toponimo ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY],
+) ON [PRIMARY]
+GO
+-- riempiamo la tabellina Toponimi
+INSERT INTO [dbo].[toponimi]
+           ([toponimo]
+           ,[cod_toponimo])
+     select
+          toponimo
+           ,cod_toponimo
+		   from sixdb1.md_tabelle.dbo.tab_toponimi t
+		   where not exists (select * from toponimi tp where t.toponimo=tp.toponimo collate SQL_Latin1_General_CP1_CI_AS)
+GO
+
+ALTER TABLE dbo.anagrafiche_vr WITH CHECK ADD CONSTRAINT [anvr_ind_sl_fk] 
+FOREIGN KEY([codice_part], [id_anagrafica], [id_sl_re])
+REFERENCES [dbo].[dati_indirizzi] ([codice_part], [id_anagrafica], [id_insed])
+GO
+ALTER TABLE dbo.anagrafiche_vr WITH CHECK ADD CONSTRAINT [anvr_ind_ue_fk] 
+FOREIGN KEY([codice_part], [id_anagrafica], [id_ue])
+REFERENCES [dbo].[dati_indirizzi] ([codice_part], [id_anagrafica], [id_insed])
+GO
+ALTER TABLE dbo.anagrafiche_vr WITH CHECK ADD CONSTRAINT [anvr_ind_df_fk] 
+FOREIGN KEY([codice_part], [id_anagrafica], [id_df])
+REFERENCES [dbo].[dati_indirizzi] ([codice_part], [id_anagrafica], [id_insed])
+GO
+ALTER TABLE dbo.anagrafiche_vr WITH CHECK ADD CONSTRAINT [anvr_ind_rp_fk] 
+FOREIGN KEY([codice_part], [id_anagrafica], [id_rp])
+REFERENCES [dbo].[dati_indirizzi] ([codice_part], [id_anagrafica], [id_insed])
+GO
+
+alter table indipendenti add data_ins datetime NULL;
+alter table indipendenti add ute_ins  varchar(30) NULL;
+alter table indipendenti add data_upd datetime NULL;
+alter table indipendenti add ute_upd  varchar(30) NULL;
+alter table indipendenti add agricolo char(1) not NULL DEFAULT(0);
+alter table indipendenti add titolare_per_delega char(1) not NULL DEFAULT(0);
+alter table indipendenti add soggetto_inc_controllo char(1) NULL;
+alter table indipendenti add tipologia_associato char(1) NULL;
+alter table indipendenti add assicurazione_inail numeric(12,0) NULL;
+alter table indipendenti add data_inizio_inail datetime NULL;
+alter table indipendenti add data_fine_inail datetime NULL;
+alter table indipendenti add gruppo_voce_inail numeric(12,0) NULL;
+GO
+update indipendenti set data_ins = getdate(), data_upd = getdate(), ute_ins = 'Sixtema', ute_upd = 'Sixtema';
+GO
+alter table indipendenti alter column data_ins datetime  NOT NULL;
+alter table indipendenti alter column ute_ins  varchar(30)  NOT NULL;
+alter table indipendenti alter column data_upd datetime NOT NULL;
+alter table indipendenti alter column ute_upd  varchar(30) NOT NULL;
+GO
+
+CREATE TABLE [dbo].attivita_fiscale_2007(
+	codice_part varchar(20) NOT NULL,
+	id_anagrafica numeric(12, 0) NOT NULL,
+	id numeric(12, 0) IDENTITY(1,1) NOT NULL,
+	data_ins datetime NOT NULL,
+	ute_ins varchar(30) NOT NULL,
+	data_upd datetime NOT NULL,
+	ute_upd varchar(30) NOT NULL,
+	tipo_attivita char(1) NOT NULL,
+	codice varchar(6) NOT NULL,
+	inizio datetime null,
+	fine datetime null,
+ CONSTRAINT [atFi2007_pk] PRIMARY KEY CLUSTERED 
+(
+	id ASC
+) WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+
+) ON [PRIMARY] 
+GO
+
+
+
+ 
+
+CREATE TABLE [dbo].[trasformazioni](
+	codice_part varchar(20) NOT NULL,
+	id_anagrafica numeric(12, 0) NOT NULL,
+	id_altro_ente numeric(12, 0) NOT NULL,
+	id numeric(12, 0) IDENTITY(1,1) NOT NULL,
+	data_ins datetime NOT NULL,
+	ute_ins varchar(30) NOT NULL,
+	data_upd datetime NOT NULL,
+	ute_upd varchar(30) NOT NULL,
+	aaaa_riferimento varchar(4) NULL,
+	data_trasformazione date NULL,
+	estinzione char(1) NULL DEFAULT(0),
+ CONSTRAINT [trask_pk] PRIMARY KEY CLUSTERED 
+(	codice_part ASC,
+	id_anagrafica ASC,
+	id_altro_ente ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+) ON [PRIMARY]
+
+CREATE TABLE dbo.inps(
+	codice_part varchar(20) NOT NULL,
+	id_anagrafica numeric(12, 0) NOT NULL,
+	id numeric(12, 0) IDENTITY(1,1) NOT NULL,
+	data_ins datetime NOT NULL,
+	ute_ins varchar(30) NOT NULL,
+	data_upd datetime NOT NULL,
+	ute_upd varchar(30) NOT NULL,
+	inizio datetime NOT NULL,
+	fine datetime NULL,
+	data_apertura datetime NULL,
+	data_chiusura datetime NULL,
+	motivo_chiusura char(1) NULL,
+	matricola varchar(10) NULL,
+	csc varchar(5) NULL,
+	cod_autorizzazione varchar(10) NULL,
+	zona varchar(2) NULL,
+	cod_attivita varchar(2) NULL,
+	id_cod_attivita numeric(12, 0) NULL,
+	cod_particolarita char(1) NULL,
+	cod_fiscalizzazione char(1) NULL,
+	tipo_azienda varchar(2) NULL,
+	num_apprendisti numeric(12,0) NULL,
+	num_impiegati numeric(12,0) NULL,
+	num_operai numeric(12,0) NULL,
+	cod_settore varchar(2) NULL,
+	cod_settore_aa_prec varchar(2) NULL,
+	no_supporto_magnetico_01M char(1) NULL,
+	elaborazione_01M char(1) NULL,
+	no_supporto_magnetico_dm char(1) NULL,
+	posizione numeric(12, 0) NOT NULL,
+	cida varchar(10) NULL,
+	zona_tariffaria varchar(2) NULL,
+	tipologia_agricola numeric(12,0) NULL,
+	contribuzione_agricola numeric(12,0) NULL,
+	artigianato_indotto char(1) NULL,
+	inibisci_cigs char(1) NULL,
+	inibisce_sgravio_edilizia char(1) NULL,
+ CONSTRAINT [inps_pk] PRIMARY KEY CLUSTERED 
+(	id ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+) ON [PRIMARY]
+
+CREATE TABLE [dbo].incaricati_cass_previdenziale(
+	codice_part varchar(20) NOT NULL,
+	data_ins datetime NOT NULL,
+	ute_ins varchar(30) NOT NULL,
+	data_upd datetime NOT NULL,
+	ute_upd varchar(30) NOT NULL,
+	inizio datetime NOT NULL,
+	fine datetime NULL,
+	cod_fiscale char(16) NOT NULL,
+	cognome varchar(20) NULL,
+	nome varchar(20) NULL,
+CONSTRAINT [inc_cass_prev_pk] PRIMARY KEY CLUSTERED 
+(	cod_fiscale ASC )
+WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+) ON [PRIMARY]
+--- Attenzione: cambiare PART
+INSERT INTO [dbo].[incaricati_cass_previdenziale]
+           ([codice_part]
+           ,[data_ins]
+           ,[ute_ins]
+           ,[data_upd]
+           ,[ute_upd]
+           ,[inizio]
+           ,[fine]
+           ,[cod_fiscale]
+           ,[cognome]
+           ,[nome])
+     select
+            '12'   -- codice_part
+           ,getdate()--<data_ins, datetime,>
+           ,'Sixtema' --ute_ins, varchar(30),>
+           ,getdate()--<data_upd, datetime,>
+           ,'Sixtema' --<ute_upd, varchar(30),>
+           ,inizio
+           ,fine
+           ,cod_fiscale
+           ,cognome
+           ,nome
+from sixdb1.MD_PP12.dbo.incaricati_cass_previdenziale   ---> Attenzione Cod.Prov
+GO
+
+
+
+-- query che inserisce le anagraficheInf vuote
+INSERT INTO [dbo].[anagrafiche_inf]
+           (
+           [id_anagrafica]
+           ,[codice_part]
+           ,[data_ins]
+           ,[data_upd]
+           ,[ute_ins]
+           ,[ute_upd]
+           ,[progressivo]
+           ,[righe_presunte]
+           ,[volume_affari_presunto]
+           ,[cas_fisc_delega]
+           ,[cas_fisc_data_attivazione]
+           ,[cas_fisc_data_revoca]
+           ,[fat_elet_delega]
+           ,[fat_elet_data_attivazione]
+           ,[fat_elet_data_revoca]
+           ,[fat_elet_data_conf_delega]
+           ,[fat_elet_progressivo]
+           ,[conai_iscrizione]
+           ,[conai_data_iscrizione]
+           ,[conai_importo_iscr_versato]
+           ,[conai_codice_socio]
+           ,[conai_descrizione]
+           ,[conai_importatore]
+           ,[conai_esportatore]
+           ,[conai_produttore]
+           ,[conai_utilizzatore]
+           ,[tipo_ini_attiv]
+           ,[start_up]
+           ,[solo_iscritto_cciaa]
+           ,[sezione]
+           ,[no_impresa]
+           ,[pmi]
+           ,[pratiche_iscr_in_cna]
+           ,[data_adesione_consorzio]
+           ,[id_ditte_no_profit]
+           ,[autotrasp_inizio]
+           ,[autotrasp_fine]
+           ,[autotrasp_prov]
+           ,[autotrasp_num]
+           ,[autotrasp_portata_carrozz_prev]
+           ,[autotrasp_portata_carrozz_sec]
+           ,[autotrasp_totale_portata]
+           ,[autotrasp_trasporti_internazionali]
+           ,[autotrasp_tipo_carrozzeria_prev]
+           ,[autotrasp_tipo_carrozzeria_sec]
+           ,[autotrasp_rinnovo_iscriz_albo]
+           ,[societa_stato]
+           ,[societa_situazione]
+           ,[societa_data_costituzione]
+           ,[societa_comune_costituzione]
+           ,[societa_data_scadenza]
+           ,[desc_attiv_complessiva]
+           ,[doc_ric_tipo]
+           ,[doc_ric_numero]
+           ,[doc_ric_data_rilascio]
+           ,[doc_ric_data_scadenza]
+           ,[doc_ric_localita_nascita]
+           ,[doc_ric_ente_rilascio]
+           ,[doc_ric_comune_ente]
+           ,[doc_ric_localita_ente]
+           ,[inps_data_num_dip]
+           ,[inps_num_dip]
+           ,[albo_coop_num_iscriz]
+           ,[albo_coop_sezione_iscriz])
+     select	
+            ai.id_anagrafica as [id_anagrafica]
+           ,ai.codice_part as [codice_part]
+           ,getdate() as [data_ins]
+           ,getdate() as [data_upd]
+           ,'Sixtema' as [ute_ins]
+           ,'Sixtema' as [ute_upd]
+           ,'1'  as [progressivo]
+           ,null as [righe_presunte]
+           ,null as [volume_affari_presunto]
+           ,'0'  as [cas_fisc_delega]
+           ,null as [cas_fisc_data_attivazione]
+           ,null as [cas_fisc_data_revoca]
+           ,'0'  as [fat_elet_delega]
+           ,null as [fat_elet_data_attivazione]
+           ,null as [fat_elet_data_revoca]
+           ,null as [fat_elet_data_conf_delega]
+           ,null as [fat_elet_progressivo]
+           ,null as [conai_iscrizione]
+           ,null as [conai_data_iscrizione]
+           ,null as [conai_importo_iscr_versato]
+           ,null as [conai_codice_socio]
+           ,null as [conai_descrizione]
+           ,'0'  as [conai_importatore]
+           ,'0'  as [conai_esportatore]
+           ,'0'  as [conai_produttore]
+           ,'0'  as [conai_utilizzatore]
+           ,null as [tipo_ini_attiv]
+           ,'0'  as [start_up]
+           ,'0'  as [solo_iscritto_cciaa]
+           ,null as [sezione]
+           ,'0'  as [no_impresa]
+           ,'0'  as [pmi]
+           ,null as [pratiche_iscr_in_cna]
+           ,null as [data_adesione_consorzio]
+           ,null as [ditte_no_profit]  -- DA CAMBIARE LEGGENDO LISTA VALORI
+           ,null as [autotrasp_inizio]
+           ,null as [autotrasp_fine]
+           ,null as [autotrasp_prov]
+           ,null as [autotrasp_num]
+           ,null as [autotrasp_portata_carrozz_prev]
+           ,null as [autotrasp_portata_carrozz_sec]
+           ,null as [autotrasp_totale_portata]
+           ,'0'  as [autotrasp_trasporti_internazionali]
+           ,null as [autotrasp_tipo_carrozzeria_prev]
+           ,null as [autotrasp_tipo_carrozzeria_sec]
+           ,null as [autotrasp_rinnovo_iscriz_albo]
+           ,null as [societa_stato]
+           ,null as [societa_situazione]
+           ,null as [societa_data_costituzione]
+           ,null as [societa_comune_costituzione]
+           ,null as [societa_data_scadenza]
+           ,null as [desc_attiv_complessiva]
+           ,null as [doc_ric_tipo]
+           ,null as [doc_ric_numero]
+           ,null as [doc_ric_data_rilascio]
+           ,null as [doc_ric_data_scadenza]
+           ,null as [doc_ric_localita_nascita]
+           ,null as [doc_ric_ente_rilascio]
+           ,null as [doc_ric_comune_ente]
+           ,null as [doc_ric_localita_ente]
+           ,null as [inps_data_num_dip]
+           ,null as [inps_num_dip]
+           ,null as [albo_coop_num_iscriz]
+           ,null as [albo_coop_sezione_iscriz]
+
+	from anagrafiche_id ai 
+	join anagrafiche_vr av on ai.codice_part=av.codice_part  and ai.id_anagrafica=av.id_anagrafica and ai.prog_vr_corr=av.prog_vr
+	where not exists (select * from anagrafiche_inf af1 where af1.codice_part = ai.codice_part and af1.id_anagrafica=ai.id_anagrafica)
+
+
+/*
+-- query che inserisce le anagraficheInf prendendo i dati da MD
+INSERT INTO [dbo].[anagrafiche_inf]
+           (
+           [id_anagrafica]
+           ,[codice_part]
+           ,[data_ins]
+           ,[data_upd]
+           ,[ute_ins]
+           ,[ute_upd]
+           ,[progressivo]
+           ,[righe_presunte]
+           ,[volume_affari_presunto]
+           ,[cas_fisc_delega]
+           ,[cas_fisc_data_attivazione]
+           ,[cas_fisc_data_revoca]
+           ,[fat_elet_delega]
+           ,[fat_elet_data_attivazione]
+           ,[fat_elet_data_revoca]
+           ,[fat_elet_data_conf_delega]
+           ,[fat_elet_progressivo]
+           ,[conai_iscrizione]
+           ,[conai_data_iscrizione]
+           ,[conai_importo_iscr_versato]
+           ,[conai_codice_socio]
+           ,[conai_descrizione]
+           ,[conai_importatore]
+           ,[conai_esportatore]
+           ,[conai_produttore]
+           ,[conai_utilizzatore]
+           ,[tipo_ini_attiv]
+           ,[start_up]
+           ,[solo_iscritto_cciaa]
+           ,[sezione]
+           ,[no_impresa]
+           ,[pmi]
+           ,[pratiche_iscr_in_cna]
+           ,[data_adesione_consorzio]
+           ,[id_ditte_no_profit]
+           ,[autotrasp_inizio]
+           ,[autotrasp_fine]
+           ,[autotrasp_prov]
+           ,[autotrasp_num]
+           ,[autotrasp_portata_carrozz_prev]
+           ,[autotrasp_portata_carrozz_sec]
+           ,[autotrasp_totale_portata]
+           ,[autotrasp_trasporti_internazionali]
+           ,[autotrasp_tipo_carrozzeria_prev]
+           ,[autotrasp_tipo_carrozzeria_sec]
+           ,[autotrasp_rinnovo_iscriz_albo]
+           ,[societa_stato]
+           ,[societa_situazione]
+           ,[societa_data_costituzione]
+           ,[societa_comune_costituzione]
+           ,[societa_data_scadenza]
+           ,[desc_attiv_complessiva]
+           ,[doc_ric_tipo]
+           ,[doc_ric_numero]
+           ,[doc_ric_data_rilascio]
+           ,[doc_ric_data_scadenza]
+           ,[doc_ric_localita_nascita]
+           ,[doc_ric_ente_rilascio]
+           ,[doc_ric_comune_ente]
+           ,[doc_ric_localita_ente]
+           ,[inps_data_num_dip]
+           ,[inps_num_dip]
+           ,[albo_coop_num_iscriz]
+           ,[albo_coop_sezione_iscriz])
+     select	
+            ai.id_anagrafica as [id_anagrafica]
+           ,ai.codice_part as [codice_part]
+           ,getdate() as [data_ins]
+           ,getdate() as [data_upd]
+           ,'dbauser' as [ute_ins]
+           ,'dbauser' as [ute_upd]
+           ,'1' as [progressivo]
+           ,c.righe_presunte as [righe_presunte]
+           ,c.volume_affari_presunto as [volume_affari_presunto]
+           ,case when c.DELEGA_CASSETTO_FISCALE is not null then c.DELEGA_CASSETTO_FISCALE 
+				else '0'
+		   end as [cas_fisc_delega]
+           ,c.DATA_ATTIVAZIONE_CASSETTO_FISC as [cas_fisc_data_attivazione]
+           ,c.DATA_REVOCA_CASSETTO_FISCALE as [cas_fisc_data_revoca]
+           ,case when c.DELEGA_FATTURE_ELETTRONICHE is not null then  c.DELEGA_FATTURE_ELETTRONICHE
+				else '0'
+		    end as [fat_elet_delega]
+           ,c.DATA_ATTIVAZIONE_FATTURE_ELETTRO as  [fat_elet_data_attivazione]
+           ,c.DATA_REVOCA_FATTURE_ELETTRONICHE as  [fat_elet_data_revoca]
+           ,c.DATA_CONF_DELEGA_FE as [fat_elet_data_conf_delega]
+           ,c.PROGRESSIVO_FE as [fat_elet_progressivo]
+           ,c.CONAI_ISCRIZIONE as [conai_iscrizione]
+           ,c.CONAI_DATA_ISCRIZIONE as [conai_data_iscrizione]
+           ,c.CONAI_IMPORTO_ISCRIZ_VERSATO as [conai_importo_iscr_versato]
+           ,c.[conai_codice_socio]
+           ,c.conai_descrizione as [conai_descrizione]
+           ,case when c.conai_importatore is not null then c.conai_importatore 
+				else '0' 
+			end as [conai_importatore]
+           ,case 
+				when c.conai_esportatore is not null then c.conai_esportatore 
+				else '0'
+		   end as [conai_esportatore]
+           ,case when c.conai_produttore is not null then c.conai_produttore
+				else '0'
+		   end  as [conai_produttore]
+           ,case when c.conai_utilizzatore  is not null then c.conai_utilizzatore
+				 else '0'
+		   end as [conai_utilizzatore]
+           ,e.tipo_ini_attiv as [tipo_ini_attiv]
+           ,case when e.start_up is not null then e.START_UP
+				else '0'
+		   end as [start_up]
+           , case when e.solo_iscritto_cciaa is not null then e.solo_iscritto_cciaa
+				else '0'
+		   end as [solo_iscritto_cciaa]
+           ,e.sezione as [sezione]
+           ,case when e.[no_impresa] is not null then e.NO_IMPRESA
+				else '0'
+			end as NO_IMPRESA
+           ,case when e.pmi is not null then e.PMI
+				else '0'
+		   end as [pmi]
+           ,e.pratiche_iscr_in_cna as [pratiche_iscr_in_cna]
+           ,e.data_adesione_consorzio as [data_adesione_consorzio]
+           ,e.ditte_no_profit as [ditte_no_profit]  -- DA CAMBIARE LEGGENDO LISTA VALORI
+           ,au.ini_autotrasp as [autotrasp_inizio]
+           ,au.fine_autotrasp as [autotrasp_fine]
+           ,au.prov_autotrasp as [autotrasp_prov]
+           ,au.num_autotrasp as [autotrasp_num]
+           ,au.portata_carroz_prev as [autotrasp_portata_carrozz_prev]
+           ,au.portata_carroz_sec as [autotrasp_portata_carrozz_sec]
+           ,au.totale_portata as [autotrasp_totale_portata]
+           ,case when au.trasporti_internazionali is not null then au.TRASPORTI_INTERNAZIONALI 
+				else '0'
+		   end as [autotrasp_trasporti_internazionali]
+           ,au.tipo_carrozzeria_prev as [autotrasp_tipo_carrozzeria_prev]
+           ,au.tipo_carrozzeria_sec as [autotrasp_tipo_carrozzeria_sec]
+           ,au.rinnovo_iscriz_albo as [autotrasp_rinnovo_iscriz_albo]
+           ,e.stato_societa as [societa_stato]
+           ,e.situazione_societa as [societa_situazione]
+           ,e.data_costituzione_societa as [societa_data_costituzione]
+           ,e.comune_costituzione_societa as [societa_comune_costituzione]
+           ,e.data_scadenza_societa as [societa_data_scadenza]
+           ,e.desc_attiv_complessiva as [desc_attiv_complessiva]
+           ,null as [doc_ric_tipo]
+           ,null as  [doc_ric_numero]
+           ,null as  [doc_ric_data_rilascio]
+           ,null as  [doc_ric_data_scadenza]
+           ,null as  [doc_ric_localita_nascita]
+           ,null as  [doc_ric_ente_rilascio]
+           ,null as  [doc_ric_comune_ente]
+           ,null as  [doc_ric_localita_ente]
+           ,e.data_num_dip_inps as [inps_data_num_dip]
+           ,e.num_dip_inps as [inps_num_dip]
+           ,i.num_iscriz_albo_coop as [albo_coop_num_iscriz]
+           ,i.sezione_iscriz_albo_coop as [albo_coop_sezione_iscriz]
+
+		   from anagrafiche_id ai 
+join anagrafiche_vr av on ai.codice_part=av.codice_part  and ai.id_anagrafica=av.id_anagrafica and ai.prog_vr_corr=av.prog_vr
+join sixdb1.MD_PP12.dbo.ente e on e.cod=ai.codice collate SQL_Latin1_General_CP1_CI_AS  ---> Attenzione Cod.Prov
+join sixdb1.MD_PP12.dbo.cliente_cna c on c.ente=e.oid 
+left join sixdb1.MD_PP12.dbo.impresa i on i.ente=e.oid
+left join sixdb1.MD_PP12.dbo.autotrasportatore au on au.ente=e.oid 
+where ai.flag_ereditato =1 and not exists (select * from anagrafiche_inf af1 where af1.codice_part = ai.codice_part and af1.id_anagrafica=ai.id_anagrafica)
+*/
+
+---> Eseguito in PandoraProd10_LauraC
+ 
+--INSERT INTO [dbo].[regole_sequenze]
+--           ([az_key],[nome_entita],[pattern_chiave],[pattern_valore],[permetti_buchi],[recupero_numeri],[pattern_revisione],[codice_part])
+--     VALUES ('-','datiIndirizzi','#idAnagrafica#','#%#',1,0,null,60)  --ATTENZIONE: cambiare codPart
+--GO
+
+-- creato profilo ANAGUN
+INSERT INTO [dbo].[profili]
+           ([nome]
+           ,[codice_azienda]
+           ,[descrizione]
+           ,[moduli]
+           ,[nome_profilo_doc]
+           ,[codice_part])
+     VALUES
+           ('ANAGUN' --<nome, varchar(30),>
+           ,null --<codice_azienda, varchar(30),>
+           ,'Anagrafica Unica' --<descrizione, varchar(8000),>
+           ,null --<moduli, varchar(8000),>
+           ,null --<nome_profilo_doc, varchar(30),>
+           ,null --<codice_part, varchar(20),>)
+GO
+
+
+-- creato utente nella neb.Utenti con nome <siglaProvincia>_DECENTRA con nome='Utente' e Cognome='Decentramento' 
+-- che servir?? per rendere modificabili : uff del servizioComprato e fine dei DatiIndirizzi   *** CAMBIARE PROV ***
+INSERT INTO [dbo].[utenti]
+           ([login]
+           ,[pwd]
+           ,[email]
+           ,[nome]
+           ,[cognome]
+           ,[codice_azienda]
+           ,[id_anagrafica]
+           ,[codice_magazzino]
+           ,[id_divisione]
+           ,[invalid_login_attempts]
+           ,[last_login_timestamp]
+           ,[last_password_changed]
+           ,[last_used_hashes]
+           ,[disabled]
+           ,[expired]
+           ,[id_cassa]
+           ,[nome_profilo]
+           ,[codice_gruppo_utenti]
+           ,[codice_sede]
+           ,[codice_part]
+           ,[id_comp]
+           ,[last_bpm_sync]
+           ,[session_token]
+           ,[show_menu]
+           ,[startup_item]
+           ,[codice_reparto]
+           ,[one_time_token]
+           ,[codice_template_fiscale]
+           ,[id_pdc]
+           ,[id_sottoconto_cassa])
+     VALUES
+           ('12_DECENTRA'
+           ,'cambiami'
+           ,null --email
+           ,'Utente' --nome
+           ,'Decentramento' --cognome
+           ,'G1000003'--<codice_azienda, varchar(30),>'000A0191'
+           ,null --<id_anagrafica, numeric(12,0),>
+           ,null --<codice_magazzino, varchar(20),>
+           ,null --<id_divisione, numeric(12,0),>
+           ,'0' --<invalid_login_attempts, numeric(1,0),>
+           ,null --<last_login_timestamp, datetime,>
+           ,null --<last_password_changed, datetime,>
+           ,null --<last_used_hashes, varchar(240),>
+           ,'0' --<disabled, char(1),>
+           ,'0' --<expired, char(1),>
+           ,null --<id_cassa, numeric(12,0),>
+           ,'ANAGUN' --<nome_profilo, varchar(30),>
+           ,null --<codice_gruppo_utenti, varchar(20),>
+           ,'000' --<codice_sede, varchar(20),>
+           ,'12' --<codice_part, varchar(20),>    ---> Attenzione Cod.Prov
+           ,null --<id_comp, int,>
+           ,null --<last_bpm_sync, datetime,>
+           ,null --<session_token, varchar(60),>
+           ,'1' --<show_menu, char(1),>
+           ,null --<startup_item, varchar(60),>
+           ,null --<codice_reparto, varchar(20),>
+           ,null --<one_time_token, varchar(60),>
+           ,null --<codice_template_fiscale, varchar(20),>
+           ,null --<id_pdc, numeric(12,0),>
+           ,null --<id_sottoconto_cassa, numeric(12,0),>)
+GO
+
+--> Ott.2020 eseguito in PandoraProd60_Georgios
+
+
+
+
+
+-- 2021-02-15 Laura Cavani
+-- alter table anagrafiche_inf add a_cura_di varchar(35) NULL;
+alter table anagrafiche_vr add var_st_civile_aaaamm varchar(6) NULL;
+
+-- 2021-03-03 Laura Cavani
+alter table anagrafiche_inf add codice_cura_di varchar(20) NULL
+GO
+
+-- 2021-03-04 Laura Cavani
+ alter table attivita_fiscale_2007 add cod_sistemi numeric(12,0) NULL;
+ GO
+
+-- 2021-03-26 Laura Cavani
+alter table anagrafiche_inf add a_cura_di varchar(60) NULL;
+GO
