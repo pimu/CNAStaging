@@ -22,6 +22,8 @@ select
 	,ainf.doc_ric_ente_rilascio as 'pers/ente_doc_riconoscimento'
 	,ainf.doc_ric_comune_ente as 'pers/comune_ente_doc_riconoscimento'
 	,ainf.doc_ric_localita_ente as 'pers/localita_ente_doc_riconoscimento' --fine documenti riconoscimento
+
+
 	,av.forzatura_cf as 'pers/forzatura_cf'
 	,rtrim(av.stato_civile) as 'pers/stato_civile' -- valore ultimo dello stato civile, sull onpostStatoCivile di persona se pOld <> pNew e pOld diverso da null -> creo personaSto 
 	,av.var_st_civile_aaaamm as 'pers/var_st_civile_aaaamm' -- per lo stato civile
@@ -30,6 +32,15 @@ select
 	,cc.telefono as 'pers/telefono'
 	,cc.cellulare as 'pers/cellulare'
 	,cc.email as 'pers/email'
+
+	,ainf.titolo_studio as 'pers/titolo_studio'
+	,ainf.comune_nazionalita as 'pers/comune_nazionalita'
+	,ainf.data_scad_permesso_soggiorno as 'pers/data_scad_permesso_soggiorno'
+    , SUBSTRING( ai.note, 1, 80) as 'pers/nota'
+	, SUBSTRING( ai.note, 81, 80) as 'pers/clientep/nota_1'
+	, SUBSTRING( ai.note, 161, 80) as 'pers/clientep/nota_2'
+    , av.cessazione_servizi as  'pers/clientep/fine_cliente_p'
+			
 
 	, (select top 1 sc.codice_sede  from servizi_comprati sc
  join servizi s on s.id_servizio=sc.id_servizio and s.codice like 'cli%' 
@@ -157,3 +168,11 @@ for xml path('dati_pec_md'),elements,Type) as 'persona/pec_md'
 --select 99255 as 'anagrafiche_id/oid',10 as 'anagrafiche_id/codice_part' for xml path(''), elements xsinil
 select @id_anagrafica as 'anagrafiche_id/oid',@codice_part as 'anagrafiche_id/codice_part' for xml path(''), elements xsinil
 )) as xml)
+
+
+
+
+
+
+
+ 

@@ -29,12 +29,18 @@
               <xs:element name="data_inizio_validita" type="xs:date" />
               <xs:element name="telefono" type="xs:string" />
 							<xs:element name="cellulare" type="xs:string" />
-							<xs:element name="email" type="xs:string" />
+							<xs:element name="titolo_studio" type="xs:string" />
+              <xs:element name="comune_nazionalita" type="xs:string" />
+              <xs:element name="data_scad_permesso_soggiorno" type="xs:date" />
+              <xs:element name="nota" type="xs:string" />
               <xs:element name="clientep">
 								<xs:complexType>
 									<xs:sequence>
 										<xs:element name="cod_ufficio" type="xs:string" /> <!-- ######## obbligat -->
 										<xs:element name="ini_cliente" type="xs:date" /> <!-- ######## obbligat -->
+                    <xs:element name="nota_1" type="xs:string" />
+                    <xs:element name="nota_2" type="xs:string" />
+                    <xs:element name="fine_cliente_p" type="xs:date" />
 									</xs:sequence>
 								</xs:complexType>
 							</xs:element>
