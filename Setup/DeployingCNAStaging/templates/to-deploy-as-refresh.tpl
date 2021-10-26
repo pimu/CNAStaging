@@ -25,7 +25,8 @@ copy src\StagingClassesMapping.map	    {Pandora.servicefolder}
 rem copy customized file .config if present
 if EXIST target\CNAStagingForPandora_Service_exe-{descriptionforfiles}-{tipoamb}.config (copy target\CNAStagingForPandora_Service_exe-{descriptionforfiles}-{tipoamb}.config {Pandora.servicefolder}\CNAStaging.Service.exe.config) ELSE (echo CNAStaging.Service.exe.config NOT copied!)
 
-sc {Pandora.host} start {Pandora.servicename} 
+sc {Pandora.host} stop {Pandora.servicename} 
+rem era start la riga precedente, ma accendere una coda senza consapevolezza è male
 
 cmd /c ping 128.0.0.1 -n 1  -w 5000 > null
 

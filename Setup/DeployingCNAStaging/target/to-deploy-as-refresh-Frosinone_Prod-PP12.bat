@@ -25,7 +25,8 @@ copy src\StagingClassesMapping.map	    \\broker1\Software\CnaStagingForPandora\P
 rem copy customized file .config if present
 if EXIST target\CNAStagingForPandora_Service_exe-Frosinone_Prod-PP12.config (copy target\CNAStagingForPandora_Service_exe-Frosinone_Prod-PP12.config \\broker1\Software\CnaStagingForPandora\PP12\CNAStaging.Service.exe.config) ELSE (echo CNAStaging.Service.exe.config NOT copied!)
 
-sc \\broker1 start CnaStagingForPandora_PP12.Service 
+sc \\broker1 stop CnaStagingForPandora_PP12.Service 
+rem era start la riga precedente, ma accendere una coda senza consapevolezza ?? male
 
 cmd /c ping 128.0.0.1 -n 1  -w 5000 > null
 
