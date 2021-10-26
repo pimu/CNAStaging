@@ -35,9 +35,7 @@ select
  join servizi s on s.id_servizio=sc.id_servizio and s.codice like 'cli%' 
  where  sc.id_cliente=av.id_anagrafica ORDER BY SC.DATA_FINE_VALIDITA DESC ) as 'pers/clientep/cod_ufficio'
 	
---, (select top 1 sc.data_inizio_validita  from servizi_comprati sc
--- join servizi s on s.id_servizio=sc.id_servizio and s.codice like 'cli%' 
--- where  sc.id_cliente=av.id_anagrafica ORDER BY SC.data_inizio_validita DESC ) as 'pers/clientep/ini_cliente'
+ 
 
  , isnull(ai.inizio_cliente, CAST('1888-11-11' as datetime) ) as 'pers/clientep/ini_cliente'
 
@@ -58,6 +56,7 @@ select
 			,localita_estera as 'localita_estera'
 			,cap as 'cap'
 			,codice_nazione as 'nazione'
+ 
 			,data_var_indirizzo as 'data_var_indirizzo'			
 			  from (
 	select 'RE' as tipo, av.codice_part,av.id_anagrafica,av.prog_vr,id_insed,toponimo,dre.indirizzo,num_civico,dre.codice_comune,dre.localita,localita_estera,dre.cap,dre.codice_nazione,inizio_sl_re as data_var_indirizzo 
@@ -83,7 +82,7 @@ select
 	,case when sc1.id_motivo_inizio is not null then (select lv.codice from lista_valori lv where nome_campo='sc_motivo_inizio' and id_lista_valori=sc1.id_motivo_inizio)
 		else null
 	end  as 'sc_motivo_inizio'
-	,case when sc1.id_motivo_inizio is not null then (select lv.codice from lista_valori lv where nome_campo='sc_motivo_fine' and id_lista_valori=sc1.id_motivo_inizio)
+	,case when sc1.id_motivo_fine is not null then (select lv.codice from lista_valori lv where nome_campo='sc_motivo_fine' and id_lista_valori=sc1.id_motivo_fine)
 		else null
 	end  as 'sc_motivo_fine'
 	,sc1.campo_prov as 'campo_prov'
@@ -112,7 +111,36 @@ select
 where  sc1.codice_part=ai.codice_part and sc1.id_cliente=ai.id_anagrafica  and sc1.id_md is not null
 for xml path('dati_servizio_comprato'),elements ,Type) as 'pers/servizi_comprati'
 	
-,'2.210623' as 'pers/ver_mdpand'
+
+--pec
+ ,(
+	SELECT 
+	   id as id_pandora
+      ,nome
+      ,data_richiesta
+      ,data_attivazione
+      ,id_rilasciata_da
+	  ,lv.codice as rilasciata_da
+      ,pubblicata_su_registro_imprese
+      ,anno_promozione
+      ,data_ultimo_rinnovo
+      ,data_disdetta
+      ,nota
+      ,invio_informazioni
+      ,firma_digitale
+      ,tipo_casella
+      ,data_scadenza
+      ,procura
+      ,canone_omaggio
+      ,pubblicazione_ri_omaggio
+	  from pec  p
+	  left join ( select * from lista_valori where nome_campo = 'rilasciata_da' and codice_part= ai.codice_part ) lv 
+	  		on p.codice_part = lv.codice_part and p.id_rilasciata_da = lv.id_lista_valori
+	 where ai.codice_part = p.codice_part and ai.id_anagrafica = p.id_anagrafica  
+
+for xml path('dati_pec_md'),elements,Type) as 'persona/pec_md'
+
+,'2.211007' as 'ente/ver_mdpand'
 
  from  anagrafiche_id ai join anagrafiche_vr av
  on ai.codice_part=av.codice_part and ai.id_anagrafica=av.id_anagrafica and ai.prog_vr_corr=av.prog_vr
@@ -122,12 +150,6 @@ for xml path('dati_servizio_comprato'),elements ,Type) as 'pers/servizi_comprati
  --and ai.id_anagrafica = 33883
  and ai.id_anagrafica=@id_anagrafica and  ai.codice_part=@codice_part
  
- /*
- and exists (select * from servizi_comprati sc
- join servizi_offerti so on so.codice_part=sc.codice_part and so.id_servizio_off=sc.id_servizio_off and so.id_md is not null
- join servizi s on s.codice_part=sc.codice_part and s.id_servizio=so.id_servizio and sc.id_servizio=s.id_servizio
- where   sc.codice_part=ai.codice_part and sc.id_cliente=ai.id_anagrafica  and  sc.id_md is not null)
-*/
 
 
 --and ai.id_anagrafica=99255

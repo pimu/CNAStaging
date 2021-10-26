@@ -1,7 +1,7 @@
 
 Esecuzione di Ping 128.0.0.1 con 32 byte di dati:
-Richiesta scaduta.
+Risposta da 195.22.196.170: Rete di destinazione non raggiungibile.
 
 Statistiche Ping per 128.0.0.1:
-    Pacchetti: Trasmessi = 1, Ricevuti = 0, 
-    Persi = 1 (100% persi),
+    Pacchetti: Trasmessi = 1, Ricevuti = 1, 
+    Persi = 0 (0% persi),

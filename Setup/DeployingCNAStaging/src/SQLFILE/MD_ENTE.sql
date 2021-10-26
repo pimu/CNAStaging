@@ -43,9 +43,6 @@ end as 'ente/ragione_sociale'
  join servizi s on s.id_servizio=sc.id_servizio and s.codice like 'cli%' 
  where  sc.id_cliente=av.id_anagrafica ORDER BY SC.DATA_FINE_VALIDITA DESC),'000' ) as 'ente/cliente_cna/cod_ufficio'
 	
---, isnull((select top 1 sc.data_inizio_validita  from servizi_comprati sc
--- join servizi s on s.id_servizio=sc.id_servizio and s.codice like 'cli%' 
--- where  sc.id_cliente=av.id_anagrafica ORDER BY SC.data_inizio_validita DESC), CAST('1888-11-11' as datetime) ) as 'ente/cliente_cna/ini_cliente'
 
 , isnull(ai.inizio_cliente, CAST('1888-11-11' as datetime) ) as 'ente/cliente_cna/ini_cliente'
 
@@ -91,13 +88,6 @@ end as 'ente/ragione_sociale'
 ,av.data_iscrizione_cciaa as 'ente/impresa/data_iscrizione_cciaa'
 ,av.data_inizio_attiv_cciaa as 'ente/impresa/data_ini_attiv'
 ,av.data_cessazione_cciaa as 'ente/impresa/data_cessaz_cciaa'
---,av.stato_attiv_cciaa as 'ente/impresa/stato_attivita'  -- ####################################### AGNESE:  DOPO AVER SISTEMATO PANDORA E' PIU CORRETTO MANDARE QUESTO
--- ,case 
-	-- when av.stato_giuridico='0' then '1'
-	-- when av.stato_giuridico=1 then 2
-	-- when av.stato_giuridico=2 then 3
-	-- when av.stato_giuridico=5 then 4 
--- end as 'ente/impresa/stato_attivita'
 ,av.stato_giuridico as 'ente/impresa/stato_attivita'
 --ente/impresa/autotrasportatore
 -- da [doc_ric_tipo] fibo a [doc_ric_localita_ente] sono di persona e non vanno presi
@@ -130,38 +120,40 @@ end as 'ente/ragione_sociale'
 ,av.inizio_piccola_impresa as 'ente/impresa/pi/ini_pi'
 ,av.fine_piccola_impresa as 'ente/impresa/pi/fine_pi'
 
-,ina.sede_inail_comp as 'ente/clienteinail/sede_inail_comp'
-,ina.numero_rate as 'ente/clienteinail/numero_rate'
-,ina.mese_decor_autoliq as 'ente/clienteinail/mese_decor_autoliq'
-,ina.codice_cliente as 'ente/clienteinail/codice_cliente'
-,ina.controcodice_cliente as 'ente/clienteinail/controcodice_cliente'
-,ina.codice_pin as 'ente/clienteinail/codice_pin'
-,ina.acconto_sul_versamento as 'ente/clienteinail/acconto_sul_versamento'
-,ina.inizio_servizio as 'ente/clienteinail/inizio_servizio'
-,ina.ritiro_servizio as 'ente/clienteinail/ritiro_servizio'
-,ina.dt_stampa_delega as 'ente/clienteinail/dt_stampa_delega'
-,ina.dt_stampa_revoca as 'ente/clienteinail/dt_stampa_revoca'
-,ina.data_cessazione_inail as 'ente/clienteinail/data_cessazione_inail'
-,ina.codice_cura_di as 'ente/clienteinail/codice_cura_di'
-,ina.a_cura_di as 'ente/clienteinail/a_cura_di'
-,ina.autoriz_vidimazione_mono as 'ente/clienteinail/autoriz_vidimazione_mono'
-,ina.numero_autorizzazione_mono as 'ente/clienteinail/numero_autorizzazione_mono'
-,ina.data_autorizzazione_mono as 'ente/clienteinail/data_autorizzazione_mono'
+/*
+-- gestione trasformazione -- con ragione_sociale e natura_giuridica 
+,av.cod_ditta_div_trasf_soc as 'ente/divisione_trasf/cod_ditta_div_trasf_soc'
+,av.tipo_div_trasf_soc as 'ente/divisione_trasf/tipo_div_trasf_soc'
+,av.inizio_trasf_soc as 'ente/divisione_trasf/inizio_trasf_soc'
+,av.fine_trasf_soc as 'ente/divisione_trasf/fine_trasf_soc'
+,av.alias_trasf_soc as 'ente/divisione_trasf/alias_trasf_soc'
 
----sede 
--- IN INSERT:
--- 1) se il record non esiste bisogna inserire applicando i dati dell'indirizzo presenti e i flag cosi come sono. 
---2) Per la data di inizio prenderei la data minore fra quelle presenti nel blocco. Se la data di inizio � uguale a 1-1-1900 trasformare in 11-11-1888
---3) per la data di fine se esiste una o piu date di fine compilate prenderei quella maggiore, se non ce ne sono di compilate 01-04-2044
--- FASE DI UPDATE: HO TROVATO UN RECORD DI SEDE PER QUELLA DITTA CON LO STESSO VALORE DI CON_INSED DI PANROA
--- 1) in fase di update l'inizio non si tocca
--- CORREZZIONE se un flag pandora � diverso da md ma non c'� una data di fine compilata vuol dire che hanno corretto il dato in pandora non si storicizzaq ma si applica il valore di pandora e la data di inizio non viene usata
--- STORICIZZAZZIONE: mi accorgo che un flag � stato storicizzato perch� � compilata la sua data di fine
- 
--- 2) ho un record pandora con sl compilato e fine compilata  arrivo in md e la sl � compilata  allora credo che si debba storicizzare . La regola per decidere se storicizzare potrebeb essere , del mio record prendo la fine maggiore ( se c'�) e verifico se in sede_sto esiste un record con lo stesso valore in sto_fine. Se esiste vbuol dire che avevo gi� storicizzato � al massimo verifico la coerenza tra iflag di pandora e dell'md e correggo di conseguenza. Se non esiste inserisco
--- Si potrebbe leggere Sto_sede della ditta ordinato per sto_inizio decrescente, 
-	--	a) in sede_sto non esiste neanche un record di sotricizzazione - devo inserire il primo. Significa creare un record in sede_sto con tutti i flag dell'md (prima di fare l'update) , refoid � l�'oid della sede che sto aggiornando ,sto_inizio :11-11-1888 e sto_fine � uguale alla data di fine del flag. Su sede tolgo quel flag e in realt� generalizzando toglieri tutti i flag che hanno la data di fine compilata.
-	-- b) se esiste un altro record di sede_sto per quella sede che sto trattando: sto_inizio = sto_fine+1 ( del record piu recente) e sto_fine=data di finedelflag di pandora.
+-- gestione liquidazione --  con ragione_sociale e natura_giuridica 
+,av.cod_ditta_div_liquidazione as 'ente/divisione_liq/cod_ditta_div_liquidazione'
+,av.tipo_div_liquidazione as 'ente/divisione_liq/tipo_div_liquidazione'
+,av.inizio_liquidazione as 'ente/divisione_liq/inizio_liquidazione'
+,av.fine_liquidazione as 'ente/divisione_liq/fine_liquidazione'
+,av.alias_liquidazione as 'ente/divisione_liq/alias_liquidazione'
+*/
+
+,ina.sede_inail_comp as 'ente/cliente_inail_md/sede_inail_comp'
+,ina.numero_rate as 'ente/cliente_inail_md/numero_rate'
+,ina.mese_decor_autoliq as 'ente/cliente_inail_md/mese_decor_autoliq'
+,ina.codice_cliente as 'ente/cliente_inail_md/codice_cliente'
+,ina.controcodice_cliente as 'ente/cliente_inail_md/controcodice_cliente'
+,ina.codice_pin as 'ente/cliente_inail_md/codice_pin'
+,ina.acconto_sul_versamento as 'ente/cliente_inail_md/acconto_sul_versamento'
+,ina.inizio_servizio as 'ente/cliente_inail_md/inizio_servizio'
+,ina.ritiro_servizio as 'ente/cliente_inail_md/ritiro_servizio'
+,ina.dt_stampa_delega as 'ente/cliente_inail_md/dt_stampa_delega'
+,ina.dt_stampa_revoca as 'ente/cliente_inail_md/dt_stampa_revoca'
+,ina.data_cessazione_inail as 'ente/cliente_inail_md/data_cessazione_inail'
+,ina.codice_cura_di as 'ente/cliente_inail_md/codice_cura_di'
+,ina.a_cura_di as 'ente/cliente_inail_md/a_cura_di'
+,ina.autoriz_vidimazione_mono as 'ente/cliente_inail_md/autoriz_vidimazione_mono'
+,ina.numero_autorizzazione_mono as 'ente/cliente_inail_md/numero_autorizzazione_mono'
+,ina.data_autorizzazione_mono as 'ente/cliente_inail_md/data_autorizzazione_mono'
+
 
 ,(
 
@@ -175,6 +167,8 @@ select
 ,dre.localita_estera as 'localita_estera'
 ,dre.cap as 'cap'
 ,dre.codice_nazione as 'nazione'
+,dre.recapito_dmag as 'recapito_dmag'
+,dre.sede_fondo_dmag as 'sede_fondo_dmag'
 ,dre.sl_re as 'sl'
 ,dre.inizio_sl_re as 'inizio_sl'
 ,dre.fine_sl_re as 'fine_sl'
@@ -285,6 +279,7 @@ for xml path('attivita_fiscale_2007_md'),elements,Type) as 'ente/attivita_fiscal
 			,localita_estera as 'localita_estera'
 			,cap as 'cap'
 			,codice_nazione as 'nazione'
+			 
 			,data_var_indirizzo as 'data_var_indirizzo'			
 			  from (
 	select 'RE' as tipo, av.codice_part,av.id_anagrafica,av.prog_vr,id_insed,toponimo,dre.indirizzo,num_civico,dre.codice_comune,dre.localita,localita_estera,dre.cap,dre.codice_nazione,inizio_sl_re as data_var_indirizzo 
@@ -296,16 +291,7 @@ for xml path('attivita_fiscale_2007_md'),elements,Type) as 'ente/attivita_fiscal
 	and ddf.id_insed=av.id_df
 	) as g where g.codice_part=avp.codice_part and g.id_anagrafica=avp.id_anagrafica and g.prog_vr=avp.prog_vr
 	  for xml path('indirizzo_i'), Type, elements)
-	--,'RE' as 'dati_ind/tipo'
-	--,'1' as 'dati_ind/cod_indirizzo'
-	--, avp.codice_nazione as 'dati_ind/nazione'
-	--,case 
-	--	when avp.codice_comune is not null then avp.codice_comune
-	--	else '999999'
-	--end as 'dati_ind/cod_comune'
-	--,avp.indirizzo as 'dati_ind/indirizzo'
-	--,avp.localita as 'dati_ind/localita' 
-	--,avp.cap as 'dati_ind/cap'
+
 	 from indipendenti i  join anagrafiche_id api  on api.id_anagrafica=i.id_indipendente and api.tipo_soggetto='P' and i.codice_part=api.codice_part
 join anagrafiche_vr avp on avp.codice_part=api.codice_part and avp.id_anagrafica=api.id_anagrafica and avp.prog_vr=api.prog_vr_corr
 left join anagrafiche_inf aip on aip.codice_part=api.codice_part and aip.id_anagrafica=api.id_anagrafica
@@ -322,7 +308,7 @@ for xml path('dati_indipendenti'),elements,Type) as 'ente/indipendenti'
 	,case when sc1.id_motivo_inizio is not null then (select lv.codice from lista_valori lv where nome_campo='sc_motivo_inizio' and id_lista_valori=sc1.id_motivo_inizio)
 		else null
 	end  as 'sc_motivo_inizio'
-	,case when sc1.id_motivo_inizio is not null then (select lv.codice from lista_valori lv where nome_campo='sc_motivo_fine' and id_lista_valori=sc1.id_motivo_inizio)
+	,case when sc1.id_motivo_fine is not null then (select lv.codice from lista_valori lv where nome_campo='sc_motivo_fine' and id_lista_valori=sc1.id_motivo_fine)
 		else null
 	end  as 'sc_motivo_fine'
 	,sc1.campo_prov as 'campo_prov'
@@ -374,12 +360,124 @@ where AEI.tipo_soggetto='e' and EEI.tipo_soggetto='e'
   --and   (  AEI.id_anagrafica=ai.id_anagrafica  OR  EEI.id_anagrafica=ai.id_anagrafica ) # QUESTA RIGA SERVE PER FAR VEDERE LO SCHEMINO ANCHE QUANDO VIENE INTERROGATA LA AZIENDA MADRE (EE IN QUESTO CASO)
 for xml path('dati_societa_socia'),elements,Type) as 'ente/societa_socie_md'
 
-,'2.210909' as 'ente/ver_mdpand'
+--- inps
+,(
+	SELECT 
+ 	  posizione
+      ,data_apertura    
+      ,data_chiusura
+      ,motivo_chiusura
+      ,matricola
+      ,csc
+      ,cod_autorizzazione
+      ,zona
+      ,cod_attivita
+      ,id_cod_attivita
+      ,cod_particolarita
+      ,cod_fiscalizzazione
+      ,tipo_azienda
+      ,num_apprendisti
+      ,num_impiegati
+      ,num_operai
+      ,cod_settore
+      ,cod_settore_aa_prec
+      ,no_supporto_magnetico_01M
+      ,elaborazione_01M
+      ,no_supporto_magnetico_dm
+      ,cida
+      ,zona_tariffaria
+      ,tipologia_agricola
+      ,contribuzione_agricola
+      ,artigianato_indotto
+      ,inibisci_cigs
+      ,inibisce_sgravio_edilizia
+      ,id_sedi_inps
+  FROM inps i
+ where ai.codice_part = i.codice_part and ai.id_anagrafica = i.id_anagrafica  
+
+for xml path('dati_inps_md'),elements,Type) as 'ente/inps_md'
+ 
+--art36
+,(
+	SELECT 
+ 	   codice_ditta_divisione
+      , tipo_divisione
+      , alias
+      , codice_attivita
+  FROM divisione_art36 i
+ where ai.codice_part = i.codice_part and ai.id_anagrafica = i.id_anagrafica  
+
+for xml path('dati_art36_md'),elements,Type) as 'ente/divisioni_art36_md'
+ 
+
+--div_trasf
+,(
+select DISTINCT
+ LAST_VALUE(iii.ragione_sociale) over (partition by iii.cod_ditta_div_trasf_soc order by iii.prog_vr) as ragione_sociale
+,LAST_VALUE(iii.codice_natura_giuridica) over (partition by iii.cod_ditta_div_trasf_soc order by iii.prog_vr) as codice_natura_giuridica
+,iii.cod_ditta_div_trasf_soc 
+,iii.tipo_div_trasf_soc  
+,iii.inizio_trasf_soc 
+,iii.fine_trasf_soc  
+,iii.alias_trasf_soc  
+from anagrafiche_vr iii where cod_ditta_div_trasf_soc is not null
+and ai.codice_part = iii.codice_part and ai.id_anagrafica = iii.id_anagrafica  
+for xml path('dati_divTrasf_md'),elements,Type) as 'ente/divTrasf_md'
+
+--div_liq
+,(
+select DISTINCT
+ LAST_VALUE(iii.ragione_sociale) over (partition by iii.cod_ditta_div_liquidazione order by iii.prog_vr) as ragione_sociale
+,LAST_VALUE(iii.codice_natura_giuridica) over (partition by iii.cod_ditta_div_liquidazione order by iii.prog_vr) as codice_natura_giuridica
+,iii.cod_ditta_div_liquidazione 
+,iii.tipo_div_liquidazione
+,iii.inizio_liquidazione
+,iii.fine_liquidazione 
+,iii.alias_liquidazione 
+from anagrafiche_vr iii where cod_ditta_div_liquidazione is not null
+and ai.codice_part = iii.codice_part and ai.id_anagrafica = iii.id_anagrafica  
+for xml path('dati_divLiq_md'),elements,Type) as 'ente/divLiq_md'
+
+
+--pec
+ ,(
+	SELECT 
+	  id as id_pandora
+      ,nome
+      ,data_richiesta
+      ,data_attivazione
+      ,id_rilasciata_da
+	  ,lv.codice as rilasciata_da
+      ,pubblicata_su_registro_imprese
+      ,anno_promozione
+      ,data_ultimo_rinnovo
+      ,data_disdetta
+      ,nota
+      ,invio_informazioni
+      ,firma_digitale
+      ,tipo_casella
+      ,data_scadenza
+      ,procura
+      ,canone_omaggio
+      ,pubblicazione_ri_omaggio
+	  from pec  p
+	  left join ( select * from lista_valori where nome_campo = 'rilasciata_da' and codice_part= ai.codice_part ) lv 
+	  		on p.codice_part = lv.codice_part and p.id_rilasciata_da = lv.id_lista_valori
+	 where ai.codice_part = p.codice_part and ai.id_anagrafica = p.id_anagrafica  
+
+for xml path('dati_pec_md'),elements,Type) as 'ente/pec_md'
+
+ 
+ 
+
+
+,'2.211007' as 'ente/ver_mdpand'
 
  from  anagrafiche_id ai join anagrafiche_vr av
  on ai.codice_part=av.codice_part and ai.id_anagrafica=av.id_anagrafica and ai.prog_vr_corr=av.prog_vr
  join anagrafiche_inf inf on inf.codice_part=ai.codice_part and inf.id_anagrafica =ai.id_anagrafica
  left join contatti cc on cc.codice_part=ai.codice_part and cc.id_anagrafica=ai.id_anagrafica
+  left join inail ina on ina.codice_part=ai.codice_part and ina.id_anagrafica=ai.id_anagrafica
  where ai.tipo_soggetto='E' -- and so.id_md is not null
 -- and ai.id_anagrafica=99267
  and ai.id_anagrafica=@id_anagrafica and  ai.codice_part=@codice_part
@@ -396,23 +494,20 @@ select @id_anagrafica as 'ente/oid',@codice_part as 'ente/codice_part' for xml p
 )) as xml)
 
 
-
 /*
 
 
-select vr.ragione_sociale,vr.codice as codicediAltroEnte,i.carica,aii.codice as CodiceEnte,aii.cognome,aii.nome,avv.partita_iva from anagrafiche_id ai
-join anagrafiche_vr vr on ai.id_anagrafica=vr.id_anagrafica and ai.[prog_vr_corr]=vr.prog_vr
-join indipendenti i on i.id_anagrafica=ai.id_anagrafica
-join anagrafiche_id aii on aii.id_anagrafica=i.id_indipendente
-join anagrafiche_vr avv on aii.id_anagrafica=avv.id_anagrafica and aii.[prog_vr_corr]=avv.prog_vr
-where ai.tipo_soggetto='e' and aii.tipo_soggetto='e'
 
 
-select ai.* from anagrafiche_id ai where ai.codice = 'AP005760'
+ select 
+  LAST_VALUE(ragione_sociale) over (partition by cod_ditta_div_trasf_soc order by prog_vr) as ragione_sociale
+  ,LAST_VALUE(codice_natura_giuridica) over (partition by cod_ditta_div_trasf_soc order by prog_vr) as codice_natura_giuridica
+ ,av.cod_ditta_div_trasf_soc 
+,av.tipo_div_trasf_soc 
+,av.inizio_trasf_soc 
+,av.fine_trasf_soc  
+,av.alias_trasf_soc  
+from anagrafiche_vr av where codice = 'AP005788' and cod_ditta_div_trasf_soc is not null
 
-
-
-
-select * from dati_indirizzi where inizio_sl_re = fine_sl_re
 
 */
