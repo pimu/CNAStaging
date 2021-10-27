@@ -28,6 +28,7 @@
               <xs:element name="var_st_civile_aaaamm" type="xs:string" /> 
               <xs:element name="data_inizio_validita" type="xs:date" />
               <xs:element name="telefono" type="xs:string" />
+              <xs:element name="email" type="xs:string" />
 							<xs:element name="cellulare" type="xs:string" />
 							<xs:element name="titolo_studio" type="xs:string" />
               <xs:element name="comune_nazionalita" type="xs:string" />
