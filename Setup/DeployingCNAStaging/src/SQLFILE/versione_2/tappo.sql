@@ -1,3 +1,5 @@
+
+
 INSERT INTO CONFIGURAZIONI(CHIAVE, NOME, DESCRIZIONE, CHIAVE_PADRE, VALORE_INIZIALE)
 VALUES ('anagrafiche.gestoreAnagrafico.tappoPandora2Md', 'tappoPandora2Md', 'data limite del gestore anagrafico. tutte le aziende con data cessazione servizi fino a questa data NON verranno allineate. i record STORICIZZATI su MD con data inserimento fino a questa data non verranno eliminati.  ###### inserire data in forma AAAA-MM-GG come variabile di server o di partizione', 'anagrafiche.gestoreAnagrafico', '2099-12-31')
 ;
