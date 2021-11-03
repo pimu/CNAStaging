@@ -375,6 +375,8 @@
 													<xs:element name="campo_prov_2" type="xs:string" />
 													<xs:element name="nota_prov" type="xs:string" />
 													<xs:element name="nota_prov_2" type="xs:string" />
+													<xs:element name="prov_dec1" type="xs:string" />
+													<xs:element name="prov_dec2" type="xs:string" />
 													<xs:element name="riferimento_commerciale" type="xs:string" />
 													<xs:element name="codice_raggr_fatt" type="xs:string" /> <!-- 20 caratteri x ROMA   -->
 													<xs:element name="descr_raggr_fatt" type="xs:string" /> <!-- 240 caratteri x ROMA   -->
