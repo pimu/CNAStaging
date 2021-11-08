@@ -26,7 +26,7 @@ end as 'ente/ragione_sociale'
 ,inf.pmi  as 'ente/pmi'   
 ,inf.pratiche_iscr_in_cna as 'ente/pratiche_iscr_in_cna'
 ,inf.data_adesione_consorzio as 'ente/data_adesione_consorzio'
---,(select top 1 codice from lista_valori lv where lv.id_lista_valori=inf.ditte_no_profit and lv.nome_campo='ditte_no_profit' and lv.codice_part=av.codice_part) as 'ente/ditte_no_profit'
+,(select top 1 codice from lista_valori lv where lv.id_lista_valori=inf.id_ditte_no_profit and lv.nome_campo='ditte_no_profit' and lv.codice_part=av.codice_part) as 'ente/ditte_no_profit'
 --,inf.ditte_no_profit   as 'ente/ditte_no_profit'
 ,inf.societa_stato  as 'ente/stato_societa'
 ,inf.societa_situazione as 'ente/situazione_societa'
@@ -54,6 +54,9 @@ end as 'ente/ragione_sociale'
 
 ,(select top 1 codice from lista_valori lv where lv.id_lista_valori=av.id_motivo_adesione and lv.nome_campo='motivo_adesione' and lv.codice_part=av.codice_part) as 'ente/cliente_cna/motivo_adesione'
 ,(select top 1 codice from lista_valori lv where lv.id_lista_valori=av.id_motivo_chiusura and lv.nome_campo='motivo_chiusura' and lv.codice_part=av.codice_part) as 'ente/cliente_cna/motivo_chiusura'
+
+,inf.codice_cura_di as 'ente/cliente_cna/codice_cura_di'
+,inf.a_cura_di as 'ente/cliente_cna/a_cura_di'
 ,ai.note as 'ente/cliente_cna/nota_1_2_3' 
 ,av.data_inizio_validita as 'ente/cliente_cna/data_inizio_validita' ------ -- DA CONTROLLARE
 ,av.data_fine_validita as 'ente/cliente_cna/data_fine_validita' ------ -- DA CONTROLLARE
@@ -213,6 +216,7 @@ SELECT
        id
       ,tipo_attivita
       ,codice
+	  ,cod_sistemi
       ,inizio as data_inizio
       ,fine as data_fine
 	  ,descrizione_attivita1 

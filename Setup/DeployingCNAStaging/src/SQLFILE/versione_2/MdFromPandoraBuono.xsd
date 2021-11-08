@@ -30,7 +30,7 @@
 							<xs:element name="pmi" type="xs:string" />
 							<xs:element name="pratiche_iscr_in_cna" type="xs:string" />
 							<xs:element name="data_adesione_consorzio" type="xs:dateTime" />
-							<xs:element name="ditte_no_profit" type="xs:string" />
+							<xs:element name="ditte_no_profit" type="xs:string" /> 
 							<xs:element name="note" type="xs:string" /> <!-- ######## 202103 -->
 
 							<xs:element name="stato_societa" type="xs:string" />
@@ -58,6 +58,7 @@
 
 										<xs:element name="motivo_adesione" type="xs:string" /> <!-- ######## [MOTIVO_ADESIONE] [varchar](2) NULL, -->
 										<xs:element name="motivo_chiusura" type="xs:string" /> <!-- ######## 	[MOTIVO_CHIUSURA] [char](2) NULL, -->
+										<xs:element name="codice_cura_di" type="xs:string" /> <!-- ########## 202103 tab_cura_di varchar240 -->
 										<xs:element name="a_cura_di" type="xs:string" /> <!-- ########## 202103 tab_cura_di varchar240 -->
 										<xs:element name="nota_1_2_3" type="xs:string" /> <!-- da nota_1_2_3 	[NOTA_1][NOTA_2][NOTA_3] [varchar](80) NULL, -->
 										<xs:element name="data_inizio_validita" type="xs:date" /> <!-- ######## obbligat -->
@@ -285,6 +286,7 @@
 																<xs:element name="nome" type="xs:string" />
 																<xs:element name="data_nascita" type="xs:date" />
 																<xs:element name="comune_nascita" type="xs:string" />
+																<xs:element name="localita_nascita" type="xs:string" />
 																<xs:element name="sesso" type="xs:string" />
 
 																<xs:element name="cod_fiscale_incaricato" type="xs:string" /> <!-- gestire la tabella cassetto_prevvidenziale legata alla persona in relazione uno a uno -->
