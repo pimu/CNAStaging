@@ -151,7 +151,7 @@ for xml path('dati_servizio_comprato'),elements ,Type) as 'pers/servizi_comprati
 
 for xml path('dati_pec_md'),elements,Type) as 'persona/pec_md'
 
-,'2.211007' as 'ente/ver_mdpand'
+,'2.211026' as 'ente/ver_mdpand'
 
  from  anagrafiche_id ai join anagrafiche_vr av
  on ai.codice_part=av.codice_part and ai.id_anagrafica=av.id_anagrafica and ai.prog_vr_corr=av.prog_vr
