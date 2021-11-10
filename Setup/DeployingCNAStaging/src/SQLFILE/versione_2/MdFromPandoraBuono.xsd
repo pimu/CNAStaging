@@ -30,7 +30,7 @@
 							<xs:element name="pmi" type="xs:string" />
 							<xs:element name="pratiche_iscr_in_cna" type="xs:string" />
 							<xs:element name="data_adesione_consorzio" type="xs:dateTime" />
-							<xs:element name="ditte_no_profit" type="xs:string" /> 
+							<xs:element name="ditte_no_profit" type="xs:string" />
 							<xs:element name="note" type="xs:string" /> <!-- ######## 202103 -->
 
 							<xs:element name="stato_societa" type="xs:string" />
@@ -502,7 +502,8 @@
 							</xs:element>
 
 
-							<xs:element name="divTrasf_md">								<!-- divisione trasformazione con storia -->
+							<xs:element name="divTrasf_md">
+								<!-- divisione trasformazione con storia -->
 								<xs:complexType>
 									<xs:sequence>
 										<xs:element maxOccurs="unbounded" name="dati_divTrasf_md">
@@ -544,6 +545,27 @@
 								</xs:complexType>
 							</xs:element>
 
+
+							<xs:element name="ente_sto_md">
+								<!-- ente storia -->
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element maxOccurs="unbounded" name="dati_ente_sto_md">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="ragione_sociale" type="xs:string" />
+													<xs:element name="natura_giuridica" type="xs:string" />
+													<xs:element name="ragione_sociale_prec" type="xs:string" />
+													<xs:element name="natura_giuridica_prec" type="xs:string" />
+													<xs:element name="fine_ng_prec" type="xs:date" />
+													<xs:element name="sto_inizio" type="xs:date" />
+													<xs:element name="sto_fine" type="xs:date" />
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
 
 						</xs:sequence>
 					</xs:complexType>
