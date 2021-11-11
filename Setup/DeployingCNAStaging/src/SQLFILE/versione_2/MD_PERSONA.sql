@@ -39,7 +39,7 @@ select
     , SUBSTRING( ai.note, 1, 80) as 'pers/nota'
 	, SUBSTRING( ai.note, 81, 80) as 'pers/clientep/nota_1'
 	, SUBSTRING( ai.note, 161, 80) as 'pers/clientep/nota_2'
-    , av.cessazione_servizi as  'pers/clientep/fine_cliente_p'
+    , av.data_cessazione_servizi as  'pers/clientep/fine_cliente_p'
 			
 
 	, (select top 1 sc.codice_sede  from servizi_comprati sc
