@@ -26,7 +26,7 @@ end as 'ente/ragione_sociale'
 ,inf.pmi  as 'ente/pmi'   
 ,inf.pratiche_iscr_in_cna as 'ente/pratiche_iscr_in_cna'
 ,inf.data_adesione_consorzio as 'ente/data_adesione_consorzio'
---,(select top 1 codice from lista_valori lv where lv.id_lista_valori=inf.ditte_no_profit and lv.nome_campo='ditte_no_profit' and lv.codice_part=av.codice_part) as 'ente/ditte_no_profit'
+,(select top 1 codice from lista_valori lv where lv.id_lista_valori=inf.id_ditte_no_profit and lv.nome_campo='ditte_no_profit' and lv.codice_part=av.codice_part) as 'ente/ditte_no_profit'
 --,inf.ditte_no_profit   as 'ente/ditte_no_profit'
 ,inf.societa_stato  as 'ente/stato_societa'
 ,inf.societa_situazione as 'ente/situazione_societa'
@@ -54,6 +54,9 @@ end as 'ente/ragione_sociale'
 
 ,(select top 1 codice from lista_valori lv where lv.id_lista_valori=av.id_motivo_adesione and lv.nome_campo='motivo_adesione' and lv.codice_part=av.codice_part) as 'ente/cliente_cna/motivo_adesione'
 ,(select top 1 codice from lista_valori lv where lv.id_lista_valori=av.id_motivo_chiusura and lv.nome_campo='motivo_chiusura' and lv.codice_part=av.codice_part) as 'ente/cliente_cna/motivo_chiusura'
+
+,inf.codice_cura_di as 'ente/cliente_cna/codice_cura_di'
+,inf.a_cura_di as 'ente/cliente_cna/a_cura_di'
 ,ai.note as 'ente/cliente_cna/nota_1_2_3' 
 ,av.data_inizio_validita as 'ente/cliente_cna/data_inizio_validita' ------ -- DA CONTROLLARE
 ,av.data_fine_validita as 'ente/cliente_cna/data_fine_validita' ------ -- DA CONTROLLARE
@@ -175,7 +178,7 @@ select
 
 ,dre.df as 'df'
 ,dre.inizio_df as 'inizio_df'
-,dre.inizio_df as 'fine_df'
+,dre.fine_df as 'fine_df'
 
 ,dre.ue as 'ue'
 ,dre.inizio_ue as 'inizio_ue'
@@ -213,6 +216,7 @@ SELECT
        id
       ,tipo_attivita
       ,codice
+	  ,cod_sistemi
       ,inizio as data_inizio
       ,fine as data_fine
 	  ,descrizione_attivita1 
@@ -467,11 +471,38 @@ for xml path('dati_divLiq_md'),elements,Type) as 'ente/divLiq_md'
 
 for xml path('dati_pec_md'),elements,Type) as 'ente/pec_md'
 
- 
+ --ente_sto
+,(
+
+
+select aaa.* , case when natura_giuridica <> natura_giuridica_prec then dfprec end as fine_ng_prec
+from
+(
+select aa.* 
+,first_value(aa.ragione_sociale) over (partition by 1 order by aa.prog_vr rows between 1 preceding and 1 preceding) as ragione_sociale_prec
+,first_value(aa.natura_giuridica) over (partition by 1 order by aa.prog_vr rows between 1 preceding and 1 preceding) as natura_giuridica_prec
+,first_value(aa.sto_fine) over (partition by 1 order by aa.prog_vr rows between 1 preceding and 1 preceding) as dfprec
+from
+(
+select  
+iii.id_anagrafica, iii.codice_part
+,max(iii.prog_vr) as prog_vr
+,min(iii.data_inizio_validita) as sto_inizio
+,max(iii.data_fine_validita) sto_fine
+,isnull(iii.ragione_sociale,'')+isnull(iii.denominazione,'') as ragione_sociale
+,iii.codice_natura_giuridica as natura_giuridica
+from anagrafiche_vr iii where data_fine_validita is not null
+and 133669 = iii.id_anagrafica  
+group by isnull(iii.ragione_sociale,'')+isnull(iii.denominazione,'')
+,iii.codice_natura_giuridica
+,iii.id_anagrafica, iii.codice_part
+ )aa)aaa
+for xml path('dati_ente_sto_md'),elements,Type) as 'ente/ente_sto_md'
+
  
 
 
-,'2.211007' as 'ente/ver_mdpand'
+,'2.211011' as 'ente/ver_mdpand'
 
  from  anagrafiche_id ai join anagrafiche_vr av
  on ai.codice_part=av.codice_part and ai.id_anagrafica=av.id_anagrafica and ai.prog_vr_corr=av.prog_vr
@@ -494,20 +525,3 @@ select @id_anagrafica as 'ente/oid',@codice_part as 'ente/codice_part' for xml p
 )) as xml)
 
 
-/*
-
-
-
-
- select 
-  LAST_VALUE(ragione_sociale) over (partition by cod_ditta_div_trasf_soc order by prog_vr) as ragione_sociale
-  ,LAST_VALUE(codice_natura_giuridica) over (partition by cod_ditta_div_trasf_soc order by prog_vr) as codice_natura_giuridica
- ,av.cod_ditta_div_trasf_soc 
-,av.tipo_div_trasf_soc 
-,av.inizio_trasf_soc 
-,av.fine_trasf_soc  
-,av.alias_trasf_soc  
-from anagrafiche_vr av where codice = 'AP005788' and cod_ditta_div_trasf_soc is not null
-
-
-*/
