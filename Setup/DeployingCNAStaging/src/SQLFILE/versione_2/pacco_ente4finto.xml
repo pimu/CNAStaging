@@ -1,14 +1,14 @@
 <blob ambiente="TEST" classe="servizi_comprati" data_creazione="2020-04-01T09:52:55" provincia="44" rootpacco="ente" tipoevento="I" tipoxml="Md.Ente" utente="CNAStaging">
   <ente>
     <cod>G1014766</cod>
-    <natura_giuridica>025</natura_giuridica>
+    <natura_giuridica>002</natura_giuridica>
     <data_ini_attiv_iva>2012-04-17</data_ini_attiv_iva>
     <tipo_anagrafica>G</tipo_anagrafica>
     <cod_fiscale>0000002529840353</cod_fiscale>
     <partita_iva>02529840353</partita_iva>
-    <ragione_sociale>2RMONTAGGI S.A.S. DI RAPALA JACEK &amp; C.</ragione_sociale>
+    <ragione_sociale>2RMONTAGGI S.R.L. DI RAPALA JACEK &amp; C. IN LIQ</ragione_sociale>
     <omo_codice>0</omo_codice>
-    <cod_attiv_istat_2007>433202</cod_attiv_istat_2007>
+    <cod_attiv_istat_2007>011200</cod_attiv_istat_2007>
     <cellulare>3927319490   </cellulare>
     <email>jacekrapala1@gmail.com</email>
     <start_up>0</start_up>
@@ -20,7 +20,7 @@
     <cliente_cna>
       <cod_ufficio>040</cod_ufficio>
       <ini_cliente>2017-01-01T00:00:00</ini_cliente>
-      <data_inizio_validita>2021-11-10</data_inizio_validita>
+      <data_inizio_validita>2020-04-10</data_inizio_validita>
       <delega_cassetto_fiscale>0</delega_cassetto_fiscale>
       <delega_fatture_elettroniche>0</delega_fatture_elettroniche>
       <conai_importatore>0</conai_importatore>
@@ -63,7 +63,6 @@
         <sede_fondo_dmag>0</sede_fondo_dmag>
         <sl>1</sl>
         <inizio_sl>2012-03-21T00:00:00</inizio_sl>
-        <fine_sl>2021-08-31T00:00:00</fine_sl>
         <df>1</df>
         <inizio_df>2012-03-21T00:00:00</inizio_df>
         <ue>1</ue>
@@ -81,7 +80,7 @@
       <dati_sedi>
         <cod_insed>2</cod_insed>
         <toponimo>VIA</toponimo>
-        <indirizzo>ALBERO</indirizzo>
+        <indirizzo>PROVA STORICIZZAZIONE</indirizzo>
         <num_civico>12</num_civico>
         <cod_comune>036047</cod_comune>
         <cap>41059</cap>
@@ -89,7 +88,7 @@
         <recapito_dmag>0</recapito_dmag>
         <sede_fondo_dmag>0</sede_fondo_dmag>
         <sl>1</sl>
-        <inizio_sl>2021-09-01T00:00:00</inizio_sl>
+        <inizio_sl>1900-01-01T00:00:00</inizio_sl>
         <df>0</df>
         <ue>0</ue>
         <rp>0</rp>
@@ -305,6 +304,30 @@
         <rilasciata_da>E-Esterna</rilasciata_da>
       </dati_pec_md>
     </pec_md>
-    <ver_mdpand>2.211007</ver_mdpand>
+    <ente_sto_md>
+      <dati_ente_sto_md>
+        <id_anagrafica>133669</id_anagrafica>
+        <codice_part>44</codice_part>
+        <prog_vr>2</prog_vr>
+        <sto_inizio>2017-01-01</sto_inizio>
+        <sto_fine>2018-12-09</sto_fine>
+        <ragione_sociale>2RMONTAGGI S.A.S. DI RAPALA JACEK &amp; C.</ragione_sociale>
+        <natura_giuridica>025</natura_giuridica>
+      </dati_ente_sto_md>
+      <dati_ente_sto_md>
+        <id_anagrafica>133669</id_anagrafica>
+        <codice_part>44</codice_part>
+        <prog_vr>5</prog_vr>
+        <sto_inizio>2018-12-10</sto_inizio>
+        <sto_fine>2020-04-09</sto_fine>
+        <ragione_sociale>2RMONTAGGI S.R.L. DI RAPALA JACEK &amp; C.</ragione_sociale>
+        <natura_giuridica>002</natura_giuridica>
+        <ragione_sociale_prec>2RMONTAGGI S.A.S. DI RAPALA JACEK &amp; C.</ragione_sociale_prec>
+        <natura_giuridica_prec>025</natura_giuridica_prec>
+        <dfprec>2018-12-09</dfprec>
+        <fine_ng_prec>2018-12-09</fine_ng_prec>
+      </dati_ente_sto_md>
+    </ente_sto_md>
+    <ver_mdpand>2.211011</ver_mdpand>
   </ente>
 </blob>
