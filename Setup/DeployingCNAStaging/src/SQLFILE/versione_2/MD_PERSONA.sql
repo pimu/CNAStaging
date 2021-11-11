@@ -1,10 +1,10 @@
 select cast(coalesce((
 select 
 	 ai.codice as 'pers/codice'  
+	,'3.2021.11.11' as 'pers/ver_mdpand'
 	,av.codice_fiscale as 'pers/cod_fiscale'
 	,ai.cognome as 'pers/cognome'
 	,ai.nome as 'pers/nome'
-	, '3.2021.11.11' as 'pers/ver_mdpand'
 	,ai.nascita_data as 'pers/data_nascita'
 	,isnull(( select top 1  codice_comune from comuni where comuni.descrizione=ai.nascita_luogo order by data_fine_validita
 		--select codice_comune from comuni where comuni.descrizione=api.nascita_luogo
