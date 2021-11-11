@@ -39,7 +39,7 @@ select
     , SUBSTRING( ai.note, 1, 80) as 'pers/nota'
 	, SUBSTRING( ai.note, 81, 80) as 'pers/clientep/nota_1'
 	, SUBSTRING( ai.note, 161, 80) as 'pers/clientep/nota_2'
-    , av.cessazione_servizi as  'pers/clientep/fine_cliente_p'
+    , av.data_cessazione_servizi as  'pers/clientep/fine_cliente_p'
 			
 
 	, (select top 1 sc.codice_sede  from servizi_comprati sc
@@ -151,7 +151,7 @@ for xml path('dati_servizio_comprato'),elements ,Type) as 'pers/servizi_comprati
 
 for xml path('dati_pec_md'),elements,Type) as 'persona/pec_md'
 
-,'2.211026' as 'ente/ver_mdpand'
+,'2.211026' as 'pers/ver_mdpand'
 
  from  anagrafiche_id ai join anagrafiche_vr av
  on ai.codice_part=av.codice_part and ai.id_anagrafica=av.id_anagrafica and ai.prog_vr_corr=av.prog_vr

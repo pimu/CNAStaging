@@ -1,0 +1,82 @@
+<blob ambiente="TEST" classe="servizi_comprati" data_creazione="2020-04-01T09:52:55" provincia="44" rootpacco="pers" tipoevento="I" tipoxml="Md.Persona" utente="CNAStaging">
+    <pers>
+        <codice>P1292918</codice>
+        <cod_fiscale>RPLNLG79D64Z127M</cod_fiscale>
+        <cognome>RAPALA</cognome>
+        <nome>NATALIA AGNIESZKA</nome>
+        <data_nascita>1979-04-24</data_nascita>
+        <comune_nascita>999999</comune_nascita>
+        <forzatura_cf>0</forzatura_cf>
+        <stato_civile>2</stato_civile>
+        <data_inizio_validita>2001-01-01</data_inizio_validita>
+        <ai_oid>133664</ai_oid>
+        <nota />
+        <clientep>
+          <nota_1 />
+          <nota_2 />
+          <cod_ufficio>040</cod_ufficio>
+          <ini_cliente>1888-11-11T00:00:00</ini_cliente>
+        </clientep>
+        <indirizzi>
+          <indirizzo_i>
+            <tipo>RE</tipo>
+            <codice_part>44</codice_part>
+            <id_anagrafica>133664</id_anagrafica>
+            <prog_vr>1</prog_vr>
+            <cod_indirizzo>1</cod_indirizzo>
+            <toponimo>VIA</toponimo>
+            <indirizzo>RADICI</indirizzo>
+            <num_civico>26</num_civico>
+            <cod_comune>035012</cod_comune>
+            <cap>42013</cap>
+            <nazione>ITA</nazione>
+            <data_var_indirizzo>2001-01-01T00:00:00</data_var_indirizzo>
+          </indirizzo_i>
+          <indirizzo_i>
+            <tipo>DF</tipo>
+            <codice_part>44</codice_part>
+            <id_anagrafica>133664</id_anagrafica>
+            <prog_vr>1</prog_vr>
+            <cod_indirizzo>1</cod_indirizzo>
+            <toponimo>VIA</toponimo>
+            <indirizzo>RADICI</indirizzo>
+            <num_civico>26</num_civico>
+            <cod_comune>035012</cod_comune>
+            <cap>42013</cap>
+            <nazione>ITA</nazione>
+            <data_var_indirizzo>2001-01-01T00:00:00</data_var_indirizzo>
+          </indirizzo_i>
+        </indirizzi>
+        <servizi_comprati>
+          <dati_servizio_comprato>
+            <codice_servizio>F24000</codice_servizio>
+            <id_servizio_offerto>000631</id_servizio_offerto>
+            <id_servizio_comprato>188753</id_servizio_comprato>
+            <inizio_servizio>2017-01-01</inizio_servizio>
+            <fine_servizio>2017-09-30</fine_servizio>
+            <coduff_servcomp>040</coduff_servcomp>
+            <tipo_compenso>NOFAT</tipo_compenso>
+          </dati_servizio_comprato>
+          <dati_servizio_comprato>
+            <codice_servizio>F24000</codice_servizio>
+            <id_servizio_offerto>000724</id_servizio_offerto>
+            <id_servizio_comprato>265917</id_servizio_comprato>
+            <inizio_servizio>2017-10-01</inizio_servizio>
+            <coduff_servcomp>040</coduff_servcomp>
+          </dati_servizio_comprato>
+          <dati_servizio_comprato>
+            <codice_servizio>D01101</codice_servizio>
+            <id_servizio_offerto>000722</id_servizio_offerto>
+            <id_servizio_comprato>305632</id_servizio_comprato>
+            <inizio_servizio>2017-10-01</inizio_servizio>
+            <coduff_servcomp>040</coduff_servcomp>
+            <tipo_servizio>40</tipo_servizio>
+            <tipo_compenso>C</tipo_compenso>
+            <a_cura_di_sc>COSTI DANIELA</a_cura_di_sc>
+          </dati_servizio_comprato>
+        </servizi_comprati>
+      </pers>
+      <ente>
+        <ver_mdpand>2.211026</ver_mdpand>
+      </ente>
+</blob>
