@@ -149,7 +149,7 @@ for xml path('dati_servizio_comprato'),elements ,Type) as 'pers/servizi_comprati
 	  		on p.codice_part = lv.codice_part and p.id_rilasciata_da = lv.id_lista_valori
 	 where ai.codice_part = p.codice_part and ai.id_anagrafica = p.id_anagrafica  
 
-for xml path('dati_pec_md'),elements,Type) as 'persona/pec_md'
+for xml path('dati_pec_md'),elements,Type) as 'pers/pec_md'
 
 
 
