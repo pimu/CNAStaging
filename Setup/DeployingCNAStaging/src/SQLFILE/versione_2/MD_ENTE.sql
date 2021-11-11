@@ -1,6 +1,7 @@
 select cast(coalesce((
 --select (
 select ai.codice as 'ente/cod'
+,'3.2021.11.11' as 'ente/ver_mdpand'
 ,av.codice_natura_giuridica as 'ente/natura_giuridica'
 ,ai.sigla as 'ente/sigla'
 ,ai.data_inizio_iva as 'ente/data_ini_attiv_iva'
@@ -502,7 +503,6 @@ for xml path('dati_ente_sto_md'),elements,Type) as 'ente/ente_sto_md'
  
 
 
-,'2.211011' as 'ente/ver_mdpand'
 
  from  anagrafiche_id ai join anagrafiche_vr av
  on ai.codice_part=av.codice_part and ai.id_anagrafica=av.id_anagrafica and ai.prog_vr_corr=av.prog_vr
