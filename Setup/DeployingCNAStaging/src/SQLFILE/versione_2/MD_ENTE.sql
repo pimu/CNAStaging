@@ -484,7 +484,7 @@ group by isnull(iii.ragione_sociale,'')+isnull(iii.denominazione,'')
 ,iii.id_anagrafica, iii.codice_part
  )aa)aaa
  where isnull(av.ragione_sociale,'')+isnull(av.denominazione,'') <> aaa.ragione_sociale 
-        or av.codice_natura_giuridica <> iii.natura_giuridica
+        or av.codice_natura_giuridica <> aaa.natura_giuridica
 for xml path('dati_ente_sto_md'),elements,Type) as 'ente/ente_sto_md'
 
  

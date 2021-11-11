@@ -1,7 +1,7 @@
 select cast(coalesce((
 select 
-    '3.2021.11.11' as 'pers/ver_mdpand'
-	 ,ai.codice as 'pers/codice'  
+	 ai.codice as 'pers/codice'  
+	,'3.2021.11.11' as 'pers/ver_mdpand'
 	,av.codice_fiscale as 'pers/cod_fiscale'
 	,ai.cognome as 'pers/cognome'
 	,ai.nome as 'pers/nome'

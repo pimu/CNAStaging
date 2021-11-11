@@ -1,6 +1,7 @@
 select cast(coalesce((
 --select (
 select ai.codice as 'ente/cod'
+,'3.2021.11.11' as 'ente/ver_mdpand'
 ,av.codice_natura_giuridica as 'ente/natura_giuridica'
 ,ai.sigla as 'ente/sigla'
 ,ai.data_inizio_iva as 'ente/data_ini_attiv_iva'
@@ -122,22 +123,6 @@ end as 'ente/ragione_sociale'
 
 ,av.inizio_piccola_impresa as 'ente/impresa/pi/ini_pi'
 ,av.fine_piccola_impresa as 'ente/impresa/pi/fine_pi'
-
-/*
--- gestione trasformazione -- con ragione_sociale e natura_giuridica 
-,av.cod_ditta_div_trasf_soc as 'ente/divisione_trasf/cod_ditta_div_trasf_soc'
-,av.tipo_div_trasf_soc as 'ente/divisione_trasf/tipo_div_trasf_soc'
-,av.inizio_trasf_soc as 'ente/divisione_trasf/inizio_trasf_soc'
-,av.fine_trasf_soc as 'ente/divisione_trasf/fine_trasf_soc'
-,av.alias_trasf_soc as 'ente/divisione_trasf/alias_trasf_soc'
-
--- gestione liquidazione --  con ragione_sociale e natura_giuridica 
-,av.cod_ditta_div_liquidazione as 'ente/divisione_liq/cod_ditta_div_liquidazione'
-,av.tipo_div_liquidazione as 'ente/divisione_liq/tipo_div_liquidazione'
-,av.inizio_liquidazione as 'ente/divisione_liq/inizio_liquidazione'
-,av.fine_liquidazione as 'ente/divisione_liq/fine_liquidazione'
-,av.alias_liquidazione as 'ente/divisione_liq/alias_liquidazione'
-*/
 
 ,ina.sede_inail_comp as 'ente/cliente_inail_md/sede_inail_comp'
 ,ina.numero_rate as 'ente/cliente_inail_md/numero_rate'
@@ -492,17 +477,19 @@ iii.id_anagrafica, iii.codice_part
 ,isnull(iii.ragione_sociale,'')+isnull(iii.denominazione,'') as ragione_sociale
 ,iii.codice_natura_giuridica as natura_giuridica
 from anagrafiche_vr iii where data_fine_validita is not null
-and 133669 = iii.id_anagrafica  
+and ai.codice_part = iii.codice_part and ai.id_anagrafica = iii.id_anagrafica 
+
 group by isnull(iii.ragione_sociale,'')+isnull(iii.denominazione,'')
 ,iii.codice_natura_giuridica
 ,iii.id_anagrafica, iii.codice_part
  )aa)aaa
+ where isnull(av.ragione_sociale,'')+isnull(av.denominazione,'') <> aaa.ragione_sociale 
+        or av.codice_natura_giuridica <> aaa.natura_giuridica
 for xml path('dati_ente_sto_md'),elements,Type) as 'ente/ente_sto_md'
 
  
 
 
-,'2.211011' as 'ente/ver_mdpand'
 
  from  anagrafiche_id ai join anagrafiche_vr av
  on ai.codice_part=av.codice_part and ai.id_anagrafica=av.id_anagrafica and ai.prog_vr_corr=av.prog_vr
