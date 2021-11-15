@@ -208,12 +208,12 @@ begin
   if(@ci = @cd)
     begin -- UPDATE
       -- Inserisco i dati nel Log
-      insert into obs.ops_log_all(table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status
+      insert into obs.ops_log_all(utente, table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status
                               ,data_cre, 
 							  ente_oid, 
 							  persona_oid, 
 							  before_version)
-      select @table_name, @oidTable, 'U', i.id, 0x000000000000000000000000, COLUMNS_UPDATED(), 0, getdate(),  i.id_anagrafica, NULL, --i.ENTE --, i.PERSONA, 
+      select SYSTEM_USER, @table_name, @oidTable, 'U', i.id, 0x000000000000000000000000, COLUMNS_UPDATED(), 0, getdate(),  i.id_anagrafica, NULL, --i.ENTE --, i.PERSONA, 
 	  NULL --cast(d.VERSION as binary(8))
       --from inserted i inner join deleted d on dbo.ToOID(i.codice_part,i.id_anagrafica) = dbo.ToOID(d.codice_part,d.id_anagrafica);
 	  from inserted i inner join deleted d on i.id=d.id;
@@ -221,10 +221,10 @@ begin
    else if(@ci = 0)
     begin -- DELETE
       -- Inserisco i dati nel Log
-      insert into obs.ops_log_all(table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status
+      insert into obs.ops_log_all(utente, table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status
                               ,data_cre, ente_oid, persona_oid)
-      --select @table_name, @oidTable, 'D', dbo.ToOID(i.codice_part,i.id_anagrafica), 0x000000000000000000000000, null, 0, getdate(),  dbo.ToOID(i.codice_part,i.id_anagrafica), NULL --i.PERSONA
-	  select @table_name, @oidTable, 'D', i.id, 0x000000000000000000000000, null, 0, getdate(),  i.id_anagrafica, NULL --i.PERSONA
+      --select SYSTEM_USER, @table_name, @oidTable, 'D', dbo.ToOID(i.codice_part,i.id_anagrafica), 0x000000000000000000000000, null, 0, getdate(),  dbo.ToOID(i.codice_part,i.id_anagrafica), NULL --i.PERSONA
+	  select SYSTEM_USER, @table_name, @oidTable, 'D', i.id, 0x000000000000000000000000, null, 0, getdate(),  i.id_anagrafica, NULL --i.PERSONA
       from deleted i;
     end;
   else if(@cd = 0)
@@ -237,10 +237,10 @@ begin
 		--	where (PKEY = 0x00) or (SUBSTRING(CONVERT( varchar(32), PKEY, 2), 1, 16) = '0000000000000000')
 		--);
       -- Inserisco i dati nel Log
-      insert into obs.ops_log_all(table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status
+      insert into obs.ops_log_all(utente, table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status
                               , data_cre, ente_oid, persona_oid)
-      --select @table_name, @oidTable, 'I', dbo.ToOID(i.codice_part,i.id_anagrafica), 
-	  select @table_name, @oidTable, 'I', i.id,  0x0000000000000000000000,  null, 0 , getdate(),  i.id_anagrafica, NULL --i.PERSONA
+      --select SYSTEM_USER, @table_name, @oidTable, 'I', dbo.ToOID(i.codice_part,i.id_anagrafica), 
+	  select SYSTEM_USER, @table_name, @oidTable, 'I', i.id,  0x0000000000000000000000,  null, 0 , getdate(),  i.id_anagrafica, NULL --i.PERSONA
      
       --case when (i.PKEY = 0x00)  or (SUBSTRING(CONVERT( varchar(32), PKEY, 2), 1, 16) = '0000000000000000')
       --then dbo.CreatePkey(@oidTable, @prov, @ambi, i.OID) else i.PKEY end, 
@@ -300,12 +300,12 @@ begin
   if(@ci = @cd)
     begin -- UPDATE
       -- Inserisco i dati nel Log
-      insert into obs.ops_log_all(table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status
+      insert into obs.ops_log_all(utente, table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status
                               ,data_cre, 
 							  ente_oid, 
 							  persona_oid, 
 							  before_version)
-      select @table_name, @oidTable, 'U', i.id, 0x000000000000000000000000, COLUMNS_UPDATED(), 0, getdate(), i.id_anagrafica, NULL, --i.ENTE --, i.PERSONA, 
+      select SYSTEM_USER, @table_name, @oidTable, 'U', i.id, 0x000000000000000000000000, COLUMNS_UPDATED(), 0, getdate(), i.id_anagrafica, NULL, --i.ENTE --, i.PERSONA, 
 	  NULL --cast(d.VERSION as binary(8))
       --from inserted i inner join deleted d on dbo.ToOID(i.codice_part,i.id_anagrafica) = dbo.ToOID(d.codice_part,d.id_anagrafica);
 	  from inserted i inner join deleted d on i.id=d.id;
@@ -313,10 +313,10 @@ begin
    else if(@ci = 0)
     begin -- DELETE
       -- Inserisco i dati nel Log
-      insert into obs.ops_log_all(table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status
+      insert into obs.ops_log_all(utente, table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status
                               ,data_cre, ente_oid, persona_oid)
-      --select @table_name, @oidTable, 'D', dbo.ToOID(i.codice_part,i.id_anagrafica), 0x000000000000000000000000, null, 0, getdate(),  dbo.ToOID(i.codice_part,i.id_anagrafica), NULL --i.PERSONA
-	  select @table_name, @oidTable, 'D', i.id, 0x000000000000000000000000, null, 0, getdate(),  i.id_anagrafica, NULL --i.PERSONA
+      --select SYSTEM_USER, @table_name, @oidTable, 'D', dbo.ToOID(i.codice_part,i.id_anagrafica), 0x000000000000000000000000, null, 0, getdate(),  dbo.ToOID(i.codice_part,i.id_anagrafica), NULL --i.PERSONA
+	  select SYSTEM_USER, @table_name, @oidTable, 'D', i.id, 0x000000000000000000000000, null, 0, getdate(),  i.id_anagrafica, NULL --i.PERSONA
       from deleted i;
     end;
   else if(@cd = 0)
@@ -329,10 +329,10 @@ begin
 		--	where (PKEY = 0x00) or (SUBSTRING(CONVERT( varchar(32), PKEY, 2), 1, 16) = '0000000000000000')
 		--);
       -- Inserisco i dati nel Log
-      insert into obs.ops_log_all(table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status
+      insert into obs.ops_log_all(utente, table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status
                               , data_cre, ente_oid, persona_oid)
-      --select @table_name, @oidTable, 'I', dbo.ToOID(i.codice_part,i.id_anagrafica), 
-	  select @table_name, @oidTable, 'I', i.id, 
+      --select SYSTEM_USER, @table_name, @oidTable, 'I', dbo.ToOID(i.codice_part,i.id_anagrafica), 
+	  select SYSTEM_USER, @table_name, @oidTable, 'I', i.id, 
       0x0000000000000000000000,
       --case when (i.PKEY = 0x00)  or (SUBSTRING(CONVERT( varchar(32), PKEY, 2), 1, 16) = '0000000000000000')
       --then dbo.CreatePkey(@oidTable, @prov, @ambi, i.OID) else i.PKEY end, 
@@ -389,23 +389,23 @@ begin
   if(@ci = @cd)
     begin -- UPDATE
       -- Inserisco i dati nel Log
-      insert into obs.ops_log_all(table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status
+      insert into obs.ops_log_all(utente, table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status
                               ,data_cre, 
 							  ente_oid, 
 							  persona_oid, 
 							  before_version)
-      --select @table_name, @oidTable, 'U', dbo.ToOID(i.codice_part,i.id), 0x000000000000000000000000, COLUMNS_UPDATED(), 0, getdate(),  dbo.ToOID(i.codice_part,i.id_anagrafica),  dbo.ToOID(i.codice_part,i.id_indipendente), --i.ENTE --, i.PERSONA, 
-	  select @table_name, @oidTable, 'U', i.id, 0x000000000000000000000000, COLUMNS_UPDATED(), 0, getdate(),  i.id_anagrafica,  null, --i.ENTE --, i.PERSONA, 
+      --select SYSTEM_USER, @table_name, @oidTable, 'U', dbo.ToOID(i.codice_part,i.id), 0x000000000000000000000000, COLUMNS_UPDATED(), 0, getdate(),  dbo.ToOID(i.codice_part,i.id_anagrafica),  dbo.ToOID(i.codice_part,i.id_indipendente), --i.ENTE --, i.PERSONA, 
+	  select SYSTEM_USER, @table_name, @oidTable, 'U', i.id, 0x000000000000000000000000, COLUMNS_UPDATED(), 0, getdate(),  i.id_anagrafica,  null, --i.ENTE --, i.PERSONA, 
 	  NULL --cast(d.VERSION as binary(8))
       from inserted i inner join deleted d on i.id=d.id;
     end;
    else if(@ci = 0)
     begin -- DELETE
       -- Inserisco i dati nel Log
-      insert into obs.ops_log_all(table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status
+      insert into obs.ops_log_all(utente, table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status
                               ,data_cre, ente_oid, persona_oid)
-     -- select @table_name, @oidTable, 'D', dbo.ToOID(i.codice_part,i.id), 0x000000000000000000000000, null, 0, getdate(),  dbo.ToOID(i.codice_part,i.id_anagrafica),  dbo.ToOID(i.codice_part,i.id_indipendente) --i.PERSONA
-	  select @table_name, @oidTable, 'D', i.id, 0x000000000000000000000000, null, 0, getdate(), i.id_anagrafica, null --i.PERSONA
+     -- select SYSTEM_USER, @table_name, @oidTable, 'D', dbo.ToOID(i.codice_part,i.id), 0x000000000000000000000000, null, 0, getdate(),  dbo.ToOID(i.codice_part,i.id_anagrafica),  dbo.ToOID(i.codice_part,i.id_indipendente) --i.PERSONA
+	  select SYSTEM_USER, @table_name, @oidTable, 'D', i.id, 0x000000000000000000000000, null, 0, getdate(), i.id_anagrafica, null --i.PERSONA
       from deleted i;
     end;
   else if(@cd = 0)
@@ -418,10 +418,10 @@ begin
 		--	where (PKEY = 0x00) or (SUBSTRING(CONVERT( varchar(32), PKEY, 2), 1, 16) = '0000000000000000')
 		--);
       -- Inserisco i dati nel Log
-      insert into obs.ops_log_all(table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status
+      insert into obs.ops_log_all(utente, table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status
                               , data_cre, ente_oid, persona_oid)
-		--select @table_name, @oidTable, 'I', dbo.ToOID(i.codice_part,i.id), 0x0000000000000000000000,
-      select @table_name, @oidTable, 'I', i.id, 0x0000000000000000000000,
+		--select SYSTEM_USER, @table_name, @oidTable, 'I', dbo.ToOID(i.codice_part,i.id), 0x0000000000000000000000,
+      select SYSTEM_USER, @table_name, @oidTable, 'I', i.id, 0x0000000000000000000000,
       --case when (i.PKEY = 0x00)  or (SUBSTRING(CONVERT( varchar(32), PKEY, 2), 1, 16) = '0000000000000000')
       --then dbo.CreatePkey(@oidTable, @prov, @ambi, i.OID) else i.PKEY end, 
 	  null, 0, getdate(), i.id_anagrafica, null --i.PERSONA
@@ -472,23 +472,23 @@ begin
   if(@ci = @cd)
     begin -- UPDATE
       -- Inserisco i dati nel Log
-      insert into obs.ops_log_all(table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status
+      insert into obs.ops_log_all(utente, table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status
                               ,data_cre, 
 							  ente_oid, 
 							  persona_oid, 
 							  before_version)
-      --select @table_name, @oidTable, 'U', dbo.ToOID(i.codice_part,i.id), 0x000000000000000000000000, COLUMNS_UPDATED(), 0, getdate(),  dbo.ToOID(i.codice_part,i.id_anagrafica),  dbo.ToOID(i.codice_part,i.id_indipendente), --i.ENTE --, i.PERSONA, 
-	  select @table_name, @oidTable, 'U', i.id, 0x000000000000000000000000, COLUMNS_UPDATED(), 0, getdate(),  i.id_anagrafica , null , --i.ENTE --, i.PERSONA, 
+      --select SYSTEM_USER, @table_name, @oidTable, 'U', dbo.ToOID(i.codice_part,i.id), 0x000000000000000000000000, COLUMNS_UPDATED(), 0, getdate(),  dbo.ToOID(i.codice_part,i.id_anagrafica),  dbo.ToOID(i.codice_part,i.id_indipendente), --i.ENTE --, i.PERSONA, 
+	  select SYSTEM_USER, @table_name, @oidTable, 'U', i.id, 0x000000000000000000000000, COLUMNS_UPDATED(), 0, getdate(),  i.id_anagrafica , null , --i.ENTE --, i.PERSONA, 
 	  NULL --cast(d.VERSION as binary(8))
       from inserted i inner join deleted d on i.id=d.id;
     end;
    else if(@ci = 0)
     begin -- DELETE
       -- Inserisco i dati nel Log
-      insert into obs.ops_log_all(table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status
+      insert into obs.ops_log_all(utente, table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status
                               ,data_cre, ente_oid, persona_oid)
-     -- select @table_name, @oidTable, 'D', dbo.ToOID(i.codice_part,i.id), 0x000000000000000000000000, null, 0, getdate(),  dbo.ToOID(i.codice_part,i.id_anagrafica),  dbo.ToOID(i.codice_part,i.id_indipendente) --i.PERSONA
-	  select @table_name, @oidTable, 'D', i.id, 0x000000000000000000000000, null, 0, getdate(),  i.id_anagrafica,  null --i.PERSONA
+     -- select SYSTEM_USER, @table_name, @oidTable, 'D', dbo.ToOID(i.codice_part,i.id), 0x000000000000000000000000, null, 0, getdate(),  dbo.ToOID(i.codice_part,i.id_anagrafica),  dbo.ToOID(i.codice_part,i.id_indipendente) --i.PERSONA
+	  select SYSTEM_USER, @table_name, @oidTable, 'D', i.id, 0x000000000000000000000000, null, 0, getdate(),  i.id_anagrafica,  null --i.PERSONA
       from deleted i;
     end;
   else if(@cd = 0)
@@ -501,10 +501,10 @@ begin
 		--	where (PKEY = 0x00) or (SUBSTRING(CONVERT( varchar(32), PKEY, 2), 1, 16) = '0000000000000000')
 		--);
       -- Inserisco i dati nel Log
-      insert into obs.ops_log_all(table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status
+      insert into obs.ops_log_all(utente, table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status
                               , data_cre, ente_oid, persona_oid)
-		--select @table_name, @oidTable, 'I', dbo.ToOID(i.codice_part,i.id), 0x0000000000000000000000,
-      select @table_name, @oidTable, 'I', i.id, 0x0000000000000000000000,
+		--select SYSTEM_USER, @table_name, @oidTable, 'I', dbo.ToOID(i.codice_part,i.id), 0x0000000000000000000000,
+      select SYSTEM_USER, @table_name, @oidTable, 'I', i.id, 0x0000000000000000000000,
       --case when (i.PKEY = 0x00)  or (SUBSTRING(CONVERT( varchar(32), PKEY, 2), 1, 16) = '0000000000000000')
       --then dbo.CreatePkey(@oidTable, @prov, @ambi, i.OID) else i.PKEY end, 
 	  null, 0, getdate(), i.id_anagrafica,null --i.PERSONA
@@ -559,21 +559,21 @@ begin
   if(@ci = @cd)
     begin -- UPDATE
       -- Inserisco i dati nel Log
-      insert into obs.ops_log_all(table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status,data_cre,ente_oid,persona_oid,before_version)
-      select @table_name, @oidTable, 'U', i.id, 0x000000000000000000000000, COLUMNS_UPDATED(), 0, getdate(),  i.id_cliente , null ,null --i.ENTE --, i.PERSONA, befofev
+      insert into obs.ops_log_all(utente, table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status,data_cre,ente_oid,persona_oid,before_version)
+      select SYSTEM_USER, @table_name, @oidTable, 'U', i.id, 0x000000000000000000000000, COLUMNS_UPDATED(), 0, getdate(),  i.id_cliente , null ,null --i.ENTE --, i.PERSONA, befofev
 	  from inserted i inner join deleted d on i.id=d.id;
     end;
    else if(@ci = 0)
     begin -- DELETE
       -- Inserisco i dati nel Log
-      insert into obs.ops_log_all(table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status ,data_cre, ente_oid, persona_oid)
-	  select @table_name, @oidTable, 'D', i.id, 0x000000000000000000000000, null, 0, getdate(),    i.id_cliente , null  --i.ENTE --, i.PERSONA,
+      insert into obs.ops_log_all(utente, table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status ,data_cre, ente_oid, persona_oid)
+	  select SYSTEM_USER, @table_name, @oidTable, 'D', i.id, 0x000000000000000000000000, null, 0, getdate(),    i.id_cliente , null  --i.ENTE --, i.PERSONA,
       from deleted i;
     end;
   else if(@cd = 0)
     begin -- INSERT
-      insert into obs.ops_log_all(table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status, data_cre, ente_oid, persona_oid)
-	  select @table_name, @oidTable, 'I', i.id, 0x0000000000000000000000, null, 0 , getdate(),    i.id_cliente , null  --i.ENTE --, i.PERSONA,
+      insert into obs.ops_log_all(utente, table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status, data_cre, ente_oid, persona_oid)
+	  select SYSTEM_USER, @table_name, @oidTable, 'I', i.id, 0x0000000000000000000000, null, 0 , getdate(),    i.id_cliente , null  --i.ENTE --, i.PERSONA,
       from inserted i;
     end;
     
@@ -628,20 +628,20 @@ begin
   -- Inserisco tutte le operazioni in ops_log_all
   if(@ci = @cd)
     begin -- UPDATE
-      insert into obs.ops_log_all(table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status ,data_cre, ente_oid, persona_oid, before_version)
-      select @table_name, @oidTable, 'U', i.id, 0x000000000000000000000000, COLUMNS_UPDATED(), 0, getdate(), i.id_anagrafica, NULL, NULL --i.ENTE --, i.PERSONA, --,before
+      insert into obs.ops_log_all(utente, table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status ,data_cre, ente_oid, persona_oid, before_version)
+      select SYSTEM_USER, @table_name, @oidTable, 'U', i.id, 0x000000000000000000000000, COLUMNS_UPDATED(), 0, getdate(), i.id_anagrafica, NULL, NULL --i.ENTE --, i.PERSONA, --,before
 	  from inserted i inner join deleted d on i.id=d.id;
     end;
    else if(@ci = 0)
     begin -- DELETE
-      insert into obs.ops_log_all(table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status ,data_cre, ente_oid, persona_oid)
-	  select @table_name, @oidTable, 'D', i.id, 0x000000000000000000000000, null, 0, getdate(),  i.id_anagrafica, NULL --i.PERSONA
+      insert into obs.ops_log_all(utente, table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status ,data_cre, ente_oid, persona_oid)
+	  select SYSTEM_USER, @table_name, @oidTable, 'D', i.id, 0x000000000000000000000000, null, 0, getdate(),  i.id_anagrafica, NULL --i.PERSONA
       from deleted i;
     end;
   else if(@cd = 0)
     begin -- INSERT
-      insert into obs.ops_log_all(table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status , data_cre, ente_oid, persona_oid)
-	  select @table_name, @oidTable, 'I', i.id,       0x0000000000000000000000,	  null, 0  , getdate(),  i.id_anagrafica, NULL --i.PERSONA
+      insert into obs.ops_log_all(utente, table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status , data_cre, ente_oid, persona_oid)
+	  select SYSTEM_USER, @table_name, @oidTable, 'I', i.id,       0x0000000000000000000000,	  null, 0  , getdate(),  i.id_anagrafica, NULL --i.PERSONA
       from inserted i;
     end;
     
@@ -710,20 +710,20 @@ begin
   -- Inserisco tutte le operazioni in ops_log_all
   if(@ci = @cd)
     begin -- UPDATE
-      insert into obs.ops_log_all(table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status ,data_cre, ente_oid, persona_oid, before_version)
-      select @table_name, @oidTable, 'U', i.id , 0x000000000000000000000000, COLUMNS_UPDATED(), 0, getdate(), i.id_anagrafica,null , NULL --i.ENTE --, i.PERSONA, --,before --TODO
+      insert into obs.ops_log_all(utente, table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status ,data_cre, ente_oid, persona_oid, before_version)
+      select SYSTEM_USER, @table_name, @oidTable, 'U', i.id , 0x000000000000000000000000, COLUMNS_UPDATED(), 0, getdate(), i.id_anagrafica,null , NULL --i.ENTE --, i.PERSONA, --,before --TODO
 	  from inserted i inner join deleted d  on i.id=d.id;
     end;
    else if(@ci = 0)
     begin -- DELETE
-      insert into obs.ops_log_all(table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status ,data_cre, ente_oid, persona_oid)
-	  select @table_name, @oidTable, 'D', i.id, 0x000000000000000000000000, null, 0, getdate(), i.id_anagrafica , NULL --i.PERSONA
+      insert into obs.ops_log_all(utente, table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status ,data_cre, ente_oid, persona_oid)
+	  select SYSTEM_USER, @table_name, @oidTable, 'D', i.id, 0x000000000000000000000000, null, 0, getdate(), i.id_anagrafica , NULL --i.PERSONA
       from deleted i;
     end;
   else if(@cd = 0)
     begin -- INSERT
-      insert into obs.ops_log_all(table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status , data_cre, ente_oid, persona_oid)
-	  select @table_name, @oidTable, 'I', i.id,       0x0000000000000000000000,	  null, 0  , getdate(),i.id_anagrafica , NULL
+      insert into obs.ops_log_all(utente, table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status , data_cre, ente_oid, persona_oid)
+	  select SYSTEM_USER, @table_name, @oidTable, 'I', i.id,       0x0000000000000000000000,	  null, 0  , getdate(),i.id_anagrafica , NULL
       from inserted i;
     end;
     
@@ -774,21 +774,21 @@ begin
   if(@ci = @cd)
     begin -- UPDATE
       -- Inserisco i dati nel Log
-      insert into obs.ops_log_all(table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status,data_cre,ente_oid,persona_oid,before_version)
-      select @table_name, @oidTable, 'U', i.id, 0x000000000000000000000000, COLUMNS_UPDATED(), 0, getdate(),  i.id_anagrafica,null,null --i.ENTE --, i.PERSONA, befofev
+      insert into obs.ops_log_all(utente, table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status,data_cre,ente_oid,persona_oid,before_version)
+      select SYSTEM_USER, @table_name, @oidTable, 'U', i.id, 0x000000000000000000000000, COLUMNS_UPDATED(), 0, getdate(),  i.id_anagrafica,null,null --i.ENTE --, i.PERSONA, befofev
 	  from inserted i inner join deleted d on i.id=d.id;
     end;
    else if(@ci = 0)
     begin -- DELETE
       -- Inserisco i dati nel Log
-      insert into obs.ops_log_all(table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status ,data_cre, ente_oid, persona_oid)
-	  select @table_name, @oidTable, 'D', i.id, 0x000000000000000000000000, null, 0, getdate(),  i.id_anagrafica,null--i.ENTE --, i.PERSONA,
+      insert into obs.ops_log_all(utente, table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status ,data_cre, ente_oid, persona_oid)
+	  select SYSTEM_USER, @table_name, @oidTable, 'D', i.id, 0x000000000000000000000000, null, 0, getdate(),  i.id_anagrafica,null--i.ENTE --, i.PERSONA,
       from deleted i;
     end;
   else if(@cd = 0)
     begin -- INSERT
-      insert into obs.ops_log_all(table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status, data_cre, ente_oid, persona_oid)
-	  select @table_name, @oidTable, 'I', i.id, 0x0000000000000000000000, null, 0 , getdate(),  i.id_anagrafica,null--i.ENTE --, i.PERSONA,
+      insert into obs.ops_log_all(utente, table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status, data_cre, ente_oid, persona_oid)
+	  select SYSTEM_USER, @table_name, @oidTable, 'I', i.id, 0x0000000000000000000000, null, 0 , getdate(),  i.id_anagrafica,null--i.ENTE --, i.PERSONA,
       from inserted i;
     end;
     
@@ -833,12 +833,12 @@ begin
   if(@ci = @cd)
     begin -- UPDATE
       -- Inserisco i dati nel Log
-      insert into obs.ops_log_all(table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status
+      insert into obs.ops_log_all(utente, table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status
                               ,data_cre, 
 							  ente_oid, 
 							  persona_oid, 
 							  before_version)
-      select @table_name, @oidTable, 'U', i.id, 0x000000000000000000000000, COLUMNS_UPDATED(), 0, getdate(),  i.id_anagrafica, NULL, --i.ENTE --, i.PERSONA, 
+      select SYSTEM_USER, @table_name, @oidTable, 'U', i.id, 0x000000000000000000000000, COLUMNS_UPDATED(), 0, getdate(),  i.id_anagrafica, NULL, --i.ENTE --, i.PERSONA, 
 	  NULL --cast(d.VERSION as binary(8))
       --from inserted i inner join deleted d on dbo.ToOID(i.codice_part,i.id_anagrafica) = dbo.ToOID(d.codice_part,d.id_anagrafica);
 	  from inserted i inner join deleted d on i.id=d.id;
@@ -846,10 +846,10 @@ begin
    else if(@ci = 0)
     begin -- DELETE
       -- Inserisco i dati nel Log
-      insert into obs.ops_log_all(table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status
+      insert into obs.ops_log_all(utente, table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status
                               ,data_cre, ente_oid, persona_oid)
-      --select @table_name, @oidTable, 'D', dbo.ToOID(i.codice_part,i.id_anagrafica), 0x000000000000000000000000, null, 0, getdate(),  dbo.ToOID(i.codice_part,i.id_anagrafica), NULL --i.PERSONA
-	  select @table_name, @oidTable, 'D', i.id, 0x000000000000000000000000, null, 0, getdate(),  i.id_anagrafica, NULL --i.PERSONA
+      --select SYSTEM_USER, @table_name, @oidTable, 'D', dbo.ToOID(i.codice_part,i.id_anagrafica), 0x000000000000000000000000, null, 0, getdate(),  dbo.ToOID(i.codice_part,i.id_anagrafica), NULL --i.PERSONA
+	  select SYSTEM_USER, @table_name, @oidTable, 'D', i.id, 0x000000000000000000000000, null, 0, getdate(),  i.id_anagrafica, NULL --i.PERSONA
       from deleted i;
     end;
   else if(@cd = 0)
@@ -862,10 +862,10 @@ begin
 		--	where (PKEY = 0x00) or (SUBSTRING(CONVERT( varchar(32), PKEY, 2), 1, 16) = '0000000000000000')
 		--);
       -- Inserisco i dati nel Log
-      insert into obs.ops_log_all(table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status
+      insert into obs.ops_log_all(utente, table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status
                               , data_cre, ente_oid, persona_oid)
-      --select @table_name, @oidTable, 'I', dbo.ToOID(i.codice_part,i.id_anagrafica), 
-	  select @table_name, @oidTable, 'I', i.id,  0x0000000000000000000000,  null, 0 , getdate(),  i.id_anagrafica, NULL --i.PERSONA
+      --select SYSTEM_USER, @table_name, @oidTable, 'I', dbo.ToOID(i.codice_part,i.id_anagrafica), 
+	  select SYSTEM_USER, @table_name, @oidTable, 'I', i.id,  0x0000000000000000000000,  null, 0 , getdate(),  i.id_anagrafica, NULL --i.PERSONA
      
       --case when (i.PKEY = 0x00)  or (SUBSTRING(CONVERT( varchar(32), PKEY, 2), 1, 16) = '0000000000000000')
       --then dbo.CreatePkey(@oidTable, @prov, @ambi, i.OID) else i.PKEY end, 
@@ -916,12 +916,12 @@ begin
   if(@ci = @cd)
     begin -- UPDATE
       -- Inserisco i dati nel Log
-      insert into obs.ops_log_all(table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status
+      insert into obs.ops_log_all(utente, table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status
                               ,data_cre, 
 							  ente_oid, 
 							  persona_oid, 
 							  before_version)
-      select @table_name, @oidTable, 'U', i.id, 0x000000000000000000000000, COLUMNS_UPDATED(), 0, getdate(),  i.id_anagrafica, NULL, --i.ENTE --, i.PERSONA, 
+      select SYSTEM_USER, @table_name, @oidTable, 'U', i.id, 0x000000000000000000000000, COLUMNS_UPDATED(), 0, getdate(),  i.id_anagrafica, NULL, --i.ENTE --, i.PERSONA, 
 	  NULL --cast(d.VERSION as binary(8))
       --from inserted i inner join deleted d on dbo.ToOID(i.codice_part,i.id_anagrafica) = dbo.ToOID(d.codice_part,d.id_anagrafica);
 	  from inserted i inner join deleted d on i.id=d.id;
@@ -929,10 +929,10 @@ begin
    else if(@ci = 0)
     begin -- DELETE
       -- Inserisco i dati nel Log
-      insert into obs.ops_log_all(table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status
+      insert into obs.ops_log_all(utente, table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status
                               ,data_cre, ente_oid, persona_oid,extra)
-      --select @table_name, @oidTable, 'D', dbo.ToOID(i.codice_part,i.id_anagrafica), 0x000000000000000000000000, null, 0, getdate(),  dbo.ToOID(i.codice_part,i.id_anagrafica), NULL --i.PERSONA
-	  select @table_name, @oidTable, 'D', ai.id, 0x000000000000000000000000, null, 0, getdate(),  i.id_anagrafica, NULL, 'DEL ID=' + cast(i.id as varchar(20))  --i.PERSONA
+      --select SYSTEM_USER, @table_name, @oidTable, 'D', dbo.ToOID(i.codice_part,i.id_anagrafica), 0x000000000000000000000000, null, 0, getdate(),  dbo.ToOID(i.codice_part,i.id_anagrafica), NULL --i.PERSONA
+	  select SYSTEM_USER, @table_name, @oidTable, 'D', ai.id, 0x000000000000000000000000, null, 0, getdate(),  i.id_anagrafica, NULL, 'DEL ID=' + cast(i.id as varchar(20))  --i.PERSONA
       from deleted i join anagrafiche_id ai on i.codice_part = ai.codice_part and i.id_anagrafica = ai.id_anagrafica;
     end;
   else if(@cd = 0)
@@ -945,10 +945,10 @@ begin
 		--	where (PKEY = 0x00) or (SUBSTRING(CONVERT( varchar(32), PKEY, 2), 1, 16) = '0000000000000000')
 		--);
       -- Inserisco i dati nel Log
-      insert into obs.ops_log_all(table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status
+      insert into obs.ops_log_all(utente, table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status
                               , data_cre, ente_oid, persona_oid)
-      --select @table_name, @oidTable, 'I', dbo.ToOID(i.codice_part,i.id_anagrafica), 
-	  select @table_name, @oidTable, 'I', i.id,  0x0000000000000000000000,  null, 0 , getdate(),  i.id_anagrafica, NULL --i.PERSONA
+      --select SYSTEM_USER, @table_name, @oidTable, 'I', dbo.ToOID(i.codice_part,i.id_anagrafica), 
+	  select SYSTEM_USER, @table_name, @oidTable, 'I', i.id,  0x0000000000000000000000,  null, 0 , getdate(),  i.id_anagrafica, NULL --i.PERSONA
      
       --case when (i.PKEY = 0x00)  or (SUBSTRING(CONVERT( varchar(32), PKEY, 2), 1, 16) = '0000000000000000')
       --then dbo.CreatePkey(@oidTable, @prov, @ambi, i.OID) else i.PKEY end, 
@@ -1000,12 +1000,12 @@ begin
   if(@ci = @cd)
     begin -- UPDATE
       -- Inserisco i dati nel Log
-      insert into obs.ops_log_all(table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status
+      insert into obs.ops_log_all(utente, table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status
                               ,data_cre, 
 							  ente_oid, 
 							  persona_oid, 
 							  before_version)
-      select @table_name, @oidTable, 'U', i.id, 0x000000000000000000000000, COLUMNS_UPDATED(), 0, getdate(),  i.id_anagrafica, NULL, --i.ENTE --, i.PERSONA, 
+      select SYSTEM_USER, @table_name, @oidTable, 'U', i.id, 0x000000000000000000000000, COLUMNS_UPDATED(), 0, getdate(),  i.id_anagrafica, NULL, --i.ENTE --, i.PERSONA, 
 	  NULL --cast(d.VERSION as binary(8))
       --from inserted i inner join deleted d on dbo.ToOID(i.codice_part,i.id_anagrafica) = dbo.ToOID(d.codice_part,d.id_anagrafica);
 	  from inserted i inner join deleted d on i.id=d.id;
@@ -1013,10 +1013,10 @@ begin
    else if(@ci = 0)
     begin -- DELETE
       -- Inserisco i dati nel Log
-      insert into obs.ops_log_all(table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status
+      insert into obs.ops_log_all(utente, table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status
                               ,data_cre, ente_oid, persona_oid,extra)
-      --select @table_name, @oidTable, 'D', dbo.ToOID(i.codice_part,i.id_anagrafica), 0x000000000000000000000000, null, 0, getdate(),  dbo.ToOID(i.codice_part,i.id_anagrafica), NULL --i.PERSONA
-	  select @table_name, @oidTable, 'D', ai.id, 0x000000000000000000000000, null, 0, getdate(),  i.id_anagrafica, NULL, 'DEL ID=' + cast(i.id as varchar(20))  --i.PERSONA
+      --select SYSTEM_USER, @table_name, @oidTable, 'D', dbo.ToOID(i.codice_part,i.id_anagrafica), 0x000000000000000000000000, null, 0, getdate(),  dbo.ToOID(i.codice_part,i.id_anagrafica), NULL --i.PERSONA
+	  select SYSTEM_USER, @table_name, @oidTable, 'D', ai.id, 0x000000000000000000000000, null, 0, getdate(),  i.id_anagrafica, NULL, 'DEL ID=' + cast(i.id as varchar(20))  --i.PERSONA
       from deleted i join anagrafiche_id ai on i.codice_part = ai.codice_part and i.id_anagrafica = ai.id_anagrafica;
     end;
   else if(@cd = 0)
@@ -1029,10 +1029,10 @@ begin
 		--	where (PKEY = 0x00) or (SUBSTRING(CONVERT( varchar(32), PKEY, 2), 1, 16) = '0000000000000000')
 		--);
       -- Inserisco i dati nel Log
-      insert into obs.ops_log_all(table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status
+      insert into obs.ops_log_all(utente, table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status
                               , data_cre, ente_oid, persona_oid)
-      --select @table_name, @oidTable, 'I', dbo.ToOID(i.codice_part,i.id_anagrafica), 
-	  select @table_name, @oidTable, 'I', i.id,  0x0000000000000000000000,  null, 0 , getdate(),  i.id_anagrafica, NULL --i.PERSONA
+      --select SYSTEM_USER, @table_name, @oidTable, 'I', dbo.ToOID(i.codice_part,i.id_anagrafica), 
+	  select SYSTEM_USER, @table_name, @oidTable, 'I', i.id,  0x0000000000000000000000,  null, 0 , getdate(),  i.id_anagrafica, NULL --i.PERSONA
      
       --case when (i.PKEY = 0x00)  or (SUBSTRING(CONVERT( varchar(32), PKEY, 2), 1, 16) = '0000000000000000')
       --then dbo.CreatePkey(@oidTable, @prov, @ambi, i.OID) else i.PKEY end, 
@@ -1084,12 +1084,12 @@ begin
   if(@ci = @cd)
     begin -- UPDATE
       -- Inserisco i dati nel Log
-      insert into obs.ops_log_all(table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status
+      insert into obs.ops_log_all(utente, table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status
                               ,data_cre, 
 							  ente_oid, 
 							  persona_oid, 
 							  before_version)
-      select @table_name, @oidTable, 'U', i.id, 0x000000000000000000000000, COLUMNS_UPDATED(), 0, getdate(),  i.id_anagrafica, NULL, --i.ENTE --, i.PERSONA, 
+      select SYSTEM_USER, @table_name, @oidTable, 'U', i.id, 0x000000000000000000000000, COLUMNS_UPDATED(), 0, getdate(),  i.id_anagrafica, NULL, --i.ENTE --, i.PERSONA, 
 	  NULL --cast(d.VERSION as binary(8))
       --from inserted i inner join deleted d on dbo.ToOID(i.codice_part,i.id_anagrafica) = dbo.ToOID(d.codice_part,d.id_anagrafica);
 	  from inserted i inner join deleted d on i.id=d.id;
@@ -1097,10 +1097,10 @@ begin
    else if(@ci = 0)
     begin -- DELETE
       -- Inserisco i dati nel Log
-      insert into obs.ops_log_all(table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status
+      insert into obs.ops_log_all(utente, table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status
                               ,data_cre, ente_oid, persona_oid,extra)
-      --select @table_name, @oidTable, 'D', dbo.ToOID(i.codice_part,i.id_anagrafica), 0x000000000000000000000000, null, 0, getdate(),  dbo.ToOID(i.codice_part,i.id_anagrafica), NULL --i.PERSONA
-	  select @table_name, @oidTable, 'D', ai.id, 0x000000000000000000000000, null, 0, getdate(),  i.id_anagrafica, NULL, 'DEL ID=' + cast(i.id as varchar(20))  --i.PERSONA
+      --select SYSTEM_USER, @table_name, @oidTable, 'D', dbo.ToOID(i.codice_part,i.id_anagrafica), 0x000000000000000000000000, null, 0, getdate(),  dbo.ToOID(i.codice_part,i.id_anagrafica), NULL --i.PERSONA
+	  select SYSTEM_USER, @table_name, @oidTable, 'D', ai.id, 0x000000000000000000000000, null, 0, getdate(),  i.id_anagrafica, NULL, 'DEL ID=' + cast(i.id as varchar(20))  --i.PERSONA
       from deleted i join anagrafiche_id ai on i.codice_part = ai.codice_part and i.id_anagrafica = ai.id_anagrafica;
     end;
   else if(@cd = 0)
@@ -1113,10 +1113,10 @@ begin
 		--	where (PKEY = 0x00) or (SUBSTRING(CONVERT( varchar(32), PKEY, 2), 1, 16) = '0000000000000000')
 		--);
       -- Inserisco i dati nel Log
-      insert into obs.ops_log_all(table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status
+      insert into obs.ops_log_all(utente, table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status
                               , data_cre, ente_oid, persona_oid)
-      --select @table_name, @oidTable, 'I', dbo.ToOID(i.codice_part,i.id_anagrafica), 
-	  select @table_name, @oidTable, 'I', i.id,  0x0000000000000000000000,  null, 0 , getdate(),  i.id_anagrafica, NULL --i.PERSONA
+      --select SYSTEM_USER, @table_name, @oidTable, 'I', dbo.ToOID(i.codice_part,i.id_anagrafica), 
+	  select SYSTEM_USER, @table_name, @oidTable, 'I', i.id,  0x0000000000000000000000,  null, 0 , getdate(),  i.id_anagrafica, NULL --i.PERSONA
      
       --case when (i.PKEY = 0x00)  or (SUBSTRING(CONVERT( varchar(32), PKEY, 2), 1, 16) = '0000000000000000')
       --then dbo.CreatePkey(@oidTable, @prov, @ambi, i.OID) else i.PKEY end, 

@@ -1,0 +1,114 @@
+<blob ambiente="TEST" classe="servizi_comprati" data_creazione="2020-04-01T09:52:55" provincia="44" rootpacco="pers" tipoevento="I" tipoxml="Md.Persona" utente="CNAStaging">
+    <pers>
+        <codice>P2164277</codice>
+        <ver_mdpand>3.2021.11.11</ver_mdpand>
+        <cod_fiscale>TRCSRG79S18Z140A</cod_fiscale>
+        <cognome>TURCANU</cognome>
+        <nome>SERGIU</nome>
+        <data_nascita>1979-11-18</data_nascita>
+        <comune_nascita>999999</comune_nascita>
+        <cod_fiscale_incaricato>RSSDNL66C54F839E</cod_fiscale_incaricato>
+        <data_firma_delega>2013-04-17T00:00:00</data_firma_delega>
+        <data_ritiro_delega>2013-04-17T00:00:00</data_ritiro_delega>
+        <forzatura_cf>0</forzatura_cf>
+        <stato_civile>1</stato_civile>
+        <data_inizio_validita>2011-07-26</data_inizio_validita>
+        <ai_oid>23047</ai_oid>
+        <cellulare>3289695549   </cellulare>
+        <titolo_studio>3</titolo_studio>
+        <comune_nazionalita>MDA</comune_nazionalita>
+        <nota />
+        <clientep>
+          <nota_1 />
+          <nota_2 />
+          <cod_ufficio>074</cod_ufficio>
+          <ini_cliente>2011-07-25T00:00:00</ini_cliente>
+        </clientep>
+        <indirizzi>
+          <indirizzo_i>
+            <tipo>RE</tipo>
+            <codice_part>44</codice_part>
+            <id_anagrafica>23047</id_anagrafica>
+            <prog_vr>1</prog_vr>
+            <cod_indirizzo>2</cod_indirizzo>
+            <toponimo>VIA</toponimo>
+            <indirizzo>CADUTI DEL LAVORO</indirizzo>
+            <num_civico>27</num_civico>
+            <cod_comune>036005</cod_comune>
+            <cap>41012</cap>
+            <nazione>ITA</nazione>
+            <data_var_indirizzo>2011-07-26T00:00:00</data_var_indirizzo>
+          </indirizzo_i>
+          <indirizzo_i>
+            <tipo>DF</tipo>
+            <codice_part>44</codice_part>
+            <id_anagrafica>23047</id_anagrafica>
+            <prog_vr>1</prog_vr>
+            <cod_indirizzo>2</cod_indirizzo>
+            <toponimo>VIA</toponimo>
+            <indirizzo>CADUTI DEL LAVORO</indirizzo>
+            <num_civico>27</num_civico>
+            <cod_comune>036005</cod_comune>
+            <cap>41012</cap>
+            <nazione>ITA</nazione>
+            <data_var_indirizzo>2011-07-26T00:00:00</data_var_indirizzo>
+          </indirizzo_i>
+        </indirizzi>
+        <servizi_comprati>
+          <dati_servizio_comprato>
+            <codice_servizio>D01200</codice_servizio>
+            <id_servizio_offerto>000020</id_servizio_offerto>
+            <id_servizio_comprato>G30908</id_servizio_comprato>
+            <inizio_servizio>2011-07-25</inizio_servizio>
+            <fine_servizio>2017-09-30</fine_servizio>
+            <coduff_servcomp>074</coduff_servcomp>
+          </dati_servizio_comprato>
+          <dati_servizio_comprato>
+            <codice_servizio>D01101</codice_servizio>
+            <id_servizio_offerto>000551</id_servizio_offerto>
+            <id_servizio_comprato>108034</id_servizio_comprato>
+            <inizio_servizio>2011-07-25</inizio_servizio>
+            <fine_servizio>2017-09-30</fine_servizio>
+            <coduff_servcomp>074</coduff_servcomp>
+            <tipo_servizio>40</tipo_servizio>
+            <tipo_compenso>F</tipo_compenso>
+          </dati_servizio_comprato>
+          <dati_servizio_comprato>
+            <codice_servizio>F24000</codice_servizio>
+            <id_servizio_offerto>000631</id_servizio_offerto>
+            <id_servizio_comprato>S13093</id_servizio_comprato>
+            <inizio_servizio>2014-01-01</inizio_servizio>
+            <fine_servizio>2017-09-30</fine_servizio>
+            <coduff_servcomp>074</coduff_servcomp>
+          </dati_servizio_comprato>
+          <dati_servizio_comprato>
+            <codice_servizio>D01200</codice_servizio>
+            <id_servizio_offerto>000697</id_servizio_offerto>
+            <id_servizio_comprato>286873</id_servizio_comprato>
+            <inizio_servizio>2017-10-01</inizio_servizio>
+            <fine_servizio>2021-01-15</fine_servizio>
+            <coduff_servcomp>074</coduff_servcomp>
+          </dati_servizio_comprato>
+          <dati_servizio_comprato>
+            <codice_servizio>D01101</codice_servizio>
+            <id_servizio_offerto>000722</id_servizio_offerto>
+            <id_servizio_comprato>287977</id_servizio_comprato>
+            <inizio_servizio>2017-10-01</inizio_servizio>
+            <fine_servizio>2021-01-15</fine_servizio>
+            <coduff_servcomp>074</coduff_servcomp>
+            <tipo_servizio>40</tipo_servizio>
+            <tipo_compenso>F</tipo_compenso>
+            <a_cura_di_sc>GHELFI ELISA</a_cura_di_sc>
+          </dati_servizio_comprato>
+          <dati_servizio_comprato>
+            <codice_servizio>F24000</codice_servizio>
+            <id_servizio_offerto>000724</id_servizio_offerto>
+            <id_servizio_comprato>293178</id_servizio_comprato>
+            <inizio_servizio>2017-10-01</inizio_servizio>
+            <fine_servizio>2021-01-15</fine_servizio>
+            <coduff_servcomp>074</coduff_servcomp>
+            <a_cura_di_sc>GHELFI ELISA</a_cura_di_sc>
+          </dati_servizio_comprato>
+        </servizi_comprati>
+      </pers>
+</blob>

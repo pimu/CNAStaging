@@ -179,6 +179,9 @@ ALTER TABLE [{observed.sqlschema}].[subscription] ADD  CONSTRAINT [DF_subscripti
 ALTER TABLE [{observed.sqlschema}].[subscription] ADD  CONSTRAINT [DF_subscription_date_cre]  DEFAULT (getdate()) FOR [date_upd]
 GO
 
+ALTER TABLE [{observed.sqlschema}].[ops_log_all] ADD utente varchar(64)
+GO
+
 CREATE procedure [{observed.sqlschema}].[spGetNextBatchForSubscription] 
        @subs_name varchar(32),
        @last_oid bigint = 0
