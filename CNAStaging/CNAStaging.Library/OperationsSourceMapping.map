@@ -34,6 +34,7 @@
       <Column Name="ente_oid" Member="EnteOid" DbType="BigInt" CanBeNull="true" />
       <Column Name="persona_oid" Member="PersonaOid" DbType="BigInt" CanBeNull="true" />
       <Column Name="before_version" Member="Before_Version" DbType="Binary(8)" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="agente" Member="Agente" DbType="VarChar(64)" CanBeNull="true" UpdateCheck="Never" />
     </ElementType>
   </Function>
   <Function Name="dbo.get_NextOpsLogAllV2" Method="get_NextOpsLogAllV2">
@@ -53,6 +54,7 @@
       <Column Name="ente_oid" Member="EnteOid" DbType="BigInt" CanBeNull="true" />
       <Column Name="persona_oid" Member="PersonaOid" DbType="BigInt" CanBeNull="true" />
       <Column Name="before_version" Member="Before_Version" DbType="Binary(8)" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="agente" Member="Agente" DbType="VarChar(64)" CanBeNull="true" UpdateCheck="Never" />
     </ElementType>
   </Function>
   <Function Name="dbo.spGetNextBatchForSubscription" Method="spGetNextBatchForSubscription">
@@ -71,6 +73,7 @@
       <Column Name="ente_oid" Member="ente_oid" DbType="BigInt" CanBeNull="true" />
       <Column Name="persona_oid" Member="persona_oid" DbType="BigInt" CanBeNull="true" />
       <Column Name="before_version" Member="before_version" DbType="Binary(8)" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="agente" Member="Agente" DbType="VarChar(64)" CanBeNull="true" UpdateCheck="Never" />
     </ElementType>
   </Function>
   <Function Name="dbo.spRegisterCurrentSubscriptionClosed" Method="spRegisterCurrentSubscriptionClosed">

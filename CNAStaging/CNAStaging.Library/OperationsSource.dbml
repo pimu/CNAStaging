@@ -16,6 +16,7 @@
       <Column Name="ente_oid" Member="EnteOid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
       <Column Name="persona_oid" Member="PersonaOid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
       <Column Name="before_version" Member="Before_Version" Type="System.Data.Linq.Binary" DbType="Binary(8)" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="agente" Member="Agente" Type="System.String" DbType="VarChar(64)" CanBeNull="true" UpdateCheck="Never" />
     </Type>
   </Table>
   <Function Name="dbo.get_NextOpsLogAll" Method="get_NextOpsLogAll">
@@ -40,6 +41,7 @@
       <Column Name="ente_oid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
       <Column Name="persona_oid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
       <Column Name="before_version" Type="System.Data.Linq.Binary" DbType="Binary(8)" CanBeNull="true" />
+      <Column Name="agente" Type="System.String" DbType="VarChar(64)" CanBeNull="true" UpdateCheck="Never" />
     </ElementType>
   </Function>
   <Function Name="dbo.spRegisterCurrentSubscriptionClosed" Method="spRegisterCurrentSubscriptionClosed">

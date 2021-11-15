@@ -135,9 +135,11 @@ namespace CNAStaging.Library
 		private System.Nullable<long> _PersonaOid;
 		
 		private System.Data.Linq.Binary _Before_Version;
-		
-    #region Extensibility Method Definitions
-    partial void OnLoaded();
+
+		private string _agente;
+
+		#region Extensibility Method Definitions
+		partial void OnLoaded();
     partial void OnValidate(System.Data.Linq.ChangeAction action);
     partial void OnCreated();
     partial void OnOidChanging(long value);
@@ -454,7 +456,23 @@ namespace CNAStaging.Library
 				}
 			}
 		}
-		
+
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_agente", DbType = "VarChar(64)", UpdateCheck = UpdateCheck.Never)]
+		public string Agente
+		{
+			get
+			{
+				return this._agente;
+			}
+			set
+			{
+				if ((this._agente != value))
+				{
+					this._agente = value;
+				}
+			}
+		}
+
 		public event PropertyChangingEventHandler PropertyChanging;
 		
 		public event PropertyChangedEventHandler PropertyChanged;
@@ -500,7 +518,9 @@ namespace CNAStaging.Library
 		private System.Nullable<long> _persona_oid;
 		
 		private System.Data.Linq.Binary _before_version;
-		
+
+		private string _agente;
+
 		public spGetNextBatchForSubscriptionResult()
 		{
 		}
@@ -680,8 +700,25 @@ namespace CNAStaging.Library
 				}
 			}
 		}
+
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_agente", DbType = "VarChar(64)", UpdateCheck = UpdateCheck.Never)]
+		public string agente
+		{
+			get
+			{
+				return this._agente;
+			}
+			set
+			{
+				if ((this._agente != value))
+				{
+					this._agente = value;
+				}
+			}
+		}
+
 	}
-	
+
 	public partial class spRegisterCurrentSubscriptionClosedResult
 	{
 		
