@@ -1,4 +1,29 @@
 
+USE [MD_PP10]
+GO
+
+-- #############################################
+-- #############################################
+-- #############################################
+
+-- attenzione alla data tappo!
+declare @dDataTappo datetime;
+set @dDataTappo = cast('2099-12-31' as datetime);
+
+INSERT INTO  neb.CONFIGURAZIONI(CHIAVE, NOME, DESCRIZIONE, CHIAVE_PADRE, VALORE_INIZIALE)
+VALUES ('anagrafiche', 'anagrafiche', 'Chiavi di configurazione ricevtore Pandora->Md', NULL, NULL)
+;
+INSERT INTO  neb.CONFIGURAZIONI(CHIAVE, NOME, DESCRIZIONE, CHIAVE_PADRE, VALORE_INIZIALE)
+VALUES ('anagrafiche.gestoreAnagrafico', 'gestoreAnagrafico', 'Allineatore Anagrafico ricevitore Pandora->Md', 'anagrafiche', '')
+;
+INSERT INTO neb.CONFIGURAZIONI(CHIAVE, NOME, DESCRIZIONE, CHIAVE_PADRE, VALORE_INIZIALE)
+VALUES ('anagrafiche.gestoreAnagrafico.tappoPandora2Md', 'tappoPandora2Md', 'data limite dell'' Allineatore Anagrafico. i record STORICIZZATI su MD con data inserimento fino a questa data non verranno eliminati.  ###### inserire data in forma AAAA-MM-GG come variabile di server',
+'anagrafiche.gestoreAnagrafico', @dDataTappo)
+;
+
+
+
+
 USE [CNAStagingForPandora]
 GO
 
@@ -133,6 +158,10 @@ GO
 
 SET IDENTITY_INSERT [dbo].[PanP10_staging_dipendenze] OFF
 GO
+
+
+
+
 
 
 
