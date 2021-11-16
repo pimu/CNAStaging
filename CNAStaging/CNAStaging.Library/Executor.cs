@@ -719,7 +719,8 @@ namespace CNAStaging.Library
                     ColsUpd = result.cols_upd,
                     Extra = result.extra,
 
-                    Before_Version = result.before_version
+                    Before_Version = result.before_version,
+                    Agente = result.agente
                 };
 
                 var invoke = _observed_dc.spRegisterCurrentSubscriptionSend(GlobalContext.Instance.OpsLogService, result.oid, result.oid).Single();

@@ -1,5 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
-<Database Class="OperationsSourceDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+﻿<?xml version="1.0" encoding="utf-8"?><Database Class="OperationsSourceDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
   <Table Name="dbo.ops_log_all" Member="OperationLogAlls">
     <Type Name="OperationLogAll" Id="ID1">
       <Column Name="oid" Member="Oid" Type="System.Int64" DbType="BigInt NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
@@ -41,7 +40,7 @@
       <Column Name="ente_oid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
       <Column Name="persona_oid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
       <Column Name="before_version" Type="System.Data.Linq.Binary" DbType="Binary(8)" CanBeNull="true" />
-      <Column Name="agente" Type="System.String" DbType="VarChar(64)" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="agente" Type="System.String" DbType="VarChar(64)" CanBeNull="true" />
     </ElementType>
   </Function>
   <Function Name="dbo.spRegisterCurrentSubscriptionClosed" Method="spRegisterCurrentSubscriptionClosed">

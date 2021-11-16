@@ -111,6 +111,9 @@
     <Compile Include="GlobalContext.cs" />
     <Compile Include="DataSourceEndpoint.cs" />
     <Compile Include="DataSerializer.cs" />
+    <Compile Include="OperationsSource.cs">
+      <DependentUpon>OperationsSource.dbml</DependentUpon>
+    </Compile>
     <Compile Include="OperationsSource.designer.cs">
       <DependentUpon>OperationsSource.dbml</DependentUpon>
       <DesignTime>True</DesignTime>
@@ -151,14 +154,14 @@
     <None Include="OperationsSource.dbml.layout">
       <DependentUpon>OperationsSource.dbml</DependentUpon>
     </None>
-    <None Include="OperationsSourceMapping.map">
-      <SubType>Designer</SubType>
-      <Generator>MSLinqToSQLGenerator</Generator>
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="OperationsSourceMapping.map">
+      <SubType>Designer</SubType>
+      <LastGenOutput>OperationsSourceMapping.designer.cs</LastGenOutput>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Include="StagingClasses.dbml">
       <Generator>MSLinqToSQLGenerator</Generator>
