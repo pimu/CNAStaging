@@ -66,35 +66,35 @@ namespace CNAStaging.Library
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name= "dbo.get_NextOpsLogAll")]
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="dbo.get_NextOpsLogAll")]
 		public ISingleResult<OperationLogAll> get_NextOpsLogAll()
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())));
 			return ((ISingleResult<OperationLogAll>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name= "dbo.get_NextOpsLogAllV2")]
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="dbo.get_NextOpsLogAllV2")]
 		public ISingleResult<OperationLogAll> get_NextOpsLogAllV2([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> lastOid)
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), lastOid);
 			return ((ISingleResult<OperationLogAll>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name= "dbo.spGetNextBatchForSubscription")]
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="dbo.spGetNextBatchForSubscription")]
 		public ISingleResult<spGetNextBatchForSubscriptionResult> spGetNextBatchForSubscription([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(32)")] string subs_name, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> last_oid)
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), subs_name, last_oid);
 			return ((ISingleResult<spGetNextBatchForSubscriptionResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name= "dbo.spRegisterCurrentSubscriptionClosed")]
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="dbo.spRegisterCurrentSubscriptionClosed")]
 		public ISingleResult<spRegisterCurrentSubscriptionClosedResult> spRegisterCurrentSubscriptionClosed([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(32)")] string subs_name, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> log_oid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime")] System.Nullable<System.DateTime> peer_date, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> status)
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), subs_name, log_oid, peer_date, status);
 			return ((ISingleResult<spRegisterCurrentSubscriptionClosedResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name= "dbo.spRegisterCurrentSubscriptionSend")]
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="dbo.spRegisterCurrentSubscriptionSend")]
 		public ISingleResult<spRegisterCurrentSubscriptionSendResult> spRegisterCurrentSubscriptionSend([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(32)")] string subs_name, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> low_oid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> high_oid)
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), subs_name, low_oid, high_oid);
@@ -102,7 +102,7 @@ namespace CNAStaging.Library
 		}
 	}
 	
-	[global::System.Data.Linq.Mapping.TableAttribute(Name= "dbo.ops_log_all")]
+	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.ops_log_all")]
 	public partial class OperationLogAll : INotifyPropertyChanging, INotifyPropertyChanged
 	{
 		
@@ -136,6 +136,8 @@ namespace CNAStaging.Library
 		
 		private System.Data.Linq.Binary _Before_Version;
 		
+		private string _Agente;
+		
     #region Extensibility Method Definitions
     partial void OnLoaded();
     partial void OnValidate(System.Data.Linq.ChangeAction action);
@@ -168,6 +170,8 @@ namespace CNAStaging.Library
     partial void OnPersonaOidChanged();
     partial void OnBefore_VersionChanging(System.Data.Linq.Binary value);
     partial void OnBefore_VersionChanged();
+    partial void OnAgenteChanging(string value);
+    partial void OnAgenteChanged();
     #endregion
 		
 		public OperationLogAll()
@@ -455,6 +459,26 @@ namespace CNAStaging.Library
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Name="agente", Storage="_Agente", DbType="VarChar(64)", UpdateCheck=UpdateCheck.Never)]
+		public string Agente
+		{
+			get
+			{
+				return this._Agente;
+			}
+			set
+			{
+				if ((this._Agente != value))
+				{
+					this.OnAgenteChanging(value);
+					this.SendPropertyChanging();
+					this._Agente = value;
+					this.SendPropertyChanged("Agente");
+					this.OnAgenteChanged();
+				}
+			}
+		}
+		
 		public event PropertyChangingEventHandler PropertyChanging;
 		
 		public event PropertyChangedEventHandler PropertyChanged;
@@ -500,6 +524,8 @@ namespace CNAStaging.Library
 		private System.Nullable<long> _persona_oid;
 		
 		private System.Data.Linq.Binary _before_version;
+		
+		private string _agente;
 		
 		public spGetNextBatchForSubscriptionResult()
 		{
@@ -677,6 +703,22 @@ namespace CNAStaging.Library
 				if ((this._before_version != value))
 				{
 					this._before_version = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_agente", DbType="VarChar(64)")]
+		public string agente
+		{
+			get
+			{
+				return this._agente;
+			}
+			set
+			{
+				if ((this._agente != value))
+				{
+					this._agente = value;
 				}
 			}
 		}

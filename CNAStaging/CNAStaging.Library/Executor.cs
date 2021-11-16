@@ -536,9 +536,10 @@ namespace CNAStaging.Library
                 //              {3} --> OidPersona
                 //              {4} --> Pkey
                 //              {5} --> Before_Version
+                //              {6} --> Agente
                 PkeyHex = BitConverter.ToString(op.RecordPkey.ToArray()).Replace("-", string.Empty).Insert(0, "0x");
                 BeforeVersionHex = BitConverter.ToString(op.Before_Version == null ? (new byte[]{0,0,0,0,0,0,0,0}) : op.Before_Version.ToArray()).Replace("-", string.Empty).Insert(0, "0x");
-                string keyqrycommand = string.Format(info.Records[0].KeyStmt, op.TableName, op.RecordOid, op.EnteOid, op.PersonaOid, PkeyHex, BeforeVersionHex);
+                string keyqrycommand = string.Format(info.Records[0].KeyStmt, op.TableName, op.RecordOid, op.EnteOid, op.PersonaOid, PkeyHex, BeforeVersionHex, op.Agente);
                 log.Debug("Executor:: query for key to be found: {0}", keyqrycommand);
 
                 keyparams = _observed_dc.ExecuteQuery(keyqrycommand).ToList();
@@ -718,7 +719,8 @@ namespace CNAStaging.Library
                     ColsUpd = result.cols_upd,
                     Extra = result.extra,
 
-                    Before_Version = result.before_version
+                    Before_Version = result.before_version,
+                    Agente = result.agente
                 };
 
                 var invoke = _observed_dc.spRegisterCurrentSubscriptionSend(GlobalContext.Instance.OpsLogService, result.oid, result.oid).Single();

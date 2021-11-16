@@ -180,6 +180,7 @@ mentre parametri per query di default sono:
                 3) null
                 4) null
                 5) BeforeVersionHex (di record di table op.TableName)
+                6) agente 
 
 	rem: BeforeVersionHex = 0x0000000000000000 se null (insert or delete)
 

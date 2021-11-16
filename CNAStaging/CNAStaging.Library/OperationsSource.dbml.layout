@@ -2,10 +2,10 @@
 <ordesignerObjectsDiagram dslVersion="1.0.0.0" absoluteBounds="0, 0, 11, 8.5" name="OperationsSource">
   <DataContextMoniker Name="/OperationsSourceDataContext" />
   <nestedChildShapes>
-    <classShape Id="a3842f85-9998-46ec-b362-b4d90116982c" absoluteBounds="3.25, 1.5, 2, 3.5970549162228895">
+    <classShape Id="a3842f85-9998-46ec-b362-b4d90116982c" absoluteBounds="3.25, 1.5, 2, 3.6939111328124996">
       <DataClassMoniker Name="/OperationsSourceDataContext/OperationLogAll" />
       <nestedChildShapes>
-        <elementListCompartment Id="b52df8aa-57d1-42c7-83e8-7d1163459ed4" absoluteBounds="3.265, 1.96, 1.9700000000000002, 3.03705491622289" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="b52df8aa-57d1-42c7-83e8-7d1163459ed4" absoluteBounds="3.265, 1.96, 1.9700000000000002, 3.1339111328125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
       </nestedChildShapes>
     </classShape>
   </nestedChildShapes>
