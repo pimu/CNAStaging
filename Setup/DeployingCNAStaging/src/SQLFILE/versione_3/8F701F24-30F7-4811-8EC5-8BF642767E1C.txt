@@ -1,0 +1,16 @@
+8F701F24-30F7-4811-8EC5-8BF642767E1C
+guid del reportBI controllo budget di Roma da chiamare 
+
+
+http://teamfound:8080/tfs/DefaultCollection/_git/SixPowerBIApp
+la repository BI
+
+
+
+
+[10:51] Giorgio Turrini
+https://pbitest.sixtemacloud.it/repviewer/rv?path=/StampeAssociativi/ElencoFattureAttive&prov=60
+
+questo è per chiamare un report associativi	
+
+
