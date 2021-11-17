@@ -639,7 +639,7 @@ SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
 GO
--- drop  trigger [dbo].[dati_indirizzi_2Golem_iud_trg] on [dbo].[dati_indirizzi]
+-- drop  trigger [dbo].[dati_indirizzi_2Golem_iud_trg] 
 go
 CREATE trigger [dbo].[dati_indirizzi_2Golem_iud_trg] on [dbo].[dati_indirizzi] after insert, update, delete 
 as
