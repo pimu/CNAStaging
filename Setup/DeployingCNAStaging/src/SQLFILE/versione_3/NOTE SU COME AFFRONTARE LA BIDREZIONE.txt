@@ -26,7 +26,7 @@ staging può leggere AGENT e scriverlo in pacco oppure semplicemente non inviare
 
 
 STAGINGMD DOPO ACQUISIZIONE DA MD: se AGENT è PWCLIENT mando la persona. se no nulla
-PANDORA: esiste la persona la aggiorno, non esiste la persona non la inserisco. mette agent PIPPO
+PANDORA: se esiste la persona la aggiorno, se non esiste la persona non la inserisco. mette agent PIPPO
 STAGING4PANDORA DOPO ACQUISIZIONE DA MD: se AGENT non è PIPPO mando la persona. se lo è nulla
 
 

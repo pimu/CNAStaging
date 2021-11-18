@@ -60,12 +60,43 @@ begin
 
 	return  @rv 
 end
+go
 
 
+
+/****** Object:  UserDefinedFunction [dbo].[bits_at_one_in_varbinary]    Script Date: 03/03/2021 12:23:16 ******/
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+
+
+
+ -- drop    FUNCTION [dbo].[Get_SeHaServizioAgentMd]
+go
+
+CREATE  FUNCTION [dbo].Get_SeHaServizioAgentMd (@codice_part varchar(20),@id_anagrafica numeric(12,0), @agente varchar(64))  returns int
+as   
+begin 
+   /*
+   STAGINGMD DOPO ACQUISIZIONE DA MD: se AGENT ?? PWCLIENT mando la persona. se no nulla
+   PANDORA: se esiste la persona la aggiorno, se non esiste la persona non la inserisco. mette agent PIPPO
+   STAGING4PANDORA DOPO ACQUISIZIONE DA MD: se AGENT non ?? PIPPO mando la persona. se lo ?? nulla
+   */
+   declare @AgenteControllo varchar(32) = @codice_part+'AMM' --IPOTIZZO 60AMM
+   declare @rv int =0
+	
+    if (@agente <> @AgenteControllo or @agente is null ) begin 
+		set @rv= dbo.Get_SeHaServizio(@codice_part ,@id_anagrafica);
+	end;
+
+	return  @rv 
+end
 
 
 go
- 
 
 
 
@@ -639,7 +670,7 @@ SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
 GO
--- drop  trigger [dbo].[dati_indirizzi_2Golem_iud_trg] on [dbo].[dati_indirizzi]
+-- drop  trigger [dbo].[dati_indirizzi_2Golem_iud_trg] 
 go
 CREATE trigger [dbo].[dati_indirizzi_2Golem_iud_trg] on [dbo].[dati_indirizzi] after insert, update, delete 
 as
