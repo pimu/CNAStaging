@@ -73,10 +73,10 @@ ppp.E_MAIL as 'anagrafiche_id/contatti/email'
 
 from PERSONA ppp
 inner join CLIENTE_P ccpp on ccpp.PERSONA = ppp.OID 
-where ppp.OID= !PERSONA_OID? 
+where ppp.OID= !PERSONA_OID? -- era !PERSONA_OID?
       and ppp.CODICE is not NULL 
 			and isnull(ccpp.FINE_AMMINISTRAZIONE,getdate()) >= DATEADD(year,-1,GETDATE())
-for xml path(''), --elements xsinil
+for xml path('') --,elements xsinil
 ),(
-SELECT !PERSONA_OID? as 'anagrafiche_id/oid' for xml path('') --, elements xsinil
-)) as xml)
+SELECT !PERSONA_OID?  as 'anagrafiche_id/oid' for xml path('') --, elements xsinil
+)) as xml) -- era !PERSONA_OID?

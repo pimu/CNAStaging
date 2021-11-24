@@ -23,13 +23,25 @@ il trigger di MD può scrivere UTENTE_SQLSERVER in nuovo campo AGENT di OPSLOGAL
 staging può leggere AGENT e scriverlo in pacco oppure semplicemente non inviare il pacco
 
 
-
+--------------
+persona
 
 STAGINGMD DOPO ACQUISIZIONE DA MD: se AGENT è PWCLIENT mando la persona. se no nulla
-PANDORA: se esiste la persona la aggiorno, se non esiste la persona non la inserisco. mette agent PIPPO
-STAGING4PANDORA DOPO ACQUISIZIONE DA MD: se AGENT non è PIPPO mando la persona. se lo è nulla
+PANDORA: se esiste la persona la aggiorno, se non esiste la persona non la inserisco. mette agent 60_AMM_GA
+STAGING4PANDORA DOPO ACQUISIZIONE DA MD: se AGENT non è 60_AMM_GA  mando la persona. se lo è nulla
+
+applyaudit markers di pandora: sulle tabelle ANAGRAFICHE_ID   ANAGRAFICHE_VR     DATI_INDIRIZZO      PEC
 
 
+---------------
+pec
+
+STAGINGMD DOPO ACQUISIZIONE DA MD: se AGENT è SP_PEC mando la  PEC se no nulla
+PANDORA: se esiste la ditta la aggiorno o inserisco la PEC, se non esiste la ditta nulla. mette agent SP_PEC
+STAGING4PANDORA DOPO ACQUISIZIONE DA MD: se AGENT non è SP_PEC mando la persona. se lo è nulla
+
+gestire una sequenza. 
+gestire la init dela PEC mettendo un incrementale con la lettera che va a finire nel campo di indentificazione
 
 
 

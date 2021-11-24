@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="Windows-1252"?>
+<xs:schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	attributeFormDefault="unqualified" elementFormDefault="qualified"
+	xmlns:xs="http://www.w3.org/2001/XMLSchema">
+	<xs:element name="blob">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element maxOccurs="unbounded" name="anagrafiche_id">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="oid" type="xs:long" />
+							<xs:element name="codice" type="xs:string" />
+							<xs:element name="cognome" type="xs:string" />
+							<xs:element name="nome" type="xs:string" />
+							<xs:element name="data_nascita" type="xs:dateTime" />
+							<xs:element name="luogo_nascita" type="xs:string" />
+							<xs:element name="prov_nascita" type="xs:string" />
+							<xs:element name="tipo_soggetto" type="xs:string" />
+							<xs:element name="tipo_ente" type="xs:string" />
+							<xs:element name="lingua" type="xs:string" />
+							<xs:element name="varianti">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="codice_fiscale" type="xs:string" />
+										<xs:element name="omo_codice" type="xs:string" />
+										<xs:element name="data_inizio_validita" type="xs:dateTime" />
+										<xs:element name="data_fine_validita" type="xs:dateTime" />
+										<xs:element name="data_fine_servizi" type="xs:dateTime" />
+										<xs:element name="cod_impresa_rifer" type="xs:string" />
+										<xs:element name="codice_ufficio" type="xs:string" />
+										<xs:element name="codice_sede" type="xs:string" />
+										<xs:element name="sedi" nillable="true">
+											<xs:complexType>
+												<xs:sequence minOccurs="0">
+													<xs:element maxOccurs="unbounded" name="sede">
+														<xs:complexType>
+															<xs:sequence>
+																<xs:element name="DF" type="xs:string"  />
+																<xs:element name="RP" type="xs:string"  />
+																<xs:element name="RE" type="xs:string"  />
+																<xs:element name="oid_dati_indirizzo" type="xs:unsignedInt" />
+																<xs:element name="indirizzo" type="xs:string" />
+																<xs:element name="cap" type="xs:string" />
+																<xs:element name="localita" type="xs:string" />
+																<xs:element name="localita_estera" type="xs:string" />
+																<xs:element name="stato_estero" type="xs:string" />
+																<xs:element name="codice_nazione" type="xs:string" />
+																<xs:element name="toponimo" type="xs:string" />
+																<xs:element name="indirizzo" type="xs:string" />
+																<xs:element name="num_civico" type="xs:string" />
+																<xs:element name="codice_comune" type="xs:string" />
+																<xs:element name="comune" type="xs:string" />
+																<xs:element name="codice_provincia" type="xs:string" />
+																<xs:element name="provincia" type="xs:string" />
+																<xs:element name="data_inizio" type="xs:dateTime"  />
+															    <xs:element name="data_fine" type="xs:dateTime" />
+															</xs:sequence>
+														</xs:complexType>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="contatti">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="telefono" nillable="true" type="xs:string" />
+										<xs:element name="cellulare" nillable="true" type="xs:string" />
+										<xs:element name="email" nillable="true" type="xs:string" />
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+			</xs:sequence>
+			<xs:attribute name="tipoevento" type="xs:string" use="required" />
+			<xs:attribute name="classe" type="xs:string" use="required" />
+			<xs:attribute name="provincia" type="xs:string" use="required" />
+			<xs:attribute name="ambiente" type="xs:string" use="required" />
+			<xs:attribute name="data_creazione" type="xs:dateTime" use="required" />
+			<xs:attribute name="utente" type="xs:string" use="required" />
+		</xs:complexType>
+	</xs:element>
+</xs:schema>
