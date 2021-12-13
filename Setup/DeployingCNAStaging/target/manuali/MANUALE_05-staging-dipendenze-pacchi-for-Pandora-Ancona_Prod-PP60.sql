@@ -23,27 +23,6 @@ VALUES ('anagrafiche.gestoreAnagrafico.tappoPandora2Md', 'tappoPandora2Md', 'dat
 go
 
 
---ParlaConMDSixtema
-
--- drop function Get_SeAgentPWCLIENT
-CREATE  FUNCTION [dbo].Get_SeAgentPWClient (@agente varchar(64))  returns int
-as   
-begin 
-  /*
-  STAGINGMD DOPO ACQUISIZIONE DA MD: se AGENT ?? PWCLIENT mando la persona. se no nulla
-  PANDORA: se esiste la persona la aggiorno, se non esiste la persona non la inserisco. mette agent PIPPO
-  STAGING4PANDORA DOPO ACQUISIZIONE DA MD: se AGENT non ?? PIPPO mando la persona. se lo ?? nulla
-  */
-  declare @AgenteControllo varchar(32) ='ParlaConMDSixtema' 
-  declare @rv int =0
-
-  if (@agente = @AgenteControllo  ) begin 
-    set @rv=1;
-  end;
-
-  return  @rv 
-end
-go
 
 
 
