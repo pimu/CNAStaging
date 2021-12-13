@@ -140,7 +140,7 @@
 
 		</route>
 
-		<route trace="false" autoStartup="false">
+		<route trace="false" autoStartup="true">
 			<from uri="jmsgbltx:Pandora.PA60.privatequeue"/>
 			<transacted ref="PROPAGATION_REQUIRES_NEW"/>
 
@@ -186,11 +186,11 @@
 
 			<multicast>
 				<to uri="file:\\\\broker2\\esbshr\\FuseEsbStorage\\Tess\\Alfa\\PA60\\Msg?fileName=${date:now:yyyyMMdd}/Blob-${date:now:yyyyMMddHHmmssSSS}.Xml" />
-				<to uri="jmsgbltx:queue:Domino1.AlfaGA.Out" /> 
-				<to uri="jmsgbltx:topic:TestAndreaMD" />
+				<to uri="jmsgbltx:queue:Domin1.Alfa.Out" />
+				<to uri="jmsgbltx:topic:Domin1.Test.Out" />
+				<to uri="jmsgbltx:topic:TestAndreaPand" />
 			</multicast>
 		</route>
-		
 
 
 		</camelContext>
