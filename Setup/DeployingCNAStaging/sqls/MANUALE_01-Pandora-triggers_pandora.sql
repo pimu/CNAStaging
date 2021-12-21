@@ -82,10 +82,10 @@ as
 begin 
    /*
    STAGINGMD DOPO ACQUISIZIONE DA MD: se AGENT è PWCLIENT mando la persona. se no nulla
-   PANDORA: se esiste la persona la aggiorno, se non esiste la persona non la inserisco. mette agent PIPPO
-   STAGING4PANDORA DOPO ACQUISIZIONE DA MD: se AGENT non è PIPPO mando la persona. se lo è nulla
+   PANDORA: se esiste la persona la aggiorno, se non esiste la persona non la inserisco. mette agent 60_AMM_GA
+   STAGING4PANDORA DOPO ACQUISIZIONE DA MD: se AGENT non è 60_AMM_GA mando la persona. se lo è nulla
    */
-   declare @AgenteControllo varchar(32) = @codice_part+'AMM' --IPOTIZZO 60AMM
+   declare @AgenteControllo varchar(32) = @codice_part+'_AMM_GA' --IPOTIZZO 60_AMM_GA
    declare @rv int =0
 	
     if (@agente <> @AgenteControllo or @agente is null ) begin 
