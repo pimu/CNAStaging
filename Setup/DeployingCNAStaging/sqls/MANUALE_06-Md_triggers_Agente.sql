@@ -14,7 +14,7 @@ begin
   STAGING4PANDORA DOPO ACQUISIZIONE DA MD: se AGENT non è PIPPO mando la persona. se lo è nulla
   */
   declare @AgenteControllo varchar(32) ='ParlaConMDSixtema' 
-  declare @AgenteControlloPec varchar(32) ='SP_PEC' 
+  declare @AgenteControlloPec varchar(32) ='Clonatore' 
   declare @rv int =0
 
   if (@agente = @AgenteControllo or @agente = @AgenteControlloPec ) begin 

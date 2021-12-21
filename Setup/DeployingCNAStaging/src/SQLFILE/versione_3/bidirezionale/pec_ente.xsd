@@ -5,7 +5,7 @@
 	<xs:element name="blob">
 		<xs:complexType>
 			<xs:sequence>
-				<xs:element maxOccurs="unbounded" name="pec">
+				<xs:element maxOccurs="unbounded" name="PDpec">
 					<xs:complexType>
 						<xs:sequence>					
 							<xs:element name="oid" type="xs:long" />
