@@ -1,0 +1,18 @@
+<blob ambiente="ALFA" classe="PEC" data_creazione="2020-04-01T09:52:55" provincia="60" rootpacco="PDpec" tipoevento="I" tipoxml="Pandora.PEC_ENTE" utente="CNAStaging">
+  <PDpec>
+    <oid>155506</oid>
+    <codice_ente>22000130</codice_ente>
+    <data_inizio>1888-11-11T00:00:00</data_inizio>
+    <data_fine>2044-04-01T00:00:00</data_fine>
+    <data_agg>2013-02-20T00:00:00</data_agg>
+    <tipo_mov>V</tipo_mov>
+    <nome>SUSYCONF@LEGALMAIL.IT</nome>
+    <data_attivazione>2011-11-10T00:00:00</data_attivazione>
+    <pubblicata_su_registro_imprese>1</pubblicata_su_registro_imprese>
+    <anno_promozione>2012</anno_promozione>
+    <data_disdetta>2012-11-09T00:00:00</data_disdetta>
+    <nota>GRATIS 2011-2012</nota>
+    <data_comunic_a_reg_imprese>2011-11-10T00:00:00</data_comunic_a_reg_imprese>
+    <data_inizio_contratto>2011-11-10T00:00:00</data_inizio_contratto>
+  </PDpec>
+</blob>

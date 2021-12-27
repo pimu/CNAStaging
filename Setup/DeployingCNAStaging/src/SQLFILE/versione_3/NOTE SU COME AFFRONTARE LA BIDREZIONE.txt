@@ -36,9 +36,9 @@ applyaudit markers di pandora: sulle tabelle ANAGRAFICHE_ID   ANAGRAFICHE_VR    
 ---------------
 pec
 
-STAGINGMD DOPO ACQUISIZIONE DA MD: se AGENT è SP_PEC mando la  PEC se no nulla
-PANDORA: se esiste la ditta la aggiorno o inserisco la PEC, se non esiste la ditta nulla. mette agent SP_PEC
-STAGING4PANDORA DOPO ACQUISIZIONE DA MD: se AGENT non è SP_PEC mando la persona. se lo è nulla
+STAGINGMD DOPO ACQUISIZIONE DA MD: se AGENT è "Clonatore" mando la  PEC se no nulla
+PANDORA: se esiste la ditta  aggiorno la pec o inserisco la PEC, se non esiste la ditta nulla. mette agent SP_PEC
+STAGING4PANDORA DOPO ACQUISIZIONE DA MD: se AGENT non è SP_PEC mando la pec. se lo è nulla
 
 gestire una sequenza. 
 gestire la init dela PEC mettendo un incrementale con la lettera che va a finire nel campo di indentificazione
