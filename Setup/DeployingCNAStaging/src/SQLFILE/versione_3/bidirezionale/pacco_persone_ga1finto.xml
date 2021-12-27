@@ -1,0 +1,47 @@
+<blob ambiente="ALFA" classe="PERSONA" data_creazione="2020-04-01T09:52:55" provincia="60" rootpacco="PDanagrafiche_id" tipoevento="I" tipoxml="Pandora.PERSONE_GA" utente="CNAStaging">
+  <PDanagrafiche_id>
+    <oid>34275</oid>
+    <tipo_soggetto>P</tipo_soggetto>
+    <tipo_ente>P</tipo_ente>
+    <codice>P2000079</codice>
+    <cognome>DOTTORI</cognome>
+    <nome>DONATELLA</nome>
+    <data_nascita>1952-05-26T00:00:00</data_nascita>
+    <luogo_nascita>SERRA SAN QUIRICO</luogo_nascita>
+    <prov_nascita>AN</prov_nascita>
+    <lingua>IT</lingua>
+    <PDvarianti>
+      <stato_civile>2</stato_civile>
+      <codice_fiscale>DTTDTL52E66I653S</codice_fiscale>
+      <omo_codice>0</omo_codice>
+      <codice_ufficio>210</codice_ufficio>
+      <data_inizio_validita>1995-01-01T00:00:00</data_inizio_validita>
+      <codice_sede>210</codice_sede>
+      <PDSedi>
+        <PDsede>
+          <ute_upd>Md2Pandora</ute_upd>
+          <recapito_dmag>0</recapito_dmag>
+          <sede_fondo_dmag>0</sede_fondo_dmag>
+          <cod_indirizzo>1</cod_indirizzo>
+          <df>1</df>
+          <rp>0</rp>
+          <re>1</re>
+          <data_inizio>1900-01-01T00:00:00</data_inizio>
+          <oid_dati_indirizzo>154589</oid_dati_indirizzo>
+          <cap>60036</cap>
+          <codice_comune>042026</codice_comune>
+          <toponimo>VIA</toponimo>
+          <indirizzo>MARCONI</indirizzo>
+          <num_civico>19        </num_civico>
+          <comune>MONTECAROTTO</comune>
+          <codice_provincia>042</codice_provincia>
+          <provincia>AN</provincia>
+          <codice_nazione>ITA</codice_nazione>
+        </PDsede>
+      </PDSedi>
+    </PDvarianti>
+    <PDcontatti>
+      <telefono>            </telefono>
+    </PDcontatti>
+  </PDanagrafiche_id>
+</blob>
