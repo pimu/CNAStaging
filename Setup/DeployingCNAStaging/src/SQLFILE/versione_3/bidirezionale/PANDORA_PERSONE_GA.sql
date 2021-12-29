@@ -80,7 +80,7 @@ coalesce((select UFF_RIF from ISTANZA where SEDE_TERRIT =  ccpp.COD_UFFICIO), cc
 			) AAA where _rn2= 1
 		) di
 
-		 for xml path('PDsede'), elements, Type) as 'PDanagrafiche_id/PDvarianti/PDSedi',
+		 for xml path('PDsede'), elements, Type) as 'PDanagrafiche_id/PDvarianti/PDsedi',
 ppp.PRE_TELEFONO + ppp.num_telefono as 'PDanagrafiche_id/PDcontatti/telefono',
 ppp.NUM_CELLULARE as 'PDanagrafiche_id/PDcontatti/cellulare',
 ppp.E_MAIL as 'PDanagrafiche_id/PDcontatti/email'

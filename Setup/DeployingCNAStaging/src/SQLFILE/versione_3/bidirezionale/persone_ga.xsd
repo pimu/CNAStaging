@@ -46,6 +46,9 @@
 										<xs:element name="data_fine_servizi" type="xs:dateTime" />
 										<xs:element name="cod_impresa_rifer" type="xs:string" />
 										<xs:element name="codice_ufficio" type="xs:string" />
+										<xs:element name="var_st_civile_aaaamm" type="xs:string" />
+										<xs:element name="stato_civile" type="xs:string" />
+										<xs:element name="forzatura_cod_fiscale" type="xs:string" />	
 										<xs:element name="codice_sede" type="xs:string" />
 										<xs:element name="PDsedi" nillable="true">
 											<xs:complexType>
@@ -53,10 +56,11 @@
 													<xs:element maxOccurs="unbounded" name="PDsede">
 														<xs:complexType>
 															<xs:sequence>
-																<xs:element name="DF" type="xs:string"  />
-																<xs:element name="RP" type="xs:string"  />
-																<xs:element name="RE" type="xs:string"  />
+																<xs:element name="df" type="xs:string"  />
+																<xs:element name="rp" type="xs:string"  />
+																<xs:element name="re" type="xs:string"  />
 																<xs:element name="oid_dati_indirizzo" type="xs:unsignedInt" />
+																<xs:element name="cod_indirizzo" type="xs:unsignedInt" />
 																<xs:element name="indirizzo" type="xs:string" />
 																<xs:element name="cap" type="xs:string" />
 																<xs:element name="localita" type="xs:string" />

@@ -1,1 +1,1 @@
-xjc -p prv.siaer.services.pecEnte pecEnte.xsd -d /home/bonsignori/git/entrasp/src
+xjc -p prv.siaer.services.pecEnte pec_ente.xsd -d /home/bonsignori/git/entrasp/src

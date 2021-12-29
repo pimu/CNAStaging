@@ -20,7 +20,7 @@
 							<xs:element name="data_attivazione" type="xs:dateTime" />
 							<xs:element name="rilasciata_da" type="xs:string" />
 							<xs:element name="pubblicata_su_registro_imprese" type="xs:string" />
-							<xs:element name="anno_promozione" type="xs:int" />
+							<xs:element name="anno_promozione" type="xs:string" />
 							<xs:element name="data_ultimo_rinnovo" type="xs:dateTime" />
 							<xs:element name="data_disdetta" type="xs:dateTime" />
 							<xs:element name="nota" type="xs:string" />
