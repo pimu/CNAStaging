@@ -1,0 +1,53 @@
+<blob ambiente="ALFA" classe="PERSONA" data_creazione="2020-04-01T09:52:55" provincia="60" rootpacco="PDanagrafiche_id" tipoevento="I" tipoxml="Pandora.PERSONE_GA" utente="CNAStaging">
+  <PDanagrafiche_id>
+    <oid>102229</oid>
+    <tipo_soggetto>P</tipo_soggetto>
+    <tipo_ente>P</tipo_ente>
+    <codice>AP005756</codice>
+    <cognome>SEVERINO</cognome>
+    <nome>MASSIMILIANO</nome>
+    <data_nascita>1972-04-27T00:00:00</data_nascita>
+    <luogo_nascita>BOLOGNA</luogo_nascita>
+    <prov_nascita>BO</prov_nascita>
+    <lingua>IT</lingua>
+    <PDinf>
+      <comune_ente_doc_riconoscimento>999999</comune_ente_doc_riconoscimento>
+    </PDinf>
+    <PDvarianti>
+      <stato_civile>1</stato_civile>
+      <codice_fiscale>SVRMSM72D27A944A</codice_fiscale>
+      <omo_codice>0</omo_codice>
+      <codice_ufficio>000</codice_ufficio>
+      <data_inizio_validita>2020-01-01T00:00:00</data_inizio_validita>
+      <codice_sede>000</codice_sede>
+      <PDsedi>
+        <PDsede>
+          <ute_upd>Md2Pandora</ute_upd>
+          <recapito_dmag>0</recapito_dmag>
+          <sede_fondo_dmag>0</sede_fondo_dmag>
+          <cod_indirizzo>1</cod_indirizzo>
+          <df>1</df>
+          <rp>0</rp>
+          <re>1</re>
+          <data_inizio>2020-01-01T00:00:00</data_inizio>
+          <oid_dati_indirizzo>247559</oid_dati_indirizzo>
+          <cap>40121</cap>
+          <codice_comune>037006</codice_comune>
+          <toponimo>VIALE</toponimo>
+          <indirizzo>SASSI</indirizzo>
+          <num_civico>44        </num_civico>
+          <localita>MADONNA DI SAN LUCA</localita>
+          <comune>BOLOGNA</comune>
+          <codice_provincia>037</codice_provincia>
+          <provincia>BO</provincia>
+          <codice_nazione>ITA</codice_nazione>
+        </PDsede>
+      </PDsedi>
+    </PDvarianti>
+    <PDcontatti>
+      <telefono>05100001    </telefono>
+      <cellulare>346777777    </cellulare>
+      <email>severinom@gmail.com</email>
+    </PDcontatti>
+  </PDanagrafiche_id>
+</blob>
