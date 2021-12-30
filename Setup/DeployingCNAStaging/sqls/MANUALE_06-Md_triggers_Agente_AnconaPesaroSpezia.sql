@@ -27,6 +27,26 @@ go
 
 
 
+USE [CNAStaging]
+
+INSERT [dbo].[{dbtag}_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (98, N'BidiPc', N'pacco per bidirezionalita pec', N'FILE:PANDORA_PEC.sql', N'Query xml per BIDREZIONALE PEC', N'Pandora.PEC_ENTE')
+GO
+INSERT [dbo].[{dbtag}_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (99, N'BidiPe', N'pacco per bidirezionalita persona', N'FILE:PANDORA_PERSONE_GA.sql', N'Query xml per BIDREZIONALE PERSONA', N'Pandora.PERSONE_GA')
+GO
+
+
+SET IDENTITY_INSERT [dbo].[{dbtag}_staging_dipendenze] ON 
+GO
+INSERT [dbo].[{dbtag}_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (186, N'BidiPc', N'PEC', N'*', N'0', N'select {2} as ''@ENTE_OID'',''ENTE'' as ''!ENTE_TABLE?'' from ENTE E join pec p on p.ente = e.oid where  p.oid={1} and Get_SeAgentPWClient({6}) >0', NULL, NULL)
+GO
+INSERT [dbo].[{dbtag}_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (187, N'BidiPe', N'PERSONA', N'*', N'0', N'select {1} as ''@PERSONA_OID'',''PERSONA'' as ''!PERSONA_TABLE?'' from persona p where  p.oid={1} and Get_SeAgentPWClient({6}) >0', NULL, NULL)
+GO
+SET IDENTITY_INSERT [dbo].[{dbtag}_staging_dipendenze] OFF
+GO
+
+
+
+
 
 -- ****************** agente
 
