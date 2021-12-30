@@ -88,10 +88,26 @@ ppp.E_MAIL as 'PDanagrafiche_id/PDcontatti/email'
 
 from PERSONA ppp
 inner join CLIENTE_P ccpp on ccpp.PERSONA = ppp.OID 
-where ppp.OID= !PERSONA_OID? -- era !PERSONA_OID?
+where ppp.OID= 53496 -- era !PERSONA_OID?
       and ppp.CODICE is not NULL 
 			and isnull(ccpp.FINE_AMMINISTRAZIONE,getdate()) >= DATEADD(year,-1,GETDATE())
 for xml path('') --,elements xsinil
 ),(
-SELECT !PERSONA_OID?  as 'PDanagrafiche_id/oid' for xml path('') --, elements xsinil
+SELECT 53496  as 'PDanagrafiche_id/oid' for xml path('') --, elements xsinil
 )) as xml) -- era !PERSONA_OID?
+
+
+select * from dati_indirizzo where persona = 102212
+
+
+
+
+
+
+select top 100 ppp.* from PERSONA ppp
+inner join CLIENTE_P ccpp on ccpp.PERSONA = ppp.OID 
+inner join [SIAERDBPAND].[PandoraAlfa60GA].[dbo].anagrafiche_id ai on ai.codice = ppp.CODICE COLLATE Latin1_General_CI_AS 
+where   ppp.CODICE is not NULL 
+			and isnull(ccpp.FINE_AMMINISTRAZIONE,getdate()) >= DATEADD(year,-1,GETDATE()) and ppp.OID > 50000
+
+

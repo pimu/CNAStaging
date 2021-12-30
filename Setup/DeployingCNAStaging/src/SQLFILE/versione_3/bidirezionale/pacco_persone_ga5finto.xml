@@ -1,0 +1,46 @@
+<blob ambiente="ALFA" classe="PERSONA" data_creazione="2020-04-01T09:52:55" provincia="60" rootpacco="PDanagrafiche_id" tipoevento="I" tipoxml="Pandora.PERSONE_GA" utente="CNAStaging">
+    <PDanagrafiche_id>
+        <oid>53022</oid>
+        <tipo_soggetto>P</tipo_soggetto>
+        <tipo_ente>P</tipo_ente>
+        <codice>P2067229</codice>
+        <cognome>FISCALETTI</cognome>
+        <nome>NICOLE</nome>
+        <data_nascita>1989-12-14T00:00:00</data_nascita>
+        <luogo_nascita>CHIARAVALLE</luogo_nascita>
+        <prov_nascita>AN</prov_nascita>
+        <lingua>IT</lingua>
+        <PDvarianti>
+          <stato_civile>2</stato_civile>
+          <var_st_civile_aaaamm>201406</var_st_civile_aaaamm>
+          <codice_fiscale>FSCNCL89T54C615W</codice_fiscale>
+          <omo_codice>0</omo_codice>
+          <codice_ufficio>221</codice_ufficio>
+          <data_inizio_validita>2011-01-01T00:00:00</data_inizio_validita>
+          <codice_sede>220</codice_sede>
+          <PDsedi>
+            <PDsede>
+              <ute_upd>Md2Pandora</ute_upd>
+              <recapito_dmag>0</recapito_dmag>
+              <sede_fondo_dmag>0</sede_fondo_dmag>
+              <cod_indirizzo>2</cod_indirizzo>
+              <df>1</df>
+              <rp>1</rp>
+              <re>1</re>
+              <data_inizio>2014-06-30T00:00:00</data_inizio>
+              <oid_dati_indirizzo>244910</oid_dati_indirizzo>
+              <cap>60012</cap>
+              <codice_comune>042050</codice_comune>
+              <toponimo>VIA</toponimo>
+              <indirizzo>MOLINO</indirizzo>
+              <num_civico>10        </num_civico>
+              <localita>PASSO DI RIPE</localita>
+              <comune>TRECASTELLI</comune>
+              <codice_provincia>042</codice_provincia>
+              <provincia>AN</provincia>
+              <codice_nazione>ITA</codice_nazione>
+            </PDsede>
+          </PDsedi>
+        </PDvarianti>
+      </PDanagrafiche_id>
+</blob>
