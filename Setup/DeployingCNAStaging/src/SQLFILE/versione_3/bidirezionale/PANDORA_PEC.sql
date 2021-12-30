@@ -29,10 +29,10 @@ e.oid as 'PDpec/oid'
 ,p.id_pandora as 'PDpec/id_pandora'
   from pec p join ente e on p.ente = e.oid
 join cliente_cna clcna on e.oid = clcna.ente
-where e.oid = !ente_oid?
+where e.oid = @ENTE_OID
       and clcna.codice is not null 
       and (clcna.fine_amministrazione is null or clcna.fine_amministrazione > getdate())    
 for xml path('') --,elements xsinil
 ),(
-select !ente_oid? as 'anagrafiche_id/oid' for xml path('') --, elements xsinil
+select @ENTE_OID as 'anagrafiche_id/oid' for xml path('') --, elements xsinil
 )) as xml)
