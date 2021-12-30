@@ -14,17 +14,16 @@ begin
   3)STAGING4PANDORA DOPO ACQUISIZIONE DA MD: se AGENT non è PIPPO mando la persona. se lo è nulla
   */
   declare @AgenteControllo varchar(32) ='ParlaConMDSixtema' 
-  --declare @AgenteControlloPec varchar(32) ='SP_PEC' 
+  declare @AgenteControlloPec varchar(32) ='SP_PEC' 
   declare @rv int =0
 
-  if (@agente = @AgenteControllo  ) begin -- or @agente = @AgenteControlloPec
+  if (@agente = @AgenteControllo or @agente = @AgenteControlloPec ) begin  
     set @rv=1;
   end;
 
   return  @rv 
 end
 go
-
 
 
 
