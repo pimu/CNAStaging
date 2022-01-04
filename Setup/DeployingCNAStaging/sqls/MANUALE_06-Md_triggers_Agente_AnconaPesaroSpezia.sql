@@ -37,9 +37,11 @@ GO
 
 SET IDENTITY_INSERT [dbo].[{dbtag}_staging_dipendenze] ON 
 GO
-INSERT [dbo].[{dbtag}_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (186, N'BidiPc', N'PEC', N'*', N'0', N'select {2} as ''@ENTE_OID'',''ENTE'' as ''!ENTE_TABLE?'' from ENTE E join pec p on p.ente = e.oid where  p.oid={1} and Get_SeAgentPWClient({6}) >0', NULL, NULL)
+INSERT [dbo].[{dbtag}_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (186, N'BidiPc', N'PEC', N'*', N'0', N'select {2} as ''@ENTE_OID'',''ENTE'' as ''!ENTE_TABLE?'' from ENTE E join pec p on p.ente = e.oid where  p.oid={1} and Get_SeAgentPWClient(''{6}'') >0', NULL, NULL)
 GO
-INSERT [dbo].[{dbtag}_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (187, N'BidiPe', N'PERSONA', N'*', N'0', N'select {1} as ''@PERSONA_OID'',''PERSONA'' as ''!PERSONA_TABLE?'' from persona p where  p.oid={1} and Get_SeAgentPWClient({6}) >0', NULL, NULL)
+INSERT [dbo].[{dbtag}_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (187, N'BidiPe', N'PERSONA', N'*', N'0', N'select {1} as ''@PERSONA_OID'',''PERSONA'' as ''!PERSONA_TABLE?'' from persona p where  p.oid={1} and Get_SeAgentPWClient(''{6}'') >0', NULL, NULL)
+GO
+INSERT [dbo].[{dbtag}_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (188, N'BidiPe', N'PERSONA', N'*', N'0', N'select {3} as ''@PERSONA_OID'',''PERSONA'' as ''!PERSONA_TABLE?'' from persona p join dati_indirizzo di on p.oid=di.persona where   di.oid={1}  and Get_SeAgentPWClient(''{6}'') >0', '	COD_COMUNE,INDIRIZZO,NUM_CIVICO,CAP,LOCALITA,TOPONIMO', '19,15,17,22,18,16')
 GO
 SET IDENTITY_INSERT [dbo].[{dbtag}_staging_dipendenze] OFF
 GO
