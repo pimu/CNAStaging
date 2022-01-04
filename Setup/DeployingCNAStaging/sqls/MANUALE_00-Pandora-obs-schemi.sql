@@ -172,6 +172,9 @@ CREATE TABLE [{observed.sqlschema}].[subscription](
 ) ON [PRIMARY]
 go
 
+ALTER TABLE [{observed.sqlschema}].[ops_log_all] ADD agente varchar(64)
+GO
+
 ALTER TABLE [{observed.sqlschema}].[ops_log_all] ADD  DEFAULT ((0)) FOR [status]
 ALTER TABLE [{observed.sqlschema}].[ops_log_all] ADD  CONSTRAINT [DF_ops_log_all_data_cre]  DEFAULT (getdate()) FOR [data_cre]
 ALTER TABLE [{observed.sqlschema}].[subscription] ADD  CONSTRAINT [DF_subscription_is_ops_log_all]  DEFAULT ((0)) FOR [is_ops_log_all]
