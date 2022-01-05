@@ -9,7 +9,7 @@
 							<xs:element name="cod" type="xs:string" />
 							<xs:element name="natura_giuridica" nillable="true" type="xs:string" />
 							<xs:element name="sigla" type="xs:string" />
-							<xs:element name="data_inizio_iva" nillable="true" type="xs:dateTime" /> <!-- ######## 202103 -->
+							<xs:element name="data_ini_attiv_iva" nillable="true" type="xs:dateTime" /> <!-- ######## 202103 -->
 							<xs:element name="data_fine_attiv_iva" nillable="true" type="xs:dateTime" />
 							<xs:element name="tipo_anagrafica" type="xs:string" />
 							<xs:element name="cod_fiscale" type="xs:string" />
@@ -261,7 +261,9 @@
 													<xs:element name="df_attuale" type="xs:int" /> <!-- ######## bit -->
 													<xs:element name="ue_attuale" type="xs:int" /> <!-- ######## bit -->
 													<xs:element name="rp_attuale" type="xs:int" /> <!-- ######## bit -->
-
+													
+													<xs:element name="flag_trasformazione" type="xs:string" />
+													
 												</xs:sequence>
 											</xs:complexType>
 										</xs:element>
@@ -323,6 +325,7 @@
 																<xs:element name="localita_estera" type="xs:string" /> <!--  va in localita quando estero -->
 																<xs:element name="cap" type="xs:string" />
 																<xs:element name="nazione" type="xs:string" /> <!--  varchar3 -->
+																<xs:element name="flag_trasformazione" type="xs:string" />
 																<xs:element name="data_var_indirizzo" type="xs:date" />
 															</xs:sequence>
 														</xs:complexType>
@@ -460,7 +463,7 @@
 										<xs:element maxOccurs="unbounded" name="dati_pec_md">
 											<xs:complexType>
 												<xs:sequence>
-													<xs:element name="id_pandora" type="xs:decimal" />
+													<xs:element name="id_pandora" type="xs:string" />
 													<xs:element name="nome" type="xs:string" />
 													<xs:element name="data_richiesta" type="xs:date" />
 													<xs:element name="data_attivazione" type="xs:date" />

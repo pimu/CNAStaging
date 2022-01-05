@@ -66,6 +66,7 @@
 																<xs:element name="localita_estera" type="xs:string" /> <!--  va in localita quando estero -->
 																<xs:element name="cap" type="xs:string" />
 																<xs:element name="nazione" type="xs:string" /> <!--  varchar3 -->
+																<xs:element name="flag_trasformazione" type="xs:string" />
 																<xs:element name="data_var_indirizzo" type="xs:date" />				
                         </xs:sequence>
                       </xs:complexType>
@@ -112,7 +113,7 @@
 										<xs:element maxOccurs="unbounded" name="dati_pec_md">
 											<xs:complexType>
 												<xs:sequence>
-													<xs:element name="id_pandora" type="xs:decimal" />
+													<xs:element name="id_pandora" type="xs:string" />
 													<xs:element name="nome" type="xs:string" />
 													<xs:element name="data_richiesta" type="xs:date" />
 													<xs:element name="data_attivazione" type="xs:date" />
