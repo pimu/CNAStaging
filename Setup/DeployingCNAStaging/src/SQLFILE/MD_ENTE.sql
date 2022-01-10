@@ -185,7 +185,7 @@ select
 , case when av.id_df = dre.id_insed then 1 else 0 end as df_attuale
 , case when av.id_ue = dre.id_insed then 1 else 0 end as ue_attuale
 , case when av.id_rp = dre.id_insed then 1 else 0 end as rp_attuale
-
+,dre.flag_trasformazione  as 'flag_trasformazione'
 
 from anagrafiche_vr av   
 --join anagrafiche_id id on id.id_anagrafica=av.id_anagrafica and id.prog_vr_corr=av.prog_vr and av.codice_part=id.codice_part
@@ -219,9 +219,10 @@ for xml path('attivita_fiscale_2007_md'),elements,Type) as 'ente/attivita_fiscal
 	,api.cognome as 'pers/cognome'
 	,api.nome as 'pers/nome'
 	,api.nascita_data as 'pers/data_nascita'
-	,isnull(( select top 1  codice_comune from comuni where comuni.descrizione=api.nascita_luogo order by data_fine_validita
+	,isnull(ai.comune_nascita,'999999') as 'pers/comune_nascita'
+	--,isnull(( select top 1  codice_comune from comuni where comuni.descrizione=api.nascita_luogo order by data_fine_validita
 		--select codice_comune from comuni where comuni.descrizione=api.nascita_luogo
-		),'999999') as 'pers/comune_nascita'
+		--),'999999') as 'pers/comune_nascita'
 	,api.sesso as 'pers/sesso'
 	,api.cas_prev_cod_fiscale_incaricato as 'pers/cod_fiscale_incaricato' -- gestire la tabella cassetto_prevvidenziale legata alla persona in relazione uno a uno
 	,api.cas_prev_data_firma_delega as 'pers/data_firma_delega'
@@ -268,16 +269,20 @@ for xml path('attivita_fiscale_2007_md'),elements,Type) as 'ente/attivita_fiscal
 			,localita_estera as 'localita_estera'
 			,cap as 'cap'
 			,codice_nazione as 'nazione'
-			 
+			 ,flag_trasformazione as 'flag_trasformazione'
 			,data_var_indirizzo as 'data_var_indirizzo'			
 			  from (
-	select 'RE' as tipo, av.codice_part,av.id_anagrafica,av.prog_vr,id_insed,toponimo,dre.indirizzo,num_civico,dre.codice_comune,dre.localita,localita_estera,dre.cap,dre.codice_nazione,inizio_sl_re as data_var_indirizzo 
+	select 'RE' as tipo, av.codice_part,av.id_anagrafica,av.prog_vr,id_insed,toponimo,dre.indirizzo,num_civico,dre.codice_comune,dre.localita,localita_estera,dre.cap,dre.codice_nazione,inizio_sl_re as data_var_indirizzo,dre.flag_trasformazione 
 	from anagrafiche_vr av   join dati_indirizzi dre on av.codice_part=dre.codice_part and av.id_anagrafica=dre.id_anagrafica
 	and dre.id_insed=av.id_sl_re 
 	union all
-	select 'DF' as tipo, av.codice_part,av.id_anagrafica,av.prog_vr,id_insed,toponimo,ddf.indirizzo,num_civico,ddf.codice_comune,ddf.localita,localita_estera,ddf.cap,ddf.codice_nazione, inizio_df  as data_var_indirizzo 
+	select 'DF' as tipo, av.codice_part,av.id_anagrafica,av.prog_vr,id_insed,toponimo,ddf.indirizzo,num_civico,ddf.codice_comune,ddf.localita,localita_estera,ddf.cap,ddf.codice_nazione, inizio_df  as data_var_indirizzo,ddf.flag_trasformazione 
 	from anagrafiche_vr av  join dati_indirizzi ddf on av.codice_part=ddf.codice_part and av.id_anagrafica=ddf.id_anagrafica
 	and ddf.id_insed=av.id_df
+	union all
+	select 'RP' as tipo, av.codice_part,av.id_anagrafica,av.prog_vr,id_insed,toponimo,drp.indirizzo,num_civico,drp.codice_comune,drp.localita,localita_estera,drp.cap,drp.codice_nazione, inizio_rp  as data_var_indirizzo,drp.flag_trasformazione 
+	from anagrafiche_vr av  join dati_indirizzi drp on av.codice_part=drp.codice_part and av.id_anagrafica=drp.id_anagrafica
+	and drp.id_insed=av.id_rp
 	) as g where g.codice_part=avp.codice_part and g.id_anagrafica=avp.id_anagrafica and g.prog_vr=avp.prog_vr
 	  for xml path('indirizzo_i'), Type, elements)
 
