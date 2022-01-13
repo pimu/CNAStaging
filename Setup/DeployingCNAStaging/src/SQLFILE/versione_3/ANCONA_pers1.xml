@@ -1,0 +1,29 @@
+<blob ambiente="TEST" classe="servizi_comprati" data_creazione="2020-04-01T09:52:55" provincia="44" rootpacco="pers" tipoevento="I" tipoxml="Md.Persona" utente="CNAStaging">
+  <pers>
+    <codice>P2032815</codice>
+    <ver_mdpand>3.2021.11.11</ver_mdpand>
+    <cod_fiscale>GTTSML87R11A271M</cod_fiscale>
+    <cognome>GATTO</cognome>
+    <nome>SAMUELE</nome>
+    <data_nascita>1987-10-11</data_nascita>
+    <comune_nascita>999999</comune_nascita>
+    <forzatura_cf>0</forzatura_cf>
+    <data_inizio_validita>2013-10-01</data_inizio_validita>
+    <ai_oid>71684</ai_oid>
+    <clientep>
+      <fine_cliente_p>2013-10-31</fine_cliente_p>
+      <cod_ufficio>201</cod_ufficio>
+      <ini_cliente>1888-11-11T00:00:00</ini_cliente>
+    </clientep>
+    <servizi_comprati>
+      <dati_servizio_comprato>
+        <codice_servizio>D01200</codice_servizio>
+        <id_servizio_offerto>000020</id_servizio_offerto>
+        <id_servizio_comprato>G53603</id_servizio_comprato>
+        <inizio_servizio>2013-10-01</inizio_servizio>
+        <fine_servizio>2013-10-31</fine_servizio>
+        <coduff_servcomp>201</coduff_servcomp>
+      </dati_servizio_comprato>
+    </servizi_comprati>
+  </pers>
+</blob>
