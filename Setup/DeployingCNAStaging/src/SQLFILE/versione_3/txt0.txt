@@ -1,0 +1,51 @@
+HashMap<String, Pec> hmPec = new HashMap<String, Pec>(); // Creating
+		HashMap<String, Integer> hmPecToDelete = new HashMap<String, Integer>();
+		
+		DataCursor<Pec> dcIn = Pec.find("ente = ? ", this.getOid());
+		if (dcIn != null) {
+			for (Pec sc : dcIn) {
+				if (sc.getEnte() != null) {
+					String cPosizione = String.valueOf(sc.getPosizione());
+					cChiave = "Pec_CI:" + sc.getEnteFk().getCod() + "PP" + cPosizione;
+					hmPec.put(cChiave, sc);
+					hmPecToDelete.put(cChiave, 1);
+				}
+			}
+		}
+
+		final PecMd oPecMd = anag.getPecMd();
+		if (oPecMd != null) {
+			for (DatiPecMd blbs : oPecMd.getDatiPecMd()) {
+				Pec oPec = null;
+				cChiave = "Pec_CI:" + this.getCod() + "PP" + blbs.getPosizione();
+				oPec = hmPec.get(cChiave);
+				String cTmp = cChiave;
+				if (oPec == null) {
+					oPec = Pec.getNew();
+					this.addPec(oPec);
+					// oAtF7.setIdPandora(blbs.getId().longValue());
+					oPec.setOwner(this.getOwner());
+					oPec.setEnteFk(this);
+					hmPec.put(cChiave, oPec);
+					cTmp = cTmp + "-add";
+				}
+				oPec.TrattaPec(blbs, o);
+				this.addLog("Pec", cTmp);
+				hmPecToDelete.remove(cChiave);
+			}
+		}
+
+
+asdfasdfasdfasf
+
+
+		for (Map.Entry<String, Integer> entry : hmPecToDelete.entrySet()) {
+			// hmPecToDelete funziona così: quando la trovo un record sul DB mi segno nella ToDelete la chiave
+			// vado a togliere da ToDelete la chiave quando la trovo nel blob
+			// le chiavi che restano in hmPecToDelete sono da cancellare
+			cChiave = entry.getKey();
+			hmPec.get(cChiave).markDeleted();
+			this.addLog("Pec", cChiave + "-del");
+		}
+
+

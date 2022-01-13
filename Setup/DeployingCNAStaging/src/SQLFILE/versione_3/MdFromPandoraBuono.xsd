@@ -17,6 +17,7 @@
 							<xs:element name="ragione_sociale" type="xs:string" />
 							<xs:element name="omo_codice" type="xs:string" />
 							<xs:element name="cod_attiv_istat_2007" type="xs:string" />
+							<xs:element name="cod_attiv_sind_prev" type="xs:string" />
 							<xs:element name="telefono" type="xs:string" />
 							<xs:element name="fax" type="xs:string" />
 							<xs:element name="cellulare" type="xs:string" />
