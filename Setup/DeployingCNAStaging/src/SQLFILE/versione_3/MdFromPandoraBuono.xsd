@@ -498,6 +498,8 @@
 													<xs:element name="tipo_divisione" type="xs:string" />
 													<xs:element name="codice_attivita" type="xs:string" />
 													<xs:element name="alias" type="xs:string" />
+													<xs:element name="data_inizio" type="xs:date" />
+													<xs:element name="data_fine" type="xs:date" />
 												</xs:sequence>
 											</xs:complexType>
 										</xs:element>

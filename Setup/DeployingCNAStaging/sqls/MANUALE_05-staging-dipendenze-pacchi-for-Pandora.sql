@@ -163,8 +163,8 @@ INSERT [dbo].[{Pandora.stagingprefixtable}staging_dipendenze] ([OID], [PACCO], [
    NULL, NULL)
 GO
  
-INSERT [dbo].[{Pandora.stagingprefixtable}staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (22, N'MdEnte', N'divisioni_art36', N'*', N'0', N'  select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
-  from anagrafiche_id ai join divisioni_art36 av on ai.codice_part=av.codice_part and ai.id_anagrafica = av.id_anagrafica  
+INSERT [dbo].[{Pandora.stagingprefixtable}staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (22, N'MdEnte', N'divisione_art36', N'*', N'0', N'  select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
+  from anagrafiche_id ai join divisione_art36 av on ai.codice_part=av.codice_part and ai.id_anagrafica = av.id_anagrafica  
   where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  and  av.id={1}',
    NULL, NULL)
 GO
