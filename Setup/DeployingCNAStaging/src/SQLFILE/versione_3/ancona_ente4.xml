@@ -147,6 +147,36 @@
         <nazione>ITA</nazione>
         <data_var_indirizzo>2021-03-27T00:00:00</data_var_indirizzo>
       </indirizzo_i>
+      <indirizzo_i>
+        <tipo>UL</tipo>
+        <codice_part>60</codice_part>
+        <id_anagrafica>99292</id_anagrafica>
+        <prog_vr>1</prog_vr>
+        <cod_indirizzo>2</cod_indirizzo>
+        <toponimo>VIA</toponimo>
+        <indirizzo>eeeee</indirizzo>
+        <num_civico>12</num_civico>
+        <cod_comune>025072</cod_comune>
+        <localita>PALUDI</localita>
+        <cap>32016</cap>
+        <nazione>ITA</nazione>
+        <data_var_indirizzo>2021-03-27T00:00:00</data_var_indirizzo>
+      </indirizzo_i>
+      <indirizzo_i>
+        <tipo>UP</tipo>
+        <codice_part>60</codice_part>
+        <id_anagrafica>99292</id_anagrafica>
+        <prog_vr>1</prog_vr>
+        <cod_indirizzo>3</cod_indirizzo>
+        <toponimo>VIA</toponimo>
+        <indirizzo>fffff</indirizzo>
+        <num_civico>12</num_civico>
+        <cod_comune>025072</cod_comune>
+        <localita>PALUDI</localita>
+        <cap>32016</cap>
+        <nazione>ITA</nazione>
+        <data_var_indirizzo>2021-03-27T00:00:00</data_var_indirizzo>
+      </indirizzo_i>
     </dati_indipendenti>
   </indipendenti>
   <servizi_comprati>
@@ -171,19 +201,19 @@
       <tipo_divisione>P</tipo_divisione>
       <codice_attivita>107120</codice_attivita>
       <data_inizio>2020-02-01T00:00:00</data_inizio>
-      <data_fine>2021-11-09T00:00:00</data_fine>
+      <data_fine>2021-11-10T00:00:00</data_fine>
     </dati_art36_md>
     <dati_art36_md>
       <codice_ditta_divisione>DIV00010</codice_ditta_divisione>
       <tipo_divisione>S</tipo_divisione>
       <codice_attivita>329914</codice_attivita>
-      <data_inizio>2020-03-01T00:00:00</data_inizio>
+      <data_inizio>2020-03-02T00:00:00</data_inizio>
     </dati_art36_md>
     <dati_art36_md>
       <codice_ditta_divisione>DIV00011</codice_ditta_divisione>
       <tipo_divisione>S</tipo_divisione>
       <codice_attivita>011310</codice_attivita>
-      <data_inizio>2021-11-09T00:00:00</data_inizio>
+      <data_inizio>2021-11-10T00:00:00</data_inizio>
     </dati_art36_md>
   </divisioni_art36_md>
   <divTrasf_md>

@@ -1,7 +1,7 @@
 select cast(coalesce((
 select 
 	 ai.codice as 'pers/codice'  
-	,'3.2021.11.11' as 'pers/ver_mdpand'
+	,'3.2022.01.05' as 'pers/ver_mdpand'
 	,av.codice_fiscale as 'pers/cod_fiscale'
 	,ai.cognome as 'pers/cognome'
 	,ai.nome as 'pers/nome'
@@ -43,9 +43,10 @@ select
     , av.data_cessazione_servizi as  'pers/clientep/fine_cliente_p'
 			
 
-	, (select top 1 sc.codice_sede  from servizi_comprati sc
+
+	,isnull(av.cod_ufficio_principale ,(select top 1 sc.codice_sede  from servizi_comprati sc
  join servizi s on s.id_servizio=sc.id_servizio and s.codice like 'cli%' 
- where  sc.id_cliente=av.id_anagrafica ORDER BY SC.DATA_FINE_VALIDITA DESC ) as 'pers/clientep/cod_ufficio'
+ where  sc.id_cliente=av.id_anagrafica ORDER BY SC.DATA_FINE_VALIDITA DESC )) as 'pers/clientep/cod_ufficio'
 	
  
 
@@ -163,7 +164,7 @@ for xml path('dati_pec_md'),elements,Type) as 'pers/pec_md'
  join anagrafiche_inf ainf on ainf.codice_part=ai.codice_part and ainf.id_anagrafica =ai.id_anagrafica
  left join contatti cc on cc.codice_part=ai.codice_part and cc.id_anagrafica=ai.id_anagrafica
  where ai.tipo_soggetto='P' and ai.tipo_ente='P' -- and so.id_md is not null
- --and ai.id_anagrafica = 33883
+-- and ai.id_anagrafica = 99255
  and ai.id_anagrafica=@id_anagrafica and  ai.codice_part=@codice_part
  
 
