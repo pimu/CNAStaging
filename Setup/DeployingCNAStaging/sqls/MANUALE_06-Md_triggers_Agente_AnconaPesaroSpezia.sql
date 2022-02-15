@@ -47,6 +47,8 @@ SET IDENTITY_INSERT [dbo].[{dbtag}_staging_dipendenze] OFF
 GO
 
 
+USE [{MD.dbname}]
+GO
 
 
 
