@@ -1,7 +1,7 @@
 select cast(coalesce((
 --select (
 select ai.codice as 'ente/cod'
-,'3.2021.11.11' as 'ente/ver_mdpand'
+,'3.2022.02.10' as 'ente/ver_mdpand'
 ,av.codice_natura_giuridica as 'ente/natura_giuridica'
 ,ai.sigla as 'ente/sigla'
 ,ai.data_inizio_iva as 'ente/data_ini_attiv_iva'
@@ -41,9 +41,12 @@ end as 'ente/ragione_sociale'
 ,inf.inps_data_num_dip as 'ente/data_num_dip_inps'  
 ,inf.inps_num_dip as 'ente/num_dip_inps' 
 
-, isnull((select top 1 sc.codice_sede  from servizi_comprati sc
+
+ ,isnull(av.cod_ufficio_principale,
+ isnull((select top 1 sc.codice_sede  from servizi_comprati sc
  join servizi s on s.id_servizio=sc.id_servizio and s.codice like 'cli%' 
- where  sc.id_cliente=av.id_anagrafica ORDER BY SC.DATA_FINE_VALIDITA DESC),'000' ) as 'ente/cliente_cna/cod_ufficio'
+ where  sc.id_cliente=av.id_anagrafica ORDER BY SC.DATA_FINE_VALIDITA DESC),
+ '000' )) as 'ente/cliente_cna/cod_ufficio'
 	
 
 , isnull(ai.inizio_cliente, CAST('1888-11-11' as datetime) ) as 'ente/cliente_cna/ini_cliente'
@@ -113,6 +116,7 @@ end as 'ente/ragione_sociale'
 ,av.data_iscrizione_albo_aa as 'ente/impresa/artigiana/data_ini_attiv_aa'
 ,av.data_delibera_albo_aa as 'ente/impresa/artigiana/data_delibera_aa'
 ,av.data_cessazione_albo_aa as 'ente/impresa/artigiana/data_cessaz_aa'
+,av.data_delibera_cessaz_albo_aa as 'ente/impresa/artigiana/data_delibera_cessaz_albo_aa'
 
 ,av.numero_iscrizione_albo_sep as 'ente/impresa/sepsez/num_ss'
 ,av.data_iscrizione_albo_sep as 'ente/impresa/sepsez/data_ini_attiv_ss'
@@ -220,7 +224,7 @@ for xml path('attivita_fiscale_2007_md'),elements,Type) as 'ente/attivita_fiscal
 	,api.cognome as 'pers/cognome'
 	,api.nome as 'pers/nome'
 	,api.nascita_data as 'pers/data_nascita'
-	,isnull(ai.comune_nascita,'999999') as 'pers/comune_nascita'
+	,isnull(api.comune_nascita,'999999') as 'pers/comune_nascita'
 	--,isnull(( select top 1  codice_comune from comuni where comuni.descrizione=api.nascita_luogo order by data_fine_validita
 		--select codice_comune from comuni where comuni.descrizione=api.nascita_luogo
 		--),'999999') as 'pers/comune_nascita'
@@ -399,6 +403,8 @@ for xml path('dati_inps_md'),elements,Type) as 'ente/inps_md'
       , tipo_divisione
       , alias
       , codice_attivita
+      ,data_inizio
+      ,data_fine
   FROM divisione_art36 i
  where ai.codice_part = i.codice_part and ai.id_anagrafica = i.id_anagrafica  
 
@@ -503,7 +509,7 @@ for xml path('dati_ente_sto_md'),elements,Type) as 'ente/ente_sto_md'
  left join contatti cc on cc.codice_part=ai.codice_part and cc.id_anagrafica=ai.id_anagrafica
   left join inail ina on ina.codice_part=ai.codice_part and ina.id_anagrafica=ai.id_anagrafica
  where ai.tipo_soggetto='E' -- and so.id_md is not null
--- and ai.id_anagrafica=99267
+ --and ai.id_anagrafica=99267
  and ai.id_anagrafica=@id_anagrafica and  ai.codice_part=@codice_part
  and exists (select 1 from servizi_comprati sc
   	left join servizi_offerti so on so.codice_part=sc.codice_part and so.id_servizio_off=sc.id_servizio_off --and so.id_md is not null

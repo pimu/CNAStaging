@@ -349,5 +349,7 @@ if (not(exists(select * from obs.subscription where name=(@nomeStaging))))
 
 
 select * from obs.subscription
+
+select * from obs.[Md_Properties]
 --- fine Roba Pietro/Agnese  (eseguita su PandoraProd10_LauraC)
  
