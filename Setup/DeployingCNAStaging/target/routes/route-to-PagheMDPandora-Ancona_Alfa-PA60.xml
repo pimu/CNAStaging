@@ -186,7 +186,7 @@
 
 			<multicast>
 				<to uri="file:\\\\broker2\\esbshr\\FuseEsbStorage\\Tess\\Alfa\\PA60\\Msg?fileName=${date:now:yyyyMMdd}/Blob-${date:now:yyyyMMddHHmmssSSS}.Xml" />
-				<to uri="jmsgbltx:queue:Domino1.Alfa60GA.Out" /> 
+				<to uri="jmsgbltx:queue:Domino1.Alfa3GA.Out" /> 
 				<to uri="jmsgbltx:topic:TestAndreaMD" />
 			</multicast>
 		</route>

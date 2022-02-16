@@ -13,6 +13,7 @@ if  ($null -eq $(get-module -Name MergeModule)) {
     } 
 }
 
+#Set-PSDebug -Trace 0
 ## usato per vedere se e quali tag fossero usati 
 ##    gc  .\templates\* |% { if ($_ -match '{.*?}') { $Matches[0] } } | sort -Unique
 ##
@@ -27,6 +28,7 @@ if  ($null -eq $(get-module -Name MergeModule)) {
 ## 
 ## {Pandora.dbname}             example: CNAStagingForPandora      descrizione: db Staging
 ## {Pandora.dbuser}             example: CNAStageUser              descrizione: user per db Staging
+Write-Output "Create-User-for-Pandora"
 merge2 -fileconfig .\config_data_CNAStagingForPandora.ps1 -filetemplate .\sqls\Template-Create-User-for-Pandora.sql -outfile "Create-User-for-Pandora" -outfileextension ".sql" -outfiledir .\target 
 
 # 		b) prepare sql file for service subscription to MD
@@ -35,22 +37,24 @@ merge2 -fileconfig .\config_data_CNAStagingForPandora.ps1 -filetemplate .\sqls\T
 ##  {Pandora.dbname}            example: CNAStagingForPandora      descrizione: db Staging
 ##  {Pandora.host}              example: broker1
 ##  {Pandora.opslogservice}     example: Staging{dbtag} ie StagingPanP10
+Write-Output "Init_Subscription-CnaStagingSvc-for-Pandora"
 merge2 -fileconfig .\config_data_CNAStagingForPandora.ps1 -filetemplate .\sqls\Template-Init_Subscription-CnaStagingSvc-for-Pandora.sql -outfile "Init_Subscription-CnaStagingSvc-for-Pandora" -outfileextension ".sql" -outfiledir .\target
 
 # 		c.1) prepare sql file with Pandora definitions
 
 ## required:
 ##  {Pandora.dbtag_prefix}      example: PanA10
+Write-Output "BaseDefs-for-StagingDb"
 merge2 -fileconfig .\config_data_CNAStagingForPandora.ps1 -filetemplate .\sqls\Template-BaseDefs-for-StagingDb.sql -outfile "BaseDefs-for-StagingDb" -outfileextension ".sql" -outfiledir .\target
-
+Write-Output "MANUALE_XX"
 merge2 -fileconfig .\config_data_CNAStagingForPandora.ps1 -filetemplate .\sqls\MANUALE_00-Pandora-obs-schemi.sql -outfile "manuali\MANUALE_00-Pandora-obs-schemi" -outfileextension ".sql" -outfiledir .\target
 merge2 -fileconfig .\config_data_CNAStagingForPandora.ps1 -filetemplate .\sqls\MANUALE_01-Pandora-triggers_pandora.sql -outfile "manuali\MANUALE_01-Pandora-triggers_pandora" -outfileextension ".sql" -outfiledir .\target
 merge2 -fileconfig .\config_data_CNAStagingForPandora.ps1 -filetemplate .\sqls\MANUALE_02-Pandora-localita-comuni-cap-listavalori.sql -outfile "manuali\MANUALE_02-Pandora-localita-comuni-cap-listavalori" -outfileextension ".sql" -outfiledir .\target
 merge2 -fileconfig .\config_data_CNAStagingForPandora.ps1 -filetemplate .\sqls\MANUALE_03-Pandora-Gestore-Anagrafico.sql -outfile "manuali\MANUALE_03-Pandora-Gestore-Anagrafico" -outfileextension ".sql" -outfiledir .\target
 merge2 -fileconfig .\config_data_CNAStagingForPandora.ps1 -filetemplate .\sqls\MANUALE_04-Pandora-Gestore-anagrafico-NO-MD.sql -outfile "manuali\MANUALE_04-Pandora-Gestore-anagrafico-NO-MD" -outfileextension ".sql" -outfiledir .\target
 merge2 -fileconfig .\config_data_CNAStagingForPandora.ps1 -filetemplate .\sqls\MANUALE_05-staging-dipendenze-pacchi-for-Pandora.sql -outfile "manuali\MANUALE_05-staging-dipendenze-pacchi-for-Pandora" -outfileextension ".sql" -outfiledir .\target
-
-
+merge2 -fileconfig .\config_data_CNAStagingForPandora.ps1 -filetemplate .\sqls\MANUALE_06-Md_triggers_AgenteSistemi.sql -outfile "manuali\MANUALE_06-Md_triggers_AgenteSistemi" -outfileextension ".sql" -outfiledir .\target
+merge2 -fileconfig .\config_data_CNAStagingForPandora.ps1 -filetemplate .\sqls\MANUALE_06-Md_triggers_AgenteNoSistemi.sql -outfile "manuali\MANUALE_06-Md_triggers_AgenteNoSistemi" -outfileextension ".sql" -outfiledir .\target
 
 # 	2) prepare file .config
 
@@ -75,6 +79,7 @@ merge2 -fileconfig .\config_data_CNAStagingForPandora.ps1 -filetemplate .\sqls\M
 ##  {Pandora.Staging.route.inputqueue}
 ##  {Pandora.stagingprefixtable}
 ##  {tipologiaambiente}
+Write-Output "config"
 merge2 -fileconfig .\config_data_CNAStagingForPandora.ps1 -filetemplate .\templates\CNAStagingForPandora.Service.exe.tplconfig -outfileextension ".config" -outfiledir .\target
 
 # 	3.1) prepare file .bat per new service
@@ -96,6 +101,7 @@ merge2 -fileconfig .\config_data_CNAStagingForPandora.ps1 -filetemplate .\templa
 ##  {Pandora.tipoamb}
 ##  {remoteexecutor}
 ##  {serviceinstaller}
+Write-Output "to deploy"
 merge2 -fileconfig .\config_data_CNAStagingForPandora.ps1 -filetemplate .\templates\to-deploy-with-creation.tpl -outfileextension ".bat" -outfiledir .\target
 
 # 	3.2) prepare file .bat per refresh sw
@@ -112,6 +118,7 @@ merge2 -fileconfig .\config_data_CNAStagingForPandora.ps1 -filetemplate .\templa
 
 # # prepare camel routes 
 
+Write-Output "routes"
 # # prepare files for initial camel route (..)
 merge2 -fileconfig .\config_data_CNAStagingForPandora.ps1 -filetemplate .\templates\template-route-get-from-staging-XXNN-onlyAQ.xml -outfile route-get-from-staging-onlyAQ -outfileextension .xml -outfiledir .\target\routes
 
