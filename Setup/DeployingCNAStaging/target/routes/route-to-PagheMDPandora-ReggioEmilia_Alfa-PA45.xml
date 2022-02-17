@@ -186,11 +186,11 @@
 
 			<multicast>
 				<to uri="file:\\\\broker2\\esbshr\\FuseEsbStorage\\Tess\\Alfa\\PA45\\Msg?fileName=${date:now:yyyyMMdd}/Blob-${date:now:yyyyMMddHHmmssSSS}.Xml" />
-				<to uri="jmsgbltx:queue:Domino1.Alfa3GA.Out" /> 
-				<to uri="jmsgbltx:topic:TestAndreaMD" />
+				<to uri="jmsgbltx:queue:Domino1.Alfa.Out" />
 			</multicast>
 		</route>
-		
+
+
 
 
 		</camelContext>
