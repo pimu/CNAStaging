@@ -186,13 +186,16 @@ ALTER TABLE [obs].[ops_log_all] ADD agente varchar(64)
 GO
 
 CREATE procedure [obs].[spGetNextBatchForSubscription] 
+  -- Add the parameters for the stored procedure here
        @subs_name varchar(32),
        @last_oid bigint = 0
 AS
 begin
+       -- SET NOCOUNT ON added to prevent extra result sets from
+       -- interfering with SELECT statements.
+       set nocount on;
 
-    set nocount on;
-
+    -- Insert statements for procedure here
     declare @subs_oid bigint
     declare @ops_log_last_oid bigint
     declare @subs_log_last_oid bigint
@@ -211,6 +214,7 @@ begin
              if @last_oid is not null and @last_oid > 0
                     select @ops_log_last_oid = @last_oid
                
+
              if @is_ops_log_all = 1
              begin
                     select top (@batch_size)
@@ -225,6 +229,7 @@ begin
                            , o.ente_oid
                            , o.persona_oid
                            , o.before_version
+                           , o.agente
                     from ops_log_all o
                     where o.oid > @ops_log_last_oid
                     order by oid asc
@@ -249,7 +254,11 @@ begin
              end
     end
 end
+
 GO
+
+
+
 
 CREATE procedure [obs].[spRegisterCurrentSubscriptionClosed] 
 	@subs_name varchar(32) = '', 
