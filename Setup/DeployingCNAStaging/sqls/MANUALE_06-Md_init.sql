@@ -1,0 +1,61 @@
+
+USE [{MD.dbname}]
+GO
+
+--ParlaConMDSixtema
+
+-- drop function Get_SeAgentPWClient
+CREATE  FUNCTION [dbo].Get_SeAgentPWClient (@agente varchar(64))  returns int
+as   
+begin 
+  /*
+  1)STAGINGMD DOPO ACQUISIZIONE DA MD: se AGENT è PWCLIENT mando la persona. se no nulla
+  2)PANDORA: se esiste la persona la aggiorno, se non esiste la persona non la inserisco. mette agent PIPPO
+  3)STAGING4PANDORA DOPO ACQUISIZIONE DA MD: se AGENT non è PIPPO mando la persona. se lo è nulla
+  */
+  declare @AgenteControllo varchar(32) ='ParlaConMDSixtema' 
+  declare @AgenteControlloPec varchar(32) ='SP_PEC' 
+  declare @rv int =0
+
+  if (@agente = @AgenteControllo or @agente = @AgenteControlloPec ) begin  
+    set @rv=1;
+  end;
+
+  return  @rv 
+end
+go
+
+
+
+USE [CNAStaging]
+
+INSERT [dbo].[{dbtag}_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (98, N'BidiPc', N'pacco per bidirezionalita pec', N'FILE:PANDORA_PEC.sql', N'Query xml per BIDREZIONALE PEC', N'Pandora.PEC_ENTE')
+GO
+INSERT [dbo].[{dbtag}_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (99, N'BidiPe', N'pacco per bidirezionalita persona', N'FILE:PANDORA_PERSONE_GA.sql', N'Query xml per BIDREZIONALE PERSONA', N'Pandora.PERSONE_GA')
+GO
+
+
+SET IDENTITY_INSERT [dbo].[{dbtag}_staging_dipendenze] ON 
+GO
+INSERT [dbo].[{dbtag}_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (186, N'BidiPc', N'PEC', N'*', N'0', N'select {2} as ''@ENTE_OID'',''ENTE'' as ''!ENTE_TABLE?'' from ENTE E join pec p on p.ente = e.oid where  p.oid={1} and dbo.Get_SeAgentPWClient(''{6}'') >0', NULL, NULL)
+GO
+INSERT [dbo].[{dbtag}_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (187, N'BidiPe', N'PERSONA', N'*', N'0', N'select {1} as ''@PERSONA_OID'',''PERSONA'' as ''!PERSONA_TABLE?'' from persona p where  p.oid={1} and dbo.Get_SeAgentPWClient(''{6}'') >0', NULL, NULL)
+GO
+INSERT [dbo].[{dbtag}_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (188, N'BidiPe', N'DATI_INDIRIZZO', N'*', N'0', N'select {3} as ''@PERSONA_OID'',''PERSONA'' as ''!PERSONA_TABLE?'' from persona p join dati_indirizzo di on p.oid=di.persona where   di.oid={1}  and dbo.Get_SeAgentPWClient(''{6}'') >0', '	COD_COMUNE,INDIRIZZO,NUM_CIVICO,CAP,LOCALITA,TOPONIMO', '19,15,17,22,18,16')
+GO
+SET IDENTITY_INSERT [dbo].[{dbtag}_staging_dipendenze] OFF
+GO
+
+
+USE [{MD.dbname}]
+GO
+
+
+
+-- ****************** agente
+
+
+ALTER TABLE dbo.[ops_log_all] ADD agente varchar(64)
+GO
+ALTER TABLE dbo.[ops_log_all_old] ADD agente varchar(64)
+GO
