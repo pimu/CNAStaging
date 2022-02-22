@@ -1,0 +1,140 @@
+
+USE [MD_PA81]
+GO
+
+--ParlaConMDSixtema
+
+-- drop function Get_SeAgentPWClient
+CREATE  FUNCTION [dbo].Get_SeAgentPWClient (@agente varchar(64))  returns int
+as   
+begin 
+  /*
+  1)STAGINGMD DOPO ACQUISIZIONE DA MD: se AGENT ?? PWCLIENT mando la persona. se no nulla
+  2)PANDORA: se esiste la persona la aggiorno, se non esiste la persona non la inserisco. mette agent PIPPO
+  3)STAGING4PANDORA DOPO ACQUISIZIONE DA MD: se AGENT non ?? PIPPO mando la persona. se lo ?? nulla
+  */
+  declare @AgenteControllo varchar(32) ='ParlaConMDSixtema' 
+  declare @AgenteControlloPec varchar(32) ='SP_PEC' 
+  declare @rv int =0
+
+  if (@agente = @AgenteControllo or @agente = @AgenteControlloPec ) begin  
+    set @rv=1;
+  end;
+
+  return  @rv 
+end
+go
+
+
+
+USE [CNAStaging]
+
+INSERT [dbo].[PA81_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (98, N'BidiPc', N'pacco per bidirezionalita pec', N'FILE:PANDORA_PEC.sql', N'Query xml per BIDREZIONALE PEC', N'Pandora.PEC_ENTE')
+GO
+INSERT [dbo].[PA81_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (99, N'BidiPe', N'pacco per bidirezionalita persona', N'FILE:PANDORA_PERSONE_GA.sql', N'Query xml per BIDREZIONALE PERSONA', N'Pandora.PERSONE_GA')
+GO
+
+
+SET IDENTITY_INSERT [dbo].[PA81_staging_dipendenze] ON 
+GO
+INSERT [dbo].[PA81_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (186, N'BidiPc', N'PEC', N'*', N'0', N'select {2} as ''@ENTE_OID'',''ENTE'' as ''!ENTE_TABLE?'' from ENTE E join pec p on p.ente = e.oid where  p.oid={1} and dbo.Get_SeAgentPWClient(''{6}'') >0', NULL, NULL)
+GO
+INSERT [dbo].[PA81_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (187, N'BidiPe', N'PERSONA', N'*', N'0', N'select {1} as ''@PERSONA_OID'',''PERSONA'' as ''!PERSONA_TABLE?'' from persona p where  p.oid={1} and dbo.Get_SeAgentPWClient(''{6}'') >0', NULL, NULL)
+GO
+INSERT [dbo].[PA81_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (188, N'BidiPe', N'DATI_INDIRIZZO', N'*', N'0', N'select {3} as ''@PERSONA_OID'',''PERSONA'' as ''!PERSONA_TABLE?'' from persona p join dati_indirizzo di on p.oid=di.persona where   di.oid={1}  and dbo.Get_SeAgentPWClient(''{6}'') >0', '	COD_COMUNE,INDIRIZZO,NUM_CIVICO,CAP,LOCALITA,TOPONIMO', '19,15,17,22,18,16')
+GO
+SET IDENTITY_INSERT [dbo].[PA81_staging_dipendenze] OFF
+GO
+
+
+USE [MD_PA81]
+GO
+
+
+
+-- ****************** agente
+
+
+ALTER TABLE dbo.[ops_log_all] ADD agente varchar(64)
+GO
+ALTER TABLE dbo.[ops_log_all_old] ADD agente varchar(64)
+GO
+
+
+
+/****** Object:  StoredProcedure [dbo].[spGetNextBatchForSubscription]    Script Date: 21/02/2022 11:37:13 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+ALTER procedure [dbo].[spGetNextBatchForSubscription] 
+       -- Add the parameters for the stored procedure here
+       @subs_name varchar(32),
+       @last_oid bigint = 0
+AS
+begin
+       -- SET NOCOUNT ON added to prevent extra result sets from
+       -- interfering with SELECT statements.
+       set nocount on;
+
+    -- Insert statements for procedure here
+    declare @subs_oid bigint
+    declare @ops_log_last_oid bigint
+    declare @subs_log_last_oid bigint
+    declare @is_ops_log_all bit
+    declare @batch_size int
+    select @batch_size = s.batch_size
+             , @subs_oid = s.oid
+             , @is_ops_log_all = s.is_ops_log_all
+             , @ops_log_last_oid = s.ops_log_last_oid
+             , @subs_log_last_oid = s.subs_log_last_oid
+    from subscription s
+    where name = @subs_name
+   
+    if @@ROWCOUNT = 1
+       begin
+             if @last_oid is not null and @last_oid > 0
+                    select @ops_log_last_oid = @last_oid
+               
+
+             if @is_ops_log_all = 1
+             begin
+                    select top (@batch_size)
+                           o.oid
+                           , o.table_name
+                           , o.table_oid
+                           , o.operation
+                           , o.record_oid
+                           , o.record_pkey
+                           , o.cols_upd
+                           , o.extra
+                           , o.ente_oid
+                           , o.persona_oid
+                           , o.before_version
+                           , o.agente
+                    from ops_log_all o
+                    where o.oid > @ops_log_last_oid
+                    order by oid asc
+             end
+             else
+             begin
+                    select top (@batch_size)
+                           o.oid
+                           , o.table_name
+                           , o.table_oid
+                           , o.operation
+                           , o.record_oid
+                           , o.record_pkey
+                           , o.cols_upd
+                           , o.extra
+                           , null as ente_oid
+                           , null as persona_oid
+                           , null as before_version
+                    from ops_log o
+                    where o.oid > @ops_log_last_oid
+                    order by oid asc
+             end
+    end
+end
+
+go

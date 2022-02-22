@@ -184,6 +184,8 @@ GO
 
 ALTER TABLE [obs].[ops_log_all] ADD agente varchar(64)
 GO
+ALTER TABLE [obs].[ops_log_all_old] ADD agente varchar(64)
+GO
 
 CREATE procedure [obs].[spGetNextBatchForSubscription] 
   -- Add the parameters for the stored procedure here

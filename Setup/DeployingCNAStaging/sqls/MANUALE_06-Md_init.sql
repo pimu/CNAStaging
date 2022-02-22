@@ -59,3 +59,82 @@ ALTER TABLE dbo.[ops_log_all] ADD agente varchar(64)
 GO
 ALTER TABLE dbo.[ops_log_all_old] ADD agente varchar(64)
 GO
+
+
+
+/****** Object:  StoredProcedure [dbo].[spGetNextBatchForSubscription]    Script Date: 21/02/2022 11:37:13 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+ALTER procedure [dbo].[spGetNextBatchForSubscription] 
+       -- Add the parameters for the stored procedure here
+       @subs_name varchar(32),
+       @last_oid bigint = 0
+AS
+begin
+       -- SET NOCOUNT ON added to prevent extra result sets from
+       -- interfering with SELECT statements.
+       set nocount on;
+
+    -- Insert statements for procedure here
+    declare @subs_oid bigint
+    declare @ops_log_last_oid bigint
+    declare @subs_log_last_oid bigint
+    declare @is_ops_log_all bit
+    declare @batch_size int
+    select @batch_size = s.batch_size
+             , @subs_oid = s.oid
+             , @is_ops_log_all = s.is_ops_log_all
+             , @ops_log_last_oid = s.ops_log_last_oid
+             , @subs_log_last_oid = s.subs_log_last_oid
+    from subscription s
+    where name = @subs_name
+   
+    if @@ROWCOUNT = 1
+       begin
+             if @last_oid is not null and @last_oid > 0
+                    select @ops_log_last_oid = @last_oid
+               
+
+             if @is_ops_log_all = 1
+             begin
+                    select top (@batch_size)
+                           o.oid
+                           , o.table_name
+                           , o.table_oid
+                           , o.operation
+                           , o.record_oid
+                           , o.record_pkey
+                           , o.cols_upd
+                           , o.extra
+                           , o.ente_oid
+                           , o.persona_oid
+                           , o.before_version
+                           , o.agente
+                    from ops_log_all o
+                    where o.oid > @ops_log_last_oid
+                    order by oid asc
+             end
+             else
+             begin
+                    select top (@batch_size)
+                           o.oid
+                           , o.table_name
+                           , o.table_oid
+                           , o.operation
+                           , o.record_oid
+                           , o.record_pkey
+                           , o.cols_upd
+                           , o.extra
+                           , null as ente_oid
+                           , null as persona_oid
+                           , null as before_version
+                    from ops_log o
+                    where o.oid > @ops_log_last_oid
+                    order by oid asc
+             end
+    end
+end
+
+go
