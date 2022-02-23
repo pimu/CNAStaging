@@ -334,7 +334,7 @@ GO
 
 
 
-delete from obs.Md_Properties;
+delete from [obs].Md_Properties;
 GO
 ALTER TABLE [obs].[Md_Properties] DROP CONSTRAINT DF_Md_Properties_GolemUser;
 GO
@@ -353,12 +353,12 @@ select @descrStaging =
 	case when @Ambiente='PROD' then 'CNAStaging su \\broker1 (PagheMd,Pandora, ...)'
     else 'CNAStaging su \\broker2 (PagheMd,Pandora, ...)'
     end;
-if (not(exists(select * from obs.subscription where name=(@nomeStaging))))   
-	insert into obs.subscription 
+if (not(exists(select * from [obs].subscription where name=(@nomeStaging))))   
+	insert into [obs].subscription 
 	(name,description,batch_size,subs_log_last_oid,ops_log_last_oid,ops_log_sent_oid,is_ops_log_all) 
-	select @nomeStaging,@descrStaging,1,0,coalesce(cast((select MAX(oid) from obs.ops_log_all) as varchar(12)),0),0,1 
+	select @nomeStaging,@descrStaging,1,0,coalesce(cast((select MAX(oid) from [obs].ops_log_all) as varchar(12)),0),0,1 
 
 
-select * from obs.subscription
+select * from [obs].subscription
 --- fine Roba Pietro/Agnese  (eseguita su PandoraProd10_LauraC)
  
