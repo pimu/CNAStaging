@@ -29,9 +29,9 @@ go
 USE [CNAStagingForPandora]
 GO
 
-delete from [dbo].[{Pandora.stagingprefixtable}staging_dipendenze] where oid between 2 and 28;
-delete from [dbo].[{Pandora.stagingprefixtable}staging_pacchi] where oid between 101 and 103;
 
+delete from [dbo].[{Pandora.stagingprefixtable}staging_pacchi] where oid between 101 and 103;
+go
 
 INSERT [dbo].[{Pandora.stagingprefixtable}staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (101, N'ANAGID', N'pacco per test Anagrafiche_Id', N'select cast ((SELECT @PARAM1, @PARAM3 as OIDx FROM @PARAM2 WHERE OID=@PARAM3  FOR XML AUTO,ELEMENTS XSINIL) as XML)', N'query zero', N'ANAGRAFICHE_ID')
 GO
@@ -40,6 +40,8 @@ GO
 INSERT [dbo].[{Pandora.stagingprefixtable}staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (103, N'MdPers', N'pacco per gestire i dati anag delle persone', N'FILE:MD_PERSONA.SQL', N'queryxml per perso fisiche', N'Md.Persona')
 GO
 
+delete from [dbo].[{Pandora.stagingprefixtable}staging_dipendenze] where oid between 2 and 28;
+go
 
 SET IDENTITY_INSERT [dbo].[{Pandora.stagingprefixtable}staging_dipendenze] ON 
 GO
