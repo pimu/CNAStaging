@@ -229,5 +229,7 @@ SELECT  cast(C.Colid-1 as varchar(12)) as colupd , C.Name
 FROM SYSCOLUMNS C
 INNER JOIN SYSOBJECTS O
 ON C.ID = O.ID WHERE O.NAME ='anagrafiche_vr' order by C.Colid
+
+codice_ateco_sec
 */
  
