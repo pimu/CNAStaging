@@ -1,7 +1,7 @@
 select cast(coalesce((
 --select (
 select ai.codice as 'ente/cod'
-,'3.2022.02.10' as 'ente/ver_mdpand'
+,'3.2022.03.10' as 'ente/ver_mdpand'
 ,av.codice_natura_giuridica as 'ente/natura_giuridica'
 ,ai.sigla as 'ente/sigla'
 ,ai.data_inizio_iva as 'ente/data_ini_attiv_iva'
@@ -15,6 +15,7 @@ select ai.codice as 'ente/cod'
 end as 'ente/ragione_sociale'
 ,av.omo_codice as 'ente/omo_codice'
 ,rtrim(av.codice_ateco) as 'ente/cod_attiv_istat_2007'
+,rtrim(av.codice_ateco_sec) as 'ente/cod_attiv_istat_2007_sec'
 ,rtrim(av.cod_attiv_sind_prev) as 'ente/cod_attiv_sind_prev'
 ,cc.telefono as 'ente/telefono'
 ,cc.fax as 'ente/fax'
@@ -117,6 +118,7 @@ end as 'ente/ragione_sociale'
 ,av.data_delibera_albo_aa as 'ente/impresa/artigiana/data_delibera_aa'
 ,av.data_cessazione_albo_aa as 'ente/impresa/artigiana/data_cessaz_aa'
 ,av.data_delibera_cessaz_albo_aa as 'ente/impresa/artigiana/data_delibera_cessaz_albo_aa'
+,av.data_domanda_iscr_aa as 'ente/impresa/artigiana/data_domanda_iscr_aa'
 
 ,av.numero_iscrizione_albo_sep as 'ente/impresa/sepsez/num_ss'
 ,av.data_iscrizione_albo_sep as 'ente/impresa/sepsez/data_ini_attiv_ss'
@@ -162,6 +164,10 @@ select
 ,dre.codice_nazione as 'nazione'
 ,dre.recapito_dmag as 'recapito_dmag'
 ,dre.sede_fondo_dmag as 'sede_fondo_dmag'
+,dre.telefono
+,dre.fax
+,dre.cellulare
+,dre.email
 ,dre.sl_re as 'sl'
 ,dre.inizio_sl_re as 'inizio_sl'
 ,dre.fine_sl_re as 'fine_sl'
@@ -275,17 +281,21 @@ for xml path('attivita_fiscale_2007_md'),elements,Type) as 'ente/attivita_fiscal
 			,cap as 'cap'
 			,codice_nazione as 'nazione'
 			 ,flag_trasformazione as 'flag_trasformazione'
-			,data_var_indirizzo as 'data_var_indirizzo'			
+			,data_var_indirizzo as 'data_var_indirizzo'	
+			,g.telefono
+			,g.fax
+			,g.cellulare
+			,g.email
 			  from (
-	select 'RE' as tipo, av.codice_part,av.id_anagrafica,av.prog_vr,id_insed,toponimo,dre.indirizzo,num_civico,dre.codice_comune,dre.localita,localita_estera,dre.cap,dre.codice_nazione,inizio_sl_re as data_var_indirizzo,dre.flag_trasformazione 
+	select 'RE' as tipo, av.codice_part,av.id_anagrafica,av.prog_vr,id_insed,toponimo,dre.indirizzo,num_civico,dre.codice_comune,dre.localita,localita_estera,dre.cap,dre.codice_nazione,inizio_sl_re  as data_var_indirizzo,dre.flag_trasformazione ,dre.Telefono,dre.fax,dre.cellulare,dre.email
 	from anagrafiche_vr av   join dati_indirizzi dre on av.codice_part=dre.codice_part and av.id_anagrafica=dre.id_anagrafica
 	and dre.id_insed=av.id_sl_re 
 	union all
-	select 'DF' as tipo, av.codice_part,av.id_anagrafica,av.prog_vr,id_insed,toponimo,ddf.indirizzo,num_civico,ddf.codice_comune,ddf.localita,localita_estera,ddf.cap,ddf.codice_nazione, inizio_df  as data_var_indirizzo,ddf.flag_trasformazione 
+	select 'DF' as tipo, av.codice_part,av.id_anagrafica,av.prog_vr,id_insed,toponimo,ddf.indirizzo,num_civico,ddf.codice_comune,ddf.localita,localita_estera,ddf.cap,ddf.codice_nazione, inizio_df   as data_var_indirizzo,ddf.flag_trasformazione ,ddf.Telefono,ddf.fax,ddf.cellulare,ddf.email
 	from anagrafiche_vr av  join dati_indirizzi ddf on av.codice_part=ddf.codice_part and av.id_anagrafica=ddf.id_anagrafica
 	and ddf.id_insed=av.id_df
 	union all
-	select 'RP' as tipo, av.codice_part,av.id_anagrafica,av.prog_vr,id_insed,toponimo,drp.indirizzo,num_civico,drp.codice_comune,drp.localita,localita_estera,drp.cap,drp.codice_nazione, inizio_rp  as data_var_indirizzo,drp.flag_trasformazione 
+	select 'RP' as tipo, av.codice_part,av.id_anagrafica,av.prog_vr,id_insed,toponimo,drp.indirizzo,num_civico,drp.codice_comune,drp.localita,localita_estera,drp.cap,drp.codice_nazione, inizio_rp  as data_var_indirizzo,drp.flag_trasformazione ,drp.Telefono,drp.fax,drp.cellulare,drp.email
 	from anagrafiche_vr av  join dati_indirizzi drp on av.codice_part=drp.codice_part and av.id_anagrafica=drp.id_anagrafica
 	and drp.id_insed=av.id_rp
 	) as g where g.codice_part=avp.codice_part and g.id_anagrafica=avp.id_anagrafica and g.prog_vr=avp.prog_vr
@@ -303,7 +313,7 @@ for xml path('dati_indipendenti'),elements,Type) as 'ente/indipendenti'
 	,substring(sc1.id_md,2,6) as 'id_servizio_comprato'
 	,sc1.data_inizio_validita as 'inizio_servizio'
 	,sc1.data_fine_validita as 'fine_servizio'
-	,sc1.codice_sede as 'coduff_servcomp'
+	,coalesce(cg.codice,sc1.codice_sede) as 'coduff_servcomp'
 	,case when sc1.id_motivo_inizio is not null then (select lv.codice from lista_valori lv where nome_campo='sc_motivo_inizio' and id_lista_valori=sc1.id_motivo_inizio)
 		else null
 	end  as 'sc_motivo_inizio'
