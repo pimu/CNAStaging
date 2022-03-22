@@ -36,6 +36,7 @@
               <xs:element name="comune_nazionalita" type="xs:string" />
               <xs:element name="data_scad_permesso_soggiorno" type="xs:date" />
               <xs:element name="nota" type="xs:string" />
+              <xs:element name="invio_posta" type="xs:string" />
               <xs:element name="clientep">
 								<xs:complexType>
 									<xs:sequence>
@@ -67,7 +68,11 @@
 																<xs:element name="cap" type="xs:string" />
 																<xs:element name="nazione" type="xs:string" /> <!--  varchar3 -->
 																<xs:element name="flag_trasformazione" type="xs:string" />
-																<xs:element name="data_var_indirizzo" type="xs:date" />				
+																<xs:element name="data_var_indirizzo" type="xs:date" />
+																<xs:element name="telefono" type="xs:string" />
+																<xs:element name="fax" type="xs:string" />
+																<xs:element name="cellulare" type="xs:string" />
+																<xs:element name="email" type="xs:string" />				
                         </xs:sequence>
                       </xs:complexType>
                     </xs:element>
@@ -80,26 +85,28 @@
                     <xs:element maxOccurs="unbounded" name="dati_servizio_comprato">
                       <xs:complexType>
                         <xs:sequence>
-                          <xs:element name="codice_servizio" type="xs:string" />
-													<xs:element name="id_servizio_offerto" type="xs:string" />
-													<xs:element name="id_servizio_comprato" type="xs:string" />
-													<xs:element name="inizio_servizio" type="xs:date" />
-													<xs:element name="fine_servizio" type="xs:date" />
-													<xs:element name="coduff_servcomp" type="xs:string" />
-													<xs:element name="sc_motivo_inizio" type="xs:string" />
-													<xs:element name="sc_motivo_fine" type="xs:string" />
-													<xs:element name="a_cura_di_sc" type="xs:string" />
-													<xs:element name="tipo_servizio" type="xs:string" />
-													<xs:element name="tipo_compenso" type="xs:string" />
-													<xs:element name="campo_prov" type="xs:string" />
-													<xs:element name="campo_prov_2" type="xs:string" />
-													<xs:element name="nota_prov" type="xs:string" />
-													<xs:element name="nota_prov_2" type="xs:string" />
-                          <xs:element name="prov_dec1" type="xs:string" />
-													<xs:element name="prov_dec2" type="xs:string" />
-													<xs:element name="riferimento_commerciale" type="xs:string" />
-                          <xs:element name="codice_raggr_fatt" type="xs:string" /> <!-- 20 caratteri x ROMA   -->
-                          <xs:element name="descr_raggr_fatt" type="xs:string" /> <!-- 240 caratteri x ROMA   -->
+                          	<xs:element name="codice_servizio" type="xs:string" />
+						  	<xs:element name="id_servizio_offerto" type="xs:string" />
+							<xs:element name="id_servizio_comprato" type="xs:string" />
+							<xs:element name="inizio_servizio" type="xs:date" />
+							<xs:element name="fine_servizio" type="xs:date" />
+							<xs:element name="coduff_servcomp" type="xs:string" />
+							<xs:element name="sc_motivo_inizio" type="xs:string" />
+							<xs:element name="sc_motivo_fine" type="xs:string" />
+							<xs:element name="a_cura_di_sc" type="xs:string" />
+							<xs:element name="tipo_servizio" type="xs:string" />
+							<xs:element name="tipo_compenso" type="xs:string" />
+							<xs:element name="campo_prov" type="xs:string" />
+							<xs:element name="campo_prov_2" type="xs:string" />
+							<xs:element name="nota_prov" type="xs:string" />
+							<xs:element name="nota_prov_2" type="xs:string" />
+                          	<xs:element name="prov_dec1" type="xs:string" />
+							<xs:element name="prov_dec2" type="xs:string" />
+							<xs:element name="riferimento_commerciale" type="xs:string" />
+                          	<xs:element name="codice_raggr_fatt" type="xs:string" /> <!-- 20 caratteri x ROMA   -->
+                          	<xs:element name="descr_raggr_fatt" type="xs:string" /> <!-- 240 caratteri x ROMA   -->
+                          	<xs:element name="cod_impresa_rifer" type="xs:string" />
+                          	<xs:element name="produzione_elaborati_fine_anno" type="xs:string" />
                         </xs:sequence>
                       </xs:complexType>
                     </xs:element>

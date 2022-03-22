@@ -38,10 +38,10 @@ select
 	,ainf.comune_nazionalita as 'pers/comune_nazionalita'
 	,ainf.data_scad_permesso_soggiorno as 'pers/data_scad_permesso_soggiorno'
     , SUBSTRING( ai.note, 1, 80) as 'pers/nota'
+    ,(select top 1 codice from lista_valori lv where lv.id_lista_valori=ainf.id_invio_posta and lv.nome_campo='invio_posta' and lv.codice_part=av.codice_part) as 'pers/invio_posta'
 	, SUBSTRING( ai.note, 81, 80) as 'pers/clientep/nota_1'
 	, SUBSTRING( ai.note, 161, 80) as 'pers/clientep/nota_2'
     , av.data_cessazione_servizi as  'pers/clientep/fine_cliente_p'
-			
 
 
 	,isnull(av.cod_ufficio_principale ,(select top 1 sc.codice_sede  from servizi_comprati sc
@@ -71,7 +71,7 @@ select
 			,codice_nazione as 'nazione'
  			,flag_trasformazione as 'flag_trasformazione'
 			,data_var_indirizzo as 'data_var_indirizzo'	
-          ,g.telefono
+            ,g.telefono
 			,g.fax
 			,g.cellulare
 			,g.email
@@ -120,6 +120,10 @@ select
 	--,(select codice from lista_valori lv where lv.id_lista_valori=sc1.id_motivo_inizio) as 'motivo_inizio_servizio'
 	--,(select codice from lista_valori lv where lv.id_lista_valori=sc1.id_motivo_fine) as 'motivo_fine_servizio'
 	,sc1.riferimento_commerciale as 'riferimento_commerciale'
+	,case when id_anagrafica_ft is not null then (select top 1 codice from anagrafiche_id where id_anagrafica= sc1.id_anagrafica_ft)
+		   else null
+	end as 'cod_impresa_rifer'
+	,sc1.produzione_elaborati_fine_anno as 'produzione_elaborati_fine_anno'
 	from servizi_comprati sc1
 	join servizi_offerti so1 on so1.codice_part=sc1.codice_part and so1.id_servizio_off=sc1.id_servizio_off  and so1.id_md > '000000'-- i servizi di default hanno id_md = '000000'   
 	join servizi s1 on s1.codice_part=sc1.codice_part and s1.id_servizio=so1.id_servizio and sc1.id_servizio=s1.id_servizio

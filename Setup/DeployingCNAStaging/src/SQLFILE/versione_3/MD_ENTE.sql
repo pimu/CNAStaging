@@ -42,8 +42,15 @@ end as 'ente/ragione_sociale'
 ,inf.inps_data_num_dip as 'ente/data_num_dip_inps'  
 ,inf.inps_num_dip as 'ente/num_dip_inps' 
 
+,(select top 1 codice from lista_valori lv where lv.id_lista_valori=inf.id_invio_posta and lv.nome_campo='invio_posta' and lv.codice_part=av.codice_part) as 'ente/invio_posta'
+,(select top 1 codice from lista_valori lv where lv.id_lista_valori=inf.id_invio_newsletter and lv.nome_campo='inv_newsletter' and lv.codice_part=av.codice_part) as 'ente/inv_newsletter'
+,(select top 1 codice from lista_valori lv where lv.id_lista_valori=inf.id_adesione_consorzio and lv.nome_campo='adesione_consorzio' and lv.codice_part=av.codice_part) as 'ente/adesione_consorzio'
+,inf.data_fine_consorzio as 'ente/data_fine_consorzio'
+,rtrim(av.codice_ateco_ter) as 'ente/cod_attiv_istat_2007_ter'
+,rtrim(av.codice_ateco_quarta) as 'ente/cod_attiv_istat_2007_quarta'
+,rtrim(av.cod_attiv_sind_sec) as 'ente/cod_attiv_sind_sec'
 
- ,isnull(av.cod_ufficio_principale,
+,isnull(av.cod_ufficio_principale,
  isnull((select top 1 sc.codice_sede  from servizi_comprati sc
  join servizi s on s.id_servizio=sc.id_servizio and s.codice like 'cli%' 
  where  sc.id_cliente=av.id_anagrafica ORDER BY SC.DATA_FINE_VALIDITA DESC),
@@ -335,6 +342,10 @@ for xml path('dati_indipendenti'),elements,Type) as 'ente/indipendenti'
 	--,(select codice from lista_valori lv where lv.id_lista_valori=sc1.id_motivo_inizio) as 'motivo_inizio_servizio'
 	--,(select codice from lista_valori lv where lv.id_lista_valori=sc1.id_motivo_fine) as 'motivo_fine_servizio'
 	,sc1.riferimento_commerciale as 'riferimento_commerciale'
+	,case when id_anagrafica_ft is not null then (select top 1 codice from anagrafiche_id where id_anagrafica= sc1.id_anagrafica_ft)
+		   else null
+	end as 'cod_impresa_rifer'
+	,sc1.produzione_elaborati_fine_anno as 'produzione_elaborati_fine_anno'
 	from servizi_comprati sc1
 	join servizi_offerti so1 on so1.codice_part=sc1.codice_part and so1.id_servizio_off=sc1.id_servizio_off  and so1.id_md > '000000'-- i servizi di default hanno id_md = '000000'   
 	join servizi s1 on s1.codice_part=sc1.codice_part and s1.id_servizio=so1.id_servizio and sc1.id_servizio=s1.id_servizio

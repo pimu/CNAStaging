@@ -17,6 +17,7 @@
 							<xs:element name="ragione_sociale" type="xs:string" />
 							<xs:element name="omo_codice" type="xs:string" />
 							<xs:element name="cod_attiv_istat_2007" type="xs:string" />
+							<xs:element name="cod_attiv_istat_2007_sec" type="xs:string" />
 							<xs:element name="cod_attiv_sind_prev" type="xs:string" />
 							<xs:element name="telefono" type="xs:string" />
 							<xs:element name="fax" type="xs:string" />
@@ -42,7 +43,15 @@
 							<xs:element name="desc_attiv_complessiva" type="xs:string" />
 							<xs:element name="data_num_dip_inps" type="xs:dateTime" />
 							<xs:element name="num_dip_inps" type="xs:integer" />
-
+							<xs:element name="invio_posta" type="xs:string" />
+							<xs:element name="inv_newsletter" type="xs:string" />
+							<xs:element name="adesione_consorzio" type="xs:string" />
+							<xs:element name="data_fine_consorzio" type="xs:dateTime" />
+							<xs:element name="cod_attiv_istat_2007_ter" type="xs:string" />
+							<xs:element name="cod_attiv_istat_2007_quarta" type="xs:string" />
+							<xs:element name="cod_attiv_sind_sec" type="xs:string" />
+							
+							
 							<!--,av.inizio_trasf_soc as 'ente/divisione_trasformazione/inizio_divisione_trasformazione'-->
 							<!--,av.fine_trasf_soc as 'ente/divisione_trasformazione/fine_divisione_trasformazione'-->
 
@@ -126,6 +135,8 @@
 													<xs:element name="data_ini_attiv_aa" type="xs:date" />
 													<xs:element name="data_delibera_aa" type="xs:date" />
 													<xs:element name="data_cessaz_aa" nillable="true" type="xs:date" />
+													<xs:element name="data_delibera_cessaz_albo_aa" nillable="true" type="xs:date" />
+													<xs:element name="data_domanda_iscr_aa" nillable="true" type="xs:date" />
 												</xs:sequence>
 											</xs:complexType>
 										</xs:element>
@@ -233,6 +244,10 @@
 
 													<xs:element name="recapito_dmag" type="xs:string" /> <!-- ######## bit -->
 													<xs:element name="sede_fondo_dmag" type="xs:string" /> <!-- ######## bit -->
+													<xs:element name="telefono" type="xs:string" />
+													<xs:element name="fax" type="xs:string" />
+												   <xs:element name="cellulare" type="xs:string" />
+													<xs:element name="email" type="xs:string" />
 
 													<xs:element name="sl" type="xs:int" /> <!-- ######## bit -->
 													<xs:element name="inizio_sl" type="xs:date" />
@@ -328,6 +343,10 @@
 																<xs:element name="nazione" type="xs:string" /> <!--  varchar3 -->
 																<xs:element name="flag_trasformazione" type="xs:string" />
 																<xs:element name="data_var_indirizzo" type="xs:date" />
+																<xs:element name="telefono" type="xs:string" />
+																<xs:element name="fax" type="xs:string" />
+															   <xs:element name="cellulare" type="xs:string" />
+																<xs:element name="email" type="xs:string" />
 															</xs:sequence>
 														</xs:complexType>
 													</xs:element>
@@ -386,6 +405,8 @@
 													<xs:element name="riferimento_commerciale" type="xs:string" />
 													<xs:element name="codice_raggr_fatt" type="xs:string" /> <!-- 20 caratteri x ROMA   -->
 													<xs:element name="descr_raggr_fatt" type="xs:string" /> <!-- 240 caratteri x ROMA   -->
+													<xs:element name="cod_impresa_rifer" type="xs:string" />
+													<xs:element name="produzione_elaborati_fine_anno" type="xs:string" />
 												</xs:sequence>
 											</xs:complexType>
 										</xs:element>
