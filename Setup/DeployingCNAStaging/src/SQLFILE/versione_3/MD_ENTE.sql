@@ -1,7 +1,7 @@
 select cast(coalesce((
 --select (
 select ai.codice as 'ente/cod'
-,'3.2022.03.10' as 'ente/ver_mdpand'
+,'3.2022.03.25' as 'ente/ver_mdpand'
 ,av.codice_natura_giuridica as 'ente/natura_giuridica'
 ,ai.sigla as 'ente/sigla'
 ,ai.data_inizio_iva as 'ente/data_ini_attiv_iva'
@@ -49,6 +49,7 @@ end as 'ente/ragione_sociale'
 ,rtrim(av.codice_ateco_ter) as 'ente/cod_attiv_istat_2007_ter'
 ,rtrim(av.codice_ateco_quarta) as 'ente/cod_attiv_istat_2007_quarta'
 ,rtrim(av.cod_attiv_sind_sec) as 'ente/cod_attiv_sind_sec'
+,case when (coalesce(av.codice_lingua,'IT') = 'IT') then 'I' else case when av.codice_lingua = 'DE' then 'T' else null end end as 'ente/codice_lingua' --- GESTIRE LA CASISTICA I che sbianca a null su MD
 
 ,isnull(av.cod_ufficio_principale,
  isnull((select top 1 sc.codice_sede  from servizi_comprati sc
@@ -255,6 +256,7 @@ for xml path('attivita_fiscale_2007_md'),elements,Type) as 'ente/attivita_fiscal
 	,aip.doc_ric_comune_ente as 'pers/comune_ente_doc_riconoscimento'
 	,aip.doc_ric_localita_ente as 'pers/localita_ente_doc_riconoscimento' --fine documenti riconoscimento
 	,avp.forzatura_cf as 'pers/forzatura_cf'
+	,api.data_decesso as 'pers/data_decesso'
 	,rtrim(avp.stato_civile) as 'pers/stato_civile' -- valore ultimo dello stato civile, sull onpostStatoCivile di persona se pOld <> pNew e pOld diverso da null -> creo personaSto 
 
 	-- 1) Se leggi tutte le personaSto ordinate per sto_inizio decrescente e se c'e' prendi la prima. Se non c'e' per quella persona non esiste -> new con sto_inizo='1888' e sto_fine = getdate-1 e stato_civile=pOld + update statocivile di persona

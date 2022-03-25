@@ -1,7 +1,7 @@
 select cast(coalesce((
 select 
 	 ai.codice as 'pers/codice'  
-	,'3.2022.03.10' as 'pers/ver_mdpand'
+	,'3.2022.03.25' as 'pers/ver_mdpand'
 	,av.codice_fiscale as 'pers/cod_fiscale'
 	,ai.cognome as 'pers/cognome'
 	,ai.nome as 'pers/nome'
@@ -23,6 +23,8 @@ select
 	,ainf.doc_ric_ente_rilascio as 'pers/ente_doc_riconoscimento'
 	,ainf.doc_ric_comune_ente as 'pers/comune_ente_doc_riconoscimento'
 	,ainf.doc_ric_localita_ente as 'pers/localita_ente_doc_riconoscimento' --fine documenti riconoscimento
+    ,ai.data_decesso as 'pers/data_decesso'
+	,case when (coalesce(av.codice_lingua,'IT') = 'IT') then 'I' else case when av.codice_lingua = 'DE' then 'T' else null end end as 'pers/codice_lingua' --- GESTIRE LA CASISTICA I che sbianca a null su MD
 
 
 	,av.forzatura_cf as 'pers/forzatura_cf'

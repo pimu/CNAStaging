@@ -1,0 +1,77 @@
+<blob ambiente="TEST" classe="servizi_comprati" data_creazione="2020-04-01T09:52:55" provincia="60" rootpacco="pers" tipoevento="I" tipoxml="Md.Persona" utente="CNAStaging">
+  <pers>
+    <codice>AP005748</codice>
+    <ver_mdpand>3.2022.03.25</ver_mdpand>
+    <cod_fiscale>BRNGNS76P69F257K</cod_fiscale>
+    <cognome>BRANDANI</cognome>
+    <nome>AGNESE</nome>
+    <data_nascita>1976-09-29</data_nascita>
+    <comune_nascita>036023</comune_nascita>
+    <sesso>F</sesso>
+    <data_decesso>2122-01-01</data_decesso>
+    <codice_lingua>I</codice_lingua>
+    <forzatura_cf>0</forzatura_cf>
+    <stato_civile>2</stato_civile>
+    <data_inizio_validita>2021-05-13</data_inizio_validita>
+    <ai_oid>99255</ai_oid>
+    <telefono>050 876111</telefono>
+    <titolo_studio>1</titolo_studio>
+    <clientep>
+      <cod_ufficio>000</cod_ufficio>
+      <ini_cliente>2020-01-01T00:00:00</ini_cliente>
+    </clientep>
+    <indirizzi>
+      <indirizzo_i>
+        <tipo>RE</tipo>
+        <codice_part>60</codice_part>
+        <id_anagrafica>99255</id_anagrafica>
+        <prog_vr>2</prog_vr>
+        <cod_indirizzo>2</cod_indirizzo>
+        <indirizzo>rue MARIE CURIE</indirizzo>
+        <cod_comune>000068</cod_comune>
+        <cap>00000</cap>
+        <nazione>FRA</nazione>
+        <data_var_indirizzo>2021-05-13T00:00:00</data_var_indirizzo>
+        <telefono>050 876111</telefono>
+        <fax>050 876111</fax>
+        <cellulare>050 876111</cellulare>
+        <email>prova@prova.com</email>
+      </indirizzo_i>
+      <indirizzo_i>
+        <tipo>DF</tipo>
+        <codice_part>60</codice_part>
+        <id_anagrafica>99255</id_anagrafica>
+        <prog_vr>2</prog_vr>
+        <cod_indirizzo>2</cod_indirizzo>
+        <indirizzo>rue MARIE CURIE</indirizzo>
+        <cod_comune>000068</cod_comune>
+        <cap>00000</cap>
+        <nazione>FRA</nazione>
+        <data_var_indirizzo>2017-04-24T00:00:00</data_var_indirizzo>
+        <telefono>050 876111</telefono>
+        <fax>050 876111</fax>
+        <cellulare>050 876111</cellulare>
+        <email>prova@prova.com</email>
+      </indirizzo_i>
+    </indirizzi>
+    <servizi_comprati>
+      <dati_servizio_comprato>
+        <codice_servizio>I01100</codice_servizio>
+        <id_servizio_offerto>000126</id_servizio_offerto>
+        <id_servizio_comprato>A00001</id_servizio_comprato>
+        <inizio_servizio>2020-01-01</inizio_servizio>
+        <coduff_servcomp>201</coduff_servcomp>
+        <a_cura_di_sc>prova</a_cura_di_sc>
+        <produzione_elaborati_fine_anno>0</produzione_elaborati_fine_anno>
+      </dati_servizio_comprato>
+      <dati_servizio_comprato>
+        <codice_servizio>F24000</codice_servizio>
+        <id_servizio_offerto>000137</id_servizio_offerto>
+        <id_servizio_comprato>A00003</id_servizio_comprato>
+        <inizio_servizio>2020-01-02</inizio_servizio>
+        <coduff_servcomp>000</coduff_servcomp>
+        <produzione_elaborati_fine_anno>0</produzione_elaborati_fine_anno>
+      </dati_servizio_comprato>
+    </servizi_comprati>
+  </pers>
+</blob>
