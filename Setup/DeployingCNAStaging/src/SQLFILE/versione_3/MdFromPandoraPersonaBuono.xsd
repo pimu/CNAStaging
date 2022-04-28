@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <xs:schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" attributeFormDefault="unqualified" elementFormDefault="qualified" xmlns:xs="http://www.w3.org/2001/XMLSchema">
   <xs:element name="blob">
     <xs:complexType>
@@ -37,6 +37,8 @@
               <xs:element name="data_scad_permesso_soggiorno" type="xs:date" />
               <xs:element name="nota" type="xs:string" />
               <xs:element name="invio_posta" type="xs:string" />
+              <xs:element name="data_decesso" type="xs:date" />
+              <xs:element name="codice_lingua" type="xs:string" />  <!-- ######## attenzione a gestire I che annulla il campo -->
               <xs:element name="clientep">
 								<xs:complexType>
 									<xs:sequence>

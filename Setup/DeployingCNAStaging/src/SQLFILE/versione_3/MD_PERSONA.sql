@@ -24,7 +24,7 @@ select
 	,ainf.doc_ric_comune_ente as 'pers/comune_ente_doc_riconoscimento'
 	,ainf.doc_ric_localita_ente as 'pers/localita_ente_doc_riconoscimento' --fine documenti riconoscimento
     ,ai.data_decesso as 'pers/data_decesso'
-	,case when (coalesce(av.codice_lingua,'IT') = 'IT') then 'I' else case when av.codice_lingua = 'DE' then 'T' else null end end as 'pers/codice_lingua' --- GESTIRE LA CASISTICA I che sbianca a null su MD
+	,case when (coalesce(av.codice_lingua,'IT') = 'IT') then 'I' else case when coalesce(av.codice_lingua,'IT') = 'DE' then 'T' else null end end as 'pers/codice_lingua' --- GESTIRE LA CASISTICA I che sbianca a null su MD
 
 
 	,av.forzatura_cf as 'pers/forzatura_cf'

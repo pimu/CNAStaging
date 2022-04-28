@@ -50,6 +50,7 @@
 							<xs:element name="cod_attiv_istat_2007_ter" type="xs:string" />
 							<xs:element name="cod_attiv_istat_2007_quarta" type="xs:string" />
 							<xs:element name="cod_attiv_sind_sec" type="xs:string" />
+							<xs:element name="codice_lingua" type="xs:string" />  <!-- ######## attenzione a gestire I che annulla il campo -->
 							
 							
 							<!--,av.inizio_trasf_soc as 'ente/divisione_trasformazione/inizio_divisione_trasformazione'-->
@@ -109,6 +110,10 @@
 										<xs:element name="data_ini_attiv" type="xs:date" />
 										<xs:element name="data_cessaz_cciaa" nillable="true" type="xs:date" />
 										<xs:element name="stato_attivita" nillable="true" type="xs:string" />
+
+										<xs:element name="motivo_cessaz_cciaa" nillable="true" type="xs:string" />
+										<xs:element name="altra_organizzazione" nillable="true" type="xs:string" />
+										<xs:element name="abilit_legge_46" nillable="true" type="xs:string" />
 
 										<xs:element name="autotrasportatore">
 											<xs:complexType>
@@ -306,6 +311,7 @@
 																<xs:element name="comune_nascita" type="xs:string" />
 																<xs:element name="localita_nascita" type="xs:string" />
 																<xs:element name="sesso" type="xs:string" />
+																<xs:element name="data_decesso" type="xs:date" />
 
 																<xs:element name="cod_fiscale_incaricato" type="xs:string" /> <!-- gestire la tabella cassetto_prevvidenziale legata alla persona in relazione uno a uno -->
 																<xs:element name="data_firma_delega" type="xs:date" />

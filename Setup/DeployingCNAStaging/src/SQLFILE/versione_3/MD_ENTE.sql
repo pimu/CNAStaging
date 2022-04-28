@@ -105,6 +105,11 @@ end as 'ente/ragione_sociale'
 ,av.data_iscrizione_cciaa as 'ente/impresa/data_iscrizione_cciaa'
 ,av.data_inizio_attiv_cciaa as 'ente/impresa/data_ini_attiv'
 ,av.data_cessazione_cciaa as 'ente/impresa/data_cessaz_cciaa'
+,(select top 1 codice from lista_valori lv where lv.id_lista_valori=av.id_motivo_cessaz_cciaa and lv.nome_campo='motivo_cessaz_cciaa' and lv.codice_part=av.codice_part) as 'ente/impresa/motivo_cessaz_cciaa'
+,(select top 1 codice from lista_valori lv where lv.id_lista_valori=av.id_altra_organizzazione and lv.nome_campo='altra_org_impresa' and lv.codice_part=av.codice_part) as 'ente/impresa/altra_organizzazione'
+, av.abilit_legge_46 as 'ente/impresa/abilit_legge_46'
+
+
 ,av.stato_attiv_cciaa as 'ente/impresa/stato_attivita'
 --ente/impresa/autotrasportatore
 -- da [doc_ric_tipo] fibo a [doc_ric_localita_ente] sono di persona e non vanno presi
