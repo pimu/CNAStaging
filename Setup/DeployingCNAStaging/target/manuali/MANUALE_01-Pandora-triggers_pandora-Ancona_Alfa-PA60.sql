@@ -15,6 +15,16 @@ INSERT INTO CONFIGURAZIONI_VALORI_PART(CHIAVE, CODICE_PART, VALORE)
 SELECT distinct 'anagrafiche.gestoreAnagrafico.tappoPandora2Md', codice_part, @dDataTappo FROM partizioni  where codice_part <> 'BASE'
 ;
 
+/*
+--x OBIM 45
+INSERT INTO CONFIGURAZIONI(CHIAVE, NOME, DESCRIZIONE, CHIAVE_PADRE, VALORE_INIZIALE)
+VALUES ('anagrafiche.gestoreAnagrafico.escludiAzienda', 'escludiAzienda', 'codice_azienda_erogante da escludere in allineatore anagrafico', 'anagrafiche.gestoreAnagrafico', '')
+;
+INSERT INTO CONFIGURAZIONI_VALORI_PART(CHIAVE, CODICE_PART, VALORE)
+SELECT distinct 'anagrafiche.gestoreAnagrafico.escludiAzienda', codice_part, 'G1014502' FROM partizioni  where codice_part <> 'BASE'
+;
+*/
+
  
  -- drop    FUNCTION [dbo].[Get_SeHaServizio]
  go
@@ -25,6 +35,7 @@ begin
 	declare @rv int =0;
 	declare @conta bigint =0 ;
 	declare @dDataCess datetime, @dDataTappo datetime;
+	declare @cEscludiAzienda varchar(20) = '' ;
 
 	select  @dDataCess = v.data_cessazione_servizi from anagrafiche_id i inner join anagrafiche_vr v 
     on i.codice_part = v.codice_part and i.id_anagrafica = v.id_anagrafica and i.prog_vr_corr = v.prog_vr
@@ -34,13 +45,19 @@ begin
 	if (@dDataTappo is null) begin 
 		select @dDataTappo= cast(VALORE_INIZIALE as datetime)   from CONFIGURAZIONI where  chiave = 'anagrafiche.gestoreAnagrafico.tappoPandora2Md' and VALORE_INIZIALE<>'' ;
 	end
+
+	select @cEscludiAzienda= cast(valore as varchar(20)) from CONFIGURAZIONI_VALORI_PART where codice_part = @codice_part and chiave = 'anagrafiche.gestoreAnagrafico.escludiAzienda' and valore<>'';
+	if (@cEscludiAzienda is null) begin 
+		select @cEscludiAzienda= cast(VALORE_INIZIALE as varchar(20))   from CONFIGURAZIONI where  chiave = 'anagrafiche.gestoreAnagrafico.escludiAzienda' and VALORE_INIZIALE<>'' ;
+	end
 	
-    if ((@dDataTappo is null) or (@dDataCess is null) or (@dDataTappo > @dDataCess ) ) begin 
+    if ((@dDataTappo is null) or (@dDataCess is null) or (@dDataTappo < @dDataCess ) ) begin 
 		
 		select @conta= count(*) from  servizi_comprati sc 
 		join servizi_offerti so on so.codice_part=sc.codice_part and so.id_servizio_off=sc.id_servizio_off 
 		join servizi s on s.codice_part=sc.codice_part and s.id_servizio=so.id_servizio and sc.id_servizio=s.id_servizio 
 		where @codice_part=sc.codice_part and @id_anagrafica=sc.id_cliente and so.id_md is not null
+			 and not (@cEscludiAzienda <> '' and sc.codice_azienda_erogante = @cEscludiAzienda)
    
 		if (@conta > 0 )  begin
 			set @rv=1;
