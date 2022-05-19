@@ -5,6 +5,8 @@ GO
 --ParlaConMDSixtema
 
 -- drop function Get_SeAgentPWClient
+go
+
 CREATE  FUNCTION [dbo].Get_SeAgentPWClient (@agente varchar(64))  returns int
 as   
 begin 
@@ -67,7 +69,7 @@ SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
 GO
-ALTER procedure [dbo].[spGetNextBatchForSubscription] 
+create procedure [dbo].[spGetNextBatchForSubscription] 
        -- Add the parameters for the stored procedure here
        @subs_name varchar(32),
        @last_oid bigint = 0

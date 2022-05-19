@@ -16,6 +16,9 @@ SELECT distinct 'anagrafiche.gestoreAnagrafico.tappoPandora2Md', codice_part, @d
 ;
 
 /*
+
+select * from CONFIGURAZIONI where chiave like '%tappoPandora2Md%'
+
 --x OBIM 45
 INSERT INTO CONFIGURAZIONI(CHIAVE, NOME, DESCRIZIONE, CHIAVE_PADRE, VALORE_INIZIALE)
 VALUES ('anagrafiche.gestoreAnagrafico.escludiAzienda', 'escludiAzienda', 'codice_azienda_erogante da escludere in allineatore anagrafico', 'anagrafiche.gestoreAnagrafico', '')
@@ -23,6 +26,9 @@ VALUES ('anagrafiche.gestoreAnagrafico.escludiAzienda', 'escludiAzienda', 'codic
 INSERT INTO CONFIGURAZIONI_VALORI_PART(CHIAVE, CODICE_PART, VALORE)
 SELECT distinct 'anagrafiche.gestoreAnagrafico.escludiAzienda', codice_part, 'G1014502' FROM partizioni  where codice_part <> 'BASE'
 ;
+
+
+select * from CONFIGURAZIONI where chiave like '%escludiAzienda%'
 */
 
  
