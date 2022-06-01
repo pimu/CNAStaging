@@ -43,6 +43,7 @@ coalesce((select UFF_RIF from ISTANZA where SEDE_TERRIT =  ccpp.COD_UFFICIO), cc
 		,coalesce(di.RE2,'0') as 're'
 		,di.DATA_VAR_INDIRIZZO as 'data_inizio'
 		,case when di.FINE > '2044-01-01' then null else di.FINE end as 'data_fine'
+		,di.data_fino_al as 'data_fino_al'
 		,di.OID as 'oid_dati_indirizzo'
 		,case when di.COD_COMUNE like '000%' then '00000' else di.CAP end as 'cap'
 		,case when di.COD_COMUNE not like '000%' then di.COD_COMUNE else NULL end as 'codice_comune'
@@ -68,7 +69,7 @@ coalesce((select UFF_RIF from ISTANZA where SEDE_TERRIT =  ccpp.COD_UFFICIO), cc
 				,AA.* from  (
 					select 
 					row_number() over (partition by  _tr order by A.data_var_indirizzo desc   ) _rn 
-					--, first_value(data_var_indirizzo-1) over (partition by  _tr order by A.data_var_indirizzo desc rows between 1 preceding and 1 preceding  ) data_fino_al
+					, first_value(data_var_indirizzo-1) over (partition by  _tr order by A.data_var_indirizzo desc rows between 1 preceding and 1 preceding  ) data_fino_al
 					,A.* from (
 						select 'RE' as _tr, dre.*  from dati_indirizzo dre where persona =  ppp.OID  and RE=1
 						union all
