@@ -1,0 +1,67 @@
+<blob ambiente="PROD" classe="PERSONA" data_creazione="2022-06-09T08:53:57" provincia="45" rootpacco="PDanagrafiche_id" tipoevento="U" tipoxml="Pandora.PERSONE_GA" utente="CNAStaging">
+    <PDanagrafiche_id>
+        <oid>162691</oid>
+        <tipo_soggetto>P</tipo_soggetto>
+        <tipo_ente>P</tipo_ente>
+        <codice>P1159825</codice>
+        <cognome>ABBAS</cognome>
+        <nome>MOHSEN MESBAH</nome>
+        <data_nascita>1974-02-04T00:00:00</data_nascita>
+        <luogo_nascita>LIBIA</luogo_nascita>
+        <lingua>IT</lingua>
+        <PDinf>
+            <desc_attiv_complessiva>IMPRENDITORE</desc_attiv_complessiva>
+            <tipo_doc_riconoscimento>03</tipo_doc_riconoscimento>
+            <numero_doc_riconoscimento>AA210752       </numero_doc_riconoscimento>
+            <dt_rilascio_doc_riconoscimento>2019-09-08T00:00:00</dt_rilascio_doc_riconoscimento>
+            <dt_fine_doc_riconoscimento>2027-09-07T00:00:00</dt_fine_doc_riconoscimento>
+            <ente_doc_riconoscimento>99</ente_doc_riconoscimento>
+            <comune_ente_doc_riconoscimento>000109</comune_ente_doc_riconoscimento>
+        </PDinf>
+        <PDvarianti>
+            <codice_fiscale>BBSMSN74B04Z326Z</codice_fiscale>
+            <omo_codice>0</omo_codice>
+            <codice_ufficio>002</codice_ufficio>
+            <data_inizio_validita>2021-01-01T00:00:00</data_inizio_validita>
+            <codice_sede>002</codice_sede>
+            <PDsedi>
+                <PDsede>
+                    <ute_upd>Md2Pandora</ute_upd>
+                    <recapito_dmag>0</recapito_dmag>
+                    <sede_fondo_dmag>0</sede_fondo_dmag>
+                    <cod_indirizzo>1</cod_indirizzo>
+                    <df>0</df>
+                    <rp>1</rp>
+                    <re>0</re>
+                    <data_inizio>1900-01-01T00:00:00</data_inizio>
+                    <oid_dati_indirizzo>170580</oid_dati_indirizzo>
+                    <cap>00000</cap>
+                    <toponimo />
+                    <indirizzo>TRIPOLI</indirizzo>
+                    <num_civico>1         </num_civico>
+                    <codice_nazione>LBY</codice_nazione>
+                </PDsede>
+                <PDsede>
+                    <ute_upd>Md2Pandora</ute_upd>
+                    <recapito_dmag>0</recapito_dmag>
+                    <sede_fondo_dmag>0</sede_fondo_dmag>
+                    <cod_indirizzo>2</cod_indirizzo>
+                    <df>1</df>
+                    <rp>0</rp>
+                    <re>1</re>
+                    <data_inizio>2022-02-01T00:00:00</data_inizio>
+                    <oid_dati_indirizzo>175955</oid_dati_indirizzo>
+                    <cap>42121</cap>
+                    <codice_comune>035033</codice_comune>
+                    <toponimo>VIALE</toponimo>
+                    <indirizzo>ETTORE SIMONAZZI</indirizzo>
+                    <num_civico>27        </num_civico>
+                    <comune>REGGIO NELL'EMILIA</comune>
+                    <codice_provincia>035</codice_provincia>
+                    <provincia>RE</provincia>
+                    <codice_nazione>ITA</codice_nazione>
+                </PDsede>
+            </PDsedi>
+        </PDvarianti>
+    </PDanagrafiche_id>
+</blob>
