@@ -138,3 +138,21 @@ begin
 end
 
 go
+
+
+--trigger condiviso
+--drop  trigger [dbo].[PEC_id_pandora]
+
+CREATE trigger [dbo].[PEC_id_pandora] on [dbo].[PEC] after insert
+as
+begin
+  SET NOCOUNT ON;
+  update p
+  set p.id_pandora = 'MO'+ cast(new.oid as varchar(20))
+  from pec p JOIN inserted AS new ON new.oid = p.oid 
+  where p.id_pandora is  null
+end;
+GO
+
+ALTER TABLE [dbo].[PEC] ENABLE TRIGGER [PEC_id_pandora]
+GO

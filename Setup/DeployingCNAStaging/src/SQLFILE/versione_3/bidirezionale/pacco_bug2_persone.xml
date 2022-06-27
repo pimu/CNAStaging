@@ -1,0 +1,42 @@
+<blob ambiente="ALFA" classe="DATI_INDIRIZZO" data_creazione="2022-06-08T17:58:40" provincia="45" rootpacco="PDanagrafiche_id" tipoevento="I" tipoxml="Pandora.PERSONE_GA" utente="CNAStaging">
+    <PDanagrafiche_id>
+        <oid>94648</oid>
+        <tipo_soggetto>P</tipo_soggetto>
+        <tipo_ente>P</tipo_ente>
+        <codice>P2087422</codice>
+        <cognome>KYUCHUKOV</cognome>
+        <nome>STOYAN IVANOV</nome>
+        <data_nascita>1982-09-18T00:00:00</data_nascita>
+        <luogo_nascita>BULGARIA</luogo_nascita>
+        <lingua>IT</lingua>
+        <PDvarianti>
+            <codice_fiscale>KYCSYN82P18Z104I</codice_fiscale>
+            <omo_codice>0</omo_codice>
+            <codice_ufficio>022</codice_ufficio>
+            <data_inizio_validita>1888-11-11T00:00:00</data_inizio_validita>
+            <codice_sede>022</codice_sede>
+            <PDsedi>
+                <PDsede>
+                    <ute_upd>Md2Pandora</ute_upd>
+                    <recapito_dmag>0</recapito_dmag>
+                    <sede_fondo_dmag>0</sede_fondo_dmag>
+                    <cod_indirizzo>2</cod_indirizzo>
+                    <df>1</df>
+                    <rp>0</rp>
+                    <re>1</re>
+                    <data_inizio>2019-05-22T00:00:00</data_inizio>
+                    <oid_dati_indirizzo>175966</oid_dati_indirizzo>
+                    <cap>42024</cap>
+                    <codice_comune>035015</codice_comune>
+                    <toponimo>VIA</toponimo>
+                    <indirizzo>MARZABOTTO</indirizzo>
+                    <num_civico>1         </num_civico>
+                    <comune>CASTELNOVO DI SOTTO</comune>
+                    <codice_provincia>035</codice_provincia>
+                    <provincia>RE</provincia>
+                    <codice_nazione>ITA</codice_nazione>
+                </PDsede>
+            </PDsedi>
+        </PDvarianti>
+    </PDanagrafiche_id>
+</blob>
