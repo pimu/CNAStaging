@@ -1,0 +1,46 @@
+<blob ambiente="ALFA" classe="DATI_INDIRIZZO" data_creazione="2022-06-08T17:58:40" provincia="45" rootpacco="PDanagrafiche_id" tipoevento="I" tipoxml="Pandora.PERSONE_GA" utente="CNAStaging">
+    <PDanagrafiche_id>
+        <oid>38201</oid>
+        <tipo_soggetto>P</tipo_soggetto>
+        <tipo_ente>P</tipo_ente>
+        <codice>P2035136</codice>
+        <cognome>SPAGNI</cognome>
+        <nome>GIORGIA</nome>
+        <data_nascita>1970-06-06T00:00:00</data_nascita>
+        <luogo_nascita>REGGIO NELL'EMILIA</luogo_nascita>
+        <prov_nascita>RE</prov_nascita>
+        <lingua>IT</lingua>
+        <PDvarianti>
+            <codice_fiscale>SPGGRG70H46H223G</codice_fiscale>
+            <omo_codice>0</omo_codice>
+            <codice_ufficio>000</codice_ufficio>
+            <data_inizio_validita>1888-11-11T00:00:00</data_inizio_validita>
+            <codice_sede>000</codice_sede>
+            <PDsedi>
+                <PDsede>
+                    <ute_upd>Md2Pandora</ute_upd>
+                    <recapito_dmag>0</recapito_dmag>
+                    <sede_fondo_dmag>0</sede_fondo_dmag>
+                    <cod_indirizzo>2</cod_indirizzo>
+                    <df>1</df>
+                    <rp>0</rp>
+                    <re>1</re>
+                    <data_inizio>2022-04-06T00:00:00</data_inizio>
+                    <oid_dati_indirizzo>175788</oid_dati_indirizzo>
+                    <cap>42122</cap>
+                    <codice_comune>035033</codice_comune>
+                    <toponimo>VIA</toponimo>
+                    <indirizzo>BERTOLANI</indirizzo>
+                    <num_civico>7/8       </num_civico>
+                    <comune>REGGIO NELL'EMILIA</comune>
+                    <codice_provincia>035</codice_provincia>
+                    <provincia>RE</provincia>
+                    <codice_nazione>ITA</codice_nazione>
+                </PDsede>
+            </PDsedi>
+        </PDvarianti>
+        <PDcontatti>
+            <email>GIORGIA.SPAGNI@GMAIL.COM</email>
+        </PDcontatti>
+    </PDanagrafiche_id>
+</blob>

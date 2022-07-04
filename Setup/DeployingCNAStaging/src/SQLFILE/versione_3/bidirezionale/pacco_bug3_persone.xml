@@ -1,0 +1,54 @@
+<blob ambiente="ALFA" classe="PERSONA" data_creazione="2022-06-03T17:05:14" provincia="45" rootpacco="PDanagrafiche_id" tipoevento="U" tipoxml="Pandora.PERSONE_GA" utente="CNAStaging">
+    <PDanagrafiche_id>
+        <oid>146933</oid>
+        <tipo_soggetto>P</tipo_soggetto>
+        <tipo_ente>P</tipo_ente>
+        <codice>P1149770</codice>
+        <cognome>MOLINARI</cognome>
+        <nome>VINCENZA</nome>
+        <data_nascita>1975-05-14T00:00:00</data_nascita>
+        <luogo_nascita>SALERNO</luogo_nascita>
+        <prov_nascita>SA</prov_nascita>
+        <lingua>IT</lingua>
+        <PDinf>
+          <desc_attiv_complessiva>CONSULENTE EXPORT</desc_attiv_complessiva>
+          <tipo_doc_riconoscimento>01</tipo_doc_riconoscimento>
+          <numero_doc_riconoscimento>CA56026GG      </numero_doc_riconoscimento>
+          <dt_rilascio_doc_riconoscimento>2020-03-09T00:00:00</dt_rilascio_doc_riconoscimento>
+          <dt_fine_doc_riconoscimento>2030-05-14T00:00:00</dt_fine_doc_riconoscimento>
+          <ente_doc_riconoscimento>01</ente_doc_riconoscimento>
+          <comune_ente_doc_riconoscimento>035033</comune_ente_doc_riconoscimento>
+        </PDinf>
+        <PDvarianti>
+          <forzatura_cod_fiscale>0</forzatura_cod_fiscale>
+          <codice_fiscale>MLNVCN75E54H703I</codice_fiscale>
+          <omo_codice>0</omo_codice>
+          <codice_ufficio>064</codice_ufficio>
+          <data_inizio_validita>2019-01-01T00:00:00</data_inizio_validita>
+          <codice_sede>064</codice_sede>
+          <PDsedi>
+            <PDsede>
+              <ute_upd>Md2Pandora</ute_upd>
+              <recapito_dmag>0</recapito_dmag>
+              <sede_fondo_dmag>0</sede_fondo_dmag>
+              <cod_indirizzo>1</cod_indirizzo>
+              <df>1</df>
+              <rp>0</rp>
+              <re>1</re>
+              <tipo_mov>V</tipo_mov>
+              <data_inizio>1900-01-01T00:00:00</data_inizio>
+              <oid_dati_indirizzo>153521</oid_dati_indirizzo>
+              <cap>42124</cap>
+              <codice_comune>035033</codice_comune>
+              <toponimo>VIA</toponimo>
+              <indirizzo>KEPLERO</indirizzo>
+              <num_civico>14        </num_civico>
+              <comune>REGGIO NELL'EMILIA</comune>
+              <codice_provincia>035</codice_provincia>
+              <provincia>RE</provincia>
+              <codice_nazione>ITA</codice_nazione>
+            </PDsede>
+          </PDsedi>
+        </PDvarianti>
+      </PDanagrafiche_id>
+</blob>

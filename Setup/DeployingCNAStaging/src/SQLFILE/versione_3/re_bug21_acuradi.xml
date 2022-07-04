@@ -62,10 +62,11 @@
           <mese_decor_autoliq>11</mese_decor_autoliq>
           <codice_cliente>1158194</codice_cliente>
           <controcodice_cliente>71</controcodice_cliente>
-          <codice_pin>6759</codice_pin>
-          <inizio_servizio>2002-01-01T00:00:00</inizio_servizio>
-          <dt_stampa_delega>2003-12-30T00:00:00</dt_stampa_delega>
+          <codice_pin>6352</codice_pin>
+          <inizio_servizio>2008-01-01T00:00:00</inizio_servizio>
+          <dt_stampa_delega>2009-12-30T00:00:00</dt_stampa_delega>
           <codice_cura_di>3</codice_cura_di>
+          <cod_cura_di>3</cod_cura_di>
           <autoriz_vidimazione_mono>0</autoriz_vidimazione_mono>
         </cliente_inail_md>
         <sedi_attuali_md>
