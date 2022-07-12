@@ -1,0 +1,49 @@
+<blob ambiente="ALFA" classe="DATI_INDIRIZZO" data_creazione="2022-07-04T16:27:21" provincia="45" rootpacco="xanagrafiche_id" tipoevento="I" tipoxml="Pandora.COLLEGHI2" utente="CNAStaging">
+    <xanagrafiche_id>
+        <codice_azienda>03906254</codice_azienda>
+        <rs_azienda>CNA SERVIZI S.C.R.L.</rs_azienda>
+        <oid>167834</oid>
+        <tipo_soggetto>P</tipo_soggetto>
+        <tipo_ente>P</tipo_ente>
+        <codice>P1166217</codice>
+        <cognome>VALENTINO</cognome>
+        <nome>ANGELO</nome>
+        <data_nascita>2003-02-03T00:00:00</data_nascita>
+        <luogo_nascita>REGGIO NELL'EMILIA</luogo_nascita>
+        <prov_nascita>RE</prov_nascita>
+        <lingua>IT</lingua>
+        <varianti>
+          <codice_fiscale>VLNNGL03B03H223I</codice_fiscale>
+          <omo_codice>0</omo_codice>
+          <cod_meccanografico>0936</cod_meccanografico>
+          <data_assunzione>2022-06-13T00:00:00</data_assunzione>
+          <data_licenziamento>2022-06-30T00:00:00</data_licenziamento>
+          <xsedi>
+            <xsede>
+              <ute_upd>Md2Pandora</ute_upd>
+              <recapito_dmag>0</recapito_dmag>
+              <sede_fondo_dmag>0</sede_fondo_dmag>
+              <cod_indirizzo>1</cod_indirizzo>
+              <df>1</df>
+              <rp>0</rp>
+              <re>1</re>
+              <tipo_mov>N</tipo_mov>
+              <data_inizio>1900-01-01T00:00:00</data_inizio>
+              <oid_dati_indirizzo>176457</oid_dati_indirizzo>
+              <cap>42011</cap>
+              <codice_comune>035002</codice_comune>
+              <toponimo>VIA</toponimo>
+              <indirizzo>DON MINZONI</indirizzo>
+              <num_civico>4         </num_civico>
+              <comune>BAGNOLO IN PIANO</comune>
+              <codice_provincia>035</codice_provincia>
+              <provincia>RE</provincia>
+              <codice_nazione>ITA</codice_nazione>
+            </xsede>
+          </xsedi>
+        </varianti>
+        <xcontatti>
+          <email>VALENTINO.ANGELO@EINAUDICORREGGIO.IT</email>
+        </xcontatti>
+      </xanagrafiche_id>
+</blob>

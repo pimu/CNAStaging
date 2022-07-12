@@ -33,6 +33,8 @@ INSERT [dbo].[PP81_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESC
 GO
 INSERT [dbo].[PP81_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (99, N'BidiPe', N'pacco per bidirezionalita persona', N'FILE:PANDORA_PERSONE_GA.sql', N'Query xml per BIDREZIONALE PERSONA', N'Pandora.PERSONE_GA')
 GO
+INSERT [dbo].[PP81_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (99, N'BidiCo', N'pacco per bidirezionalita colleghi', N'FILE:PANDORA_COLLEGHI2.sql', N'Query xml per BIDREZIONALE COLLEGHI', N'Pandora.COLLEGHI2')
+GO
 
 
 SET IDENTITY_INSERT [dbo].[PP81_staging_dipendenze] ON 
@@ -43,6 +45,9 @@ INSERT [dbo].[PP81_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [
 GO
 INSERT [dbo].[PP81_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (188, N'BidiPe', N'DATI_INDIRIZZO', N'*', N'0', N'select {3} as ''@PERSONA_OID'',''PERSONA'' as ''!PERSONA_TABLE?'' from persona p join dati_indirizzo di on p.oid=di.persona where   di.oid={1}  and dbo.Get_SeAgentPWClient(''{6}'') >0', '	COD_COMUNE,INDIRIZZO,NUM_CIVICO,CAP,LOCALITA,TOPONIMO', '19,15,17,22,18,16')
 GO
+INSERT [dbo].[PP81_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (189, N'BidiCo', N'DIPENDENTE', N'*', N'0', N'WITH X as (select ROW_NUMBER() over (partition by DIPENDENTE.PERSONA, CNA_SISTEMA.OID order by DIPENDENTE.DATA_ASS desc) as InvPos, DIPENDENTE.PERSONA as ''@PERSONA_OID'', ''PERSONA'' as ''!PERSONA_TABLE?'', CNA_SISTEMA.OID as ''@CNA_SISTEMA_OID'' , DIPENDENTE.OID as  ''@DIPENDENTE_OID'' FROM DIPENDENTE join ENTE on ENTE.OID=DIPENDENTE.ENTE join CNA_SISTEMA on CNA_SISTEMA.ENTE=ENTE.OID and CNA_SISTEMA.GESTIONALE = ''P'') select * from X where InvPos=1 and [@DIPENDENTE_OID]={1}', NULL, NULL)
+GO
+
 SET IDENTITY_INSERT [dbo].[PP81_staging_dipendenze] OFF
 GO
 
@@ -138,3 +143,21 @@ begin
 end
 
 go
+
+
+--trigger condiviso
+--drop  trigger [dbo].[PEC_id_pandora]
+
+CREATE trigger [dbo].[PEC_id_pandora] on [dbo].[PEC] after insert
+as
+begin
+  SET NOCOUNT ON;
+  update p
+  set p.id_pandora = 'MO'+ cast(new.oid as varchar(20))
+  from pec p JOIN inserted AS new ON new.oid = p.oid 
+  where p.id_pandora is  null
+end;
+GO
+
+ALTER TABLE [dbo].[PEC] ENABLE TRIGGER [PEC_id_pandora]
+GO

@@ -1,0 +1,69 @@
+<blob ambiente="ALFA" classe="PERSONA" data_creazione="2022-07-05T14:20:14" provincia="45" rootpacco="PDanagrafiche_id" tipoevento="U" tipoxml="Pandora.PERSONE_GA" utente="CNAStaging">
+    <PDanagrafiche_id>
+        <oid>144703</oid>
+        <tipo_soggetto>P</tipo_soggetto>
+        <tipo_ente>P</tipo_ente>
+        <codice>P1147474</codice>
+        <cognome>ZEQO</cognome>
+        <nome>ARDIAN</nome>
+        <data_nascita>2000-02-24T00:00:00</data_nascita>
+        <luogo_nascita>ALBANIA</luogo_nascita>
+        <lingua>IT</lingua>
+        <PDinf>
+            <comune_ente_doc_riconoscimento>999999</comune_ente_doc_riconoscimento>
+        </PDinf>
+        <PDvarianti>
+            <forzatura_cod_fiscale>0</forzatura_cod_fiscale>
+            <codice_fiscale>ZQERDN00B24Z100T</codice_fiscale>
+            <omo_codice>0</omo_codice>
+            <codice_ufficio>002</codice_ufficio>
+            <data_inizio_validita>1888-11-11T00:00:00</data_inizio_validita>
+            <codice_sede>002</codice_sede>
+            <PDsedi>
+                <PDsede>
+                    <ute_upd>Md2Pandora</ute_upd>
+                    <recapito_dmag>0</recapito_dmag>
+                    <sede_fondo_dmag>0</sede_fondo_dmag>
+                    <cod_indirizzo>1</cod_indirizzo>
+                    <df>1</df>
+                    <rp>1</rp>
+                    <re>1</re>
+                    <tipo_mov>V</tipo_mov>
+                    <data_inizio>1900-01-01T00:00:00</data_inizio>
+                    <data_fine>2020-12-31T00:00:00</data_fine>
+                    <oid_dati_indirizzo>150935</oid_dati_indirizzo>
+                    <cap>42124</cap>
+                    <codice_comune>035033</codice_comune>
+                    <toponimo>VIA</toponimo>
+                    <indirizzo>SAMOGGIA</indirizzo>
+                    <num_civico>95        </num_civico>
+                    <comune>REGGIO NELL'EMILIA</comune>
+                    <codice_provincia>035</codice_provincia>
+                    <provincia>RE</provincia>
+                    <codice_nazione>ITA</codice_nazione>
+                </PDsede>
+                <PDsede>
+                    <ute_upd>Md2Pandora</ute_upd>
+                    <recapito_dmag>0</recapito_dmag>
+                    <sede_fondo_dmag>0</sede_fondo_dmag>
+                    <cod_indirizzo>2</cod_indirizzo>
+                    <df>1</df>
+                    <rp>0</rp>
+                    <re>1</re>
+                    <tipo_mov>N</tipo_mov>
+                    <data_inizio>2021-01-01T00:00:00</data_inizio>
+                    <oid_dati_indirizzo>169958</oid_dati_indirizzo>
+                    <cap>42124</cap>
+                    <codice_comune>035033</codice_comune>
+                    <toponimo>VIA</toponimo>
+                    <indirizzo>GAETANO BELLESIA</indirizzo>
+                    <num_civico>16        </num_civico>
+                    <comune>REGGIO NELL'EMILIA</comune>
+                    <codice_provincia>035</codice_provincia>
+                    <provincia>RE</provincia>
+                    <codice_nazione>ITA</codice_nazione>
+                </PDsede>
+            </PDsedi>
+        </PDvarianti>
+    </PDanagrafiche_id>
+</blob>

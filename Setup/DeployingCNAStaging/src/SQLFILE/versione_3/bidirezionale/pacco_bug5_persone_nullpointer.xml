@@ -1,0 +1,72 @@
+<blob ambiente="PROD" classe="DATI_INDIRIZZO" data_creazione="2022-07-04T16:27:21" provincia="45" rootpacco="PDanagrafiche_id" tipoevento="I" tipoxml="Pandora.PERSONE_GA" utente="CNAStaging">
+    <PDanagrafiche_id>
+        <oid>79614</oid>
+        <tipo_soggetto>P</tipo_soggetto>
+        <tipo_ente>P</tipo_ente>
+        <codice>P2025784</codice>
+        <cognome>ROMANAZZI</cognome>
+        <nome>MARIO</nome>
+        <data_nascita>1984-08-02T00:00:00</data_nascita>
+        <luogo_nascita>TARANTO</luogo_nascita>
+        <prov_nascita>TA</prov_nascita>
+        <lingua>IT</lingua>
+        <PDvarianti>
+            <stato_civile>2</stato_civile>
+            <codice_fiscale>RMNMRA84M02L049N</codice_fiscale>
+            <omo_codice>0</omo_codice>
+            <codice_ufficio>064</codice_ufficio>
+            <data_inizio_validita>2013-01-01T00:00:00</data_inizio_validita>
+            <codice_sede>064</codice_sede>
+            <PDsedi>
+                <PDsede>
+                    <ute_upd>Md2Pandora</ute_upd>
+                    <recapito_dmag>0</recapito_dmag>
+                    <sede_fondo_dmag>0</sede_fondo_dmag>
+                    <cod_indirizzo>2</cod_indirizzo>
+                    <df>1</df>
+                    <rp>0</rp>
+                    <re>1</re>
+                    <tipo_mov>V</tipo_mov>
+                    <data_inizio>2013-10-10T00:00:00</data_inizio>
+                    <data_fine>2019-07-31T00:00:00</data_fine>
+                    <oid_dati_indirizzo>94146</oid_dati_indirizzo>
+                    <cap>42021</cap>
+                    <codice_comune>035004</codice_comune>
+                    <toponimo>VIA</toponimo>
+                    <indirizzo>E. FERMI</indirizzo>
+                    <num_civico>23/1      </num_civico>
+                    <comune>BIBBIANO</comune>
+                    <codice_provincia>035</codice_provincia>
+                    <provincia>RE</provincia>
+                    <codice_nazione>ITA</codice_nazione>
+                </PDsede>
+                <PDsede>
+                    <ute_upd>Md2Pandora</ute_upd>
+                    <recapito_dmag>0</recapito_dmag>
+                    <sede_fondo_dmag>0</sede_fondo_dmag>
+                    <cod_indirizzo>4</cod_indirizzo>
+                    <df>1</df>
+                    <rp>0</rp>
+                    <re>1</re>
+                    <tipo_mov>N</tipo_mov>
+                    <data_inizio>2022-03-10T00:00:00</data_inizio>
+                    <oid_dati_indirizzo>176588</oid_dati_indirizzo>
+                    <cap>42021</cap>
+                    <codice_comune>035004</codice_comune>
+                    <toponimo>VIA</toponimo>
+                    <indirizzo>ENRICO FERMI</indirizzo>
+                    <num_civico>23/1      </num_civico>
+                    <comune>BIBBIANO</comune>
+                    <codice_provincia>035</codice_provincia>
+                    <provincia>RE</provincia>
+                    <codice_nazione>ITA</codice_nazione>
+                </PDsede>
+            </PDsedi>
+        </PDvarianti>
+        <PDcontatti>
+            <telefono>0522240064  </telefono>
+            <cellulare>3466618420   </cellulare>
+            <email>romanazzim@yahoo.it</email>
+        </PDcontatti>
+    </PDanagrafiche_id>
+</blob>

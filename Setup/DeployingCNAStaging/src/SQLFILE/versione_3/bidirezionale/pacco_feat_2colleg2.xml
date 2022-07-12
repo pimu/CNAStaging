@@ -1,0 +1,180 @@
+<blob ambiente="ALFA" classe="DATI_INDIRIZZO" data_creazione="2022-07-04T16:27:21" provincia="45" rootpacco="xanagrafiche_id" tipoevento="I" tipoxml="Pandora.COLLEGHI2" utente="CNAStaging">
+    <xanagrafiche_id>
+        <codice_azienda>18700018</codice_azienda>
+        <rs_azienda>CNA ASS. TERRITORIALE DI REGGIO E.</rs_azienda>
+        <oid>116106</oid>
+        <tipo_soggetto>P</tipo_soggetto>
+        <tipo_ente>P</tipo_ente>
+        <codice>P1133574</codice>
+        <cognome>SEZZI</cognome>
+        <nome>AZIO</nome>
+        <data_nascita>1959-04-19T00:00:00</data_nascita>
+        <luogo_nascita>MONTECCHIO EMILIA</luogo_nascita>
+        <prov_nascita>RE</prov_nascita>
+        <lingua>IT</lingua>
+        <varianti>
+          <forzatura_cod_fiscale>0</forzatura_cod_fiscale>
+          <codice_fiscale>SZZZAI59D19F463Q</codice_fiscale>
+          <omo_codice>0</omo_codice>
+          <cod_meccanografico>0054</cod_meccanografico>
+          <data_assunzione>2018-02-01T00:00:00</data_assunzione>
+          <data_licenziamento>2021-12-31T00:00:00</data_licenziamento>
+          <xsedi>
+            <xsede>
+              <ute_upd>Md2Pandora</ute_upd>
+              <recapito_dmag>0</recapito_dmag>
+              <sede_fondo_dmag>0</sede_fondo_dmag>
+              <cod_indirizzo>2</cod_indirizzo>
+              <df>1</df>
+              <rp>0</rp>
+              <re>1</re>
+              <tipo_mov>N</tipo_mov>
+              <data_inizio>2022-01-25T00:00:00</data_inizio>
+              <oid_dati_indirizzo>174668</oid_dati_indirizzo>
+              <cap>42020</cap>
+              <codice_comune>035030</codice_comune>
+              <toponimo>VIA</toponimo>
+              <indirizzo>GIOTTO</indirizzo>
+              <num_civico>4         </num_civico>
+              <comune>QUATTRO CASTELLA</comune>
+              <codice_provincia>035</codice_provincia>
+              <provincia>RE</provincia>
+              <codice_nazione>ITA</codice_nazione>
+            </xsede>
+          </xsedi>
+        </varianti>
+      </xanagrafiche_id>
+      <xanagrafiche_id>
+        <codice_azienda>03906254</codice_azienda>
+        <rs_azienda>CNA SERVIZI S.C.R.L.</rs_azienda>
+        <oid>116106</oid>
+        <tipo_soggetto>P</tipo_soggetto>
+        <tipo_ente>P</tipo_ente>
+        <codice>P1133574</codice>
+        <cognome>SEZZI</cognome>
+        <nome>AZIO</nome>
+        <data_nascita>1959-04-19T00:00:00</data_nascita>
+        <luogo_nascita>MONTECCHIO EMILIA</luogo_nascita>
+        <prov_nascita>RE</prov_nascita>
+        <lingua>IT</lingua>
+        <varianti>
+          <forzatura_cod_fiscale>0</forzatura_cod_fiscale>
+          <codice_fiscale>SZZZAI59D19F463Q</codice_fiscale>
+          <omo_codice>0</omo_codice>
+          <cod_meccanografico>0089</cod_meccanografico>
+          <data_assunzione>2018-02-07T00:00:00</data_assunzione>
+          <xsedi>
+            <xsede>
+              <ute_upd>Md2Pandora</ute_upd>
+              <recapito_dmag>0</recapito_dmag>
+              <sede_fondo_dmag>0</sede_fondo_dmag>
+              <cod_indirizzo>2</cod_indirizzo>
+              <df>1</df>
+              <rp>0</rp>
+              <re>1</re>
+              <tipo_mov>N</tipo_mov>
+              <data_inizio>2022-01-25T00:00:00</data_inizio>
+              <oid_dati_indirizzo>174668</oid_dati_indirizzo>
+              <cap>42020</cap>
+              <codice_comune>035030</codice_comune>
+              <toponimo>VIA</toponimo>
+              <indirizzo>GIOTTO</indirizzo>
+              <num_civico>4         </num_civico>
+              <comune>QUATTRO CASTELLA</comune>
+              <codice_provincia>035</codice_provincia>
+              <provincia>RE</provincia>
+              <codice_nazione>ITA</codice_nazione>
+            </xsede>
+          </xsedi>
+        </varianti>
+      </xanagrafiche_id>
+      <xanagrafiche_id>
+        <codice_azienda>090A1616</codice_azienda>
+        <rs_azienda>ECIPAR SCRL FORMAZ.SERVIZI INNOV.PER L'ARTIGIANATO PMI</rs_azienda>
+        <oid>116106</oid>
+        <tipo_soggetto>P</tipo_soggetto>
+        <tipo_ente>P</tipo_ente>
+        <codice>P1133574</codice>
+        <cognome>SEZZI</cognome>
+        <nome>AZIO</nome>
+        <data_nascita>1959-04-19T00:00:00</data_nascita>
+        <luogo_nascita>MONTECCHIO EMILIA</luogo_nascita>
+        <prov_nascita>RE</prov_nascita>
+        <lingua>IT</lingua>
+        <varianti>
+          <forzatura_cod_fiscale>0</forzatura_cod_fiscale>
+          <codice_fiscale>SZZZAI59D19F463Q</codice_fiscale>
+          <omo_codice>0</omo_codice>
+          <cod_meccanografico>0006</cod_meccanografico>
+          <data_assunzione>2019-03-27T00:00:00</data_assunzione>
+          <data_licenziamento>2022-06-22T00:00:00</data_licenziamento>
+          <xsedi>
+            <xsede>
+              <ute_upd>Md2Pandora</ute_upd>
+              <recapito_dmag>0</recapito_dmag>
+              <sede_fondo_dmag>0</sede_fondo_dmag>
+              <cod_indirizzo>2</cod_indirizzo>
+              <df>1</df>
+              <rp>0</rp>
+              <re>1</re>
+              <tipo_mov>N</tipo_mov>
+              <data_inizio>2022-01-25T00:00:00</data_inizio>
+              <oid_dati_indirizzo>174668</oid_dati_indirizzo>
+              <cap>42020</cap>
+              <codice_comune>035030</codice_comune>
+              <toponimo>VIA</toponimo>
+              <indirizzo>GIOTTO</indirizzo>
+              <num_civico>4         </num_civico>
+              <comune>QUATTRO CASTELLA</comune>
+              <codice_provincia>035</codice_provincia>
+              <provincia>RE</provincia>
+              <codice_nazione>ITA</codice_nazione>
+            </xsede>
+          </xsedi>
+        </varianti>
+      </xanagrafiche_id>
+      <xanagrafiche_id>
+        <codice_azienda>18700018</codice_azienda>
+        <rs_azienda>CNA ASS. TERRITORIALE DI REGGIO E.</rs_azienda>
+        <oid>116106</oid>
+        <tipo_soggetto>P</tipo_soggetto>
+        <tipo_ente>P</tipo_ente>
+        <codice>P1133574</codice>
+        <cognome>SEZZI</cognome>
+        <nome>AZIO</nome>
+        <data_nascita>1959-04-19T00:00:00</data_nascita>
+        <luogo_nascita>MONTECCHIO EMILIA</luogo_nascita>
+        <prov_nascita>RE</prov_nascita>
+        <lingua>IT</lingua>
+        <varianti>
+          <forzatura_cod_fiscale>0</forzatura_cod_fiscale>
+          <codice_fiscale>SZZZAI59D19F463Q</codice_fiscale>
+          <omo_codice>0</omo_codice>
+          <cod_meccanografico>0072</cod_meccanografico>
+          <data_assunzione>2022-01-03T00:00:00</data_assunzione>
+          <xsedi>
+            <xsede>
+              <ute_upd>Md2Pandora</ute_upd>
+              <recapito_dmag>0</recapito_dmag>
+              <sede_fondo_dmag>0</sede_fondo_dmag>
+              <cod_indirizzo>2</cod_indirizzo>
+              <df>1</df>
+              <rp>0</rp>
+              <re>1</re>
+              <tipo_mov>N</tipo_mov>
+              <data_inizio>2022-01-25T00:00:00</data_inizio>
+              <oid_dati_indirizzo>174668</oid_dati_indirizzo>
+              <cap>42020</cap>
+              <codice_comune>035030</codice_comune>
+              <toponimo>VIA</toponimo>
+              <indirizzo>GIOTTO</indirizzo>
+              <num_civico>4         </num_civico>
+              <comune>QUATTRO CASTELLA</comune>
+              <codice_provincia>035</codice_provincia>
+              <provincia>RE</provincia>
+              <codice_nazione>ITA</codice_nazione>
+            </xsede>
+          </xsedi>
+        </varianti>
+      </xanagrafiche_id>
+</blob>
