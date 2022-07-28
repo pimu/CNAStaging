@@ -1,0 +1,50 @@
+<blob ambiente="PROD" classe="DIPENDENTE" data_creazione="2022-07-26T20:59:39" provincia="45" rootpacco="xanagrafiche_id" tipoevento="U" tipoxml="Pandora.COLLEGHI2" utente="CNAStaging">
+    <xanagrafiche_id>
+        <codice_azienda>03906254</codice_azienda>
+        <rs_azienda>CNA SERVIZI S.C.R.L.</rs_azienda>
+        <oid>1352</oid>
+        <tipo_soggetto>P</tipo_soggetto>
+        <tipo_ente>P</tipo_ente>
+        <codice>P2005013</codice>
+        <cognome>FERRETTI</cognome>
+        <nome>VALERIA</nome>
+        <data_nascita>1974-08-08T00:00:00</data_nascita>
+        <luogo_nascita>CORREGGIO</luogo_nascita>
+        <prov_nascita>RE</prov_nascita>
+        <lingua>IT</lingua>
+        <varianti>
+            <forzatura_cod_fiscale>0</forzatura_cod_fiscale>
+            <stato_civile>2</stato_civile>
+            <codice_fiscale>FRRVLR74M48D037K</codice_fiscale>
+            <omo_codice>0</omo_codice>
+            <cod_meccanografico>0290</cod_meccanografico>
+            <data_assunzione>1996-05-20T00:00:00</data_assunzione>
+            <xsedi>
+                <xsede>
+                    <ute_upd>Md2Pandora</ute_upd>
+                    <recapito_dmag>0</recapito_dmag>
+                    <sede_fondo_dmag>0</sede_fondo_dmag>
+                    <cod_indirizzo>1</cod_indirizzo>
+                    <df>1</df>
+                    <rp>0</rp>
+                    <re>1</re>
+                    <tipo_mov>V</tipo_mov>
+                    <data_inizio>1900-01-01T00:00:00</data_inizio>
+                    <oid_dati_indirizzo>56327</oid_dati_indirizzo>
+                    <cap>42018</cap>
+                    <codice_comune>035037</codice_comune>
+                    <toponimo>VIA</toponimo>
+                    <indirizzo>G.PUCCINI</indirizzo>
+                    <num_civico>20        </num_civico>
+                    <comune>SAN MARTINO IN RIO</comune>
+                    <codice_provincia>035</codice_provincia>
+                    <provincia>RE</provincia>
+                    <codice_nazione>ITA</codice_nazione>
+                </xsede>
+            </xsedi>
+        </varianti>
+        <xcontatti>
+            <email>VALERIA@BONARETTI.COM</email>
+        </xcontatti>
+    </xanagrafiche_id>
+</blob>

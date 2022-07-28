@@ -1,0 +1,39 @@
+<blob ambiente="ALFA" classe="servizi_comprati" data_creazione="2020-04-01T09:52:55" provincia="12" rootpacco="pers" tipoevento="I" tipoxml="Md.Persona" utente="CNAStaging">
+    <pers>
+  <codice>AP000449</codice>
+  <ver_mdpand>3.2022.07.22</ver_mdpand>
+  <cod_fiscale>PNCMRP56S41C034C</cod_fiscale>
+  <cognome>PANACCIONE </cognome>
+  <nome>MARIA PIA </nome>
+  <data_nascita>1956-11-01</data_nascita>
+  <comune_nascita>060019</comune_nascita>
+  <sesso>F</sesso>
+  <codice_lingua>I</codice_lingua>
+  <forzatura_cf>0</forzatura_cf>
+  <data_inizio_validita>2021-01-01</data_inizio_validita>
+  <ai_oid>8116</ai_oid>
+  <clientep>
+    <delega_cassetto_fiscale>0</delega_cassetto_fiscale>
+    <ini_cliente>2022-07-01T00:00:00</ini_cliente>
+  </clientep>
+  <indirizzi>
+    <indirizzo_i>
+      <tipo>RE</tipo>
+      <codice_part>12</codice_part>
+      <id_anagrafica>8116</id_anagrafica>
+      <prog_vr>1</prog_vr>
+      <cod_indirizzo>1</cod_indirizzo>
+      <toponimo>VIA</toponimo>
+      <indirizzo>TERELLE</indirizzo>
+      <num_civico>58</num_civico>
+      <cod_comune>060019</cod_comune>
+      <cap>03043</cap>
+      <nazione>ITA</nazione>
+      <data_var_indirizzo>2020-01-01T00:00:00</data_var_indirizzo>
+      <flgre>1</flgre>
+      <flgdf>0</flgdf>
+      <flgrp>0</flgrp>
+    </indirizzo_i>
+  </indirizzi>
+</pers>
+</blob>

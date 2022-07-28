@@ -1,0 +1,48 @@
+<blob ambiente="ALFA" classe="DATI_INDIRIZZO" data_creazione="2022-07-04T16:27:21" provincia="45" rootpacco="xanagrafiche_id" tipoevento="I" tipoxml="Pandora.COLLEGHI2" utente="CNAStaging">
+  <xanagrafiche_id>
+    <codice_azienda>03906254</codice_azienda>
+    <rs_azienda>CNA SERVIZI S.C.R.L.</rs_azienda>
+    <oid>164468</oid>
+    <tipo_soggetto>P</tipo_soggetto>
+    <tipo_ente>P</tipo_ente>
+    <codice>P1162949</codice>
+    <cognome>RUGGIERO</cognome>
+    <nome>LORY</nome>
+    <data_nascita>1994-05-20T00:00:00</data_nascita>
+    <luogo_nascita>SAN GIOVANNI ROTONDO</luogo_nascita>
+    <prov_nascita>FG</prov_nascita>
+    <lingua>IT</lingua>
+    <varianti>
+      <codice_fiscale>RGGLRY94E60H926C</codice_fiscale>
+      <omo_codice>0</omo_codice>
+      <cod_meccanografico>0934</cod_meccanografico>
+      <data_assunzione>2022-06-02T00:00:00</data_assunzione>
+      <xsedi>
+        <xsede>
+          <ute_upd>Md2Pandora</ute_upd>
+          <recapito_dmag>0</recapito_dmag>
+          <sede_fondo_dmag>0</sede_fondo_dmag>
+          <cod_indirizzo>1</cod_indirizzo>
+          <df>1</df>
+          <rp>0</rp>
+          <re>1</re>
+          <tipo_mov>N</tipo_mov>
+          <data_inizio>1900-01-01T00:00:00</data_inizio>
+          <oid_dati_indirizzo>193371</oid_dati_indirizzo>
+          <cap>41121</cap>
+          <codice_comune>036023</codice_comune>
+          <toponimo>VIALE</toponimo>
+          <indirizzo>VIRGINIA REITER</indirizzo>
+          <num_civico>1         </num_civico>
+          <comune>MODENA</comune>
+          <codice_provincia>036</codice_provincia>
+          <provincia>MO</provincia>
+          <codice_nazione>ITA</codice_nazione>
+        </xsede>
+      </xsedi>
+    </varianti>
+    <xcontatti>
+      <email>LORYRUGGIERO94@GMAIL.COM</email>
+    </xcontatti>
+  </xanagrafiche_id>
+</blob>
