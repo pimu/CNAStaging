@@ -23,6 +23,10 @@ VALUES ('anagrafiche.gestoreAnagrafico.tappoPandora2Md', 'tappoPandora2Md', 'dat
 go
 
 
+select * from MD_PP10.neb.CONFIGURAZIONI where chiave like '%anagrafiche.gestoreAnagrafico%'
+select * from MD_PP12.neb.CONFIGURAZIONI where chiave like '%anagrafiche.gestoreAnagrafico%'
+select * from MD_PP81.neb.CONFIGURAZIONI where chiave like '%anagrafiche.gestoreAnagrafico%'
+select * from MD_PP45.neb.CONFIGURAZIONI where chiave like '%anagrafiche.gestoreAnagrafico%'
 
 
 

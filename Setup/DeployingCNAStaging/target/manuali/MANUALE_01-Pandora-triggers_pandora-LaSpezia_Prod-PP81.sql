@@ -5,7 +5,7 @@
 
 -- attenzione alla data tappo!
 declare @dDataTappo varchar(20); -- datetime
-set @dDataTappo = '2099-12-31' --cast('2099-12-31' as datetime);
+set @dDataTappo = '2022-05-19' --cast('2099-12-31' as datetime);
 
 INSERT INTO CONFIGURAZIONI(CHIAVE, NOME, DESCRIZIONE, CHIAVE_PADRE, VALORE_INIZIALE)
 VALUES ('anagrafiche.gestoreAnagrafico.tappoPandora2Md', 'tappoPandora2Md', 'data limite del gestore anagrafico. tutte le aziende con data cessazione servizi fino a questa data NON verranno allineate.   ###### inserire data in forma AAAA-MM-GG come variabile di server o di partizione',
@@ -24,6 +24,7 @@ INSERT INTO CONFIGURAZIONI_VALORI_PART(CHIAVE, CODICE_PART, VALORE)
 SELECT distinct 'anagrafiche.gestoreAnagrafico.escludiAzienda', codice_part, 'G1014502' FROM partizioni  where codice_part <> 'BASE'
 ;
 */
+
 
  
  -- drop    FUNCTION [dbo].[Get_SeHaServizio]
