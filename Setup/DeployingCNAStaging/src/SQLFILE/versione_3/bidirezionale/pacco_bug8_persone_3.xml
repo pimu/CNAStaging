@@ -1,0 +1,46 @@
+<blob ambiente="PROD" classe="PERSONA" data_creazione="2022-07-29T09:19:00" provincia="45" rootpacco="PDanagrafiche_id" tipoevento="U" tipoxml="Pandora.PERSONE_GA" utente="CNAStaging">
+    <PDanagrafiche_id>
+        <oid>130419</oid>
+        <tipo_soggetto>P</tipo_soggetto>
+        <tipo_ente>P</tipo_ente>
+        <codice>P1140301</codice>
+        <cognome>HAJMI</cognome>
+        <nome>YOUSSEF</nome>
+        <data_nascita>1995-10-17T00:00:00</data_nascita>
+        <luogo_nascita>MAROCCO</luogo_nascita>
+        <lingua>IT</lingua>
+        <PDvarianti>
+            <codice_fiscale>HJMYSF95R17Z330R</codice_fiscale>
+            <omo_codice>0</omo_codice>
+            <codice_ufficio>075</codice_ufficio>
+            <data_inizio_validita>2018-01-01T00:00:00</data_inizio_validita>
+            <codice_sede>075</codice_sede>
+            <PDsedi>
+                <PDsede>
+                    <ute_upd>Md2Pandora</ute_upd>
+                    <recapito_dmag>0</recapito_dmag>
+                    <sede_fondo_dmag>0</sede_fondo_dmag>
+                    <cod_indirizzo>1</cod_indirizzo>
+                    <df>1</df>
+                    <rp>0</rp>
+                    <re>1</re>
+                    <tipo_mov>N</tipo_mov>
+                    <data_inizio>1900-01-01T00:00:00</data_inizio>
+                    <oid_dati_indirizzo>135562</oid_dati_indirizzo>
+                    <cap>42124</cap>
+                    <codice_comune>035033</codice_comune>
+                    <toponimo>VIA</toponimo>
+                    <indirizzo>ALDO BAGNI</indirizzo>
+                    <num_civico>2/1       </num_civico>
+                    <comune>REGGIO NELL'EMILIA</comune>
+                    <codice_provincia>035</codice_provincia>
+                    <provincia>RE</provincia>
+                    <codice_nazione>ITA</codice_nazione>
+                </PDsede>
+            </PDsedi>
+        </PDvarianti>
+        <PDcontatti>
+            <email>YOU245@HOTMAIL.IT</email>
+        </PDcontatti>
+    </PDanagrafiche_id>
+</blob>

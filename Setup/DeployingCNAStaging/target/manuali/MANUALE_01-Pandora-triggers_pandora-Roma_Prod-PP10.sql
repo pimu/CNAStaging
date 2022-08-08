@@ -25,8 +25,6 @@ SELECT distinct 'anagrafiche.gestoreAnagrafico.escludiAzienda', codice_part, 'G1
 ;
 */
 
-select * from CONFIGURAZIONI_VALORI_PART where chiave like '%anagrafiche.gestoreAnagrafico%'
-
  
  -- drop    FUNCTION [dbo].[Get_SeHaServizio]
  go

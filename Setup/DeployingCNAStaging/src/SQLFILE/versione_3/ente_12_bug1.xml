@@ -1,0 +1,107 @@
+<blob ambiente="PROD" classe="anagrafiche_id" data_creazione="2022-07-29T17:06:28" provincia="10" rootpacco="ente" tipoevento="U" tipoxml="Md.Ente" utente="CNAStaging">
+    <ente>
+        <cod>AP001539</cod>
+        <ver_mdpand>3.2022.07.11</ver_mdpand>
+        <natura_giuridica>025</natura_giuridica>
+        <tipo_anagrafica>G</tipo_anagrafica>
+        <cod_fiscale>0000008601511002</cod_fiscale>
+        <partita_iva>08601511002</partita_iva>
+        <ragione_sociale>PINOCCHIO DI A. CATTALANI &amp; C. SAS</ragione_sociale>
+        <omo_codice>0</omo_codice>
+        <cod_attiv_istat_2007>477836</cod_attiv_istat_2007>
+        <telefono>064885589</telefono>
+        <cellulare>338/4550790</cellulare>
+        <email>amministrazionegruppopepi@gmail.com</email>
+        <telefono_sec>06/3725152 amministrazione</telefono_sec>
+        <email_sec>alepepi@me.com</email_sec>
+        <start_up>0</start_up>
+        <solo_iscritto_cciaa>0</solo_iscritto_cciaa>
+        <no_impresa>0</no_impresa>
+        <codice_lingua>I</codice_lingua>
+        <cliente_cna>
+            <cod_ufficio>009</cod_ufficio>
+            <ini_cliente>1888-11-11T00:00:00</ini_cliente>
+            <data_inizio_validita>2020-06-01</data_inizio_validita>
+            <delega_cassetto_fiscale>0</delega_cassetto_fiscale>
+            <delega_fatture_elettroniche>0</delega_fatture_elettroniche>
+            <conai_importatore>0</conai_importatore>
+            <conai_esportatore>0</conai_esportatore>
+            <conai_produttore>0</conai_produttore>
+            <conai_utilizzatore>0</conai_utilizzatore>
+        </cliente_cna>
+        <impresa>
+            <autotrasportatore>
+                <trasporti_internazionali>0</trasporti_internazionali>
+            </autotrasportatore>
+        </impresa>
+        <sedi_attuali_md>
+            <dati_attuali_sedi>
+                <cod_insed>1</cod_insed>
+                <toponimo>VIALE </toponimo>
+                <indirizzo>DELLE MILIZIE </indirizzo>
+                <num_civico>138</num_civico>
+                <cod_comune>058091</cod_comune>
+                <localita>ROMA</localita>
+                <cap>00192</cap>
+                <nazione>ITA</nazione>
+                <recapito_dmag>0</recapito_dmag>
+                <sede_fondo_dmag>0</sede_fondo_dmag>
+                <sl>1</sl>
+                <inizio_sl>1900-01-01T00:00:00</inizio_sl>
+                <df>0</df>
+                <ue>0</ue>
+                <rp>0</rp>
+                <ul>0</ul>
+                <up>0</up>
+                <sede_chiusa_inizio>1900-01-01T00:00:00</sede_chiusa_inizio>
+                <sl_attuale>1</sl_attuale>
+                <df_attuale>0</df_attuale>
+                <ue_attuale>0</ue_attuale>
+                <rp_attuale>0</rp_attuale>
+            </dati_attuali_sedi>
+        </sedi_attuali_md>
+        <indipendenti>
+            <dati_indipendenti>
+                <pers>
+                    <codice>AP001540</codice>
+                    <cod_fiscale>CTTNLS77D59H501U</cod_fiscale>
+                    <cognome>CATTALANI</cognome>
+                    <nome>ANNALISA</nome>
+                    <data_nascita>1977-04-19</data_nascita>
+                    <comune_nascita>058091</comune_nascita>
+                    <sesso>F</sesso>
+                    <forzatura_cf>0</forzatura_cf>
+                </pers>
+                <indip>
+                    <cod_persona>1</cod_persona>
+                    <agricolo>0</agricolo>
+                    <titolare_per_delega>0</titolare_per_delega>
+                </indip>
+            </dati_indipendenti>
+        </indipendenti>
+        <servizi_comprati>
+            <dati_servizio_comprato>
+                <codice_servizio>S01000</codice_servizio>
+                <id_servizio_offerto>000024</id_servizio_offerto>
+                <id_servizio_comprato>016022</id_servizio_comprato>
+                <inizio_servizio>2020-09-02</inizio_servizio>
+                <coduff_servcomp>009</coduff_servcomp>
+                <sc_motivo_inizio>1</sc_motivo_inizio>
+                <codice_azienda_erogante>G1000003</codice_azienda_erogante>
+                <codice_raggr_fatt>2005</codice_raggr_fatt>
+                <descr_raggr_fatt>CRESCENZI GIOVANNI</descr_raggr_fatt>
+                <a_cura_di_sc>Crescenzi Giovanni</a_cura_di_sc>
+                <produzione_elaborati_fine_anno>0</produzione_elaborati_fine_anno>
+            </dati_servizio_comprato>
+        </servizi_comprati>
+        <tab_cura_di_md>
+            <dati_tab_cura_di_md>
+                <id_cura_di>10</id_cura_di>
+                <codice_cura_di>10</codice_cura_di>
+                <descrizione>Crescenzi Giovanni</descrizione>
+                <inizio>1888-11-11</inizio>
+                <cod>10</cod>
+            </dati_tab_cura_di_md>
+        </tab_cura_di_md>
+    </ente>
+</blob>

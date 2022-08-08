@@ -334,14 +334,6 @@ GO
 
 
 
-
-select * from associativitest.[PandoraProd10_AndreaB].dbo
-
-
-
-
-
-
 delete from [obs].Md_Properties;
 GO
 ALTER TABLE [obs].[Md_Properties] DROP CONSTRAINT DF_Md_Properties_GolemUser;
@@ -367,24 +359,6 @@ if (not(exists(select * from [obs].subscription where name=(@nomeStaging))))
 	select @nomeStaging,@descrStaging,1,0,coalesce(cast((select MAX(oid) from [obs].ops_log_all) as varchar(12)),0),0,1 
 
 
-select * from pandoraprod10.[obs].subscription
-select * from pandoraprod12.[obs].subscription
-select * from pandoraprod81.[obs].subscription
+select * from [obs].subscription
 --- fine Roba Pietro/Agnese  (eseguita su PandoraProd10_LauraC)
  
- select * from pandoraalfa10.[obs].subscription
- select * from pandoraprod10.[obs].subscription
-
- --update pandoraprod10.[obs].subscription set subs_log_last_oid = 0 , ops_log_last_oid = 0 where name = 'StagingPanP10'
-
- select top 100 * from pandoraprod12.obs.ops_log_all order by 1 desc;
-  select top 100 * from pandoraalfa10.obs.ops_log_all order by 1 desc;
-
-    select top 100 * from pandoraalfa10.dbo.anagrafiche_vr av order by av.data_upd desc;
-	    select top 100 * from PandoraProd10.dbo.anagrafiche_vr av order by av.data_upd desc;
-
-
-
- select top 100 * from pandoraprod12.obs.ops_log_all order by 1 desc;
-  select top 100 * from PandoraProd12.dbo.anagrafiche_id av order by av.data_upd desc;
-

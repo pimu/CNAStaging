@@ -23,10 +23,6 @@ VALUES ('anagrafiche.gestoreAnagrafico.tappoPandora2Md', 'tappoPandora2Md', 'dat
 go
 
 
-select * from MD_PP10.neb.CONFIGURAZIONI where chiave like '%anagrafiche.gestoreAnagrafico%'
-select * from MD_PP12.neb.CONFIGURAZIONI where chiave like '%anagrafiche.gestoreAnagrafico%'
-select * from MD_PP81.neb.CONFIGURAZIONI where chiave like '%anagrafiche.gestoreAnagrafico%'
-select * from MD_PP45.neb.CONFIGURAZIONI where chiave like '%anagrafiche.gestoreAnagrafico%'
 
 
 
@@ -44,7 +40,7 @@ GO
 INSERT [dbo].[PanP81_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (103, N'MdPers', N'pacco per gestire i dati anag delle persone', N'FILE:MD_PERSONA.SQL', N'queryxml per perso fisiche', N'Md.Persona')
 GO
 
-delete from [dbo].[PanP81_staging_dipendenze] where oid between 2 and 31;
+delete from [dbo].[PanP81_staging_dipendenze] where oid between 2 and 28;
 go
 
 SET IDENTITY_INSERT [dbo].[PanP81_staging_dipendenze] ON 
