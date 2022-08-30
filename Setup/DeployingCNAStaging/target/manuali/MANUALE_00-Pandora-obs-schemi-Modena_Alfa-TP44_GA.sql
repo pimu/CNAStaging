@@ -332,7 +332,7 @@ IF  NOT EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[obs].[M
 	) ON [PRIMARY]
 GO
 
-select * from [obs].Md_Properties;
+
 
 delete from [obs].Md_Properties;
 GO

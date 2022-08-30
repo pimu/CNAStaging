@@ -8,7 +8,7 @@ GO
 
 -- attenzione alla data tappo!
 declare @dDataTappo VARCHAR(20); --datetime;
-set @dDataTappo = '2022-08-30'; -- cast('2099-12-31' as datetime);
+set @dDataTappo = '2099-12-31'; -- cast('2099-12-31' as datetime);
 
 INSERT INTO  neb.CONFIGURAZIONI(CHIAVE, NOME, DESCRIZIONE, CHIAVE_PADRE, VALORE_INIZIALE)
 VALUES ('anagrafiche', 'anagrafiche', 'Chiavi di configurazione ricevitore Pandora->Md', NULL, NULL)
@@ -40,15 +40,14 @@ GO
 INSERT [dbo].[PanTP44_GA_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (103, N'MdPers', N'pacco per gestire i dati anag delle persone', N'FILE:MD_PERSONA.SQL', N'queryxml per perso fisiche', N'Md.Persona')
 GO
 
-select distinct pacco from   [dbo].[PanTP44_GA_staging_dipendenze] where oid between 3 and 31;
-
-delete from [dbo].[PanTP44_GA_staging_dipendenze] where oid between 3 and 31;
+delete from [dbo].[PanTP44_GA_staging_dipendenze] where oid between 2 and 28;
 go
 
 SET IDENTITY_INSERT [dbo].[PanTP44_GA_staging_dipendenze] ON 
 GO
 
- 
+INSERT [dbo].[PanTP44_GA_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (2, N'ANAGID', N'Anagrafiche_id', N'Z', N'0', N'select {1} as [@PARAM3], ''Anagrafiche_id'' as [@PARAM2], ''*'' as [@PARAM1], CONVERT(VARCHAR(32),0x000000000000000000000000,1) as ''!Anagrafiche_id_PKEY?'' FROM Anagrafiche_id WHERE OID={1}', NULL, NULL)
+GO
 INSERT [dbo].[PanTP44_GA_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (3, N'MdEnte', N'servizi_comprati', N'*', N'0', N'select id_servizio_comp as ''@id_serv_comp'' ,sc.codice_part as ''@codice_part'',sc.id_cliente as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName from servizi_comprati sc where    dbo.Get_SeHaServizio( sc.codice_part,sc.id_cliente ) >0     and sc.id={1}', N'Data_inizio_validita,Data_fine_validita,a_cura_di,id_centro_gest,codice_sede,campo_prov,campo_prov_2,nota_prov,nota_prov_2,dec_prov,dec_prov_2,id_motivo_inizio,id_motivo_fine,codice_segmento,id_raggruppamento_fatture,riferimento_commerciale,produzione_elaborati_fine_anno,id_anagrafica_ft,email', N'9,21,22,10,12,7,6,25,26,5,33,32,23,24,29,31,33,19,34')
 GO
 INSERT [dbo].[PanTP44_GA_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (4, N'MdEnte', N'indipendenti', N'*', N'0', N'select i.codice_part as ''@codice_part'',i.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName  
