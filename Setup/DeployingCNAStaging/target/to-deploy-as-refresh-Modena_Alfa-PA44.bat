@@ -23,7 +23,7 @@ copy src\OperationsSourceMapping.map	\\broker2\Software\CnaStagingForPandora\PA4
 copy src\StagingClassesMapping.map	    \\broker2\Software\CnaStagingForPandora\PA44
 
 rem copy customized file .config if present
-if EXIST target\CNAStagingForPandora_Service_exe-ReggioEmilia_Alfa-PA44.config (copy target\CNAStagingForPandora_Service_exe-ReggioEmilia_Alfa-PA44.config \\broker2\Software\CnaStagingForPandora\PA44\CNAStaging.Service.exe.config) ELSE (echo CNAStaging.Service.exe.config NOT copied!)
+if EXIST target\CNAStagingForPandora_Service_exe-Modena_Alfa-PA44.config (copy target\CNAStagingForPandora_Service_exe-Modena_Alfa-PA44.config \\broker2\Software\CnaStagingForPandora\PA44\CNAStaging.Service.exe.config) ELSE (echo CNAStaging.Service.exe.config NOT copied!)
 
 sc \\broker2 stop CnaStagingForPandora_PA44.Service 
 rem era start la riga precedente, ma accendere una coda senza consapevolezza ?? male
