@@ -1,7 +1,7 @@
-select cast(coalesce((
+select cast(coalesce(( 
 --select (
 select ai.codice as 'ente/cod'
-,'3.2022.03.10' as 'ente/ver_mdpand'
+,'2022.08.08' as 'ente/ver_mdpand'
 ,av.codice_natura_giuridica as 'ente/natura_giuridica'
 ,ai.sigla as 'ente/sigla'
 ,ai.data_inizio_iva as 'ente/data_ini_attiv_iva'
@@ -9,10 +9,8 @@ select ai.codice as 'ente/cod'
 ,ai.tipo_ente as 'ente/tipo_anagrafica'
 ,replicate('0', 16 - len(av.codice_fiscale)) +av.codice_fiscale as 'ente/cod_fiscale'
 ,av.partita_iva as 'ente/partita_iva'
-,case
-	when av.ragione_sociale is not null then av.ragione_sociale 
-	else av.dati_identificativi
-end as 'ente/ragione_sociale'
+,av.codice_mestiere as 'ente/codice_mestiere'
+,coalesce(av.ragione_sociale,av.dati_identificativi) as 'ente/ragione_sociale'
 ,av.omo_codice as 'ente/omo_codice'
 ,rtrim(av.codice_ateco) as 'ente/cod_attiv_istat_2007'
 ,rtrim(av.codice_ateco_sec) as 'ente/cod_attiv_istat_2007_sec'
@@ -21,12 +19,16 @@ end as 'ente/ragione_sociale'
 ,cc.fax as 'ente/fax'
 ,cc.cellulare as 'ente/cellulare'
 ,cc.email as 'ente/email'
+,cc.telefono2 as 'ente/telefono_sec'
+,cc.cellulare2 as 'ente/cellulare_sec'
+,cc.email2 as 'ente/email_sec'
 ,inf.sezione as 'ente/sezione'
 ,inf.tipo_ini_attiv  as 'ente/tipo_ini_attiv'
 ,inf.start_up  as 'ente/start_up'
-,inf.solo_iscritto_cciaa  as 'ente/solo_iscritto_cciaa'
+,case when inf.solo_iscritto_cciaa = '1' then 'S' else inf.solo_iscritto_cciaa end  as 'ente/solo_iscritto_cciaa'
 ,inf.no_impresa  as 'ente/no_impresa'
-,inf.pmi  as 'ente/pmi'   
+--,inf.pmi  as 'ente/pmi'   
+,(select top 1 codice from lista_valori lv where lv.id_lista_valori=inf.id_pmi and lv.nome_campo='pmi' and lv.codice_part=av.codice_part) as 'ente/pmi'
 ,inf.pratiche_iscr_in_cna as 'ente/pratiche_iscr_in_cna'
 ,inf.data_adesione_consorzio as 'ente/data_adesione_consorzio'
 ,(select top 1 codice from lista_valori lv where lv.id_lista_valori=inf.id_ditte_no_profit and lv.nome_campo='ditte_no_profit' and lv.codice_part=av.codice_part) as 'ente/ditte_no_profit'
@@ -42,8 +44,16 @@ end as 'ente/ragione_sociale'
 ,inf.inps_data_num_dip as 'ente/data_num_dip_inps'  
 ,inf.inps_num_dip as 'ente/num_dip_inps' 
 
+,(select top 1 codice from lista_valori lv where lv.id_lista_valori=inf.id_invio_posta and lv.nome_campo='invio_posta' and lv.codice_part=av.codice_part) as 'ente/invio_posta'
+,(select top 1 codice from lista_valori lv where lv.id_lista_valori=inf.id_invio_newsletter and lv.nome_campo='inv_newsletter' and lv.codice_part=av.codice_part) as 'ente/inv_newsletter'
+,(select top 1 codice from lista_valori lv where lv.id_lista_valori=inf.id_adesione_consorzio and lv.nome_campo='adesione_consorzio' and lv.codice_part=av.codice_part) as 'ente/adesione_consorzio'
+,inf.data_fine_consorzio as 'ente/data_fine_consorzio'
+,rtrim(av.codice_ateco_ter) as 'ente/cod_attiv_istat_2007_ter'
+,rtrim(av.codice_ateco_quarta) as 'ente/cod_attiv_istat_2007_quarta'
+,rtrim(av.cod_attiv_sind_sec) as 'ente/cod_attiv_sind_sec'
+,case when (coalesce(av.codice_lingua,'IT') = 'IT') then 'I' else case when av.codice_lingua = 'DE' then 'T' else null end end as 'ente/codice_lingua' --- GESTIRE LA CASISTICA I che sbianca a null su MD
 
- ,isnull(av.cod_ufficio_principale,
+,isnull(av.cod_ufficio_principale,
  isnull((select top 1 sc.codice_sede  from servizi_comprati sc
  join servizi s on s.id_servizio=sc.id_servizio and s.codice like 'cli%' 
  where  sc.id_cliente=av.id_anagrafica ORDER BY SC.DATA_FINE_VALIDITA DESC),
@@ -59,7 +69,7 @@ end as 'ente/ragione_sociale'
 ,av.data_cessazione_servizi as 'ente/cliente_cna/fine_cliente' ------ -- DA CONTROLLARE
 
 ,(select top 1 codice from lista_valori lv where lv.id_lista_valori=av.id_motivo_adesione and lv.nome_campo='motivo_adesione' and lv.codice_part=av.codice_part) as 'ente/cliente_cna/motivo_adesione'
-,(select top 1 codice from lista_valori lv where lv.id_lista_valori=av.id_motivo_chiusura and lv.nome_campo='motivo_chiusura' and lv.codice_part=av.codice_part) as 'ente/cliente_cna/motivo_chiusura'
+,(select top 1 codice from lista_valori lv where lv.id_lista_valori=av.id_motivo_chiusura and lv.nome_campo='sc_motivo_fine' and lv.codice_part=av.codice_part) as 'ente/cliente_cna/motivo_chiusura'
 
 ,inf.codice_cura_di as 'ente/cliente_cna/codice_cura_di'
 ,inf.a_cura_di as 'ente/cliente_cna/a_cura_di'
@@ -97,6 +107,11 @@ end as 'ente/ragione_sociale'
 ,av.data_iscrizione_cciaa as 'ente/impresa/data_iscrizione_cciaa'
 ,av.data_inizio_attiv_cciaa as 'ente/impresa/data_ini_attiv'
 ,av.data_cessazione_cciaa as 'ente/impresa/data_cessaz_cciaa'
+,(select top 1 codice from lista_valori lv where lv.id_lista_valori=av.id_motivo_cessaz_cciaa and lv.nome_campo='motivo_cessaz_cciaa' and lv.codice_part=av.codice_part) as 'ente/impresa/motivo_cessaz_cciaa'
+,(select top 1 codice from lista_valori lv where lv.id_lista_valori=av.id_altra_organizzazione and lv.nome_campo='altra_org_impresa' and lv.codice_part=av.codice_part) as 'ente/impresa/altra_organizzazione'
+, av.abilit_legge_46 as 'ente/impresa/abilit_legge_46'
+
+
 ,av.stato_attiv_cciaa as 'ente/impresa/stato_attivita'
 --ente/impresa/autotrasportatore
 -- da [doc_ric_tipo] fibo a [doc_ric_localita_ente] sono di persona e non vanno presi
@@ -119,14 +134,18 @@ end as 'ente/ragione_sociale'
 ,av.data_cessazione_albo_aa as 'ente/impresa/artigiana/data_cessaz_aa'
 ,av.data_delibera_cessaz_albo_aa as 'ente/impresa/artigiana/data_delibera_cessaz_albo_aa'
 ,av.data_domanda_iscr_aa as 'ente/impresa/artigiana/data_domanda_iscr_aa'
+,av.classificazione_mestiere_aa as 'ente/impresa/artigiana/classificazione_mestiere'
+,(select top 1 codice from lista_valori lv where lv.id_lista_valori=av.id_motivo_cessaz_aa and lv.nome_campo='motivo_cessaz_aa_ss' and lv.codice_part=av.codice_part) as 'ente/impresa/artigiana/motivo_cessaz_aa'
 
 ,av.numero_iscrizione_albo_sep as 'ente/impresa/sepsez/num_ss'
 ,av.data_iscrizione_albo_sep as 'ente/impresa/sepsez/data_ini_attiv_ss'
 ,av.data_delibera_albo_sep as 'ente/impresa/sepsez/data_delibera_ss'
 ,av.data_cessazione_albo_sep as 'ente/impresa/sepsez/data_cessaz_ss'
+,(select top 1 codice from lista_valori lv where lv.id_lista_valori=av.id_motivo_cessaz_sep and lv.nome_campo='motivo_cessaz_aa_ss' and lv.codice_part=av.codice_part) as 'ente/impresa/sepsez/motivo_cessaz_ss'
 
 ,av.data_inizio_commerciale as 'ente/impresa/commerciale/ini_com'
 ,av.data_fine_commerciale as 'ente/impresa/commerciale/fine_com'
+,(select top 1 codice from lista_valori lv where lv.id_lista_valori=av.id_compagnia_petrolifera_comm and lv.nome_campo='compagnia_petrolifera' and lv.codice_part=av.codice_part) as 'ente/impresa/commerciale/compagnia_petrolifera'
 
 ,av.inizio_piccola_impresa as 'ente/impresa/pi/ini_pi'
 ,av.fine_piccola_impresa as 'ente/impresa/pi/fine_pi'
@@ -144,19 +163,18 @@ end as 'ente/ragione_sociale'
 ,ina.dt_stampa_revoca as 'ente/cliente_inail_md/dt_stampa_revoca'
 ,ina.data_cessazione_inail as 'ente/cliente_inail_md/data_cessazione_inail'
 ,ina.codice_cura_di as 'ente/cliente_inail_md/codice_cura_di'
+,(select top 1 cod from  tab_cura_di tcd3 where  tcd3.codice_part=ina.codice_part and ina.codice_cura_di=tcd3.codice_cura_di) as 'ente/cliente_inail_md/cod_cura_di'
 ,ina.a_cura_di as 'ente/cliente_inail_md/a_cura_di'
 ,ina.autoriz_vidimazione_mono as 'ente/cliente_inail_md/autoriz_vidimazione_mono'
 ,ina.numero_autorizzazione_mono as 'ente/cliente_inail_md/numero_autorizzazione_mono'
 ,ina.data_autorizzazione_mono as 'ente/cliente_inail_md/data_autorizzazione_mono'
 
-
 ,(
-
 select 
  dre.id_insed as 'cod_insed'
 ,dre.toponimo as 'toponimo'
 ,dre.indirizzo as 'indirizzo'
-,dre.num_civico as 'num_civico'
+,rtrim(dre.num_civico) as 'num_civico'
 , case when dre.codice_comune is not null then dre.codice_comune else '999999' end as 'cod_comune'
 ,dre.localita as 'localita'
 ,dre.localita_estera as 'localita_estera'
@@ -168,42 +186,91 @@ select
 ,dre.fax
 ,dre.cellulare
 ,dre.email
-,dre.sl_re as 'sl'
-,dre.inizio_sl_re as 'inizio_sl'
-,dre.fine_sl_re as 'fine_sl'
+ 
+,case when za1vo.id_sl_re = dre.id_insed then dre.sl_re else 0 end  as 'sl'
+,case when za1vo.id_sl_re = dre.id_insed then dre.inizio_sl_re else null end as 'inizio_sl'
+,case when za1vo.id_sl_re = dre.id_insed then  dre.fine_sl_re  else null end as 'fine_sl'
 
-,dre.df as 'df'
-,dre.inizio_df as 'inizio_df'
-,dre.fine_df as 'fine_df'
+,case when za1vo.id_df = dre.id_insed then dre.df else 0 end  as 'df'
+,case when za1vo.id_df = dre.id_insed then dre.inizio_df else null end    as 'inizio_df'
+,case when za1vo.id_df = dre.id_insed then dre.fine_df else null end     as 'fine_df'
 
-,dre.ue as 'ue'
-,dre.inizio_ue as 'inizio_ue'
-,dre.fine_ue as 'fine_ue'
+,case when za1vo.id_ue = dre.id_insed then dre.ue else 0 end   as 'ue'
+,case when za1vo.id_ue = dre.id_insed then dre.inizio_ue  else null end   as 'inizio_ue'
+,case when za1vo.id_ue = dre.id_insed then dre.fine_ue else null end   as 'fine_ue'
 
-,dre.rp as 'rp'
-,dre.inizio_rp as 'inizio_rp'
-,dre.fine_rp as 'fine_rp'
+,case when za1vo.id_rp = dre.id_insed then dre.rp else 0 end      as 'rp'
+,case when za1vo.id_rp = dre.id_insed then dre.inizio_rp else null end    as 'inizio_rp'
+,case when za1vo.id_rp = dre.id_insed then dre.fine_rp else null end     as 'fine_rp'
 
-,dre.ul as 'ul'
+,case when dre.fine_ul is null then dre.ul else 0 end      as 'ul'
 ,dre.inizio_ul as 'inizio_ul'
 ,dre.fine_ul as 'fine_ul'
 
-,dre.up as 'up'
+,case when dre.fine_up is null then dre.up else 0 end      as 'up'
 ,dre.inizio_up as 'inizio_up'
 ,dre.fine_up as 'fine_up'
 
-, case when av.id_sl_re = dre.id_insed then 1 else 0 end as sl_attuale
-, case when av.id_df = dre.id_insed then 1 else 0 end as df_attuale
-, case when av.id_ue = dre.id_insed then 1 else 0 end as ue_attuale
-, case when av.id_rp = dre.id_insed then 1 else 0 end as rp_attuale
+, (select min(iis) from (select dre.inizio_sl_re  as iis union select dre.inizio_df union select dre.inizio_ue union select dre.inizio_rp union select dre.inizio_ul union select dre.inizio_up) as q1) as 'sede_chiusa_inizio'
+, (select max(iiq) from (select dre.fine_sl_re  as iiq union select dre.fine_df union select dre.fine_ue union select dre.fine_rp union select dre.fine_ul union select dre.fine_up) as q2) as 'sede_chiusa_fine'
+
+, case when za1vo.id_sl_re = dre.id_insed then 1 else 0 end as sl_attuale
+, case when za1vo.id_df = dre.id_insed then 1 else 0 end as df_attuale
+, case when za1vo.id_ue = dre.id_insed then 1 else 0 end as ue_attuale
+, case when za1vo.id_rp = dre.id_insed then 1 else 0 end as rp_attuale
+ 
 ,dre.flag_trasformazione  as 'flag_trasformazione'
 
-from anagrafiche_vr av   
---join anagrafiche_id id on id.id_anagrafica=av.id_anagrafica and id.prog_vr_corr=av.prog_vr and av.codice_part=id.codice_part
-join dati_indirizzi dre on av.codice_part=dre.codice_part and av.id_anagrafica=dre.id_anagrafica
-where ai.codice_part=av.codice_part and ai.id_anagrafica=av.id_anagrafica and ai.prog_vr_corr=av.prog_vr
+from 
+dati_indirizzi dre      join anagrafiche_id za1i on   za1i.codice_part=dre.codice_part and za1i.id_anagrafica=dre.id_anagrafica 
+						join anagrafiche_vr za1vo on  za1vo.codice_part=dre.codice_part and za1vo.id_anagrafica=dre.id_anagrafica  and za1vo.prog_vr = za1i.prog_vr_corr
+where
+  dre.id_anagrafica = ai.id_anagrafica and  dre.codice_part =  ai.codice_part
 
-	for xml path('dati_sedi'),elements,Type) as 'ente/sedi_md'
+	for xml path('dati_attuali_sedi'),elements,Type) as 'ente/sedi_attuali_md'
+
+
+,(
+select 
+ dresto.id_insed as 'cod_insed'
+,dresto.toponimo as 'toponimo'
+,dresto.indirizzo as 'indirizzo'
+,rtrim(dresto.num_civico) as 'num_civico'
+, case when dresto.codice_comune is not null then dresto.codice_comune else '999999' end as 'cod_comune'
+,dresto.localita as 'localita'
+,dresto.localita_estera as 'localita_estera'
+,dresto.cap as 'cap'
+,dresto.codice_nazione as 'nazione'
+,dresto.recapito_dmag as 'recapito_dmag'
+,dresto.sede_fondo_dmag as 'sede_fondo_dmag'
+,dresto.telefono
+,dresto.fax
+,dresto.cellulare
+,dresto.email
+
+,ssxmd.inizio_sede as 'inizio_sede'
+,ssxmd.fine_sede as 'fine_sede'
+
+,ssxmd.sl as 'sl'
+,ssxmd.ue as 'ue'
+,ssxmd.df as 'df'
+,ssxmd.rp as 'rp'
+,ssxmd.ul as 'ul'
+,ssxmd.up as 'up'
+
+, ai.prog_vr_corr as prog_vr
+,(coalesce(dresto.data_ins,dresto.data_upd)) as data_ins
+, 0 as sl_attuale
+, 0 as df_attuale
+, 0 as ue_attuale
+, 0 as rp_attuale
+,dresto.flag_trasformazione  as 'flag_trasformazione'
+
+ from AUNICA_SEDI_STORICHE_PER_MD (ai.codice_part, ai.id_anagrafica ) as ssxmd
+	join dati_indirizzi as dresto on ai.codice_part=dresto.codice_part and ai.id_anagrafica=dresto.id_anagrafica and ssxmd.id_insed = dresto.id_insed
+
+
+	for xml path('dati_sedisto'),elements,Type) as 'ente/sedisto_md'
 
 --- attivita_fiscale_2007
 ,(
@@ -240,7 +307,7 @@ for xml path('attivita_fiscale_2007_md'),elements,Type) as 'ente/attivita_fiscal
 	,api.cas_prev_data_ritiro_delega as 'pers/data_ritiro_delega' -- fine cassetto prevvidenziale
 	,aip.desc_attiv_complessiva as 'pers/desc_attiv_complessiva' -- inizio documento di riconoscimento
 	,aip.doc_ric_tipo as 'pers/tipo_doc_riconoscimento'
-	,aip.doc_ric_numero as 'pers/numero_doc_riconoscimento'
+	,rtrim(aip.doc_ric_numero) as 'pers/numero_doc_riconoscimento'
 	,aip.doc_ric_data_rilascio as 'pers/dt_rilascio_doc_riconoscimento'
 	,aip.doc_ric_data_scadenza as 'pers/dt_fine_doc_riconoscimento'
 	,aip.doc_ric_localita_nascita as 'pers/localita_nascita'
@@ -248,6 +315,7 @@ for xml path('attivita_fiscale_2007_md'),elements,Type) as 'ente/attivita_fiscal
 	,aip.doc_ric_comune_ente as 'pers/comune_ente_doc_riconoscimento'
 	,aip.doc_ric_localita_ente as 'pers/localita_ente_doc_riconoscimento' --fine documenti riconoscimento
 	,avp.forzatura_cf as 'pers/forzatura_cf'
+	,api.data_decesso as 'pers/data_decesso'
 	,rtrim(avp.stato_civile) as 'pers/stato_civile' -- valore ultimo dello stato civile, sull onpostStatoCivile di persona se pOld <> pNew e pOld diverso da null -> creo personaSto 
 
 	-- 1) Se leggi tutte le personaSto ordinate per sto_inizio decrescente e se c'e' prendi la prima. Se non c'e' per quella persona non esiste -> new con sto_inizo='1888' e sto_fine = getdate-1 e stato_civile=pOld + update statocivile di persona
@@ -274,7 +342,7 @@ for xml path('attivita_fiscale_2007_md'),elements,Type) as 'ente/attivita_fiscal
 			,id_insed as 'cod_indirizzo'
 			,toponimo as 'toponimo'
 			,indirizzo as 'indirizzo'
-			,num_civico as 'num_civico'
+			,rtrim(num_civico) as 'num_civico'
 			,case when codice_comune is not null then codice_comune else '999999' end as 'cod_comune'
 			,localita as 'localita'
 			,localita_estera as 'localita_estera'
@@ -286,10 +354,19 @@ for xml path('attivita_fiscale_2007_md'),elements,Type) as 'ente/attivita_fiscal
 			,g.fax
 			,g.cellulare
 			,g.email
+			,case when avp.id_sl_re is not null and avp.id_sl_re=g.id_insed then '1' 
+					else '0' 
+					end as flgre
+			,case when avp.id_df is not null and avp.id_df=g.id_insed then '1' 
+					else '0' 
+					end as flgdf			
+			,case when avp.id_rp is not null and avp.id_rp=g.id_insed then '1' 
+					else '0' 
+			end as flgrp
 			  from (
-	select 'RE' as tipo, av.codice_part,av.id_anagrafica,av.prog_vr,id_insed,toponimo,dre.indirizzo,num_civico,dre.codice_comune,dre.localita,localita_estera,dre.cap,dre.codice_nazione,inizio_sl_re  as data_var_indirizzo,dre.flag_trasformazione ,dre.Telefono,dre.fax,dre.cellulare,dre.email
-	from anagrafiche_vr av   join dati_indirizzi dre on av.codice_part=dre.codice_part and av.id_anagrafica=dre.id_anagrafica
-	and dre.id_insed=av.id_sl_re 
+	select 'RE' as tipo, av.codice_part,av.id_anagrafica,av.prog_vr,id_insed,toponimo,dreq.indirizzo,num_civico,dreq.codice_comune,dreq.localita,localita_estera,dreq.cap,dreq.codice_nazione,inizio_sl_re  as data_var_indirizzo,dreq.flag_trasformazione ,dreq.Telefono,dreq.fax,dreq.cellulare,dreq.email
+	from anagrafiche_vr av   join dati_indirizzi dreq on av.codice_part=dreq.codice_part and av.id_anagrafica=dreq.id_anagrafica
+	and dreq.id_insed=av.id_sl_re 
 	union all
 	select 'DF' as tipo, av.codice_part,av.id_anagrafica,av.prog_vr,id_insed,toponimo,ddf.indirizzo,num_civico,ddf.codice_comune,ddf.localita,localita_estera,ddf.cap,ddf.codice_nazione, inizio_df   as data_var_indirizzo,ddf.flag_trasformazione ,ddf.Telefono,ddf.fax,ddf.cellulare,ddf.email
 	from anagrafiche_vr av  join dati_indirizzi ddf on av.codice_part=ddf.codice_part and av.id_anagrafica=ddf.id_anagrafica
@@ -304,7 +381,9 @@ for xml path('attivita_fiscale_2007_md'),elements,Type) as 'ente/attivita_fiscal
 	 from indipendenti i  join anagrafiche_id api  on api.id_anagrafica=i.id_indipendente and api.tipo_soggetto='P' and i.codice_part=api.codice_part
 join anagrafiche_vr avp on avp.codice_part=api.codice_part and avp.id_anagrafica=api.id_anagrafica and avp.prog_vr=api.prog_vr_corr
 left join anagrafiche_inf aip on aip.codice_part=api.codice_part and aip.id_anagrafica=api.id_anagrafica
-where i.id_anagrafica=ai.id_anagrafica and i.codice_part=ai.codice_part 
+left join anagrafiche_id aid on aid.codice_part=api.codice_part and aid.id_anagrafica=api.id_anagrafica
+where i.id_anagrafica=ai.id_anagrafica and i.codice_part=ai.codice_part and aid.id_anagrafica_principale is null
+
 for xml path('dati_indipendenti'),elements,Type) as 'ente/indipendenti'
 
 ,(select 
@@ -327,14 +406,20 @@ for xml path('dati_indipendenti'),elements,Type) as 'ente/indipendenti'
 	,sc1.dec_prov  as 'prov_dec1'
 	,sc1.dec_prov_2 as 'prov_dec2' 
 	,sc1.codice_segmento as 'tipo_servizio'
+	,sc1.codice_azienda_erogante as 'codice_azienda_erogante'
 	,sc1.tipo_compenso as 'tipo_compenso'
 	,RF.codice as 'codice_raggr_fatt'
 	,RF.descrizione as 'descr_raggr_fatt'
+	,sc1.email as 'email'
 	,case when tcd.descrizione is not null then tcd.descrizione
 		  else sc1.a_cura_di end as 'a_cura_di_sc'
 	--,(select codice from lista_valori lv where lv.id_lista_valori=sc1.id_motivo_inizio) as 'motivo_inizio_servizio'
 	--,(select codice from lista_valori lv where lv.id_lista_valori=sc1.id_motivo_fine) as 'motivo_fine_servizio'
 	,sc1.riferimento_commerciale as 'riferimento_commerciale'
+	,case when id_anagrafica_ft is not null then (select top 1 codice from anagrafiche_id where id_anagrafica= sc1.id_anagrafica_ft)
+		   else null
+	end as 'cod_impresa_rifer'
+	,sc1.produzione_elaborati_fine_anno as 'produzione_elaborati_fine_anno'
 	from servizi_comprati sc1
 	join servizi_offerti so1 on so1.codice_part=sc1.codice_part and so1.id_servizio_off=sc1.id_servizio_off  and so1.id_md > '000000'-- i servizi di default hanno id_md = '000000'   
 	join servizi s1 on s1.codice_part=sc1.codice_part and s1.id_servizio=so1.id_servizio and sc1.id_servizio=s1.id_servizio
@@ -342,13 +427,14 @@ for xml path('dati_indipendenti'),elements,Type) as 'ente/indipendenti'
 	left join [tab_cura_di] tcd on tcd.codice_part=sc1.codice_part and sc1.codice_cura_di=tcd.[codice_cura_di]
 	left JOIN raggruppamenti_fatture RF ON sc1.id_raggruppamento_fatture=RF.id_raggruppamento 
 	   AND sc1.codice_azienda_erogante=RF.codice_azienda 	AND sc1.codice_part=RF.codice_part
+	   AND NOT(sc1.codice_part ='45' and sc1.codice_azienda_erogante ='G1014502')
 
 where  sc1.codice_part=ai.codice_part and sc1.id_cliente=ai.id_anagrafica and sc1.id_md is not null
 for xml path('dati_servizio_comprato'),elements,Type) as 'ente/servizi_comprati'
 
 ,( 
 select distinct 
- AE.ragione_sociale as  ragione_sociale_altro_ente
+ coalesce(AE.ragione_sociale,AE.dati_identificativi) as  ragione_sociale_altro_ente
 ,AE.codice as codice_altro_ente
 ,AEI.cognome as cognome_altro_ente
 ,AEI.nome as nome_altro_ente
@@ -356,7 +442,7 @@ select distinct
 ,EEI.codice as codice_ente
 ,EEI.cognome
 ,EEI.nome
-,EE.ragione_sociale
+,coalesce(EE.ragione_sociale,EE.dati_identificativi) as ragione_sociale
 ,EE.partita_iva 
 from anagrafiche_id AEI
 join anagrafiche_vr AE on AEI.id_anagrafica=AE.id_anagrafica and AEI.[prog_vr_corr]=AE.prog_vr
@@ -423,65 +509,105 @@ for xml path('dati_art36_md'),elements,Type) as 'ente/divisioni_art36_md'
 
 --div_trasf
 ,(
-select DISTINCT
- LAST_VALUE(iii.ragione_sociale) over (partition by iii.cod_ditta_div_trasf_soc order by iii.prog_vr) as ragione_sociale
-,LAST_VALUE(iii.codice_natura_giuridica) over (partition by iii.cod_ditta_div_trasf_soc order by iii.prog_vr) as codice_natura_giuridica
-,iii.cod_ditta_div_trasf_soc 
-,iii.tipo_div_trasf_soc  
-,iii.inizio_trasf_soc 
-,iii.fine_trasf_soc  
-,iii.alias_trasf_soc  
-from anagrafiche_vr iii where cod_ditta_div_trasf_soc is not null
-and ai.codice_part = iii.codice_part and ai.id_anagrafica = iii.id_anagrafica  
+	select DISTINCT
+	  left(LAST_VALUE(coalesce(iii.ragione_sociale,iii.dati_identificativi)) over (partition by iii.cod_ditta_div_trasf_soc order by iii.prog_vr),50) as ragione_sociale
+	,LAST_VALUE(iii.codice_natura_giuridica) over (partition by iii.cod_ditta_div_trasf_soc order by iii.prog_vr) as codice_natura_giuridica
+	,iii.cod_ditta_div_trasf_soc 
+	,iii.tipo_div_trasf_soc  
+	,iii.inizio_trasf_soc 
+	,iii.fine_trasf_soc  
+	,iii.alias_trasf_soc  
+	from anagrafiche_vr iii where cod_ditta_div_trasf_soc is not null
+	and ai.codice_part = iii.codice_part and ai.id_anagrafica = iii.id_anagrafica  
 for xml path('dati_divTrasf_md'),elements,Type) as 'ente/divTrasf_md'
 
 --div_liq
 ,(
-select DISTINCT
- LAST_VALUE(iii.ragione_sociale) over (partition by iii.cod_ditta_div_liquidazione order by iii.prog_vr) as ragione_sociale
-,LAST_VALUE(iii.codice_natura_giuridica) over (partition by iii.cod_ditta_div_liquidazione order by iii.prog_vr) as codice_natura_giuridica
-,iii.cod_ditta_div_liquidazione 
-,iii.tipo_div_liquidazione
-,iii.inizio_liquidazione
-,iii.fine_liquidazione 
-,iii.alias_liquidazione 
-from anagrafiche_vr iii where cod_ditta_div_liquidazione is not null
-and ai.codice_part = iii.codice_part and ai.id_anagrafica = iii.id_anagrafica  
+	select DISTINCT
+	 left(LAST_VALUE(coalesce(iii.ragione_sociale,iii.dati_identificativi)) over (partition by iii.cod_ditta_div_liquidazione order by iii.prog_vr),50) as ragione_sociale
+	,LAST_VALUE(iii.codice_natura_giuridica) over (partition by iii.cod_ditta_div_liquidazione order by iii.prog_vr) as codice_natura_giuridica
+	,iii.cod_ditta_div_liquidazione 
+	,iii.tipo_div_liquidazione
+	,iii.inizio_liquidazione
+	,iii.fine_liquidazione 
+	,iii.alias_liquidazione 
+	from anagrafiche_vr iii where cod_ditta_div_liquidazione is not null
+	and ai.codice_part = iii.codice_part and ai.id_anagrafica = iii.id_anagrafica  
 for xml path('dati_divLiq_md'),elements,Type) as 'ente/divLiq_md'
+
+--trasformazioni
+,(
+	select DISTINCT
+	 ai1.codice as ente
+	,ai2.codice as altro_ente
+	,coalesce(tra.data_ins, tra.data_upd	) as data_ins	
+	,tra.aaaa_riferimento
+	,tra.data_trasformazione
+	,tra.estinzione
+	from trasformazioni tra
+	join anagrafiche_id ai1 on  tra.codice_part = ai1.codice_part and tra.id_anagrafica = ai1.id_anagrafica  
+	join anagrafiche_id ai2 on  tra.codice_part = ai2.codice_part and tra.id_altro_ente = ai2.id_anagrafica 
+	where ai.codice_part = tra.codice_part and( ( ai.id_anagrafica = tra.id_anagrafica ) or   ( ai.id_anagrafica = tra.id_altro_ente ))
+for xml path('dati_trasformazioni_md'),elements,Type) as 'ente/trasformazioni_md'
+
+--tab_a_cura_di
+
+
+
+,(
+	select distinct  t1.codice_cura_di as id_cura_di, t1.codice_cura_di, t1.descrizione,t1.inizio,t1.fine,t1.uff,t1.cod  from (
+	select codice_cura_di ,a_cura_di from inail  where codice_part=ai.codice_part and id_anagrafica=ai.id_anagrafica
+	union all
+	select codice_cura_di ,a_cura_di from servizi_comprati  where codice_part=ai.codice_part and id_cliente=ai.id_anagrafica
+	union all
+	select codice_cura_di ,a_cura_di from anagrafiche_inf  where codice_part=ai.codice_part and id_anagrafica=ai.id_anagrafica
+	)aaa_curadi
+	left join tab_cura_di t1 on aaa_curadi.codice_cura_di = t1.codice_cura_di 
+	where t1.codice_part is not null
+for xml path('dati_tab_cura_di_md'),elements,Type) as 'ente/tab_cura_di_md'
+
+
+
+,(
+	select m1.codice_part	,m1.codice_mestiere	,m1.descrizione,	m1.codice_unione_provinciale,
+		m1.descrizione_unione_provinciale,	m1.codice_unione_nazionale,	m1.descrizione_unione_nazionale 
+	from mestieri m1   where m1.codice_part=ai.codice_part and m1.codice_mestiere = av.codice_mestiere
+for xml path('dati_mestieri'),elements,Type) as 'ente/mestieri'
+
+
+
+ 
 
 
 --pec
  ,(
 	SELECT 
-	  id as id_pandora
-      ,nome
-      ,data_richiesta
-      ,data_attivazione
-      ,id_rilasciata_da
-	  ,lv.codice as rilasciata_da
-      ,pubblicata_su_registro_imprese
-      ,anno_promozione
-      ,data_ultimo_rinnovo
-      ,data_disdetta
-      ,nota
-      ,invio_informazioni
-      ,firma_digitale
-      ,tipo_casella
-      ,data_scadenza
-      ,procura
-      ,canone_omaggio
-      ,pubblicazione_ri_omaggio
-	  from pec  p
-	  left join ( select * from lista_valori where nome_campo = 'rilasciata_da' and codice_part= ai.codice_part ) lv 
-	  		on p.codice_part = lv.codice_part and p.id_rilasciata_da = lv.id_lista_valori
-	 where ai.codice_part = p.codice_part and ai.id_anagrafica = p.id_anagrafica  
-
+	id_pec as id_pandora
+	,nome
+	,data_richiesta
+	,data_attivazione
+	,id_rilasciata_da
+	,lv.codice as rilasciata_da
+	,pubblicata_su_registro_imprese
+	,anno_promozione
+	,data_ultimo_rinnovo
+	,data_disdetta
+	,nota
+	,invio_informazioni
+	,firma_digitale
+	,tipo_casella
+	,data_scadenza
+	,procura
+	,canone_omaggio
+	,pubblicazione_ri_omaggio
+	from pec  p
+	left join ( select * from lista_valori where nome_campo = 'rilasciata_da' and codice_part= ai.codice_part ) lv 
+	on p.codice_part = lv.codice_part and p.id_rilasciata_da = lv.id_lista_valori
+	where ai.codice_part = p.codice_part and ai.id_anagrafica = p.id_anagrafica  
 for xml path('dati_pec_md'),elements,Type) as 'ente/pec_md'
 
  --ente_sto
 ,(
-
-
 select aaa.* , case when natura_giuridica <> natura_giuridica_prec then dfprec end as fine_ng_prec
 from
 (
@@ -493,33 +619,29 @@ from
 (
 select  
 iii.id_anagrafica, iii.codice_part
-,max(iii.prog_vr) as prog_vr
+,min(iii.prog_vr) as prog_vr
+,min(coalesce(iii.data_ins,iii.data_upd)) as data_ins
 ,min(iii.data_inizio_validita) as sto_inizio
 ,max(iii.data_fine_validita) sto_fine
 ,isnull(iii.ragione_sociale,'')+isnull(iii.denominazione,'') as ragione_sociale
 ,iii.codice_natura_giuridica as natura_giuridica
 from anagrafiche_vr iii where data_fine_validita is not null
 and ai.codice_part = iii.codice_part and ai.id_anagrafica = iii.id_anagrafica 
-
 group by isnull(iii.ragione_sociale,'')+isnull(iii.denominazione,'')
 ,iii.codice_natura_giuridica
 ,iii.id_anagrafica, iii.codice_part
- )aa)aaa
- where isnull(av.ragione_sociale,'')+isnull(av.denominazione,'') <> aaa.ragione_sociale 
-        or av.codice_natura_giuridica <> aaa.natura_giuridica
+)aa)aaa
+where isnull(av.ragione_sociale,'')+isnull(av.denominazione,'') <> aaa.ragione_sociale 
+	or av.codice_natura_giuridica <> aaa.natura_giuridica
 for xml path('dati_ente_sto_md'),elements,Type) as 'ente/ente_sto_md'
-
- 
-
-
 
  from  anagrafiche_id ai join anagrafiche_vr av
  on ai.codice_part=av.codice_part and ai.id_anagrafica=av.id_anagrafica and ai.prog_vr_corr=av.prog_vr
  join anagrafiche_inf inf on inf.codice_part=ai.codice_part and inf.id_anagrafica =ai.id_anagrafica
- left join contatti cc on cc.codice_part=ai.codice_part and cc.id_anagrafica=ai.id_anagrafica
+  left join ( select cc2.*, row_number() over (partition by id_anagrafica  order by flag_default desc ) as rncc2   from contatti cc2 ) cc on cc.codice_part=ai.codice_part and cc.id_anagrafica=ai.id_anagrafica and rncc2 =1
   left join inail ina on ina.codice_part=ai.codice_part and ina.id_anagrafica=ai.id_anagrafica
  where ai.tipo_soggetto='E' -- and so.id_md is not null
- --and ai.id_anagrafica=99267
+-- and ai.id_anagrafica=147
  and ai.id_anagrafica=@id_anagrafica and  ai.codice_part=@codice_part
  and exists (select 1 from servizi_comprati sc
   	left join servizi_offerti so on so.codice_part=sc.codice_part and so.id_servizio_off=sc.id_servizio_off --and so.id_md is not null
@@ -527,10 +649,7 @@ for xml path('dati_ente_sto_md'),elements,Type) as 'ente/ente_sto_md'
  where   sc.codice_part=ai.codice_part and sc.id_cliente=ai.id_anagrafica -- and  sc.id_md is not null
  )
  
-
  	for xml path(''), elements ),(
---select 99267 as 'anagrafiche_id/oid' for xml path(''), elements xsinil -- 22436
+--select 147 as 'anagrafiche_id/oid' for xml path(''), elements xsinil -- 22436
 select @id_anagrafica as 'ente/oid',@codice_part as 'ente/codice_part' for xml path(''), elements xsinil
 )) as xml)
-
-
