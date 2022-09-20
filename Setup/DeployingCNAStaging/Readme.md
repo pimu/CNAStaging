@@ -1,4 +1,4 @@
-# Introduction 
+targe# Introduction 
 
 Insieme di scripts e dati per generare file di configurazione e script di deployment per le diverse installazioni di CNAStagingForPandora.
 Nel caso si utilizzi il meccanismo delle route camel gestite via esb (Red Hat Fuse) per comunicare con Domino andranno generate e opportunamnete gestite le route, come descritto in specifica sezione.
