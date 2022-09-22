@@ -1,0 +1,49 @@
+<blob ambiente="PROD" classe="DIPENDENTE" data_creazione="2022-09-16T15:10:21" provincia="45" rootpacco="xanagrafiche_id" tipoevento="U" tipoxml="Pandora.COLLEGHI2" utente="CNAStaging">
+    <xanagrafiche_id>
+        <codice_azienda>03906254</codice_azienda>
+        <rs_azienda>CNA SERVIZI S.C.R.L.</rs_azienda>
+        <oid>112173</oid>
+        <tipo_soggetto>P</tipo_soggetto>
+        <tipo_ente>P</tipo_ente>
+        <codice>P1127324</codice>
+        <cognome>GAZZANI</cognome>
+        <nome>ELENA</nome>
+        <data_nascita>1970-10-31T00:00:00</data_nascita>
+        <luogo_nascita>MERANO</luogo_nascita>
+        <prov_nascita>BZ</prov_nascita>
+        <lingua>IT</lingua>
+        <varianti>
+            <codice_fiscale>GZZLNE70R71F132N</codice_fiscale>
+            <omo_codice>1</omo_codice>
+            <cod_meccanografico>0486</cod_meccanografico>
+            <data_assunzione>2021-10-01T00:00:00</data_assunzione>
+            <data_licenziamento>2022-09-30T00:00:00</data_licenziamento>
+            <xsedi>
+                <xsede>
+                    <ute_upd>Md2Pandora</ute_upd>
+                    <recapito_dmag>0</recapito_dmag>
+                    <sede_fondo_dmag>0</sede_fondo_dmag>
+                    <cod_indirizzo>1</cod_indirizzo>
+                    <df>1</df>
+                    <rp>0</rp>
+                    <re>1</re>
+                    <tipo_mov>N</tipo_mov>
+                    <data_inizio>1900-01-01T00:00:00</data_inizio>
+                    <oid_dati_indirizzo>115769</oid_dati_indirizzo>
+                    <cap>42027</cap>
+                    <codice_comune>035027</codice_comune>
+                    <toponimo>VIA</toponimo>
+                    <indirizzo>RUFFILLI</indirizzo>
+                    <num_civico>18        </num_civico>
+                    <comune>MONTECCHIO EMILIA</comune>
+                    <codice_provincia>035</codice_provincia>
+                    <provincia>RE</provincia>
+                    <codice_nazione>ITA</codice_nazione>
+                </xsede>
+            </xsedi>
+        </varianti>
+        <xcontatti>
+            <email>ANDREA_MAGNANI@YAHOO.IT</email>
+        </xcontatti>
+    </xanagrafiche_id>
+</blob>
