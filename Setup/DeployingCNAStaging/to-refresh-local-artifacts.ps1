@@ -1,6 +1,6 @@
 # cosa fare per preparare un rollout:
 Push-Location $PSScriptRoot
-###
+###cd 
 ### not override new fun in module MergeModule!!!
 ###. .\combinefiles.ps1
 
