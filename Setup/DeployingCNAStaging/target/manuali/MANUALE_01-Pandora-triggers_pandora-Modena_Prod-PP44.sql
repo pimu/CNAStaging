@@ -3,9 +3,13 @@
 -- #############################################
 -- #############################################
 
+
+select * from CONFIGURAZIONI where chiave = 'anagrafiche.gestoreAnagrafico.tappoPandora2Md'
+
+
 -- attenzione alla data tappo!
 declare @dDataTappo varchar(20); -- datetime
-set @dDataTappo = '2099-12-31' --cast('2099-12-31' as datetime);
+set @dDataTappo = '2018-12-31' --cast('2099-12-31' as datetime);
 
 INSERT INTO CONFIGURAZIONI(CHIAVE, NOME, DESCRIZIONE, CHIAVE_PADRE, VALORE_INIZIALE)
 VALUES ('anagrafiche.gestoreAnagrafico.tappoPandora2Md', 'tappoPandora2Md', 'data limite del gestore anagrafico. tutte le aziende con data cessazione servizi fino a questa data NON verranno allineate.   ###### inserire data in forma AAAA-MM-GG come variabile di server o di partizione',

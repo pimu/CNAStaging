@@ -8,7 +8,7 @@ GO
 
 -- attenzione alla data tappo!
 declare @dDataTappo VARCHAR(20); --datetime;
-set @dDataTappo = '2099-12-31'; -- cast('2099-12-31' as datetime);
+set @dDataTappo = '2022-09-24'; -- cast('2099-12-31' as datetime);
 
 INSERT INTO  neb.CONFIGURAZIONI(CHIAVE, NOME, DESCRIZIONE, CHIAVE_PADRE, VALORE_INIZIALE)
 VALUES ('anagrafiche', 'anagrafiche', 'Chiavi di configurazione ricevitore Pandora->Md', NULL, NULL)
@@ -30,7 +30,7 @@ USE [CNAStagingForPandora]
 GO
 
 
-delete from [dbo].[PanP44_staging_pacchi] where oid between 101 and 103;
+select * from [dbo].[PanP44_staging_pacchi] where oid between 101 and 103;
 go
 
 INSERT [dbo].[PanP44_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (101, N'ANAGID', N'pacco per test Anagrafiche_Id', N'select cast ((SELECT @PARAM1, @PARAM3 as OIDx FROM @PARAM2 WHERE OID=@PARAM3  FOR XML AUTO,ELEMENTS XSINIL) as XML)', N'query zero', N'ANAGRAFICHE_ID')
@@ -40,7 +40,7 @@ GO
 INSERT [dbo].[PanP44_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (103, N'MdPers', N'pacco per gestire i dati anag delle persone', N'FILE:MD_PERSONA.SQL', N'queryxml per perso fisiche', N'Md.Persona')
 GO
 
-delete from [dbo].[PanP44_staging_dipendenze] where oid between 2 and 28;
+select * from [dbo].[PanP44_staging_dipendenze] where oid between 2 and 31;
 go
 
 SET IDENTITY_INSERT [dbo].[PanP44_staging_dipendenze] ON 
