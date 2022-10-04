@@ -335,6 +335,8 @@ for xml path('attivita_fiscale_2007_md'),elements,Type) as 'ente/attivita_fiscal
 	,i.data_inizio_inail as 'indip/data_inizio_inail'
 	,i.data_fine_inail as 'indip/data_fine_inail'
 	,i.gruppo_voce_inail as 'indip/gruppo_voce_inail'
+	,(select top 1 codice from lista_valori lv where lv.id_lista_valori=i.id_firmato_delega and lv.nome_campo='firmato_delega_indip' and lv.codice_part=i.codice_part) as 'indip/firmato_delega'
+
 
 	,(select tipo as 'tipo'
 			,codice_part
