@@ -40,7 +40,7 @@ GO
 INSERT [dbo].[{Pandora.stagingprefixtable}staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (103, N'MdPers', N'pacco per gestire i dati anag delle persone', N'FILE:MD_PERSONA.SQL', N'queryxml per perso fisiche', N'Md.Persona')
 GO
 
-delete from [dbo].[{Pandora.stagingprefixtable}staging_dipendenze] where oid between 2 and 28;
+delete from [dbo].[{Pandora.stagingprefixtable}staging_dipendenze] where oid between 2 and 31;
 go
 
 SET IDENTITY_INSERT [dbo].[{Pandora.stagingprefixtable}staging_dipendenze] ON 
