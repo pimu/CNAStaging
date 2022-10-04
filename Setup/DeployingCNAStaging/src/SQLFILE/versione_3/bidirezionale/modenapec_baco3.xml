@@ -1,0 +1,21 @@
+<blob ambiente="PROD" classe="PEC" data_creazione="2022-09-26T10:57:03" provincia="44" rootpacco="PDpec" tipoevento="U" tipoxml="Pandora.PEC_ENTE" utente="CNAStaging">
+    <PDpec>
+        <oid>279643</oid>
+        <codice_ente>019A8342</codice_ente>
+        <data_inizio>1888-11-11T00:00:00</data_inizio>
+        <data_fine>2044-04-01T00:00:00</data_fine>
+        <data_agg>2022-09-19T00:00:00</data_agg>
+        <tipo_mov>N</tipo_mov>
+        <nome>lcimpiantisrl@cert.cna.it</nome>
+        <data_attivazione>2011-09-05T00:00:00</data_attivazione>
+        <rilasciata_da>I-JKZMMO</rilasciata_da>
+        <pubblicata_su_registro_imprese>1</pubblicata_su_registro_imprese>
+        <anno_promozione>2012</anno_promozione>
+        <data_ultimo_rinnovo>2022-09-06T00:00:00</data_ultimo_rinnovo>
+        <firma_digitale>0</firma_digitale>
+        <tipo_casella>STANDARD</tipo_casella>
+        <data_scadenza>2023-09-05T00:00:00</data_scadenza>
+        <procura>ST</procura>
+        <id_pandora>MD399</id_pandora>
+    </PDpec>
+</blob>

@@ -141,6 +141,7 @@ select ai.codice as 'ente/cod'
 ,av.data_iscrizione_albo_sep as 'ente/impresa/sepsez/data_ini_attiv_ss'
 ,av.data_delibera_albo_sep as 'ente/impresa/sepsez/data_delibera_ss'
 ,av.data_cessazione_albo_sep as 'ente/impresa/sepsez/data_cessaz_ss'
+,av.data_domanda_albo_sep as 'ente/impresa/sepsez/data_domanda_ss'
 ,(select top 1 codice from lista_valori lv where lv.id_lista_valori=av.id_motivo_cessaz_sep and lv.nome_campo='motivo_cessaz_aa_ss' and lv.codice_part=av.codice_part) as 'ente/impresa/sepsez/motivo_cessaz_ss'
 
 ,av.data_inizio_commerciale as 'ente/impresa/commerciale/ini_com'
@@ -567,14 +568,7 @@ for xml path('dati_trasformazioni_md'),elements,Type) as 'ente/trasformazioni_md
 for xml path('dati_tab_cura_di_md'),elements,Type) as 'ente/tab_cura_di_md'
 
 
-
-,(
-	select m1.codice_part	,m1.codice_mestiere	,m1.descrizione,	m1.codice_unione_provinciale,
-		m1.descrizione_unione_provinciale,	m1.codice_unione_nazionale,	m1.descrizione_unione_nazionale 
-	from mestieri m1   where m1.codice_part=ai.codice_part and m1.codice_mestiere = av.codice_mestiere
-for xml path('dati_mestieri'),elements,Type) as 'ente/mestieri'
-
-
+ 
 
  
 
