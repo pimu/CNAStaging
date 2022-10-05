@@ -49,9 +49,7 @@ merge2 -fileconfig .\config_data_CNAStagingForPandora.ps1 -filetemplate .\sqls\T
 Write-Output "MANUALE_XX"
 merge2 -fileconfig .\config_data_CNAStagingForPandora.ps1 -filetemplate .\sqls\MANUALE_00-Pandora-obs-schemi.sql -outfile "manuali\MANUALE_00-Pandora-obs-schemi" -outfileextension ".sql" -outfiledir .\target
 merge2 -fileconfig .\config_data_CNAStagingForPandora.ps1 -filetemplate .\sqls\MANUALE_01-Pandora-triggers_pandora.sql -outfile "manuali\MANUALE_01-Pandora-triggers_pandora" -outfileextension ".sql" -outfiledir .\target
-merge2 -fileconfig .\config_data_CNAStagingForPandora.ps1 -filetemplate .\sqls\MANUALE_02-Pandora-localita-comuni-cap-listavalori.sql -outfile "manuali\MANUALE_02-Pandora-localita-comuni-cap-listavalori" -outfileextension ".sql" -outfiledir .\target
-merge2 -fileconfig .\config_data_CNAStagingForPandora.ps1 -filetemplate .\sqls\MANUALE_03-Pandora-Gestore-Anagrafico.sql -outfile "manuali\MANUALE_03-Pandora-Gestore-Anagrafico" -outfileextension ".sql" -outfiledir .\target
-merge2 -fileconfig .\config_data_CNAStagingForPandora.ps1 -filetemplate .\sqls\MANUALE_04-Pandora-Gestore-anagrafico-NO-MD.sql -outfile "manuali\MANUALE_04-Pandora-Gestore-anagrafico-NO-MD" -outfileextension ".sql" -outfiledir .\target
+merge2 -fileconfig .\config_data_CNAStagingForPandora.ps1 -filetemplate .\sqls\MANUALE_04-staging-pacchi-for-Pandora.sql -outfile "manuali\MANUALE_04-staging-pacchi-for-Pandora" -outfileextension ".sql" -outfiledir .\target
 merge2 -fileconfig .\config_data_CNAStagingForPandora.ps1 -filetemplate .\sqls\MANUALE_05-staging-dipendenze-pacchi-for-Pandora.sql -outfile "manuali\MANUALE_05-staging-dipendenze-pacchi-for-Pandora" -outfileextension ".sql" -outfiledir .\target
 merge2 -fileconfig .\config_data_CNAStagingForPandora.ps1 -filetemplate .\sqls\MANUALE_06-Md_triggers_AgenteSistemi.sql -outfile "manuali\MANUALE_06-Md_triggers_AgenteSistemi" -outfileextension ".sql" -outfiledir .\target
 merge2 -fileconfig .\config_data_CNAStagingForPandora.ps1 -filetemplate .\sqls\MANUALE_06-Md_triggers_AgenteNoSistemi.sql -outfile "manuali\MANUALE_06-Md_triggers_AgenteNoSistemi" -outfileextension ".sql" -outfiledir .\target

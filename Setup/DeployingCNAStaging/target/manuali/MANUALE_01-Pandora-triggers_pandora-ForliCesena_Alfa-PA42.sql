@@ -3,8 +3,6 @@
 -- #############################################
 -- #############################################
 
-
- 
 -- attenzione alla data tappo!
 declare @dDataTappo varchar(20); -- datetime
 set @dDataTappo = '2020-01-01' --cast('2099-12-31' as datetime);

@@ -334,7 +334,7 @@ GO
 
 
 
-delete  from [obs].Md_Properties;
+delete from [obs].Md_Properties;
 GO
 ALTER TABLE [obs].[Md_Properties] DROP CONSTRAINT DF_Md_Properties_GolemUser;
 GO

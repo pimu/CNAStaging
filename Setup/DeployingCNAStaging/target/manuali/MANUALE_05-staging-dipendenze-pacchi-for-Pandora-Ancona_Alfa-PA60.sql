@@ -1,46 +1,9 @@
 
-USE [MD_PA60]
-GO
-
--- #############################################
--- #############################################
--- #############################################
-
--- attenzione alla data tappo!
-declare @dDataTappo VARCHAR(20); --datetime;
-set @dDataTappo = '2099-12-31'; -- cast('2099-12-31' as datetime);
-
-INSERT INTO  neb.CONFIGURAZIONI(CHIAVE, NOME, DESCRIZIONE, CHIAVE_PADRE, VALORE_INIZIALE)
-VALUES ('anagrafiche', 'anagrafiche', 'Chiavi di configurazione ricevitore Pandora->Md', NULL, NULL)
-;
-INSERT INTO  neb.CONFIGURAZIONI(CHIAVE, NOME, DESCRIZIONE, CHIAVE_PADRE, VALORE_INIZIALE)
-VALUES ('anagrafiche.gestoreAnagrafico', 'gestoreAnagrafico', 'Allineatore Anagrafico ricevitore Pandora->Md', 'anagrafiche', '')
-;
-INSERT INTO neb.CONFIGURAZIONI(CHIAVE, NOME, DESCRIZIONE, CHIAVE_PADRE, VALORE_INIZIALE)
-VALUES ('anagrafiche.gestoreAnagrafico.tappoPandora2Md', 'tappoPandora2Md', 'data limite dell'' Allineatore Anagrafico. i record STORICIZZATI su MD con data inserimento fino a questa data non verranno eliminati.  ###### inserire data in forma AAAA-MM-GG come variabile di server',
-'anagrafiche.gestoreAnagrafico', @dDataTappo)
-;
-go
-
-
-
-
-
 USE [CNAStagingForPandora]
 GO
 
 
-delete from [dbo].[PanA60_staging_pacchi] where oid between 101 and 103;
-go
-
-INSERT [dbo].[PanA60_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (101, N'ANAGID', N'pacco per test Anagrafiche_Id', N'select cast ((SELECT @PARAM1, @PARAM3 as OIDx FROM @PARAM2 WHERE OID=@PARAM3  FOR XML AUTO,ELEMENTS XSINIL) as XML)', N'query zero', N'ANAGRAFICHE_ID')
-GO
-INSERT [dbo].[PanA60_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (102, N'MdEnte', N'pacco per gestire l''anagrafica ditta in md', N'FILE:MD_ENTE.SQL', N'query xml per ente per Md', N'Md.Ente')
-GO
-INSERT [dbo].[PanA60_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (103, N'MdPers', N'pacco per gestire i dati anag delle persone', N'FILE:MD_PERSONA.SQL', N'queryxml per perso fisiche', N'Md.Persona')
-GO
-
-delete from [dbo].[PanA60_staging_dipendenze] where oid between 2 and 28;
+delete from [dbo].[PanA60_staging_dipendenze] where oid between 2 and 31;
 go
 
 SET IDENTITY_INSERT [dbo].[PanA60_staging_dipendenze] ON 
@@ -48,7 +11,7 @@ GO
 
 INSERT [dbo].[PanA60_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (2, N'ANAGID', N'Anagrafiche_id', N'Z', N'0', N'select {1} as [@PARAM3], ''Anagrafiche_id'' as [@PARAM2], ''*'' as [@PARAM1], CONVERT(VARCHAR(32),0x000000000000000000000000,1) as ''!Anagrafiche_id_PKEY?'' FROM Anagrafiche_id WHERE OID={1}', NULL, NULL)
 GO
-INSERT [dbo].[PanA60_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (3, N'MdEnte', N'servizi_comprati', N'*', N'0', N'select id_servizio_comp as ''@id_serv_comp'' ,sc.codice_part as ''@codice_part'',sc.id_cliente as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName from servizi_comprati sc where    dbo.Get_SeHaServizio( sc.codice_part,sc.id_cliente ) >0     and sc.id={1}', N'Data_inizio_validita,Data_fine_validita,a_cura_di,id_centro_gest,codice_sede,campo_prov,campo_prov_2,nota_prov,nota_prov_2,dec_prov,dec_prov_2,id_motivo_inizio,id_motivo_fine,codice_segmento,id_raggruppamento_fatture,riferimento_commerciale,produzione_elaborati_fine_anno,id_anagrafica_ft,email', N'9,21,22,10,12,7,6,25,26,5,33,32,23,24,29,31,33,19,34')
+INSERT [dbo].[PanA60_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (3, N'MdEnte', N'servizi_comprati', N'*', N'0', N'select id_servizio_comp as ''@id_serv_comp'' ,sc.codice_part as ''@codice_part'',sc.id_cliente as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName from servizi_comprati sc where    dbo.Get_SeHaServizio( sc.codice_part,sc.id_cliente ) >0     and sc.id={1}', N'Data_inizio_validita,Data_fine_validita,a_cura_di,id_centro_gest,codice_sede,campo_prov,campo_prov_2,nota_prov,nota_prov_2,dec_prov,dec_prov_2,id_motivo_inizio,id_motivo_fine,codice_segmento,id_raggruppamento_fatture,riferimento_commerciale,produzione_elaborati_fine_anno,id_anagrafica_ft,email,tipo_compenso', N'9,21,22,10,12,7,6,25,26,5,33,32,23,24,29,31,33,19,34,20')
 GO
 INSERT [dbo].[PanA60_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (4, N'MdEnte', N'indipendenti', N'*', N'0', N'select i.codice_part as ''@codice_part'',i.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName  
 from indipendenti i where dbo.Get_SeHaServizio( i.codice_part,i.id_anagrafica ) >0 and i.id={1}', N'data_ingresso, data_recesso , carica ,posizione, id_firmato_delega,titolare_per_delega,soggetto_inc_controllo,tipologia_associato,assicurazione_inail,data_inizio_inail,data_fine_inail,gruppo_voce_inail,id_carica', N'5,3,4,7,6,15,16,17,18,19,20,21,22')
@@ -85,7 +48,7 @@ INSERT [dbo].[PanA60_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER],
   where  tipo_soggetto=''P'' AND TIPO_ENTE=''P'' AND (  dbo.Get_SeHaServizioAgentMd ( ai.codice_part, ai.id_anagrafica,''{6}'' ) >0
   OR EXISTS (SELECT 1 FROM indipendenti I    WHERE   i.codice_part=ai.codice_part and i.id_indipendente=ai.id_anagrafica 
   AND dbo.Get_SeHaServizioAgentMd ( i.codice_part, i.id_anagrafica,''{6}'' ) >0 ) 
-  )     and sc.id={1}  ', N'Data_inizio_validita,Data_fine_validita,a_cura_di,id_centro_gest,codice_sede,campo_prov,campo_prov_2,nota_prov,nota_prov_2,dec_prov,dec_prov_2,id_motivo_inizio,id_motivo_fine,codice_segmento,id_raggruppamento_fatture,riferimento_commerciale,produzione_elaborati_fine_anno,	id_anagrafica_ft,email', N'9,21,22,10,12,7,6,25,26,5,33,32,23,24,29,31,33,19,34')
+  )     and sc.id={1}  ', N'Data_inizio_validita,Data_fine_validita,a_cura_di,id_centro_gest,codice_sede,campo_prov,campo_prov_2,nota_prov,nota_prov_2,dec_prov,dec_prov_2,id_motivo_inizio,id_motivo_fine,codice_segmento,id_raggruppamento_fatture,riferimento_commerciale,produzione_elaborati_fine_anno,	id_anagrafica_ft,email,tipo_compenso', N'9,21,22,10,12,7,6,25,26,5,33,32,23,24,29,31,33,19,34,20')
 GO
 INSERT [dbo].[PanA60_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (11, N'MdEnte', N'attivita_fiscale_2007', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName from anagrafiche_id ai 
   join attivita_fiscale_2007 c on ai.codice_part=c.codice_part and ai.id_anagrafica=c.id_anagrafica where tipo_soggetto=''E'' 
@@ -191,10 +154,6 @@ GO
 
 SET IDENTITY_INSERT [dbo].[PanA60_staging_dipendenze] OFF
 GO
-
-
-
-
 
 
 
