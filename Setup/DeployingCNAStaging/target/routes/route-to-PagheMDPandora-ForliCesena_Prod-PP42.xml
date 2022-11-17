@@ -117,6 +117,11 @@
       <property name="brokerURL" value="tcp://broker3:61616"/>
    </bean>
 
+   <bean id="targetactivemq2" 
+      class="org.apache.activemq.camel.component.ActiveMQComponent">
+      <property name="brokerURL" value="tcp://broker2:61616"/>
+   </bean>
+
   	<camelContext xmlns="http://camel.apache.org/schema/spring" trace="false">
 			
 	
@@ -190,6 +195,19 @@
 			</multicast>
 		</route>
 
+
+		<route id="SPlan_PP42" trace="true" autoStartup="true">
+			<from uri="jmsgbltx:SPlan.PP42.privatequeue"/>
+			<transacted ref="PROPAGATION_REQUIRES_NEW"/>
+			
+			<multicast>
+				<to uri="file:\\\\broker1\\esbshr\\FuseEsbStorage\\SPlan\\Prod\\PP42\\Msg?fileName=Blob-${date:now:yyyyMMddHHmmssSSS}.Xml" />
+
+			 	<to uri="targetactivemq2:queue:SPlan.Prod.PP42.Out" />			 	 
+				
+			</multicast>
+
+		</route>
 
 		<route trace="false" autoStartup="true">
 			<from uri="jmsgbltx:Tess.PP42.privatequeue"/>
