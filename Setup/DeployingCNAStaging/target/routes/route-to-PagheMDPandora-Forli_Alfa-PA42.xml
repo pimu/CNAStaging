@@ -181,6 +181,17 @@
 		</route>
 
 		<route trace="false" autoStartup="true">
+			<from uri="jmsgbltx:Amb.PA42.privatequeue"/>
+			<transacted ref="PROPAGATION_REQUIRES_NEW"/>
+			
+			<multicast>
+				<to uri="file:\\\\broker2\\esbshr\\FuseEsbStorage\\Amb\\Alfa\\PA42\\Msg?fileName=${date:now:yyyyMMdd}/Blob-${date:now:yyyyMMddHHmmssSSS}.Xml" />
+                <to uri="targetactivemqF24:queue:Servizi.Amb.Alfa.Out" />
+			</multicast>
+		</route>
+
+
+		<route trace="false" autoStartup="true">
 			<from uri="jmsgbltx:Tess.PA42.privatequeue"/>
 			<transacted ref="PROPAGATION_REQUIRES_NEW"/>
 

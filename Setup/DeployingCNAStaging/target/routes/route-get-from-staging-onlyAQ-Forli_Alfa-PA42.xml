@@ -164,6 +164,11 @@ request.headers.get('TipoMessaggio')=='EREDE'</javaScript>
 						</when>
  
 						<when>
+                            <javaScript>request.headers.get('TipoMessaggio').indexOf('Ambiente.') > -1</javaScript> 
+								<to uri="jmsgbltx:Amb.PA42.privatequeue"/>
+						</when>
+
+						<when>
 							<javaScript>request.headers.get('TipoMessaggio').indexOf('TessWeb') > -1</javaScript> 
 							<to uri="jmsgbltx:Tess.PA42.privatequeue"/>
 						</when>
