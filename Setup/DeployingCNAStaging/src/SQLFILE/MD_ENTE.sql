@@ -1,7 +1,7 @@
 select cast(coalesce(( 
 --select (
 select ai.codice as 'ente/cod'
-,'2022.08.08' as 'ente/ver_mdpand'
+,'2022.12.13' as 'ente/ver_mdpand'
 ,av.codice_natura_giuridica as 'ente/natura_giuridica'
 ,ai.sigla as 'ente/sigla'
 ,ai.data_inizio_iva as 'ente/data_ini_attiv_iva'
@@ -51,6 +51,8 @@ select ai.codice as 'ente/cod'
 ,rtrim(av.codice_ateco_ter) as 'ente/cod_attiv_istat_2007_ter'
 ,rtrim(av.codice_ateco_quarta) as 'ente/cod_attiv_istat_2007_quarta'
 ,rtrim(av.cod_attiv_sind_sec) as 'ente/cod_attiv_sind_sec'
+,rtrim(av.cod_attiv_sind_ter) as 'ente/cod_attiv_sind_ter'
+,rtrim(av.cod_attiv_sind_quarta ) as 'ente/cod_attiv_sind_quarta'
 ,case when (coalesce(av.codice_lingua,'IT') = 'IT') then 'I' else case when av.codice_lingua = 'DE' then 'T' else null end end as 'ente/codice_lingua' --- GESTIRE LA CASISTICA I che sbianca a null su MD
 
 ,isnull(av.cod_ufficio_principale,
@@ -73,7 +75,10 @@ select ai.codice as 'ente/cod'
 
 ,inf.codice_cura_di as 'ente/cliente_cna/codice_cura_di'
 ,inf.a_cura_di as 'ente/cliente_cna/a_cura_di'
-,ai.note as 'ente/cliente_cna/nota_1_2_3' 
+--,ai.note as 'ente/cliente_cna/nota_1_2_3'  -- dovrà essere rimosso
+,left(ai.nota1,80) as 'ente/cliente_cna/nota1' 
+,left(ai.nota2,80) as 'ente/cliente_cna/nota2' 
+,left(ai.nota3,80) as 'ente/cliente_cna/nota3' 
 ,av.data_inizio_validita as 'ente/cliente_cna/data_inizio_validita' ------ -- DA CONTROLLARE
 ,av.data_fine_validita as 'ente/cliente_cna/data_fine_validita' ------ -- DA CONTROLLARE
 
@@ -99,6 +104,7 @@ select ai.codice as 'ente/cod'
 ,inf.conai_esportatore as 'ente/cliente_cna/conai_esportatore'
 ,inf.conai_produttore as 'ente/cliente_cna/conai_produttore'
 ,inf.conai_utilizzatore as 'ente/cliente_cna/conai_utilizzatore'
+,left(av.email_fatturazione,60) as 'ente/cliente_cna/email_fatturazione'
 --impresa
 
 ,inf.albo_coop_num_iscriz as 'ente/impresa/num_iscriz_albo_coop'
@@ -430,9 +436,10 @@ for xml path('dati_indipendenti'),elements,Type) as 'ente/indipendenti'
 	left join [tab_cura_di] tcd on tcd.codice_part=sc1.codice_part and sc1.codice_cura_di=tcd.[codice_cura_di]
 	left JOIN raggruppamenti_fatture RF ON sc1.id_raggruppamento_fatture=RF.id_raggruppamento 
 	   AND sc1.codice_azienda_erogante=RF.codice_azienda 	AND sc1.codice_part=RF.codice_part
-	   AND NOT(sc1.codice_part ='45' and sc1.codice_azienda_erogante ='G1014502')
+	   
 
 where  sc1.codice_part=ai.codice_part and sc1.id_cliente=ai.id_anagrafica and sc1.id_md is not null
+		AND NOT(sc1.codice_part ='45' and sc1.codice_azienda_erogante ='G1014502')	
 for xml path('dati_servizio_comprato'),elements,Type) as 'ente/servizi_comprati'
 
 ,( 
@@ -543,7 +550,7 @@ for xml path('dati_divLiq_md'),elements,Type) as 'ente/divLiq_md'
 	select DISTINCT
 	 ai1.codice as ente
 	,ai2.codice as altro_ente
-	,coalesce(tra.data_ins, tra.data_upd	) as data_ins	
+	,coalesce(tra.data_ins, tra.data_upd) as data_ins	
 	,tra.aaaa_riferimento
 	,tra.data_trasformazione
 	,tra.estinzione
@@ -558,23 +565,24 @@ for xml path('dati_trasformazioni_md'),elements,Type) as 'ente/trasformazioni_md
 
 
 ,(
-	select distinct  t1.codice_cura_di as id_cura_di, t1.codice_cura_di, t1.descrizione,t1.inizio,t1.fine,t1.uff,t1.cod  from (
-	select codice_cura_di ,a_cura_di from inail  where codice_part=ai.codice_part and id_anagrafica=ai.id_anagrafica
+	select   t1.codice_cura_di as id_cura_di, t1.codice_cura_di, t1.descrizione,t1.inizio,t1.fine,t1.uff,t1.cod , max(xorigine)as origine from (
+	select codice_cura_di ,a_cura_di,'INAIL' as xorigine from inail  where codice_part=ai.codice_part and id_anagrafica=ai.id_anagrafica
 	union all
-	select codice_cura_di ,a_cura_di from servizi_comprati  where codice_part=ai.codice_part and id_cliente=ai.id_anagrafica
+	select codice_cura_di ,a_cura_di,'' as xorigine from servizi_comprati  where codice_part=ai.codice_part and id_cliente=ai.id_anagrafica
 	union all
-	select codice_cura_di ,a_cura_di from anagrafiche_inf  where codice_part=ai.codice_part and id_anagrafica=ai.id_anagrafica
+	select codice_cura_di ,a_cura_di,'' as xorigine from anagrafiche_inf  where codice_part=ai.codice_part and id_anagrafica=ai.id_anagrafica
 	)aaa_curadi
 	left join tab_cura_di t1 on aaa_curadi.codice_cura_di = t1.codice_cura_di 
 	where t1.codice_part is not null
+	group by  t1.codice_cura_di, t1.descrizione,t1.inizio,t1.fine,t1.uff,t1.cod 
 for xml path('dati_tab_cura_di_md'),elements,Type) as 'ente/tab_cura_di_md'
 
 
+--,(	
+-- select  codice_azienda, invio_ft_posta, invio_ft_email, invio_ft_elett 
+-- from anagrafiche_cli   where codice_part=ai.codice_part and id_anagrafica=ai.id_anagrafica
+-- for xml path('dati_invio_fatturazione_md'),elements,Type) as 'ente/invio_fatturazione_md'
  
-
- 
-
-
 --pec
  ,(
 	SELECT 

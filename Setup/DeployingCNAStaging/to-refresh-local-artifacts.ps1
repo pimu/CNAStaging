@@ -53,7 +53,10 @@ merge2 -fileconfig .\config_data_CNAStagingForPandora.ps1 -filetemplate .\sqls\M
 merge2 -fileconfig .\config_data_CNAStagingForPandora.ps1 -filetemplate .\sqls\MANUALE_05-staging-dipendenze-pacchi-for-Pandora.sql -outfile "manuali\MANUALE_05-staging-dipendenze-pacchi-for-Pandora" -outfileextension ".sql" -outfiledir .\target
 merge2 -fileconfig .\config_data_CNAStagingForPandora.ps1 -filetemplate .\sqls\MANUALE_06-Md_triggers_AgenteSistemi.sql -outfile "manuali\MANUALE_06-Md_triggers_AgenteSistemi" -outfileextension ".sql" -outfiledir .\target
 merge2 -fileconfig .\config_data_CNAStagingForPandora.ps1 -filetemplate .\sqls\MANUALE_06-Md_triggers_AgenteNoSistemi.sql -outfile "manuali\MANUALE_06-Md_triggers_AgenteNoSistemi" -outfileextension ".sql" -outfiledir .\target
-merge2 -fileconfig .\config_data_CNAStagingForPandora.ps1 -filetemplate .\sqls\MANUALE_06-Md_init.sql -outfile "manuali\MANUALE_06-Md_init" -outfileextension ".sql" -outfiledir .\target
+merge2 -fileconfig .\config_data_CNAStagingForPandora.ps1 -filetemplate .\sqls\MANUALE_06-Md_init.sql -outfile "manuali\MANUALE_06-Md_init" -outfileextension ".sql" -outfiledir .\tar
+
+Get-Content .\target\manuali\MANUALE_05-staging* | Set-Content .\target\manuali\MANUALE_05-ALL-staging-dipendenze-pacchi-for-Pandora.sql
+
 
 # 	2) prepare file .config
 

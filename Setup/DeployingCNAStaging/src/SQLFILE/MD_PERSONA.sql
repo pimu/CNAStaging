@@ -1,7 +1,7 @@
 select cast(coalesce((
 select 
 	 ai.codice as 'pers/codice'  
-	,'3.2022.07.22' as 'pers/ver_mdpand'
+	,'3.2022.11.15' as 'pers/ver_mdpand'
 	,av.codice_fiscale as 'pers/cod_fiscale'
 	,ai.cognome as 'pers/cognome'
 	,ai.nome as 'pers/nome'
@@ -40,11 +40,11 @@ select
 	,ainf.comune_nazionalita as 'pers/comune_nazionalita'
 	,(select top 1 codice_istat from nazioni nn where nn.codice_nazione=ainf.comune_nazionalita) as 'pers/comune_nazionalita_istat'
 	,ainf.data_scad_permesso_soggiorno as 'pers/data_scad_permesso_soggiorno'
-    , SUBSTRING( ai.note, 1, 80) as 'pers/nota'
+    ,ai.nota1 as 'pers/nota1'
     ,(select top 1 codice from lista_valori lv where lv.id_lista_valori=ainf.id_invio_posta and lv.nome_campo='invio_posta' and lv.codice_part=av.codice_part) as 'pers/invio_posta'
-
-    , SUBSTRING( ai.note, 81, 80) as 'pers/clientep/nota_1'
-	, SUBSTRING( ai.note, 161, 80) as 'pers/clientep/nota_2'
+	, left(ai.nota1,80) as 'pers/clientep/nota1'
+    , left(ai.nota2,80) as 'pers/clientep/nota2'
+	, left(ai.nota3,80) as 'pers/clientep/nota3'
     , av.data_cessazione_servizi as  'pers/clientep/fine_cliente_p'
     ,ainf.cas_fisc_delega as 'pers/clientep/delega_cassetto_fiscale'
     ,ainf.cas_fisc_data_attivazione as 'pers/clientep/data_attivazione_cassetto_fisc'
@@ -157,9 +157,9 @@ for xml path('dati_servizio_comprato'),elements ,Type) as 'pers/servizi_comprati
 
 ,(
 	select distinct  t1.codice_cura_di as id_cura_di, t1.codice_cura_di, t1.descrizione,t1.inizio,t1.fine,t1.uff,t1.cod  from (
-	select codice_cura_di ,a_cura_di from servizi_comprati  where codice_part=ai.codice_part and id_cliente=ai.id_anagrafica
+	select codice_cura_di ,a_cura_di,'SERVIZI_COMPRATI' as origine from servizi_comprati  where codice_part=ai.codice_part and id_cliente=ai.id_anagrafica
 	union all
-	select codice_cura_di ,a_cura_di from anagrafiche_inf  where codice_part=ai.codice_part and id_anagrafica=ai.id_anagrafica
+	select codice_cura_di ,a_cura_di,'ANAGRAFICHE_INF' as origine from anagrafiche_inf  where codice_part=ai.codice_part and id_anagrafica=ai.id_anagrafica
 	)aaa_curadi
 	left join tab_cura_di t1 on aaa_curadi.codice_cura_di = t1.codice_cura_di 
 	where t1.codice_part is not null

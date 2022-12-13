@@ -1,0 +1,116 @@
+<blob ambiente="PROD" classe="anagrafiche_id" data_creazione="2022-10-21T16:07:35" provincia="45" rootpacco="pers" tipoevento="U" tipoxml="Md.Persona" utente="CNAStaging">
+<pers>
+  <codice>P2042040</codice>
+  <ver_mdpand>3.2022.07.22</ver_mdpand>
+  <cod_fiscale>MNTNRC55D26L184I</cod_fiscale>
+  <cognome>MONTELLI</cognome>
+  <nome>ENRICO</nome>
+  <data_nascita>1955-04-26</data_nascita>
+  <comune_nascita>035041</comune_nascita>
+  <sesso>M</sesso>
+  <codice_lingua>I</codice_lingua>
+  <forzatura_cf>0</forzatura_cf>
+  <stato_civile>2</stato_civile>
+  <data_inizio_validita>1900-01-01</data_inizio_validita>
+  <ai_oid>102009</ai_oid>
+  <email>montellienrico@gmail.com</email>
+  <titolo_studio>4</titolo_studio>
+  <clientep>
+    <delega_cassetto_fiscale>0</delega_cassetto_fiscale>
+    <cod_ufficio>074</cod_ufficio>
+    <ini_cliente>1888-11-11T00:00:00</ini_cliente>
+  </clientep>
+  <indirizzi>
+    <indirizzo_i>
+      <tipo>RE</tipo>
+      <codice_part>45</codice_part>
+      <id_anagrafica>102009</id_anagrafica>
+      <prog_vr>1</prog_vr>
+      <cod_indirizzo>1</cod_indirizzo>
+      <toponimo>VIA</toponimo>
+      <indirizzo>CA' DEL MARANGONE</indirizzo>
+      <num_civico>2</num_civico>
+      <cod_comune>035041</cod_comune>
+      <localita>CERREDOLO</localita>
+      <cap>42010</cap>
+      <nazione>ITA</nazione>
+      <data_var_indirizzo>1900-01-01T00:00:00</data_var_indirizzo>
+      <flgre>1</flgre>
+      <flgdf>1</flgdf>
+      <flgrp>0</flgrp>
+    </indirizzo_i>
+    <indirizzo_i>
+      <tipo>DF</tipo>
+      <codice_part>45</codice_part>
+      <id_anagrafica>102009</id_anagrafica>
+      <prog_vr>1</prog_vr>
+      <cod_indirizzo>1</cod_indirizzo>
+      <toponimo>VIA</toponimo>
+      <indirizzo>CA' DEL MARANGONE</indirizzo>
+      <num_civico>2</num_civico>
+      <cod_comune>035041</cod_comune>
+      <localita>CERREDOLO</localita>
+      <cap>42010</cap>
+      <nazione>ITA</nazione>
+      <data_var_indirizzo>1900-01-01T00:00:00</data_var_indirizzo>
+      <flgre>1</flgre>
+      <flgdf>1</flgdf>
+      <flgrp>0</flgrp>
+    </indirizzo_i>
+  </indirizzi>
+  <servizi_comprati>
+    <dati_servizio_comprato>
+      <codice_servizio>D01101</codice_servizio>
+      <id_servizio_offerto>000043</id_servizio_offerto>
+      <id_servizio_comprato>083138</id_servizio_comprato>
+      <inizio_servizio>2015-01-01</inizio_servizio>
+      <coduff_servcomp>074</coduff_servcomp>
+      <tipo_servizio>40</tipo_servizio>
+      <codice_azienda_erogante>03906254</codice_azienda_erogante>
+      <a_cura_di_sc>CAVECCHI LAURA</a_cura_di_sc>
+      <cod_impresa_rifer>G0005761</cod_impresa_rifer>
+      <produzione_elaborati_fine_anno>0</produzione_elaborati_fine_anno>
+    </dati_servizio_comprato>
+    <dati_servizio_comprato>
+      <codice_servizio>F24000</codice_servizio>
+      <id_servizio_offerto>000046</id_servizio_offerto>
+      <id_servizio_comprato>083139</id_servizio_comprato>
+      <inizio_servizio>2015-01-01</inizio_servizio>
+      <coduff_servcomp>074</coduff_servcomp>
+      <codice_azienda_erogante>03906254</codice_azienda_erogante>
+      <a_cura_di_sc>MONTELLI ENRICO</a_cura_di_sc>
+      <cod_impresa_rifer>G0005761</cod_impresa_rifer>
+      <produzione_elaborati_fine_anno>0</produzione_elaborati_fine_anno>
+    </dati_servizio_comprato>
+    <dati_servizio_comprato>
+      <codice_servizio>I01100</codice_servizio>
+      <id_servizio_offerto>000009</id_servizio_offerto>
+      <id_servizio_comprato>103249</id_servizio_comprato>
+      <inizio_servizio>2015-01-01</inizio_servizio>
+      <coduff_servcomp>074</coduff_servcomp>
+      <codice_azienda_erogante>03906254</codice_azienda_erogante>
+      <cod_impresa_rifer>G0005761</cod_impresa_rifer>
+      <produzione_elaborati_fine_anno>0</produzione_elaborati_fine_anno>
+    </dati_servizio_comprato>
+  </servizi_comprati>
+  <tab_cura_di_blb>
+    <dati_tab_cura_di_blb>
+      <id_cura_di>127</id_cura_di>
+      <codice_cura_di>127</codice_cura_di>
+      <descrizione>CAVECCHI LAURA</descrizione>
+      <inizio>1888-11-11</inizio>
+      <uff>030</uff>
+      <cod>105</cod>
+    </dati_tab_cura_di_blb>
+    <dati_tab_cura_di_blb>
+      <id_cura_di>329</id_cura_di>
+      <codice_cura_di>329</codice_cura_di>
+      <descrizione>MONTELLI ENRICO</descrizione>
+      <inizio>1888-11-11</inizio>
+      <fine>2018-06-30</fine>
+      <uff>074</uff>
+      <cod>289</cod>
+    </dati_tab_cura_di_blb>
+  </tab_cura_di_blb>
+</pers>
+</blob>
