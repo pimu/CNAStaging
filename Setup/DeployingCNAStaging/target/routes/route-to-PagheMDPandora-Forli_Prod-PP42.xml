@@ -117,21 +117,26 @@
       <property name="brokerURL" value="tcp://broker3:61616"/>
    </bean>
 
+   <bean id="targetactivemq2" 
+      class="org.apache.activemq.camel.component.ActiveMQComponent">
+      <property name="brokerURL" value="tcp://broker2:61616"/>
+   </bean>
+
   	<camelContext xmlns="http://camel.apache.org/schema/spring" trace="false">
 			
 	
-		<route trace="false" autoStartup="false">
-			<from uri="jmsgbltx:PagheMD.PA42.privatequeue"/>
+		<route trace="false" autoStartup="true">
+			<from uri="jmsgbltx:PagheMD.PP42.privatequeue"/>
 			<transacted ref="PROPAGATION_REQUIRES_NEW"/>
 			
 			<multicast>
-				<to uri="file:\\\\broker2\\esbshr\\FuseEsbStorage\\Paghe\\Alfa\\PA42\\Msg?fileName=Blob-${date:now:yyyyMMddHHmmssSSS}.Xml" />
+				<to uri="file:\\\\broker1\\esbshr\\FuseEsbStorage\\Paghe\\Prod\\PP42\\Msg?fileName=Blob-${date:now:yyyyMMddHHmmssSSS}.Xml" />
 
-			 	<to uri="targetactivemq:queue:PagheMD.Alfa.PA42.Out" />			 	 
+			 	<to uri="targetactivemq:queue:PagheMD.Prod.PP42.Out" />			 	 
 				
 <!--				<pipeline>
 					<setBody>
-						<simple>update PA42_Staging with(readpast) set stato=2,data_completamento=getdate() where oid=${in.headers.oidJMS}</simple>
+						<simple>update PP42_Staging with(readpast) set stato=2,data_completamento=getdate() where oid=${in.headers.oidJMS}</simple>
 					</setBody>
 					<to uri="jdbc:testdbpooled"/>
 				</pipeline>
@@ -140,19 +145,19 @@
 
 		</route>
 
-		<route trace="false" autoStartup="false">
-			<from uri="jmsgbltx:Pandora.PA42.privatequeue"/>
+		<route trace="false" autoStartup="true">
+			<from uri="jmsgbltx:Pandora.PP42.privatequeue"/>
 			<transacted ref="PROPAGATION_REQUIRES_NEW"/>
 
 			
 			<multicast>
-				<to uri="file:\\\\broker2\\esbshr\\FuseEsbStorage\\Pandora\\Alfa\\PA42\\Msg?fileName=Blob-${date:now:yyyyMMddHHmmssSSS}.Xml" />
+				<to uri="file:\\\\broker1\\esbshr\\FuseEsbStorage\\Pandora\\Prod\\PP42\\Msg?fileName=Blob-${date:now:yyyyMMddHHmmssSSS}.Xml" />
 
-			 	<to uri="targetactivemq:queue:Pandora.Alfa.PA42.Out" /> 
+			 	<to uri="targetactivemq:queue:Pandora.Prod.PP42.Out" /> 
 				
 <!--				<pipeline>
 					<setBody>
-						<simple>update PA42_Staging with(readpast) set stato=2,data_completamento=getdate() where oid=${in.headers.oidJMS}</simple>
+						<simple>update PP42_Staging with(readpast) set stato=2,data_completamento=getdate() where oid=${in.headers.oidJMS}</simple>
 					</setBody>
 					<to uri="jdbc:testdbpooled"/>
 				</pipeline>
@@ -161,8 +166,8 @@
 
 		</route>
 
-		<route trace="false" autoStartup="false">
-			<from uri="jmsgbltx:F24.PA42.privatequeue"/>
+		<route trace="false" autoStartup="true">
+			<from uri="jmsgbltx:F24.PP42.privatequeue"/>
 			<transacted ref="PROPAGATION_REQUIRES_NEW"/>
 
 
@@ -172,24 +177,49 @@
             </setHeader>
 			
 			<multicast>
-				<to uri="file:\\\\broker2\\esbshr\\FuseEsbStorage\\F24\\Alfa\\PA42\\Msg?fileName=${date:now:yyyyMMdd}/Blob-${date:now:yyyyMMddHHmmssSSS}.Xml" />
+				<to uri="file:\\\\broker1\\esbshr\\FuseEsbStorage\\F24\\Prod\\PP42\\Msg?fileName=${date:now:yyyyMMdd}/Blob-${date:now:yyyyMMddHHmmssSSS}.Xml" />
 
-<!--	<to uri="targetactivemqF24:queue:F24.Alfa.PA42.Out" /> -->
+    	<to uri="targetactivemqF24:queue:F24.Prod.PP42.Out" />    
 				
 			</multicast>
 
 		</route>
 
 		<route trace="false" autoStartup="true">
-			<from uri="jmsgbltx:Tess.PA42.privatequeue"/>
+			<from uri="jmsgbltx:Amb.PP42.privatequeue"/>
+			<transacted ref="PROPAGATION_REQUIRES_NEW"/>
+			
+			<multicast>
+				<to uri="file:\\\\broker1\\esbshr\\FuseEsbStorage\\Amb\\Prod\\PP42\\Msg?fileName=${date:now:yyyyMMdd}/Blob-${date:now:yyyyMMddHHmmssSSS}.Xml" />
+                <to uri="targetactivemqF24:queue:Servizi.Amb.Prod.Out" />
+			</multicast>
+		</route>
+
+
+		<route id="SPlan_PP42" trace="true" autoStartup="true">
+			<from uri="jmsgbltx:SPlan.PP42.privatequeue"/>
+			<transacted ref="PROPAGATION_REQUIRES_NEW"/>
+			
+			<multicast>
+				<to uri="file:\\\\broker1\\esbshr\\FuseEsbStorage\\SPlan\\Prod\\PP42\\Msg?fileName=Blob-${date:now:yyyyMMddHHmmssSSS}.Xml" />
+
+			 	<to uri="targetactivemq2:queue:SPlan.Prod.PP42.Out" />			 	 
+				
+			</multicast>
+
+		</route>
+
+		<route trace="false" autoStartup="true">
+			<from uri="jmsgbltx:Tess.PP42.privatequeue"/>
 			<transacted ref="PROPAGATION_REQUIRES_NEW"/>
 
 			<multicast>
-				<to uri="file:\\\\broker2\\esbshr\\FuseEsbStorage\\Tess\\Alfa\\PA42\\Msg?fileName=${date:now:yyyyMMdd}/Blob-${date:now:yyyyMMddHHmmssSSS}.Xml" />
-				<to uri="jmsgbltx:queue:Domin1.Alfa.Out" />
-				<to uri="jmsgbltx:topic:TestAndreaMD" />
+				<to uri="file:\\\\broker1\\esbshr\\FuseEsbStorage\\Tess\\Prod\\PP42\\Msg?fileName=${date:now:yyyyMMdd}/Blob-${date:now:yyyyMMddHHmmssSSS}.Xml" />
+				<to uri="jmsgbltx:queue:Domino1.Prod.Out" />
 			</multicast>
 		</route>
+
+
 
 
 		</camelContext>

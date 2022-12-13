@@ -51,16 +51,10 @@
 
 	</bean>
 
-	<!--	useExponentialBackOff con 5 implica delay crescenti cosi'
-			5**1, 5**2, 5**3, ..., 5**N
-			e NON cosi'
-			5*1, 5*2, 5*3, ..., 5*N
-	-->
-
 	<bean id="testexception" class="java.lang.IllegalArgumentException">
 		<constructor-arg type="java.lang.String" value="This is a very rude solution .. to create an exception!" />
 	</bean>
-				   
+
 
 	<bean id="jmsgbltx" class="org.apache.camel.component.jms.JmsComponent">
 		<property name="configuration" ref="jmsGblConfig"/>	
@@ -105,105 +99,108 @@
 		<property name="transactionManager" ref="currentTxMgr" />
 		
 	</bean>
+	
+	<bean id="camelTracer" class="org.apache.camel.processor.interceptor.Tracer">
+		<property name="traceExceptions" value="true"/>
+		<property name="traceInterceptors" value="true"/>
+		<property name="logLevel" value="INFO"/>
+		<property name="logName" value="myTracer"/>
+	</bean>
 
+	<bean id="traceFormatter" class="org.apache.camel.processor.interceptor.DefaultTraceFormatter">
+		<property name="showBody" value="false"/>
+		<property name="showBodyType" value="false"/>
+		<property name="showBreadCrumb" value="true"/>
+		<property name="breadCrumbLength" value="60"/>
+		<property name="nodeLength" value="40"/>
+		<property name="maxChars" value="512"/>
+	</bean>
 
-   <bean id="targetactivemq" 
-      class="org.apache.activemq.camel.component.ActiveMQComponent">
-      <property name="brokerURL" value="tcp://broker1:61616"/>
-   </bean>
-
-   <bean id="targetactivemqF24" 
-      class="org.apache.activemq.camel.component.ActiveMQComponent">
-      <property name="brokerURL" value="tcp://broker3:61616"/>
-   </bean>
-
+	<bean id="targetactivemq1" class="org.apache.activemq.camel.component.ActiveMQComponent">
+		<property name="brokerURL" value="tcp://broker1:61616"/>
+	</bean>
+	<bean id="targetactivemq2" class="org.apache.activemq.camel.component.ActiveMQComponent">
+		<property name="brokerURL" value="tcp://broker2:61616"/>
+	</bean>
+	
   	<camelContext xmlns="http://camel.apache.org/schema/spring" trace="false">
 			
-	
-		<route trace="false" autoStartup="true">
-			<from uri="jmsgbltx:PagheMD.PP42.privatequeue"/>
-			<transacted ref="PROPAGATION_REQUIRES_NEW"/>
-			
-			<multicast>
-				<to uri="file:\\\\broker1\\esbshr\\FuseEsbStorage\\Paghe\\Prod\\PP42\\Msg?fileName=Blob-${date:now:yyyyMMddHHmmssSSS}.Xml" />
+		<route trace="false" autoStartup="true" >
 
-			 	<to uri="targetactivemq:queue:PagheMD.Prod.PP42.Out" />			 	 
+			<from uri="jmsgbltx:PP42Staging.prod.queue"/>
 				
-<!--				<pipeline>
-					<setBody>
-						<simple>update PP42_Staging with(readpast) set stato=2,data_completamento=getdate() where oid=${in.headers.oidJMS}</simple>
-					</setBody>
-					<to uri="jdbc:testdbpooled"/>
+			<setHeader headerName="TipoMessaggio">
+				<xpath resultType="java.lang.String">/blob/@tipoxml</xpath>
+			</setHeader>
+			
+			<!-- <convertBodyTo type="java.lang.String" /> -->
+
+			<multicast stopOnException="true">									
+				
+				<to uri="file:\\\\broker1\\Software\\CNAStaging\\data\\PP42\\step1?fileName=Blob-${date:now:yyyyMMddHHmmssSSS}.Xml"/>
+				
+				<pipeline>
+
+					<choice>
+						<when>
+							<javaScript>request.headers.get('TipoMessaggio')=='PagheMD.Std' ||
+request.headers.get('TipoMessaggio')=='PAGHE' ||
+request.headers.get('TipoMessaggio')=='CLIENTE_INAIL' ||
+request.headers.get('TipoMessaggio')=='DIPENDENTE' ||
+request.headers.get('TipoMessaggio')=='INDIPENDENTE' ||
+request.headers.get('TipoMessaggio')=='PERSONA_FORZATURA' ||
+request.headers.get('TipoMessaggio')=='SERVIZIO_COMPRATO' ||
+request.headers.get('TipoMessaggio')=='EREDE'</javaScript>
+							<to uri="jmsgbltx:PagheMD.PP42.privatequeue"/>
+						</when>					
+						<when>
+							<javaScript>request.headers.get('TipoMessaggio').indexOf('Pandora.') > -1</javaScript> 
+								<to uri="jmsgbltx:Pandora.PP42.privatequeue"/>
+						</when>
+   	
+						<when>
+                            <javaScript>request.headers.get('TipoMessaggio').indexOf('F24.') > -1</javaScript> 
+								<to uri="jmsgbltx:F24.PP42.privatequeue"/>
+						</when>
+ 
+						<when>
+                            <javaScript>request.headers.get('TipoMessaggio').indexOf('Ambiente.') > -1</javaScript> 
+								<to uri="jmsgbltx:Amb.PP42.privatequeue"/>
+						</when>
+
+						<when>
+                            <javaScript>request.headers.get('TipoMessaggio').indexOf('SPlan.') > -1</javaScript> 
+						    <to uri="jmsgbltx:SPlan.PP42.privatequeue"/>
+						</when>
+
+						<when>
+							<javaScript>request.headers.get('TipoMessaggio').indexOf('TessWeb') > -1</javaScript> 
+							<to uri="jmsgbltx:Tess.PP42.privatequeue"/>
+						</when>
+
+						<otherwise />
+					</choice>										
 				</pipeline>
--->
-			</multicast>
-
+			</multicast>				
 		</route>
 
-		<route trace="false" autoStartup="true">
-			<from uri="jmsgbltx:Pandora.PP42.privatequeue"/>
-			<transacted ref="PROPAGATION_REQUIRES_NEW"/>
+		<route id="fromCNAStagingPandoraPP42" trace="false" autoStartup="true" >
 
-			
-			<multicast>
-				<to uri="file:\\\\broker1\\esbshr\\FuseEsbStorage\\Pandora\\Prod\\PP42\\Msg?fileName=Blob-${date:now:yyyyMMddHHmmssSSS}.Xml" />
-
-			 	<to uri="targetactivemq:queue:Pandora.Prod.PP42.Out" /> 
+			<from uri="targetactivemq1:Prod.PanP42_Staging.Local"/>
 				
-<!--				<pipeline>
-					<setBody>
-						<simple>update PP42_Staging with(readpast) set stato=2,data_completamento=getdate() where oid=${in.headers.oidJMS}</simple>
-					</setBody>
-					<to uri="jdbc:testdbpooled"/>
-				</pipeline>
--->
-			</multicast>
-
-		</route>
-
-		<route trace="false" autoStartup="true">
-			<from uri="jmsgbltx:F24.PP42.privatequeue"/>
-			<transacted ref="PROPAGATION_REQUIRES_NEW"/>
-
-
-<!-- newF24: per poter definire NMSType ... -->
-            <setHeader headerName="JMSType">
-                <simple>${header.TipoMessaggio}</simple>
-            </setHeader>
+			<setHeader headerName="TipoMessaggio">
+				<xpath resultType="java.lang.String">/blob/@tipoxml</xpath>
+			</setHeader>
 			
-			<multicast>
-				<to uri="file:\\\\broker1\\esbshr\\FuseEsbStorage\\F24\\Prod\\PP42\\Msg?fileName=${date:now:yyyyMMdd}/Blob-${date:now:yyyyMMddHHmmssSSS}.Xml" />
+			<!-- <convertBodyTo type="java.lang.String" /> -->
 
-    	<to uri="targetactivemqF24:queue:F24.Prod.PP42.Out" />    
-				
-			</multicast>
+			<multicast stopOnException="true">									
+				<to uri="file:\\\\broker1\\Software\\CNAStagingForPandora\\data\\PP42\\step1?fileName=Blob-${date:now:yyyyMMddHHmmssSSS}.Xml"/>
+				<to uri="jmsgbltx:Tess.PP42.privatequeue"/>
+			</multicast>				
 
 		</route>
-
-		<route trace="false" autoStartup="true">
-			<from uri="jmsgbltx:Amb.PP42.privatequeue"/>
-			<transacted ref="PROPAGATION_REQUIRES_NEW"/>
-			
-			<multicast>
-				<to uri="file:\\\\broker1\\esbshr\\FuseEsbStorage\\Amb\\Prod\\PP42\\Msg?fileName=${date:now:yyyyMMdd}/Blob-${date:now:yyyyMMddHHmmssSSS}.Xml" />
-                <to uri="targetactivemqF24:queue:Servizi.Amb.Prod.Out" />
-			</multicast>
-		</route>
-
-
-		<route trace="false" autoStartup="true">
-			<from uri="jmsgbltx:Tess.PP42.privatequeue"/>
-			<transacted ref="PROPAGATION_REQUIRES_NEW"/>
-
-			<multicast>
-				<to uri="file:\\\\broker1\\esbshr\\FuseEsbStorage\\Tess\\Prod\\PP42\\Msg?fileName=${date:now:yyyyMMdd}/Blob-${date:now:yyyyMMddHHmmssSSS}.Xml" />
-				<to uri="jmsgbltx:queue:Domino1.Prod.Out" />
-			</multicast>
-		</route>
-
-
-
-
-		</camelContext>
+		
+	</camelContext>
 
 </beans>

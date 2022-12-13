@@ -1,7 +1,6 @@
 
-Esecuzione di Ping 128.0.0.1 con 32 byte di dati:
-Richiesta scaduta.
+Pinging 128.0.0.1 with 32 bytes of data:
+Request timed out.
 
-Statistiche Ping per 128.0.0.1:
-    Pacchetti: Trasmessi = 1, Ricevuti = 0, 
-    Persi = 1 (100% persi),
+Ping statistics for 128.0.0.1:
+    Packets: Sent = 1, Received = 0, Lost = 1 (100% loss),
