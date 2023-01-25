@@ -17,6 +17,10 @@
         <start_up>0</start_up>
         <solo_iscritto_cciaa>0</solo_iscritto_cciaa>
         <no_impresa>0</no_impresa>
+        <nota>nota</nota>
+        <nota1>nota1</nota1>
+        <nota2>nota2</nota2>
+        <nota3>nota3</nota3>
         <invio_posta>2</invio_posta>
         <cod_attiv_istat_2007_ter>4322</cod_attiv_istat_2007_ter>
         <codice_lingua>I</codice_lingua>

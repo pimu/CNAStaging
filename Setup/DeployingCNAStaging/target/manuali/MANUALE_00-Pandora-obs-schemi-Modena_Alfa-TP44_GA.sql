@@ -24,6 +24,11 @@
 --	PanTP44_GA_staging_pacchi  MD_PP60   MD_TP44_GA
 */
 
+
+Use PandoraAlfa44
+go
+
+
 if (not(exists(select * from sys.schemas where name = 'obs')))
 	EXEC('CREATE SCHEMA [obs];');
 

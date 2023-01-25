@@ -1,0 +1,61 @@
+<blob ambiente="ALFA" classe="DATI_INDIRIZZO" data_creazione="2022-06-08T17:58:40" provincia="44" rootpacco="PDanagrafiche_id" tipoevento="I" tipoxml="Pandora.PERSONE_GA" utente="CNAStaging">
+    <PDanagrafiche_id>
+        <oid>4482</oid>
+        <tipo_soggetto>P</tipo_soggetto>
+        <tipo_ente>P</tipo_ente>
+        <codice>P2004673</codice>
+        <cognome>PETTOROSSI</cognome>
+        <nome>RAOUL</nome>
+        <data_nascita>1960-09-12T00:00:00</data_nascita>
+        <luogo_nascita>ARGENTINA</luogo_nascita>
+        <lingua>IT</lingua>
+        <nota>14025872 DN</nota>
+        <nota1>14025872 DN1</nota1>
+        <nota2>14025872 DN2</nota2>
+        <nota3>14025872 DN3</nota3>
+        
+        <PDinf>
+          <desc_attiv_complessiva>INSTALLAZ. MANUT. MACCHINARI INDUSTR. COSTRUZ.PROTOTIPI TORNERIA LAVORI EDILI IN</desc_attiv_complessiva>
+          <tipo_doc_riconoscimento>01</tipo_doc_riconoscimento>
+          <numero_doc_riconoscimento>AV4849432      </numero_doc_riconoscimento>
+          <dt_rilascio_doc_riconoscimento>2014-08-01T00:00:00</dt_rilascio_doc_riconoscimento>
+          <ente_doc_riconoscimento>01</ente_doc_riconoscimento>
+          <comune_ente_doc_riconoscimento>036040</comune_ente_doc_riconoscimento>
+        </PDinf>
+        <PDvarianti>
+          <forzatura_cod_fiscale>0</forzatura_cod_fiscale>
+          <stato_civile>5</stato_civile>
+          <codice_fiscale>PTTRLA60P12Z600S</codice_fiscale>
+          <omo_codice>0</omo_codice>
+          <codice_ufficio>040</codice_ufficio>
+          <data_inizio_validita>2004-12-31T00:00:00</data_inizio_validita>
+          <codice_sede>040</codice_sede>
+          <PDsedi>
+            <PDsede>
+              <ute_upd>Md2Pandora</ute_upd>
+              <recapito_dmag>0</recapito_dmag>
+              <sede_fondo_dmag>0</sede_fondo_dmag>
+              <cod_indirizzo>1</cod_indirizzo>
+              <df>1</df>
+              <rp>0</rp>
+              <re>1</re>
+              <tipo_mov>V</tipo_mov>
+              <data_inizio>1900-01-01T00:00:00</data_inizio>
+              <oid_dati_indirizzo>96921</oid_dati_indirizzo>
+              <cap>41049</cap>
+              <codice_comune>036040</codice_comune>
+              <toponimo>VIALE</toponimo>
+              <indirizzo>MILAZZO</indirizzo>
+              <num_civico>4         </num_civico>
+              <comune>SASSUOLO</comune>
+              <codice_provincia>036</codice_provincia>
+              <provincia>MO</provincia>
+              <codice_nazione>ITA</codice_nazione>
+            </PDsede>
+          </PDsedi>
+        </PDvarianti>
+        <PDcontatti>
+          <telefono>0536800407  </telefono>
+        </PDcontatti>
+      </PDanagrafiche_id>
+</blob>

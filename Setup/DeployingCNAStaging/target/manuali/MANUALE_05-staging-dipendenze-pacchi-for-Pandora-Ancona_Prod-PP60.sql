@@ -33,7 +33,7 @@ INSERT [dbo].[PanP60_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER],
   OR EXISTS (SELECT 1 FROM indipendenti I    WHERE   i.codice_part=ai.codice_part and i.id_indipendente=ai.id_anagrafica 
   AND  dbo.Get_SeHaServizioAgentMd ( i.codice_part, i.id_anagrafica,''{6}'' ) >0  ) 
   ) 
-  and  ai.id={1}', N'nascita_data, nascita_luogo , sigla ,sesso, cognome, nome, fine_iva, data_cessazione, comune_nascita, data_inizio_iva, codice_nazionalita,inizio_cliente,data_decesso,nota1,nota2,nota3', N'45,43,60,50,61,53,11,12,44,42,41,69,73,75,76,77')
+  and  ai.id={1}', N'nascita_data, nascita_luogo , sigla ,sesso, cognome, nome, fine_iva, data_cessazione, comune_nascita, data_inizio_iva, codice_nazionalita,inizio_cliente,data_decesso,nota1,nota2,nota3,nota_persona', N'45,43,60,50,61,53,11,12,44,42,41,69,73,75,76,77,78')
 GO
 INSERT [dbo].[PanP60_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (9, N'MdPers', N'anagrafiche_vr', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!PERSONA_TABLE?''  as DummyName from anagrafiche_id ai 
   join anagrafiche_vr av on ai.codice_part=av.codice_part and ai.id_anagrafica = av.id_anagrafica and ai.prog_vr_corr=av.prog_vr where  tipo_soggetto=''P'' AND TIPO_ENTE=''P'' 

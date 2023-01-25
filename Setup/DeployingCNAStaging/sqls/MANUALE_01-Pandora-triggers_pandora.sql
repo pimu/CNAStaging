@@ -3,6 +3,9 @@
 -- #############################################
 -- #############################################
 
+Use Pandora{typeofprovincia}{cod_provincia}
+go
+
 -- attenzione alla data tappo!
 declare @dDataTappo varchar(20); -- datetime
 set @dDataTappo = '2020-01-01' --cast('2099-12-31' as datetime);
@@ -14,6 +17,29 @@ VALUES ('anagrafiche.gestoreAnagrafico.tappoPandora2Md', 'tappoPandora2Md', 'dat
 INSERT INTO CONFIGURAZIONI_VALORI_PART(CHIAVE, CODICE_PART, VALORE)
 SELECT distinct 'anagrafiche.gestoreAnagrafico.tappoPandora2Md', codice_part, @dDataTappo FROM partizioni  where codice_part <> 'BASE'
 ;
+
+
+INSERT INTO CONFIGURAZIONI(CHIAVE, NOME, DESCRIZIONE, CHIAVE_PADRE, VALORE_INIZIALE)
+VALUES ('anagrafiche.gestoreAnagrafico.updPecContattoDefault', 'updPecContattoDefault', 'Aggiorna contatto di default assieme alla Pec durante l''allineamento da MD ##### S:Aggiorna Sempre | N:Non Aggiornare | U:Riempi se vuoto (default)',
+ 'anagrafiche.gestoreAnagrafico', 'U')
+;
+
+INSERT INTO CONFIGURAZIONI_VALORI_PART(CHIAVE, CODICE_PART, VALORE)
+SELECT distinct 'anagrafiche.gestoreAnagrafico.updPecContattoDefault', codice_part, 'U' FROM partizioni  where codice_part <> 'BASE'
+;
+
+go
+
+
+insert into job (job_id,executor_name,description,active) select max(job_id) +1 
+  ,'JobAggiornaCodiceSegmento'    
+ ,'Job che aggiorna codice segmento su servizi comprati'    
+ ,1
+  from job 
+ 
+go
+ 
+
 
 /*
 --x OBIM 45

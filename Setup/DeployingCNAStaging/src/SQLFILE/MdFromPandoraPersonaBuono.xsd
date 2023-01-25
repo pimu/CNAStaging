@@ -36,7 +36,7 @@
 							<xs:element name="comune_nazionalita" type="xs:string" />
 							<xs:element name="comune_nazionalita_istat" type="xs:string" />
 							<xs:element name="data_scad_permesso_soggiorno" type="xs:date" />
-							<xs:element name="nota" type="xs:string" />
+							<xs:element name="nota_persona" type="xs:string" />
 							<xs:element name="invio_posta" type="xs:string" />
 							<xs:element name="data_decesso" type="xs:date" />
 							<xs:element name="codice_lingua" type="xs:string" /> <!-- ######## attenzione a gestire I che annulla il campo -->
@@ -45,8 +45,9 @@
 									<xs:sequence>
 										<xs:element name="cod_ufficio" type="xs:string" /> <!-- ######## obbligat -->
 										<xs:element name="ini_cliente" type="xs:date" /> <!-- ######## obbligat -->
-										<xs:element name="nota_1" type="xs:string" />
-										<xs:element name="nota_2" type="xs:string" />
+										<xs:element name="nota1" type="xs:string" />
+										<xs:element name="nota2" type="xs:string" />
+										<xs:element name="nota3" type="xs:string" />
 										<xs:element name="fine_cliente_p" type="xs:date" />
 										<xs:element name="delega_cassetto_fiscale" type="xs:int" /> <!-- ######## bit -->
 										<xs:element name="data_attivazione_cassetto_fisc" type="xs:dateTime" />

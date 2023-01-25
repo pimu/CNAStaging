@@ -208,3 +208,15 @@ begin
       from inserted;
     end;
 end;
+
+
+
+
+ALTER TABLE [dbo].[DIPENDENTE] DISABLE TRIGGER [DIPENDENTE_2Golem_iud_trg]
+GO
+ALTER TABLE [dbo].[PEC] DISABLE TRIGGER [PEC_2Golem_iud_trg]
+GO
+ALTER TABLE [dbo].[DATI_INDIRIZZO] DISABLE TRIGGER [DATI_INDIRIZZO_2Golem_iud_trg]
+GO
+ALTER TABLE [dbo].[PERSONA] DISABLE TRIGGER [PERSONA_2Golem_iud_trg]
+GO

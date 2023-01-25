@@ -24,6 +24,11 @@
 --	PanP10_staging_pacchi  MD_PP60   MD_PP10
 */
 
+
+Use PandoraProd10
+go
+
+
 if (not(exists(select * from sys.schemas where name = 'obs')))
 	EXEC('CREATE SCHEMA [obs];');
 

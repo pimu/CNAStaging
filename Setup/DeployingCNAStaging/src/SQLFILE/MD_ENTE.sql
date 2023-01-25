@@ -1,7 +1,7 @@
 select cast(coalesce(( 
 --select (
 select ai.codice as 'ente/cod'
-,'2022.12.13' as 'ente/ver_mdpand'
+,'2023.01.16' as 'ente/ver_mdpand'
 ,av.codice_natura_giuridica as 'ente/natura_giuridica'
 ,ai.sigla as 'ente/sigla'
 ,ai.data_inizio_iva as 'ente/data_ini_attiv_iva'
@@ -408,10 +408,10 @@ for xml path('dati_indipendenti'),elements,Type) as 'ente/indipendenti'
 	,case when sc1.id_motivo_fine is not null then (select lv.codice from lista_valori lv where nome_campo='sc_motivo_fine' and id_lista_valori=sc1.id_motivo_fine)
 		else null
 	end  as 'sc_motivo_fine'
-	,sc1.campo_prov as 'campo_prov'
-	,sc1.campo_prov_2 as 'campo_prov_2'
-	, sc1.nota_prov as 'nota_prov'
-	,sc1.nota_prov_2 as 'nota_prov_2'
+	,left(sc1.campo_prov,20) as 'campo_prov'
+	,left(sc1.campo_prov_2,40) as 'campo_prov_2'
+	,left(sc1.nota_prov,150) as 'nota_prov'
+	,left(sc1.nota_prov_2,256) as 'nota_prov_2'
 	,sc1.dec_prov  as 'prov_dec1'
 	,sc1.dec_prov_2 as 'prov_dec2' 
 	,sc1.codice_segmento as 'tipo_servizio'
@@ -499,6 +499,10 @@ for xml path('dati_societa_socia'),elements,Type) as 'ente/societa_socie_md'
       ,id_sedi_inps
   FROM inps i
  where ai.codice_part = i.codice_part and ai.id_anagrafica = i.id_anagrafica  
+ and not exists (
+	select 1 from servizi_comprati sc8 join servizi s8 on sc8.id_servizio = s8.id_servizio and s8.codice_part = sc8.codice_part 
+	where s8.codice = 'P01000'	and sc8.id_cliente = ai.id_anagrafica  and sc8.codice_part = ai.codice_part  and sc8.data_fine_validita is null
+ )
 
 for xml path('dati_inps_md'),elements,Type) as 'ente/inps_md'
  
@@ -627,7 +631,7 @@ iii.id_anagrafica, iii.codice_part
 ,min(coalesce(iii.data_ins,iii.data_upd)) as data_ins
 ,min(iii.data_inizio_validita) as sto_inizio
 ,max(iii.data_fine_validita) sto_fine
-,isnull(iii.ragione_sociale,'')+isnull(iii.denominazione,'') as ragione_sociale
+,max(left(isnull(iii.ragione_sociale,'')+isnull(iii.denominazione,''),60)) as ragione_sociale
 ,iii.codice_natura_giuridica as natura_giuridica
 from anagrafiche_vr iii where data_fine_validita is not null
 and ai.codice_part = iii.codice_part and ai.id_anagrafica = iii.id_anagrafica 
