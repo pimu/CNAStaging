@@ -48,7 +48,7 @@ INSERT [dbo].[PanA60_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER],
   where  tipo_soggetto=''P'' AND TIPO_ENTE=''P'' AND (  dbo.Get_SeHaServizioAgentMd ( ai.codice_part, ai.id_anagrafica,''{6}'' ) >0
   OR EXISTS (SELECT 1 FROM indipendenti I    WHERE   i.codice_part=ai.codice_part and i.id_indipendente=ai.id_anagrafica 
   AND dbo.Get_SeHaServizioAgentMd ( i.codice_part, i.id_anagrafica,''{6}'' ) >0 ) 
-  )     and sc.id={1}  ', N'Data_inizio_validita,Data_fine_validita,a_cura_di,id_centro_gest,codice_sede,campo_prov,campo_prov_2,nota_prov,nota_prov_2,dec_prov,dec_prov_2,id_motivo_inizio,id_motivo_fine,codice_segmento,id_raggruppamento_fatture,riferimento_commerciale,produzione_elaborati_fine_anno,	id_anagrafica_ft,email,tipo_compenso', N'9,21,22,10,12,7,6,25,26,5,33,32,23,24,29,31,33,19,34,20')
+  )     and sc.id={1}  ', N'Data_inizio_validita,Data_fine_validita,a_cura_di,id_centro_gest,codice_sede,campo_prov,campo_prov_2,nota_prov,nota_prov_2,dec_prov,dec_prov_2,id_motivo_inizio,id_motivo_fine,codice_segmento,id_raggruppamento_fatture,riferimento_commerciale,produzione_elaborati_fine_anno,id_anagrafica_ft,email,tipo_compenso', N'9,21,22,10,12,7,6,25,26,5,33,32,23,24,29,31,33,19,34,20')
 GO
 INSERT [dbo].[PanA60_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (11, N'MdEnte', N'attivita_fiscale_2007', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName from anagrafiche_id ai 
   join attivita_fiscale_2007 c on ai.codice_part=c.codice_part and ai.id_anagrafica=c.id_anagrafica where tipo_soggetto=''E'' 
@@ -223,7 +223,7 @@ INSERT [dbo].[PanP60_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER],
   where  tipo_soggetto=''P'' AND TIPO_ENTE=''P'' AND (  dbo.Get_SeHaServizioAgentMd ( ai.codice_part, ai.id_anagrafica,''{6}'' ) >0
   OR EXISTS (SELECT 1 FROM indipendenti I    WHERE   i.codice_part=ai.codice_part and i.id_indipendente=ai.id_anagrafica 
   AND dbo.Get_SeHaServizioAgentMd ( i.codice_part, i.id_anagrafica,''{6}'' ) >0 ) 
-  )     and sc.id={1}  ', N'Data_inizio_validita,Data_fine_validita,a_cura_di,id_centro_gest,codice_sede,campo_prov,campo_prov_2,nota_prov,nota_prov_2,dec_prov,dec_prov_2,id_motivo_inizio,id_motivo_fine,codice_segmento,id_raggruppamento_fatture,riferimento_commerciale,produzione_elaborati_fine_anno,	id_anagrafica_ft,email,tipo_compenso', N'9,21,22,10,12,7,6,25,26,5,33,32,23,24,29,31,33,19,34,20')
+  )     and sc.id={1}  ', N'Data_inizio_validita,Data_fine_validita,a_cura_di,id_centro_gest,codice_sede,campo_prov,campo_prov_2,nota_prov,nota_prov_2,dec_prov,dec_prov_2,id_motivo_inizio,id_motivo_fine,codice_segmento,id_raggruppamento_fatture,riferimento_commerciale,produzione_elaborati_fine_anno,id_anagrafica_ft,email,tipo_compenso', N'9,21,22,10,12,7,6,25,26,5,33,32,23,24,29,31,33,19,34,20')
 GO
 INSERT [dbo].[PanP60_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (11, N'MdEnte', N'attivita_fiscale_2007', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName from anagrafiche_id ai 
   join attivita_fiscale_2007 c on ai.codice_part=c.codice_part and ai.id_anagrafica=c.id_anagrafica where tipo_soggetto=''E'' 
@@ -398,7 +398,7 @@ INSERT [dbo].[PanA42_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER],
   where  tipo_soggetto=''P'' AND TIPO_ENTE=''P'' AND (  dbo.Get_SeHaServizioAgentMd ( ai.codice_part, ai.id_anagrafica,''{6}'' ) >0
   OR EXISTS (SELECT 1 FROM indipendenti I    WHERE   i.codice_part=ai.codice_part and i.id_indipendente=ai.id_anagrafica 
   AND dbo.Get_SeHaServizioAgentMd ( i.codice_part, i.id_anagrafica,''{6}'' ) >0 ) 
-  )     and sc.id={1}  ', N'Data_inizio_validita,Data_fine_validita,a_cura_di,id_centro_gest,codice_sede,campo_prov,campo_prov_2,nota_prov,nota_prov_2,dec_prov,dec_prov_2,id_motivo_inizio,id_motivo_fine,codice_segmento,id_raggruppamento_fatture,riferimento_commerciale,produzione_elaborati_fine_anno,	id_anagrafica_ft,email,tipo_compenso', N'9,21,22,10,12,7,6,25,26,5,33,32,23,24,29,31,33,19,34,20')
+  )     and sc.id={1}  ', N'Data_inizio_validita,Data_fine_validita,a_cura_di,id_centro_gest,codice_sede,campo_prov,campo_prov_2,nota_prov,nota_prov_2,dec_prov,dec_prov_2,id_motivo_inizio,id_motivo_fine,codice_segmento,id_raggruppamento_fatture,riferimento_commerciale,produzione_elaborati_fine_anno,id_anagrafica_ft,email,tipo_compenso', N'9,21,22,10,12,7,6,25,26,5,33,32,23,24,29,31,33,19,34,20')
 GO
 INSERT [dbo].[PanA42_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (11, N'MdEnte', N'attivita_fiscale_2007', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName from anagrafiche_id ai 
   join attivita_fiscale_2007 c on ai.codice_part=c.codice_part and ai.id_anagrafica=c.id_anagrafica where tipo_soggetto=''E'' 
@@ -573,7 +573,7 @@ INSERT [dbo].[PanP42_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER],
   where  tipo_soggetto=''P'' AND TIPO_ENTE=''P'' AND (  dbo.Get_SeHaServizioAgentMd ( ai.codice_part, ai.id_anagrafica,''{6}'' ) >0
   OR EXISTS (SELECT 1 FROM indipendenti I    WHERE   i.codice_part=ai.codice_part and i.id_indipendente=ai.id_anagrafica 
   AND dbo.Get_SeHaServizioAgentMd ( i.codice_part, i.id_anagrafica,''{6}'' ) >0 ) 
-  )     and sc.id={1}  ', N'Data_inizio_validita,Data_fine_validita,a_cura_di,id_centro_gest,codice_sede,campo_prov,campo_prov_2,nota_prov,nota_prov_2,dec_prov,dec_prov_2,id_motivo_inizio,id_motivo_fine,codice_segmento,id_raggruppamento_fatture,riferimento_commerciale,produzione_elaborati_fine_anno,	id_anagrafica_ft,email,tipo_compenso', N'9,21,22,10,12,7,6,25,26,5,33,32,23,24,29,31,33,19,34,20')
+  )     and sc.id={1}  ', N'Data_inizio_validita,Data_fine_validita,a_cura_di,id_centro_gest,codice_sede,campo_prov,campo_prov_2,nota_prov,nota_prov_2,dec_prov,dec_prov_2,id_motivo_inizio,id_motivo_fine,codice_segmento,id_raggruppamento_fatture,riferimento_commerciale,produzione_elaborati_fine_anno,id_anagrafica_ft,email,tipo_compenso', N'9,21,22,10,12,7,6,25,26,5,33,32,23,24,29,31,33,19,34,20')
 GO
 INSERT [dbo].[PanP42_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (11, N'MdEnte', N'attivita_fiscale_2007', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName from anagrafiche_id ai 
   join attivita_fiscale_2007 c on ai.codice_part=c.codice_part and ai.id_anagrafica=c.id_anagrafica where tipo_soggetto=''E'' 
@@ -748,7 +748,7 @@ INSERT [dbo].[PanA12_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER],
   where  tipo_soggetto=''P'' AND TIPO_ENTE=''P'' AND (  dbo.Get_SeHaServizioAgentMd ( ai.codice_part, ai.id_anagrafica,''{6}'' ) >0
   OR EXISTS (SELECT 1 FROM indipendenti I    WHERE   i.codice_part=ai.codice_part and i.id_indipendente=ai.id_anagrafica 
   AND dbo.Get_SeHaServizioAgentMd ( i.codice_part, i.id_anagrafica,''{6}'' ) >0 ) 
-  )     and sc.id={1}  ', N'Data_inizio_validita,Data_fine_validita,a_cura_di,id_centro_gest,codice_sede,campo_prov,campo_prov_2,nota_prov,nota_prov_2,dec_prov,dec_prov_2,id_motivo_inizio,id_motivo_fine,codice_segmento,id_raggruppamento_fatture,riferimento_commerciale,produzione_elaborati_fine_anno,	id_anagrafica_ft,email,tipo_compenso', N'9,21,22,10,12,7,6,25,26,5,33,32,23,24,29,31,33,19,34,20')
+  )     and sc.id={1}  ', N'Data_inizio_validita,Data_fine_validita,a_cura_di,id_centro_gest,codice_sede,campo_prov,campo_prov_2,nota_prov,nota_prov_2,dec_prov,dec_prov_2,id_motivo_inizio,id_motivo_fine,codice_segmento,id_raggruppamento_fatture,riferimento_commerciale,produzione_elaborati_fine_anno,id_anagrafica_ft,email,tipo_compenso', N'9,21,22,10,12,7,6,25,26,5,33,32,23,24,29,31,33,19,34,20')
 GO
 INSERT [dbo].[PanA12_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (11, N'MdEnte', N'attivita_fiscale_2007', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName from anagrafiche_id ai 
   join attivita_fiscale_2007 c on ai.codice_part=c.codice_part and ai.id_anagrafica=c.id_anagrafica where tipo_soggetto=''E'' 
@@ -923,7 +923,7 @@ INSERT [dbo].[PanP12_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER],
   where  tipo_soggetto=''P'' AND TIPO_ENTE=''P'' AND (  dbo.Get_SeHaServizioAgentMd ( ai.codice_part, ai.id_anagrafica,''{6}'' ) >0
   OR EXISTS (SELECT 1 FROM indipendenti I    WHERE   i.codice_part=ai.codice_part and i.id_indipendente=ai.id_anagrafica 
   AND dbo.Get_SeHaServizioAgentMd ( i.codice_part, i.id_anagrafica,''{6}'' ) >0 ) 
-  )     and sc.id={1}  ', N'Data_inizio_validita,Data_fine_validita,a_cura_di,id_centro_gest,codice_sede,campo_prov,campo_prov_2,nota_prov,nota_prov_2,dec_prov,dec_prov_2,id_motivo_inizio,id_motivo_fine,codice_segmento,id_raggruppamento_fatture,riferimento_commerciale,produzione_elaborati_fine_anno,	id_anagrafica_ft,email,tipo_compenso', N'9,21,22,10,12,7,6,25,26,5,33,32,23,24,29,31,33,19,34,20')
+  )     and sc.id={1}  ', N'Data_inizio_validita,Data_fine_validita,a_cura_di,id_centro_gest,codice_sede,campo_prov,campo_prov_2,nota_prov,nota_prov_2,dec_prov,dec_prov_2,id_motivo_inizio,id_motivo_fine,codice_segmento,id_raggruppamento_fatture,riferimento_commerciale,produzione_elaborati_fine_anno,id_anagrafica_ft,email,tipo_compenso', N'9,21,22,10,12,7,6,25,26,5,33,32,23,24,29,31,33,19,34,20')
 GO
 INSERT [dbo].[PanP12_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (11, N'MdEnte', N'attivita_fiscale_2007', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName from anagrafiche_id ai 
   join attivita_fiscale_2007 c on ai.codice_part=c.codice_part and ai.id_anagrafica=c.id_anagrafica where tipo_soggetto=''E'' 
@@ -1098,7 +1098,7 @@ INSERT [dbo].[PanA81_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER],
   where  tipo_soggetto=''P'' AND TIPO_ENTE=''P'' AND (  dbo.Get_SeHaServizioAgentMd ( ai.codice_part, ai.id_anagrafica,''{6}'' ) >0
   OR EXISTS (SELECT 1 FROM indipendenti I    WHERE   i.codice_part=ai.codice_part and i.id_indipendente=ai.id_anagrafica 
   AND dbo.Get_SeHaServizioAgentMd ( i.codice_part, i.id_anagrafica,''{6}'' ) >0 ) 
-  )     and sc.id={1}  ', N'Data_inizio_validita,Data_fine_validita,a_cura_di,id_centro_gest,codice_sede,campo_prov,campo_prov_2,nota_prov,nota_prov_2,dec_prov,dec_prov_2,id_motivo_inizio,id_motivo_fine,codice_segmento,id_raggruppamento_fatture,riferimento_commerciale,produzione_elaborati_fine_anno,	id_anagrafica_ft,email,tipo_compenso', N'9,21,22,10,12,7,6,25,26,5,33,32,23,24,29,31,33,19,34,20')
+  )     and sc.id={1}  ', N'Data_inizio_validita,Data_fine_validita,a_cura_di,id_centro_gest,codice_sede,campo_prov,campo_prov_2,nota_prov,nota_prov_2,dec_prov,dec_prov_2,id_motivo_inizio,id_motivo_fine,codice_segmento,id_raggruppamento_fatture,riferimento_commerciale,produzione_elaborati_fine_anno,id_anagrafica_ft,email,tipo_compenso', N'9,21,22,10,12,7,6,25,26,5,33,32,23,24,29,31,33,19,34,20')
 GO
 INSERT [dbo].[PanA81_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (11, N'MdEnte', N'attivita_fiscale_2007', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName from anagrafiche_id ai 
   join attivita_fiscale_2007 c on ai.codice_part=c.codice_part and ai.id_anagrafica=c.id_anagrafica where tipo_soggetto=''E'' 
@@ -1273,7 +1273,7 @@ INSERT [dbo].[PanP81_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER],
   where  tipo_soggetto=''P'' AND TIPO_ENTE=''P'' AND (  dbo.Get_SeHaServizioAgentMd ( ai.codice_part, ai.id_anagrafica,''{6}'' ) >0
   OR EXISTS (SELECT 1 FROM indipendenti I    WHERE   i.codice_part=ai.codice_part and i.id_indipendente=ai.id_anagrafica 
   AND dbo.Get_SeHaServizioAgentMd ( i.codice_part, i.id_anagrafica,''{6}'' ) >0 ) 
-  )     and sc.id={1}  ', N'Data_inizio_validita,Data_fine_validita,a_cura_di,id_centro_gest,codice_sede,campo_prov,campo_prov_2,nota_prov,nota_prov_2,dec_prov,dec_prov_2,id_motivo_inizio,id_motivo_fine,codice_segmento,id_raggruppamento_fatture,riferimento_commerciale,produzione_elaborati_fine_anno,	id_anagrafica_ft,email,tipo_compenso', N'9,21,22,10,12,7,6,25,26,5,33,32,23,24,29,31,33,19,34,20')
+  )     and sc.id={1}  ', N'Data_inizio_validita,Data_fine_validita,a_cura_di,id_centro_gest,codice_sede,campo_prov,campo_prov_2,nota_prov,nota_prov_2,dec_prov,dec_prov_2,id_motivo_inizio,id_motivo_fine,codice_segmento,id_raggruppamento_fatture,riferimento_commerciale,produzione_elaborati_fine_anno,id_anagrafica_ft,email,tipo_compenso', N'9,21,22,10,12,7,6,25,26,5,33,32,23,24,29,31,33,19,34,20')
 GO
 INSERT [dbo].[PanP81_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (11, N'MdEnte', N'attivita_fiscale_2007', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName from anagrafiche_id ai 
   join attivita_fiscale_2007 c on ai.codice_part=c.codice_part and ai.id_anagrafica=c.id_anagrafica where tipo_soggetto=''E'' 
@@ -1448,7 +1448,7 @@ INSERT [dbo].[PanA71_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER],
   where  tipo_soggetto=''P'' AND TIPO_ENTE=''P'' AND (  dbo.Get_SeHaServizioAgentMd ( ai.codice_part, ai.id_anagrafica,''{6}'' ) >0
   OR EXISTS (SELECT 1 FROM indipendenti I    WHERE   i.codice_part=ai.codice_part and i.id_indipendente=ai.id_anagrafica 
   AND dbo.Get_SeHaServizioAgentMd ( i.codice_part, i.id_anagrafica,''{6}'' ) >0 ) 
-  )     and sc.id={1}  ', N'Data_inizio_validita,Data_fine_validita,a_cura_di,id_centro_gest,codice_sede,campo_prov,campo_prov_2,nota_prov,nota_prov_2,dec_prov,dec_prov_2,id_motivo_inizio,id_motivo_fine,codice_segmento,id_raggruppamento_fatture,riferimento_commerciale,produzione_elaborati_fine_anno,	id_anagrafica_ft,email,tipo_compenso', N'9,21,22,10,12,7,6,25,26,5,33,32,23,24,29,31,33,19,34,20')
+  )     and sc.id={1}  ', N'Data_inizio_validita,Data_fine_validita,a_cura_di,id_centro_gest,codice_sede,campo_prov,campo_prov_2,nota_prov,nota_prov_2,dec_prov,dec_prov_2,id_motivo_inizio,id_motivo_fine,codice_segmento,id_raggruppamento_fatture,riferimento_commerciale,produzione_elaborati_fine_anno,id_anagrafica_ft,email,tipo_compenso', N'9,21,22,10,12,7,6,25,26,5,33,32,23,24,29,31,33,19,34,20')
 GO
 INSERT [dbo].[PanA71_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (11, N'MdEnte', N'attivita_fiscale_2007', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName from anagrafiche_id ai 
   join attivita_fiscale_2007 c on ai.codice_part=c.codice_part and ai.id_anagrafica=c.id_anagrafica where tipo_soggetto=''E'' 
@@ -1623,7 +1623,7 @@ INSERT [dbo].[PanP71_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER],
   where  tipo_soggetto=''P'' AND TIPO_ENTE=''P'' AND (  dbo.Get_SeHaServizioAgentMd ( ai.codice_part, ai.id_anagrafica,''{6}'' ) >0
   OR EXISTS (SELECT 1 FROM indipendenti I    WHERE   i.codice_part=ai.codice_part and i.id_indipendente=ai.id_anagrafica 
   AND dbo.Get_SeHaServizioAgentMd ( i.codice_part, i.id_anagrafica,''{6}'' ) >0 ) 
-  )     and sc.id={1}  ', N'Data_inizio_validita,Data_fine_validita,a_cura_di,id_centro_gest,codice_sede,campo_prov,campo_prov_2,nota_prov,nota_prov_2,dec_prov,dec_prov_2,id_motivo_inizio,id_motivo_fine,codice_segmento,id_raggruppamento_fatture,riferimento_commerciale,produzione_elaborati_fine_anno,	id_anagrafica_ft,email,tipo_compenso', N'9,21,22,10,12,7,6,25,26,5,33,32,23,24,29,31,33,19,34,20')
+  )     and sc.id={1}  ', N'Data_inizio_validita,Data_fine_validita,a_cura_di,id_centro_gest,codice_sede,campo_prov,campo_prov_2,nota_prov,nota_prov_2,dec_prov,dec_prov_2,id_motivo_inizio,id_motivo_fine,codice_segmento,id_raggruppamento_fatture,riferimento_commerciale,produzione_elaborati_fine_anno,id_anagrafica_ft,email,tipo_compenso', N'9,21,22,10,12,7,6,25,26,5,33,32,23,24,29,31,33,19,34,20')
 GO
 INSERT [dbo].[PanP71_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (11, N'MdEnte', N'attivita_fiscale_2007', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName from anagrafiche_id ai 
   join attivita_fiscale_2007 c on ai.codice_part=c.codice_part and ai.id_anagrafica=c.id_anagrafica where tipo_soggetto=''E'' 
@@ -1798,7 +1798,7 @@ INSERT [dbo].[PanA74_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER],
   where  tipo_soggetto=''P'' AND TIPO_ENTE=''P'' AND (  dbo.Get_SeHaServizioAgentMd ( ai.codice_part, ai.id_anagrafica,''{6}'' ) >0
   OR EXISTS (SELECT 1 FROM indipendenti I    WHERE   i.codice_part=ai.codice_part and i.id_indipendente=ai.id_anagrafica 
   AND dbo.Get_SeHaServizioAgentMd ( i.codice_part, i.id_anagrafica,''{6}'' ) >0 ) 
-  )     and sc.id={1}  ', N'Data_inizio_validita,Data_fine_validita,a_cura_di,id_centro_gest,codice_sede,campo_prov,campo_prov_2,nota_prov,nota_prov_2,dec_prov,dec_prov_2,id_motivo_inizio,id_motivo_fine,codice_segmento,id_raggruppamento_fatture,riferimento_commerciale,produzione_elaborati_fine_anno,	id_anagrafica_ft,email,tipo_compenso', N'9,21,22,10,12,7,6,25,26,5,33,32,23,24,29,31,33,19,34,20')
+  )     and sc.id={1}  ', N'Data_inizio_validita,Data_fine_validita,a_cura_di,id_centro_gest,codice_sede,campo_prov,campo_prov_2,nota_prov,nota_prov_2,dec_prov,dec_prov_2,id_motivo_inizio,id_motivo_fine,codice_segmento,id_raggruppamento_fatture,riferimento_commerciale,produzione_elaborati_fine_anno,id_anagrafica_ft,email,tipo_compenso', N'9,21,22,10,12,7,6,25,26,5,33,32,23,24,29,31,33,19,34,20')
 GO
 INSERT [dbo].[PanA74_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (11, N'MdEnte', N'attivita_fiscale_2007', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName from anagrafiche_id ai 
   join attivita_fiscale_2007 c on ai.codice_part=c.codice_part and ai.id_anagrafica=c.id_anagrafica where tipo_soggetto=''E'' 
@@ -1973,7 +1973,7 @@ INSERT [dbo].[PanP74_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER],
   where  tipo_soggetto=''P'' AND TIPO_ENTE=''P'' AND (  dbo.Get_SeHaServizioAgentMd ( ai.codice_part, ai.id_anagrafica,''{6}'' ) >0
   OR EXISTS (SELECT 1 FROM indipendenti I    WHERE   i.codice_part=ai.codice_part and i.id_indipendente=ai.id_anagrafica 
   AND dbo.Get_SeHaServizioAgentMd ( i.codice_part, i.id_anagrafica,''{6}'' ) >0 ) 
-  )     and sc.id={1}  ', N'Data_inizio_validita,Data_fine_validita,a_cura_di,id_centro_gest,codice_sede,campo_prov,campo_prov_2,nota_prov,nota_prov_2,dec_prov,dec_prov_2,id_motivo_inizio,id_motivo_fine,codice_segmento,id_raggruppamento_fatture,riferimento_commerciale,produzione_elaborati_fine_anno,	id_anagrafica_ft,email,tipo_compenso', N'9,21,22,10,12,7,6,25,26,5,33,32,23,24,29,31,33,19,34,20')
+  )     and sc.id={1}  ', N'Data_inizio_validita,Data_fine_validita,a_cura_di,id_centro_gest,codice_sede,campo_prov,campo_prov_2,nota_prov,nota_prov_2,dec_prov,dec_prov_2,id_motivo_inizio,id_motivo_fine,codice_segmento,id_raggruppamento_fatture,riferimento_commerciale,produzione_elaborati_fine_anno,id_anagrafica_ft,email,tipo_compenso', N'9,21,22,10,12,7,6,25,26,5,33,32,23,24,29,31,33,19,34,20')
 GO
 INSERT [dbo].[PanP74_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (11, N'MdEnte', N'attivita_fiscale_2007', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName from anagrafiche_id ai 
   join attivita_fiscale_2007 c on ai.codice_part=c.codice_part and ai.id_anagrafica=c.id_anagrafica where tipo_soggetto=''E'' 
@@ -2148,7 +2148,7 @@ INSERT [dbo].[PanA44_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER],
   where  tipo_soggetto=''P'' AND TIPO_ENTE=''P'' AND (  dbo.Get_SeHaServizioAgentMd ( ai.codice_part, ai.id_anagrafica,''{6}'' ) >0
   OR EXISTS (SELECT 1 FROM indipendenti I    WHERE   i.codice_part=ai.codice_part and i.id_indipendente=ai.id_anagrafica 
   AND dbo.Get_SeHaServizioAgentMd ( i.codice_part, i.id_anagrafica,''{6}'' ) >0 ) 
-  )     and sc.id={1}  ', N'Data_inizio_validita,Data_fine_validita,a_cura_di,id_centro_gest,codice_sede,campo_prov,campo_prov_2,nota_prov,nota_prov_2,dec_prov,dec_prov_2,id_motivo_inizio,id_motivo_fine,codice_segmento,id_raggruppamento_fatture,riferimento_commerciale,produzione_elaborati_fine_anno,	id_anagrafica_ft,email,tipo_compenso', N'9,21,22,10,12,7,6,25,26,5,33,32,23,24,29,31,33,19,34,20')
+  )     and sc.id={1}  ', N'Data_inizio_validita,Data_fine_validita,a_cura_di,id_centro_gest,codice_sede,campo_prov,campo_prov_2,nota_prov,nota_prov_2,dec_prov,dec_prov_2,id_motivo_inizio,id_motivo_fine,codice_segmento,id_raggruppamento_fatture,riferimento_commerciale,produzione_elaborati_fine_anno,id_anagrafica_ft,email,tipo_compenso', N'9,21,22,10,12,7,6,25,26,5,33,32,23,24,29,31,33,19,34,20')
 GO
 INSERT [dbo].[PanA44_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (11, N'MdEnte', N'attivita_fiscale_2007', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName from anagrafiche_id ai 
   join attivita_fiscale_2007 c on ai.codice_part=c.codice_part and ai.id_anagrafica=c.id_anagrafica where tipo_soggetto=''E'' 
@@ -2323,7 +2323,7 @@ INSERT [dbo].[PanTP44_GA_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OP
   where  tipo_soggetto=''P'' AND TIPO_ENTE=''P'' AND (  dbo.Get_SeHaServizioAgentMd ( ai.codice_part, ai.id_anagrafica,''{6}'' ) >0
   OR EXISTS (SELECT 1 FROM indipendenti I    WHERE   i.codice_part=ai.codice_part and i.id_indipendente=ai.id_anagrafica 
   AND dbo.Get_SeHaServizioAgentMd ( i.codice_part, i.id_anagrafica,''{6}'' ) >0 ) 
-  )     and sc.id={1}  ', N'Data_inizio_validita,Data_fine_validita,a_cura_di,id_centro_gest,codice_sede,campo_prov,campo_prov_2,nota_prov,nota_prov_2,dec_prov,dec_prov_2,id_motivo_inizio,id_motivo_fine,codice_segmento,id_raggruppamento_fatture,riferimento_commerciale,produzione_elaborati_fine_anno,	id_anagrafica_ft,email,tipo_compenso', N'9,21,22,10,12,7,6,25,26,5,33,32,23,24,29,31,33,19,34,20')
+  )     and sc.id={1}  ', N'Data_inizio_validita,Data_fine_validita,a_cura_di,id_centro_gest,codice_sede,campo_prov,campo_prov_2,nota_prov,nota_prov_2,dec_prov,dec_prov_2,id_motivo_inizio,id_motivo_fine,codice_segmento,id_raggruppamento_fatture,riferimento_commerciale,produzione_elaborati_fine_anno,id_anagrafica_ft,email,tipo_compenso', N'9,21,22,10,12,7,6,25,26,5,33,32,23,24,29,31,33,19,34,20')
 GO
 INSERT [dbo].[PanTP44_GA_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (11, N'MdEnte', N'attivita_fiscale_2007', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName from anagrafiche_id ai 
   join attivita_fiscale_2007 c on ai.codice_part=c.codice_part and ai.id_anagrafica=c.id_anagrafica where tipo_soggetto=''E'' 
@@ -2498,7 +2498,7 @@ INSERT [dbo].[PanP44_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER],
   where  tipo_soggetto=''P'' AND TIPO_ENTE=''P'' AND (  dbo.Get_SeHaServizioAgentMd ( ai.codice_part, ai.id_anagrafica,''{6}'' ) >0
   OR EXISTS (SELECT 1 FROM indipendenti I    WHERE   i.codice_part=ai.codice_part and i.id_indipendente=ai.id_anagrafica 
   AND dbo.Get_SeHaServizioAgentMd ( i.codice_part, i.id_anagrafica,''{6}'' ) >0 ) 
-  )     and sc.id={1}  ', N'Data_inizio_validita,Data_fine_validita,a_cura_di,id_centro_gest,codice_sede,campo_prov,campo_prov_2,nota_prov,nota_prov_2,dec_prov,dec_prov_2,id_motivo_inizio,id_motivo_fine,codice_segmento,id_raggruppamento_fatture,riferimento_commerciale,produzione_elaborati_fine_anno,	id_anagrafica_ft,email,tipo_compenso', N'9,21,22,10,12,7,6,25,26,5,33,32,23,24,29,31,33,19,34,20')
+  )     and sc.id={1}  ', N'Data_inizio_validita,Data_fine_validita,a_cura_di,id_centro_gest,codice_sede,campo_prov,campo_prov_2,nota_prov,nota_prov_2,dec_prov,dec_prov_2,id_motivo_inizio,id_motivo_fine,codice_segmento,id_raggruppamento_fatture,riferimento_commerciale,produzione_elaborati_fine_anno,id_anagrafica_ft,email,tipo_compenso', N'9,21,22,10,12,7,6,25,26,5,33,32,23,24,29,31,33,19,34,20')
 GO
 INSERT [dbo].[PanP44_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (11, N'MdEnte', N'attivita_fiscale_2007', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName from anagrafiche_id ai 
   join attivita_fiscale_2007 c on ai.codice_part=c.codice_part and ai.id_anagrafica=c.id_anagrafica where tipo_soggetto=''E'' 
@@ -2673,7 +2673,7 @@ INSERT [dbo].[PanA72_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER],
   where  tipo_soggetto=''P'' AND TIPO_ENTE=''P'' AND (  dbo.Get_SeHaServizioAgentMd ( ai.codice_part, ai.id_anagrafica,''{6}'' ) >0
   OR EXISTS (SELECT 1 FROM indipendenti I    WHERE   i.codice_part=ai.codice_part and i.id_indipendente=ai.id_anagrafica 
   AND dbo.Get_SeHaServizioAgentMd ( i.codice_part, i.id_anagrafica,''{6}'' ) >0 ) 
-  )     and sc.id={1}  ', N'Data_inizio_validita,Data_fine_validita,a_cura_di,id_centro_gest,codice_sede,campo_prov,campo_prov_2,nota_prov,nota_prov_2,dec_prov,dec_prov_2,id_motivo_inizio,id_motivo_fine,codice_segmento,id_raggruppamento_fatture,riferimento_commerciale,produzione_elaborati_fine_anno,	id_anagrafica_ft,email,tipo_compenso', N'9,21,22,10,12,7,6,25,26,5,33,32,23,24,29,31,33,19,34,20')
+  )     and sc.id={1}  ', N'Data_inizio_validita,Data_fine_validita,a_cura_di,id_centro_gest,codice_sede,campo_prov,campo_prov_2,nota_prov,nota_prov_2,dec_prov,dec_prov_2,id_motivo_inizio,id_motivo_fine,codice_segmento,id_raggruppamento_fatture,riferimento_commerciale,produzione_elaborati_fine_anno,id_anagrafica_ft,email,tipo_compenso', N'9,21,22,10,12,7,6,25,26,5,33,32,23,24,29,31,33,19,34,20')
 GO
 INSERT [dbo].[PanA72_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (11, N'MdEnte', N'attivita_fiscale_2007', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName from anagrafiche_id ai 
   join attivita_fiscale_2007 c on ai.codice_part=c.codice_part and ai.id_anagrafica=c.id_anagrafica where tipo_soggetto=''E'' 
@@ -2848,7 +2848,7 @@ INSERT [dbo].[PanP72_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER],
   where  tipo_soggetto=''P'' AND TIPO_ENTE=''P'' AND (  dbo.Get_SeHaServizioAgentMd ( ai.codice_part, ai.id_anagrafica,''{6}'' ) >0
   OR EXISTS (SELECT 1 FROM indipendenti I    WHERE   i.codice_part=ai.codice_part and i.id_indipendente=ai.id_anagrafica 
   AND dbo.Get_SeHaServizioAgentMd ( i.codice_part, i.id_anagrafica,''{6}'' ) >0 ) 
-  )     and sc.id={1}  ', N'Data_inizio_validita,Data_fine_validita,a_cura_di,id_centro_gest,codice_sede,campo_prov,campo_prov_2,nota_prov,nota_prov_2,dec_prov,dec_prov_2,id_motivo_inizio,id_motivo_fine,codice_segmento,id_raggruppamento_fatture,riferimento_commerciale,produzione_elaborati_fine_anno,	id_anagrafica_ft,email,tipo_compenso', N'9,21,22,10,12,7,6,25,26,5,33,32,23,24,29,31,33,19,34,20')
+  )     and sc.id={1}  ', N'Data_inizio_validita,Data_fine_validita,a_cura_di,id_centro_gest,codice_sede,campo_prov,campo_prov_2,nota_prov,nota_prov_2,dec_prov,dec_prov_2,id_motivo_inizio,id_motivo_fine,codice_segmento,id_raggruppamento_fatture,riferimento_commerciale,produzione_elaborati_fine_anno,id_anagrafica_ft,email,tipo_compenso', N'9,21,22,10,12,7,6,25,26,5,33,32,23,24,29,31,33,19,34,20')
 GO
 INSERT [dbo].[PanP72_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (11, N'MdEnte', N'attivita_fiscale_2007', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName from anagrafiche_id ai 
   join attivita_fiscale_2007 c on ai.codice_part=c.codice_part and ai.id_anagrafica=c.id_anagrafica where tipo_soggetto=''E'' 
@@ -3023,7 +3023,7 @@ INSERT [dbo].[PanA45_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER],
   where  tipo_soggetto=''P'' AND TIPO_ENTE=''P'' AND (  dbo.Get_SeHaServizioAgentMd ( ai.codice_part, ai.id_anagrafica,''{6}'' ) >0
   OR EXISTS (SELECT 1 FROM indipendenti I    WHERE   i.codice_part=ai.codice_part and i.id_indipendente=ai.id_anagrafica 
   AND dbo.Get_SeHaServizioAgentMd ( i.codice_part, i.id_anagrafica,''{6}'' ) >0 ) 
-  )     and sc.id={1}  ', N'Data_inizio_validita,Data_fine_validita,a_cura_di,id_centro_gest,codice_sede,campo_prov,campo_prov_2,nota_prov,nota_prov_2,dec_prov,dec_prov_2,id_motivo_inizio,id_motivo_fine,codice_segmento,id_raggruppamento_fatture,riferimento_commerciale,produzione_elaborati_fine_anno,	id_anagrafica_ft,email,tipo_compenso', N'9,21,22,10,12,7,6,25,26,5,33,32,23,24,29,31,33,19,34,20')
+  )     and sc.id={1}  ', N'Data_inizio_validita,Data_fine_validita,a_cura_di,id_centro_gest,codice_sede,campo_prov,campo_prov_2,nota_prov,nota_prov_2,dec_prov,dec_prov_2,id_motivo_inizio,id_motivo_fine,codice_segmento,id_raggruppamento_fatture,riferimento_commerciale,produzione_elaborati_fine_anno,id_anagrafica_ft,email,tipo_compenso', N'9,21,22,10,12,7,6,25,26,5,33,32,23,24,29,31,33,19,34,20')
 GO
 INSERT [dbo].[PanA45_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (11, N'MdEnte', N'attivita_fiscale_2007', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName from anagrafiche_id ai 
   join attivita_fiscale_2007 c on ai.codice_part=c.codice_part and ai.id_anagrafica=c.id_anagrafica where tipo_soggetto=''E'' 
@@ -3198,7 +3198,7 @@ INSERT [dbo].[PanP45_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER],
   where  tipo_soggetto=''P'' AND TIPO_ENTE=''P'' AND (  dbo.Get_SeHaServizioAgentMd ( ai.codice_part, ai.id_anagrafica,''{6}'' ) >0
   OR EXISTS (SELECT 1 FROM indipendenti I    WHERE   i.codice_part=ai.codice_part and i.id_indipendente=ai.id_anagrafica 
   AND dbo.Get_SeHaServizioAgentMd ( i.codice_part, i.id_anagrafica,''{6}'' ) >0 ) 
-  )     and sc.id={1}  ', N'Data_inizio_validita,Data_fine_validita,a_cura_di,id_centro_gest,codice_sede,campo_prov,campo_prov_2,nota_prov,nota_prov_2,dec_prov,dec_prov_2,id_motivo_inizio,id_motivo_fine,codice_segmento,id_raggruppamento_fatture,riferimento_commerciale,produzione_elaborati_fine_anno,	id_anagrafica_ft,email,tipo_compenso', N'9,21,22,10,12,7,6,25,26,5,33,32,23,24,29,31,33,19,34,20')
+  )     and sc.id={1}  ', N'Data_inizio_validita,Data_fine_validita,a_cura_di,id_centro_gest,codice_sede,campo_prov,campo_prov_2,nota_prov,nota_prov_2,dec_prov,dec_prov_2,id_motivo_inizio,id_motivo_fine,codice_segmento,id_raggruppamento_fatture,riferimento_commerciale,produzione_elaborati_fine_anno,id_anagrafica_ft,email,tipo_compenso', N'9,21,22,10,12,7,6,25,26,5,33,32,23,24,29,31,33,19,34,20')
 GO
 INSERT [dbo].[PanP45_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (11, N'MdEnte', N'attivita_fiscale_2007', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName from anagrafiche_id ai 
   join attivita_fiscale_2007 c on ai.codice_part=c.codice_part and ai.id_anagrafica=c.id_anagrafica where tipo_soggetto=''E'' 
@@ -3373,7 +3373,7 @@ INSERT [dbo].[PanA10_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER],
   where  tipo_soggetto=''P'' AND TIPO_ENTE=''P'' AND (  dbo.Get_SeHaServizioAgentMd ( ai.codice_part, ai.id_anagrafica,''{6}'' ) >0
   OR EXISTS (SELECT 1 FROM indipendenti I    WHERE   i.codice_part=ai.codice_part and i.id_indipendente=ai.id_anagrafica 
   AND dbo.Get_SeHaServizioAgentMd ( i.codice_part, i.id_anagrafica,''{6}'' ) >0 ) 
-  )     and sc.id={1}  ', N'Data_inizio_validita,Data_fine_validita,a_cura_di,id_centro_gest,codice_sede,campo_prov,campo_prov_2,nota_prov,nota_prov_2,dec_prov,dec_prov_2,id_motivo_inizio,id_motivo_fine,codice_segmento,id_raggruppamento_fatture,riferimento_commerciale,produzione_elaborati_fine_anno,	id_anagrafica_ft,email,tipo_compenso', N'9,21,22,10,12,7,6,25,26,5,33,32,23,24,29,31,33,19,34,20')
+  )     and sc.id={1}  ', N'Data_inizio_validita,Data_fine_validita,a_cura_di,id_centro_gest,codice_sede,campo_prov,campo_prov_2,nota_prov,nota_prov_2,dec_prov,dec_prov_2,id_motivo_inizio,id_motivo_fine,codice_segmento,id_raggruppamento_fatture,riferimento_commerciale,produzione_elaborati_fine_anno,id_anagrafica_ft,email,tipo_compenso', N'9,21,22,10,12,7,6,25,26,5,33,32,23,24,29,31,33,19,34,20')
 GO
 INSERT [dbo].[PanA10_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (11, N'MdEnte', N'attivita_fiscale_2007', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName from anagrafiche_id ai 
   join attivita_fiscale_2007 c on ai.codice_part=c.codice_part and ai.id_anagrafica=c.id_anagrafica where tipo_soggetto=''E'' 
@@ -3548,7 +3548,7 @@ INSERT [dbo].[PanP10_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER],
   where  tipo_soggetto=''P'' AND TIPO_ENTE=''P'' AND (  dbo.Get_SeHaServizioAgentMd ( ai.codice_part, ai.id_anagrafica,''{6}'' ) >0
   OR EXISTS (SELECT 1 FROM indipendenti I    WHERE   i.codice_part=ai.codice_part and i.id_indipendente=ai.id_anagrafica 
   AND dbo.Get_SeHaServizioAgentMd ( i.codice_part, i.id_anagrafica,''{6}'' ) >0 ) 
-  )     and sc.id={1}  ', N'Data_inizio_validita,Data_fine_validita,a_cura_di,id_centro_gest,codice_sede,campo_prov,campo_prov_2,nota_prov,nota_prov_2,dec_prov,dec_prov_2,id_motivo_inizio,id_motivo_fine,codice_segmento,id_raggruppamento_fatture,riferimento_commerciale,produzione_elaborati_fine_anno,	id_anagrafica_ft,email,tipo_compenso', N'9,21,22,10,12,7,6,25,26,5,33,32,23,24,29,31,33,19,34,20')
+  )     and sc.id={1}  ', N'Data_inizio_validita,Data_fine_validita,a_cura_di,id_centro_gest,codice_sede,campo_prov,campo_prov_2,nota_prov,nota_prov_2,dec_prov,dec_prov_2,id_motivo_inizio,id_motivo_fine,codice_segmento,id_raggruppamento_fatture,riferimento_commerciale,produzione_elaborati_fine_anno,id_anagrafica_ft,email,tipo_compenso', N'9,21,22,10,12,7,6,25,26,5,33,32,23,24,29,31,33,19,34,20')
 GO
 INSERT [dbo].[PanP10_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (11, N'MdEnte', N'attivita_fiscale_2007', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName from anagrafiche_id ai 
   join attivita_fiscale_2007 c on ai.codice_part=c.codice_part and ai.id_anagrafica=c.id_anagrafica where tipo_soggetto=''E'' 

@@ -10,6 +10,7 @@ select 'PanA60_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff from  (
 	from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA60_staging_dipendenze] dd
 ) gg
 where gg.diff <>'0'
+go
 -------------------------------------------------------------------------------
 
 
@@ -25,6 +26,7 @@ select 'PanP60_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff from  (
 	from [SIXDB1].[CNAStagingForPandora].[dbo].[PanP60_staging_dipendenze] dd
 ) gg
 where gg.diff <>'0'
+go
 -------------------------------------------------------------------------------
 
 
@@ -40,6 +42,7 @@ select 'PanA42_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff from  (
 	from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA42_staging_dipendenze] dd
 ) gg
 where gg.diff <>'0'
+go
 -------------------------------------------------------------------------------
 
 
@@ -55,6 +58,7 @@ select 'PanP42_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff from  (
 	from [SIXDB1].[CNAStagingForPandora].[dbo].[PanP42_staging_dipendenze] dd
 ) gg
 where gg.diff <>'0'
+go
 -------------------------------------------------------------------------------
 
 
@@ -70,6 +74,7 @@ select 'PanA12_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff from  (
 	from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA12_staging_dipendenze] dd
 ) gg
 where gg.diff <>'0'
+go
 -------------------------------------------------------------------------------
 
 
@@ -85,6 +90,7 @@ select 'PanP12_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff from  (
 	from [SIXDB1].[CNAStagingForPandora].[dbo].[PanP12_staging_dipendenze] dd
 ) gg
 where gg.diff <>'0'
+go
 -------------------------------------------------------------------------------
 
 
@@ -100,6 +106,7 @@ select 'PanA81_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff from  (
 	from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA81_staging_dipendenze] dd
 ) gg
 where gg.diff <>'0'
+go
 -------------------------------------------------------------------------------
 
 
@@ -115,6 +122,7 @@ select 'PanP81_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff from  (
 	from [SIXDB1].[CNAStagingForPandora].[dbo].[PanP81_staging_dipendenze] dd
 ) gg
 where gg.diff <>'0'
+go
 -------------------------------------------------------------------------------
 
 
@@ -130,6 +138,7 @@ select 'PanA71_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff from  (
 	from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA71_staging_dipendenze] dd
 ) gg
 where gg.diff <>'0'
+go
 -------------------------------------------------------------------------------
 
 
@@ -145,6 +154,7 @@ select 'PanP71_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff from  (
 	from [SIXDB1].[CNAStagingForPandora].[dbo].[PanP71_staging_dipendenze] dd
 ) gg
 where gg.diff <>'0'
+go
 -------------------------------------------------------------------------------
 
 
@@ -160,6 +170,7 @@ select 'PanA74_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff from  (
 	from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA74_staging_dipendenze] dd
 ) gg
 where gg.diff <>'0'
+go
 -------------------------------------------------------------------------------
 
 
@@ -175,6 +186,7 @@ select 'PanP74_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff from  (
 	from [SIXDB1].[CNAStagingForPandora].[dbo].[PanP74_staging_dipendenze] dd
 ) gg
 where gg.diff <>'0'
+go
 -------------------------------------------------------------------------------
 
 
@@ -190,6 +202,7 @@ select 'PanA44_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff from  (
 	from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA44_staging_dipendenze] dd
 ) gg
 where gg.diff <>'0'
+go
 -------------------------------------------------------------------------------
 
 
@@ -205,6 +218,7 @@ select 'PanTP44_GA_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff from  (
 	from [SIXDB1].[CNAStagingForPandora].[dbo].[PanTP44_GA_staging_dipendenze] dd
 ) gg
 where gg.diff <>'0'
+go
 -------------------------------------------------------------------------------
 
 
@@ -220,6 +234,7 @@ select 'PanP44_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff from  (
 	from [SIXDB1].[CNAStagingForPandora].[dbo].[PanP44_staging_dipendenze] dd
 ) gg
 where gg.diff <>'0'
+go
 -------------------------------------------------------------------------------
 
 
@@ -235,6 +250,7 @@ select 'PanA72_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff from  (
 	from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA72_staging_dipendenze] dd
 ) gg
 where gg.diff <>'0'
+go
 -------------------------------------------------------------------------------
 
 
@@ -250,6 +266,7 @@ select 'PanP72_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff from  (
 	from [SIXDB1].[CNAStagingForPandora].[dbo].[PanP72_staging_dipendenze] dd
 ) gg
 where gg.diff <>'0'
+go
 -------------------------------------------------------------------------------
 
 
@@ -265,6 +282,7 @@ select 'PanA45_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff from  (
 	from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA45_staging_dipendenze] dd
 ) gg
 where gg.diff <>'0'
+go
 -------------------------------------------------------------------------------
 
 
@@ -280,6 +298,7 @@ select 'PanP45_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff from  (
 	from [SIXDB1].[CNAStagingForPandora].[dbo].[PanP45_staging_dipendenze] dd
 ) gg
 where gg.diff <>'0'
+go
 -------------------------------------------------------------------------------
 
 
@@ -295,6 +314,7 @@ select 'PanA10_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff from  (
 	from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA10_staging_dipendenze] dd
 ) gg
 where gg.diff <>'0'
+go
 -------------------------------------------------------------------------------
 
 
@@ -310,6 +330,7 @@ select 'PanP10_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff from  (
 	from [SIXDB1].[CNAStagingForPandora].[dbo].[PanP10_staging_dipendenze] dd
 ) gg
 where gg.diff <>'0'
+go
 -------------------------------------------------------------------------------
 
 

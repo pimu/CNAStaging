@@ -103,7 +103,8 @@ GO
 SET QUOTED_IDENTIFIER ON
 GO
 
-CREATE FUNCTION [dbo].[FromNameListToPositionList](@CLASSE varchar(64), @colupd_nomi varchar(MAX))
+CREATE 
+FUNCTION [dbo].[FromNameListToPositionList](@CLASSE varchar(64), @colupd_nomi varchar(MAX))
 RETURNS varchar(2000)
 AS
 begin
@@ -120,15 +121,30 @@ set @colupd_nomi = replace(@colupd_nomi,';','  ;  ');
 declare @result varchar(2000)
 set @result =''
 
-SELECT @result = @result + cast(C.Colid-1 as varchar(12)) + ','   FROM 
+SELECT @result = @result + isnull(cast(C.Colid-1 as varchar(12)),'0') + ','
+FROM 
 (SELECT ltrim(rtrim([Value])) as campo, pos  FROM [dbo].[inline_split_me_with_index]( @colupd_nomi  ,';')) I
 left join SYSCOLUMNS C ON C.name = I.campo
 left JOIN SYSOBJECTS O ON C.ID = O.ID 
 WHERE (O.NAME =@CLASSE or O.name is null) 
 order by i.pos
 
-
 /*
+SELECT   @errori = @errori +  i.campo +','
+FROM 
+(SELECT ltrim(rtrim([Value])) as campo, pos  FROM [dbo].[inline_split_me_with_index]( @colupd_nomi  ,';')) I
+left join SYSCOLUMNS C ON C.name = I.campo
+left JOIN SYSOBJECTS O ON C.ID = O.ID 
+WHERE  O.name is null
+order by i.pos
+
+
+if LEN(@errori)>1 begin
+	set @errori ='campi non trovati:'
+	RAISERROR (  @errori,0,1);
+end 
+
+
 SELECT @result = @result + cast(C.Colid-1 as varchar(12)) + ',' FROM SYSCOLUMNS C
 INNER JOIN SYSOBJECTS O
 ON C.ID = O.ID WHERE O.NAME =@CLASSE
@@ -136,11 +152,16 @@ AND C.NAME IN (SELECT ltrim(rtrim([Value])) FROM [dbo].[inline_split_me_with_ind
 order by C.Colid
 */
 
+/*
+controllo
+
+
+*/
+
 
 RETURN substring(@result,1,LEN(@result)-1)  
 
 END
-
 
 
 

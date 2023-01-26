@@ -10,6 +10,7 @@ select 'PanA71_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff from  (
 	from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA71_staging_dipendenze] dd
 ) gg
 where gg.diff <>'0'
+go
 -------------------------------------------------------------------------------
 
 

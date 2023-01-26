@@ -10,6 +10,7 @@ select '{Pandora.stagingprefixtable}' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff
 	from [SIXDB1].[CNAStagingForPandora].[dbo].[{Pandora.stagingprefixtable}staging_dipendenze] dd
 ) gg
 where gg.diff <>'0'
+go
 -------------------------------------------------------------------------------
 
 
