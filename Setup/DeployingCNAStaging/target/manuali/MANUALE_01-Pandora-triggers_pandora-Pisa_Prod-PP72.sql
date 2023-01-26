@@ -51,6 +51,99 @@ SELECT distinct 'anagrafiche.gestoreAnagrafico.escludiAzienda', codice_part, 'G1
 ;
 */
 
+
+
+
+/****** Object:  UserDefinedFunction [dbo].[inline_split_me_with_index]    Script Date: 25/01/2023 14:34:40 ******/
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+-- This stored procedure splits a string value with the specified delimiter.
+-- Copyright 2007 Omid Mafakher.
+CREATE FUNCTION [dbo].[inline_split_me_with_index] (@String nvarchar(MAX),@Delimiter varchar(1))
+Returns @Results Table ([pos] int identity(1,1), [Value] nvarchar(MAX))
+As
+Begin
+	--Declare @Delimiter char(1)
+	--Set @Delimiter =','
+
+	Declare @Index int
+	Declare @Slice nvarchar(4000) 
+
+	Set @Index = 1
+	If @String Is NULL Return 
+
+	While @Index != 0 Begin
+		Select @Index = CharIndex(@Delimiter, @String)
+		If (@Index != 0) 
+		Begin
+			Select @Slice = left(@String, @Index - 1)
+		End else Begin
+			Select @Slice = @String
+		End
+		Insert into @Results([Value]) Values (@Slice)
+		Select @String = right(@String, Len(@String) - @Index) 
+
+		If Len(@String) = 0 break
+	End
+	Return
+End
+GO
+
+
+
+
+/****** Object:  UserDefinedFunction [dbo].[FromNameListToPositionList]    Script Date: 25/01/2023 14:33:56 ******/
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+CREATE FUNCTION [dbo].[FromNameListToPositionList](@CLASSE varchar(64), @colupd_nomi varchar(MAX))
+RETURNS varchar(2000)
+AS
+begin
+
+IF (@colupd_nomi is NULL) RETURN NULL
+
+set @colupd_nomi = replace(@colupd_nomi,char(13),'');
+set @colupd_nomi = replace(@colupd_nomi,char(10),'');
+set @colupd_nomi = ltrim(rtrim(@colupd_nomi))+',';
+set @colupd_nomi = replace(@colupd_nomi,',',';');
+set @colupd_nomi = replace(@colupd_nomi,';','  ;  '); 
+
+
+declare @result varchar(2000)
+set @result =''
+
+SELECT @result = @result + cast(C.Colid-1 as varchar(12)) + ',' FROM SYSCOLUMNS C
+INNER JOIN SYSOBJECTS O
+ON C.ID = O.ID WHERE O.NAME =@CLASSE
+AND C.NAME IN (SELECT ltrim(rtrim([Value])) FROM [dbo].[inline_split_me_with_index]( @colupd_nomi  ,';'))
+order by C.Colid
+
+/*
+controllo
+
+SELECT i.* , cast(C.Colid-1 as varchar(12))  FROM 
+(SELECT ltrim(rtrim([Value])) as campo, pos  FROM [dbo].[inline_split_me_with_index]( @colupd_nomi  ,';')) I
+left join SYSCOLUMNS C ON C.name = I.campo
+left JOIN SYSOBJECTS O ON C.ID = O.ID 
+WHERE (O.NAME =@CLASSE or O.name is null)
+*/
+
+
+RETURN substring(@result,1,LEN(@result)-1)  
+
+END
+
+
+
+
  
  -- drop    FUNCTION [dbo].[Get_SeHaServizio]
  go

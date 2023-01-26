@@ -1,0 +1,19 @@
+<blob ambiente="ALFA" classe="PEC" data_creazione="2023-01-25T11:45:42" provincia="72"
+    rootpacco="PDpec" tipoevento="U" tipoxml="Pandora.PEC_ENTE" utente="CNAStaging">
+    <PDpec>
+        <oid>156261</oid>
+        <codice_ente>G0PODSAS</codice_ente>
+        <data_inizio>1888-11-11T00:00:00</data_inizio>
+        <data_fine>2044-04-01T00:00:00</data_fine>
+        <data_agg>2022-12-15T00:00:00</data_agg>
+        <tipo_mov>N</tipo_mov>
+        <nome>andreacoiffeur-@cert.cna.it</nome>
+        <data_attivazione>2011-11-23T00:00:00</data_attivazione>
+        <rilasciata_da>I-JKZMPI</rilasciata_da>
+        <data_ultimo_rinnovo>2022-11-24T00:00:00</data_ultimo_rinnovo>
+        <firma_digitale>0</firma_digitale>
+        <tipo_casella>STANDARD</tipo_casella>
+        <data_scadenza>2023-11-23T00:00:00</data_scadenza>
+        <id_pandora>MD565</id_pandora>
+    </PDpec>
+</blob>
