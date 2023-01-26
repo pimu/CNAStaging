@@ -359,6 +359,8 @@ namespace CNAStaging.Library
                         // TODO implement write on some support - db, file,...  - in format xml, json,...
                         FullResultContainer r = o as FullResultContainer;
                         // if (r.XmlResult != null && !r.XmlResult.IsEmpty)
+                        log.Debug("DbJMSDataSerializer::Write before XmlResult.ToXElement call |{0}|", (r.XmlResult != null) ? r.XmlResult.Substring(0,Math.Min(r.XmlResult.Length,64)) : "null");
+
                         var currXmlResult = r.XmlResult.ToXElement(currentopt);
 
                         if (currXmlResult != null)
