@@ -53,6 +53,9 @@
 							<xs:element name="cod_attiv_istat_2007_ter" type="xs:string" />
 							<xs:element name="cod_attiv_istat_2007_quarta" type="xs:string" />
 							<xs:element name="cod_attiv_sind_sec" type="xs:string" />
+							<xs:element name="cod_attiv_sind_ter" type="xs:string" />
+							<xs:element name="cod_attiv_sind_quarta" type="xs:string" />
+
 							<xs:element name="codice_lingua" type="xs:string" />  <!-- ######## attenzione a gestire I che annulla il campo -->
 							
 							
@@ -74,7 +77,10 @@
 										<xs:element name="motivo_chiusura" type="xs:string" /> <!-- ######## 	[MOTIVO_CHIUSURA] [char](2) NULL, -->
 										<xs:element name="codice_cura_di" type="xs:string" /> <!-- ########## 202103 tab_cura_di varchar240 -->
 										<xs:element name="a_cura_di" type="xs:string" /> <!-- ########## 202103 tab_cura_di varchar240 -->
-										<xs:element name="nota_1_2_3" type="xs:string" /> <!-- da nota_1_2_3 	[NOTA_1][NOTA_2][NOTA_3] [varchar](80) NULL, -->
+										 
+										<xs:element name="nota1" type="xs:string" />
+										<xs:element name="nota2" type="xs:string" />
+										<xs:element name="nota3" type="xs:string" />
 										<xs:element name="data_inizio_validita" type="xs:date" /> <!-- ######## obbligat -->
 										<xs:element name="data_fine_validita" type="xs:date" />
 
@@ -97,7 +103,8 @@
 										<xs:element name="conai_esportatore" type="xs:int" /> <!-- ######## bit -->
 										<xs:element name="conai_produttore" type="xs:int" /> <!-- ######## bit -->
 										<xs:element name="conai_utilizzatore" type="xs:int" /> <!-- ######## bit -->
-
+										<xs:element name="email_fatturazione" type="xs:string" />
+										
 									</xs:sequence>
 								</xs:complexType>
 							</xs:element>
@@ -158,6 +165,7 @@
 													<xs:element name="data_ini_attiv_ss" nillable="true" type="xs:date" />
 													<xs:element name="data_delibera_ss" nillable="true" type="xs:date" />
 													<xs:element name="data_cessaz_ss" nillable="true" type="xs:date" />
+													<xs:element name="data_domanda_ss" nillable="true" type="xs:date"/>
 													<xs:element name="motivo_cessaz_ss" nillable="true" type="xs:string" />
 												</xs:sequence>
 											</xs:complexType>
@@ -434,6 +442,7 @@
 																<xs:element name="data_inizio_inail" type="xs:date" />
 																<xs:element name="data_fine_inail" type="xs:date" />
 																<xs:element name="gruppo_voce_inail" type="xs:decimal" /> <!-- char1 -->
+																<xs:element name="firmato_delega" type="xs:string" /> <!-- char1 -->
 															</xs:sequence>
 														</xs:complexType>
 													</xs:element>
@@ -703,6 +712,7 @@
 													<xs:element name="fine" type="xs:date" />
 													<xs:element name="uff" type="xs:string" />
 													<xs:element name="cod" type="xs:string" />
+													<xs:element name="origine" type="xs:string" />
 												</xs:sequence>
 											</xs:complexType>
 										</xs:element>

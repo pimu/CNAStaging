@@ -24,6 +24,11 @@
 --	PanA12_staging_pacchi  MD_PP60   MD_PA12
 */
 
+
+Use PandoraAlfa12
+go
+
+
 if (not(exists(select * from sys.schemas where name = 'obs')))
 	EXEC('CREATE SCHEMA [obs];');
 

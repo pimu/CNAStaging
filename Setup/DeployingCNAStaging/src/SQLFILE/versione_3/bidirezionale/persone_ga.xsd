@@ -18,6 +18,10 @@
 							<xs:element name="tipo_soggetto" type="xs:string" />
 							<xs:element name="tipo_ente" type="xs:string" />
 							<xs:element name="lingua" type="xs:string" />
+							<xs:element name="nota1" type="xs:string" />
+							<xs:element name="nota2" type="xs:string" />
+							<xs:element name="nota3" type="xs:string" />
+							<xs:element name="nota" type="xs:string" />
 							
 							<xs:element name="PDinf">
 								<xs:complexType>
@@ -65,6 +69,7 @@
 																<xs:element name="cap" type="xs:string" />
 																<xs:element name="localita" type="xs:string" />
 																<xs:element name="localita_estera" type="xs:string" />
+																<xs:element name="tipo_mov" type="xs:string" />
 																<xs:element name="stato_estero" type="xs:string" />
 																<xs:element name="codice_nazione" type="xs:string" />
 																<xs:element name="toponimo" type="xs:string" />

@@ -24,6 +24,11 @@
 --	{Pandora.stagingprefixtable}staging_pacchi  MD_PP60   MD_{dbtag}
 */
 
+
+Use Pandora{typeofprovincia}{cod_provincia}
+go
+
+
 if (not(exists(select * from sys.schemas where name = '{observed.sqlschema}')))
 	EXEC('CREATE SCHEMA [{observed.sqlschema}];');
 

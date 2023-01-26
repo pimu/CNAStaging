@@ -1,7 +1,7 @@
 select cast(coalesce((
 select 
 	 ai.codice as 'pers/codice'  
-	,'3.2022.11.15' as 'pers/ver_mdpand'
+	,'2023.01.10' as 'pers/ver_mdpand'
 	,av.codice_fiscale as 'pers/cod_fiscale'
 	,ai.cognome as 'pers/cognome'
 	,ai.nome as 'pers/nome'
@@ -40,7 +40,7 @@ select
 	,ainf.comune_nazionalita as 'pers/comune_nazionalita'
 	,(select top 1 codice_istat from nazioni nn where nn.codice_nazione=ainf.comune_nazionalita) as 'pers/comune_nazionalita_istat'
 	,ainf.data_scad_permesso_soggiorno as 'pers/data_scad_permesso_soggiorno'
-    ,ai.nota1 as 'pers/nota1'
+    ,ai.nota_persona as 'pers/nota_persona'
     ,(select top 1 codice from lista_valori lv where lv.id_lista_valori=ainf.id_invio_posta and lv.nome_campo='invio_posta' and lv.codice_part=av.codice_part) as 'pers/invio_posta'
 	, left(ai.nota1,80) as 'pers/clientep/nota1'
     , left(ai.nota2,80) as 'pers/clientep/nota2'
@@ -121,10 +121,10 @@ select
 	,case when sc1.id_motivo_fine is not null then (select lv.codice from lista_valori lv where nome_campo='sc_motivo_fine' and id_lista_valori=sc1.id_motivo_fine)
 		else null
 	end  as 'sc_motivo_fine'
-	,sc1.campo_prov as 'campo_prov'
-	,sc1.campo_prov_2 as 'campo_prov_2'
-	,sc1.nota_prov as 'nota_prov'
-	,sc1.nota_prov_2 as 'nota_prov_2'
+	,left(sc1.campo_prov,20) as 'campo_prov'
+	,left(sc1.campo_prov_2,40) as 'campo_prov_2'
+	,left(sc1.nota_prov,150) as 'nota_prov'
+	,left(sc1.nota_prov_2,256) as 'nota_prov_2'
 	,sc1.dec_prov  as 'prov_dec1'
 	,sc1.dec_prov_2 as 'prov_dec2' 
 	,sc1.codice_segmento as 'tipo_servizio'

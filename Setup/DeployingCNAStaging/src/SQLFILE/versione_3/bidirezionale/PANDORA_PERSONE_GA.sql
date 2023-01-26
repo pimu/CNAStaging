@@ -10,6 +10,10 @@ ppp.DATA_NASCITA as 'PDanagrafiche_id/data_nascita',
 (select COMUNE from COMUNI where C_COMUNE=ppp.COMUNE_NASCITA) as 'PDanagrafiche_id/luogo_nascita',
 (select PROV from COMUNI where C_COMUNE=ppp.COMUNE_NASCITA) as 'PDanagrafiche_id/prov_nascita',
 case when ppp.LINGUA  = 'T' then 'DE' else 'IT' end as 'PDanagrafiche_id/lingua',
+ccpp.nota_1 as 'PDanagrafiche_id/nota1',
+ccpp.nota_2 as 'PDanagrafiche_id/nota2',
+ccpp.nota_3 as 'PDanagrafiche_id/nota3',
+ppp.nota as 'PDanagrafiche_id/nota',
 
   ppp.desc_attiv_complessiva  as 'PDanagrafiche_id/PDinf/desc_attiv_complessiva',
   ppp.tipo_doc_riconoscimento  as 'PDanagrafiche_id/PDinf/tipo_doc_riconoscimento',
@@ -41,9 +45,9 @@ coalesce((select UFF_RIF from ISTANZA where SEDE_TERRIT =  ccpp.COD_UFFICIO), cc
 		,coalesce(di.DF2,'0') as 'df'
 		,coalesce(di.RP2,'0') as 'rp'
 		,coalesce(di.RE2,'0') as 're'
+		,di.TIPO_MOV as 'tipo_mov'
 		,di.DATA_VAR_INDIRIZZO as 'data_inizio'
-		,case when di.FINE > '2044-01-01' then null else di.FINE end as 'data_fine'
-		,di.data_fino_al as 'data_fino_al'
+		,case when di.data_fino_al > '2044-01-01' then null else di.data_fino_al end as 'data_fine'
 		,di.OID as 'oid_dati_indirizzo'
 		,case when di.COD_COMUNE like '000%' then '00000' else di.CAP end as 'cap'
 		,case when di.COD_COMUNE not like '000%' then di.COD_COMUNE else NULL end as 'codice_comune'
@@ -68,18 +72,24 @@ coalesce((select UFF_RIF from ISTANZA where SEDE_TERRIT =  ccpp.COD_UFFICIO), cc
 				,sum( case when _tr = 'RP' then 1 else 0 end) over (partition by  cod_indirizzo order by AA.data_var_indirizzo desc   ) rp2
 				,AA.* from  (
 					select 
-					row_number() over (partition by  _tr order by A.data_var_indirizzo desc   ) _rn 
+					row_number() over (partition by  _tr,tipo_mov order by A.data_var_indirizzo desc   ) _rn 
+					,row_number() over (partition by  _tr order by A.data_var_indirizzo desc   ) _rntr
 					, first_value(data_var_indirizzo-1) over (partition by  _tr order by A.data_var_indirizzo desc rows between 1 preceding and 1 preceding  ) data_fino_al
 					,A.* from (
-						select 'RE' as _tr, dre.*  from dati_indirizzo dre where persona =  ppp.OID  and RE=1
+						select 'RE' as _tr, dre.*  from dati_indirizzo dre where persona = ppp.OID and RE=1
 						union all
-						select 'DF' as _tr, dre.*  from dati_indirizzo dre where persona =  ppp.OID  and DF=1
+						select 'DF' as _tr, dre.*  from dati_indirizzo dre where persona = ppp.OID  and DF=1
 						union all
-						select 'RP' as _tr, dre.*  from dati_indirizzo dre where persona =  ppp.OID  and RP=1
+						select 'RP' as _tr, dre.*  from dati_indirizzo dre where persona = ppp.OID and RP=1
 					) A 
-				) AA where _rn =1
+				) AA where _rn <=1
 			) AAA where _rn2= 1
 		) di
+
+
+
+
+
 
 		 for xml path('PDsede'), elements, Type) as 'PDanagrafiche_id/PDvarianti/PDsedi',
 ppp.PRE_TELEFONO + ppp.num_telefono as 'PDanagrafiche_id/PDcontatti/telefono',
