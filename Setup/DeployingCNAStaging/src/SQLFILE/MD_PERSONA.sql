@@ -1,7 +1,7 @@
 select cast(coalesce((
 select 
 	 ai.codice as 'pers/codice'  
-	,'2023.01.10' as 'pers/ver_mdpand'
+	,'2023.01.17' as 'pers/ver_mdpand'
 	,av.codice_fiscale as 'pers/cod_fiscale'
 	,ai.cognome as 'pers/cognome'
 	,ai.nome as 'pers/nome'
@@ -74,6 +74,7 @@ select
 			end  as 'cod_comune'
 			,localita as 'localita'
 			,localita_estera as 'localita_estera'
+			,case when isnull(cod_localita,'')='' then '00' else cod_localita end  as 'cod_localita'
 			,cap as 'cap'
 			,codice_nazione as 'nazione'
  			,flag_trasformazione as 'flag_trasformazione'
@@ -93,16 +94,19 @@ select
 			end as flgrp
 			  from (
 	select 'RE' as tipo, av.codice_part,av.id_anagrafica,av.prog_vr,id_insed,toponimo,dre.indirizzo,num_civico,dre.codice_comune,dre.localita,localita_estera,dre.cap,dre.codice_nazione,inizio_sl_re  as data_var_indirizzo,dre.flag_trasformazione ,dre.Telefono,dre.fax,dre.cellulare,dre.email
-	from anagrafiche_vr av   join dati_indirizzi dre on av.codice_part=dre.codice_part and av.id_anagrafica=dre.id_anagrafica
-	and dre.id_insed=av.id_sl_re 
+	, lzq1.cod_localita 
+	from anagrafiche_vr av   join dati_indirizzi dre on av.codice_part=dre.codice_part and av.id_anagrafica=dre.id_anagrafica	and dre.id_insed=av.id_sl_re 
+		left join localita lzq1 on dre.codice_comune=lzq1.cod_comune_riferimento and dre.localita=lzq1.denominazione and  dre.localita is not null 
 	union all
 	select 'DF' as tipo, av.codice_part,av.id_anagrafica,av.prog_vr,id_insed,toponimo,ddf.indirizzo,num_civico,ddf.codice_comune,ddf.localita,localita_estera,ddf.cap,ddf.codice_nazione, inizio_df   as data_var_indirizzo,ddf.flag_trasformazione ,ddf.Telefono,ddf.fax,ddf.cellulare,ddf.email
-	from anagrafiche_vr av  join dati_indirizzi ddf on av.codice_part=ddf.codice_part and av.id_anagrafica=ddf.id_anagrafica
-	and ddf.id_insed=av.id_df
+	, lzq2.cod_localita 
+	from anagrafiche_vr av  join dati_indirizzi ddf on av.codice_part=ddf.codice_part and av.id_anagrafica=ddf.id_anagrafica	and ddf.id_insed=av.id_df
+		left join localita lzq2 on ddf.codice_comune=lzq2.cod_comune_riferimento and ddf.localita=lzq2.denominazione and  ddf.localita is not null 
 	union all
 	select 'RP' as tipo, av.codice_part,av.id_anagrafica,av.prog_vr,id_insed,toponimo,drp.indirizzo,num_civico,drp.codice_comune,drp.localita,localita_estera,drp.cap,drp.codice_nazione, inizio_rp  as data_var_indirizzo,drp.flag_trasformazione ,drp.Telefono,drp.fax,drp.cellulare,drp.email
-	from anagrafiche_vr av  join dati_indirizzi drp on av.codice_part=drp.codice_part and av.id_anagrafica=drp.id_anagrafica
-	and drp.id_insed=av.id_rp
+	, lzq3.cod_localita 
+	from anagrafiche_vr av  join dati_indirizzi drp on av.codice_part=drp.codice_part and av.id_anagrafica=drp.id_anagrafica	and drp.id_insed=av.id_rp
+		left join localita lzq3 on drp.codice_comune=lzq3.cod_comune_riferimento and drp.localita=lzq3.denominazione and  drp.localita is not null 
 	) as g where g.codice_part=av.codice_part and g.id_anagrafica=av.id_anagrafica and g.prog_vr=av.prog_vr
 	  for xml path('indirizzo_i'), Type, elements) as 'pers/indirizzi'
 
@@ -133,8 +137,12 @@ select
 	,RF.codice as 'codice_raggr_fatt'
 	,RF.descrizione as 'descr_raggr_fatt'
 	,sc1.email as 'email'
+	,sc1.stato_servizio as 'stato_servizio'
+	,sc1.presentatore_alternativo as 'presentatore_alternativo'
 	,case when tcd.descrizione is not null then tcd.descrizione
 		  else sc1.a_cura_di end as 'a_cura_di_sc'
+	,case when tcdb.descrizione is not null then tcdb.descrizione
+		  else sc1.a_cura_di_back end as 'a_cura_di_sc_back'
 	--,(select codice from lista_valori lv where lv.id_lista_valori=sc1.id_motivo_inizio) as 'motivo_inizio_servizio'
 	--,(select codice from lista_valori lv where lv.id_lista_valori=sc1.id_motivo_fine) as 'motivo_fine_servizio'
 	,sc1.riferimento_commerciale as 'riferimento_commerciale'
@@ -147,6 +155,7 @@ select
 	join servizi s1 on s1.codice_part=sc1.codice_part and s1.id_servizio=so1.id_servizio and sc1.id_servizio=s1.id_servizio
 	left join centri_gestionali CG on sc1.codice_part=cg.codice_part and sc1.id_centro_gest=cg.id_centro_gest
 	left join [tab_cura_di] tcd on tcd.codice_part=sc1.codice_part and sc1.codice_cura_di=tcd.[codice_cura_di]
+	left join [tab_cura_di] tcdb on tcdb.codice_part=sc1.codice_part and sc1.codice_cura_di_back=tcdb.[codice_cura_di]
 	left JOIN raggruppamenti_fatture RF ON sc1.id_raggruppamento_fatture=RF.id_raggruppamento 
 	   AND sc1.codice_azienda_erogante=RF.codice_azienda 	AND sc1.codice_part=RF.codice_part
 	   AND NOT(sc1.codice_part ='45' and sc1.codice_azienda_erogante ='G1014502')
@@ -158,6 +167,8 @@ for xml path('dati_servizio_comprato'),elements ,Type) as 'pers/servizi_comprati
 ,(
 	select distinct  t1.codice_cura_di as id_cura_di, t1.codice_cura_di, t1.descrizione,t1.inizio,t1.fine,t1.uff,t1.cod  from (
 	select codice_cura_di ,a_cura_di,'SERVIZI_COMPRATI' as origine from servizi_comprati  where codice_part=ai.codice_part and id_cliente=ai.id_anagrafica
+	union all
+	select codice_cura_di_back ,a_cura_di_back,'SERVIZI_COMPRATI' as xorigine from servizi_comprati  where codice_part=ai.codice_part and id_cliente=ai.id_anagrafica
 	union all
 	select codice_cura_di ,a_cura_di,'ANAGRAFICHE_INF' as origine from anagrafiche_inf  where codice_part=ai.codice_part and id_anagrafica=ai.id_anagrafica
 	)aaa_curadi

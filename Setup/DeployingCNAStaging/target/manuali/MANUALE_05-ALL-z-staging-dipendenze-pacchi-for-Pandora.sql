@@ -5,8 +5,8 @@ go
 update dd set dd.colupd = dbo.FromNameListToPositionList(dd.classe,dd.colupd_nomi)  
 from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA60_staging_dipendenze] dd
 
-select 'PanA60_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff from  (
-	select dd.classe , dd.pacco, cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',', '')) ) -  (LEN(dd.colupd_nomi) - LEN(REPLACE(dd.colupd_nomi, ',', '')) ) as varchar(200)) as diff 
+select 'PanA60_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff + ':'+ gg.zeri from  (
+	select dd.classe , dd.pacco, cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',0', 'z')) )  as varchar(200)) as zeri , cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',', '')) ) -  (LEN(dd.colupd_nomi) - LEN(REPLACE(dd.colupd_nomi, ',', '')) ) as varchar(200)) as diff 
 	from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA60_staging_dipendenze] dd
 ) gg
 where gg.diff <>'0'
@@ -21,8 +21,8 @@ go
 update dd set dd.colupd = dbo.FromNameListToPositionList(dd.classe,dd.colupd_nomi)  
 from [SIXDB1].[CNAStagingForPandora].[dbo].[PanP60_staging_dipendenze] dd
 
-select 'PanP60_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff from  (
-	select dd.classe , dd.pacco, cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',', '')) ) -  (LEN(dd.colupd_nomi) - LEN(REPLACE(dd.colupd_nomi, ',', '')) ) as varchar(200)) as diff 
+select 'PanP60_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff + ':'+ gg.zeri from  (
+	select dd.classe , dd.pacco, cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',0', 'z')) )  as varchar(200)) as zeri , cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',', '')) ) -  (LEN(dd.colupd_nomi) - LEN(REPLACE(dd.colupd_nomi, ',', '')) ) as varchar(200)) as diff 
 	from [SIXDB1].[CNAStagingForPandora].[dbo].[PanP60_staging_dipendenze] dd
 ) gg
 where gg.diff <>'0'
@@ -37,8 +37,8 @@ go
 update dd set dd.colupd = dbo.FromNameListToPositionList(dd.classe,dd.colupd_nomi)  
 from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA42_staging_dipendenze] dd
 
-select 'PanA42_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff from  (
-	select dd.classe , dd.pacco, cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',', '')) ) -  (LEN(dd.colupd_nomi) - LEN(REPLACE(dd.colupd_nomi, ',', '')) ) as varchar(200)) as diff 
+select 'PanA42_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff + ':'+ gg.zeri from  (
+	select dd.classe , dd.pacco, cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',0', 'z')) )  as varchar(200)) as zeri , cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',', '')) ) -  (LEN(dd.colupd_nomi) - LEN(REPLACE(dd.colupd_nomi, ',', '')) ) as varchar(200)) as diff 
 	from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA42_staging_dipendenze] dd
 ) gg
 where gg.diff <>'0'
@@ -53,8 +53,8 @@ go
 update dd set dd.colupd = dbo.FromNameListToPositionList(dd.classe,dd.colupd_nomi)  
 from [SIXDB1].[CNAStagingForPandora].[dbo].[PanP42_staging_dipendenze] dd
 
-select 'PanP42_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff from  (
-	select dd.classe , dd.pacco, cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',', '')) ) -  (LEN(dd.colupd_nomi) - LEN(REPLACE(dd.colupd_nomi, ',', '')) ) as varchar(200)) as diff 
+select 'PanP42_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff + ':'+ gg.zeri from  (
+	select dd.classe , dd.pacco, cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',0', 'z')) )  as varchar(200)) as zeri , cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',', '')) ) -  (LEN(dd.colupd_nomi) - LEN(REPLACE(dd.colupd_nomi, ',', '')) ) as varchar(200)) as diff 
 	from [SIXDB1].[CNAStagingForPandora].[dbo].[PanP42_staging_dipendenze] dd
 ) gg
 where gg.diff <>'0'
@@ -69,8 +69,8 @@ go
 update dd set dd.colupd = dbo.FromNameListToPositionList(dd.classe,dd.colupd_nomi)  
 from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA12_staging_dipendenze] dd
 
-select 'PanA12_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff from  (
-	select dd.classe , dd.pacco, cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',', '')) ) -  (LEN(dd.colupd_nomi) - LEN(REPLACE(dd.colupd_nomi, ',', '')) ) as varchar(200)) as diff 
+select 'PanA12_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff + ':'+ gg.zeri from  (
+	select dd.classe , dd.pacco, cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',0', 'z')) )  as varchar(200)) as zeri , cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',', '')) ) -  (LEN(dd.colupd_nomi) - LEN(REPLACE(dd.colupd_nomi, ',', '')) ) as varchar(200)) as diff 
 	from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA12_staging_dipendenze] dd
 ) gg
 where gg.diff <>'0'
@@ -85,8 +85,8 @@ go
 update dd set dd.colupd = dbo.FromNameListToPositionList(dd.classe,dd.colupd_nomi)  
 from [SIXDB1].[CNAStagingForPandora].[dbo].[PanP12_staging_dipendenze] dd
 
-select 'PanP12_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff from  (
-	select dd.classe , dd.pacco, cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',', '')) ) -  (LEN(dd.colupd_nomi) - LEN(REPLACE(dd.colupd_nomi, ',', '')) ) as varchar(200)) as diff 
+select 'PanP12_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff + ':'+ gg.zeri from  (
+	select dd.classe , dd.pacco, cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',0', 'z')) )  as varchar(200)) as zeri , cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',', '')) ) -  (LEN(dd.colupd_nomi) - LEN(REPLACE(dd.colupd_nomi, ',', '')) ) as varchar(200)) as diff 
 	from [SIXDB1].[CNAStagingForPandora].[dbo].[PanP12_staging_dipendenze] dd
 ) gg
 where gg.diff <>'0'
@@ -101,8 +101,8 @@ go
 update dd set dd.colupd = dbo.FromNameListToPositionList(dd.classe,dd.colupd_nomi)  
 from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA81_staging_dipendenze] dd
 
-select 'PanA81_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff from  (
-	select dd.classe , dd.pacco, cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',', '')) ) -  (LEN(dd.colupd_nomi) - LEN(REPLACE(dd.colupd_nomi, ',', '')) ) as varchar(200)) as diff 
+select 'PanA81_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff + ':'+ gg.zeri from  (
+	select dd.classe , dd.pacco, cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',0', 'z')) )  as varchar(200)) as zeri , cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',', '')) ) -  (LEN(dd.colupd_nomi) - LEN(REPLACE(dd.colupd_nomi, ',', '')) ) as varchar(200)) as diff 
 	from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA81_staging_dipendenze] dd
 ) gg
 where gg.diff <>'0'
@@ -117,8 +117,8 @@ go
 update dd set dd.colupd = dbo.FromNameListToPositionList(dd.classe,dd.colupd_nomi)  
 from [SIXDB1].[CNAStagingForPandora].[dbo].[PanP81_staging_dipendenze] dd
 
-select 'PanP81_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff from  (
-	select dd.classe , dd.pacco, cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',', '')) ) -  (LEN(dd.colupd_nomi) - LEN(REPLACE(dd.colupd_nomi, ',', '')) ) as varchar(200)) as diff 
+select 'PanP81_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff + ':'+ gg.zeri from  (
+	select dd.classe , dd.pacco, cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',0', 'z')) )  as varchar(200)) as zeri , cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',', '')) ) -  (LEN(dd.colupd_nomi) - LEN(REPLACE(dd.colupd_nomi, ',', '')) ) as varchar(200)) as diff 
 	from [SIXDB1].[CNAStagingForPandora].[dbo].[PanP81_staging_dipendenze] dd
 ) gg
 where gg.diff <>'0'
@@ -133,8 +133,8 @@ go
 update dd set dd.colupd = dbo.FromNameListToPositionList(dd.classe,dd.colupd_nomi)  
 from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA71_staging_dipendenze] dd
 
-select 'PanA71_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff from  (
-	select dd.classe , dd.pacco, cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',', '')) ) -  (LEN(dd.colupd_nomi) - LEN(REPLACE(dd.colupd_nomi, ',', '')) ) as varchar(200)) as diff 
+select 'PanA71_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff + ':'+ gg.zeri from  (
+	select dd.classe , dd.pacco, cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',0', 'z')) )  as varchar(200)) as zeri , cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',', '')) ) -  (LEN(dd.colupd_nomi) - LEN(REPLACE(dd.colupd_nomi, ',', '')) ) as varchar(200)) as diff 
 	from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA71_staging_dipendenze] dd
 ) gg
 where gg.diff <>'0'
@@ -149,8 +149,8 @@ go
 update dd set dd.colupd = dbo.FromNameListToPositionList(dd.classe,dd.colupd_nomi)  
 from [SIXDB1].[CNAStagingForPandora].[dbo].[PanP71_staging_dipendenze] dd
 
-select 'PanP71_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff from  (
-	select dd.classe , dd.pacco, cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',', '')) ) -  (LEN(dd.colupd_nomi) - LEN(REPLACE(dd.colupd_nomi, ',', '')) ) as varchar(200)) as diff 
+select 'PanP71_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff + ':'+ gg.zeri from  (
+	select dd.classe , dd.pacco, cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',0', 'z')) )  as varchar(200)) as zeri , cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',', '')) ) -  (LEN(dd.colupd_nomi) - LEN(REPLACE(dd.colupd_nomi, ',', '')) ) as varchar(200)) as diff 
 	from [SIXDB1].[CNAStagingForPandora].[dbo].[PanP71_staging_dipendenze] dd
 ) gg
 where gg.diff <>'0'
@@ -165,8 +165,8 @@ go
 update dd set dd.colupd = dbo.FromNameListToPositionList(dd.classe,dd.colupd_nomi)  
 from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA74_staging_dipendenze] dd
 
-select 'PanA74_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff from  (
-	select dd.classe , dd.pacco, cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',', '')) ) -  (LEN(dd.colupd_nomi) - LEN(REPLACE(dd.colupd_nomi, ',', '')) ) as varchar(200)) as diff 
+select 'PanA74_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff + ':'+ gg.zeri from  (
+	select dd.classe , dd.pacco, cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',0', 'z')) )  as varchar(200)) as zeri , cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',', '')) ) -  (LEN(dd.colupd_nomi) - LEN(REPLACE(dd.colupd_nomi, ',', '')) ) as varchar(200)) as diff 
 	from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA74_staging_dipendenze] dd
 ) gg
 where gg.diff <>'0'
@@ -181,8 +181,8 @@ go
 update dd set dd.colupd = dbo.FromNameListToPositionList(dd.classe,dd.colupd_nomi)  
 from [SIXDB1].[CNAStagingForPandora].[dbo].[PanP74_staging_dipendenze] dd
 
-select 'PanP74_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff from  (
-	select dd.classe , dd.pacco, cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',', '')) ) -  (LEN(dd.colupd_nomi) - LEN(REPLACE(dd.colupd_nomi, ',', '')) ) as varchar(200)) as diff 
+select 'PanP74_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff + ':'+ gg.zeri from  (
+	select dd.classe , dd.pacco, cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',0', 'z')) )  as varchar(200)) as zeri , cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',', '')) ) -  (LEN(dd.colupd_nomi) - LEN(REPLACE(dd.colupd_nomi, ',', '')) ) as varchar(200)) as diff 
 	from [SIXDB1].[CNAStagingForPandora].[dbo].[PanP74_staging_dipendenze] dd
 ) gg
 where gg.diff <>'0'
@@ -197,8 +197,8 @@ go
 update dd set dd.colupd = dbo.FromNameListToPositionList(dd.classe,dd.colupd_nomi)  
 from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA44_staging_dipendenze] dd
 
-select 'PanA44_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff from  (
-	select dd.classe , dd.pacco, cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',', '')) ) -  (LEN(dd.colupd_nomi) - LEN(REPLACE(dd.colupd_nomi, ',', '')) ) as varchar(200)) as diff 
+select 'PanA44_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff + ':'+ gg.zeri from  (
+	select dd.classe , dd.pacco, cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',0', 'z')) )  as varchar(200)) as zeri , cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',', '')) ) -  (LEN(dd.colupd_nomi) - LEN(REPLACE(dd.colupd_nomi, ',', '')) ) as varchar(200)) as diff 
 	from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA44_staging_dipendenze] dd
 ) gg
 where gg.diff <>'0'
@@ -213,8 +213,8 @@ go
 update dd set dd.colupd = dbo.FromNameListToPositionList(dd.classe,dd.colupd_nomi)  
 from [SIXDB1].[CNAStagingForPandora].[dbo].[PanTP44_GA_staging_dipendenze] dd
 
-select 'PanTP44_GA_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff from  (
-	select dd.classe , dd.pacco, cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',', '')) ) -  (LEN(dd.colupd_nomi) - LEN(REPLACE(dd.colupd_nomi, ',', '')) ) as varchar(200)) as diff 
+select 'PanTP44_GA_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff + ':'+ gg.zeri from  (
+	select dd.classe , dd.pacco, cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',0', 'z')) )  as varchar(200)) as zeri , cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',', '')) ) -  (LEN(dd.colupd_nomi) - LEN(REPLACE(dd.colupd_nomi, ',', '')) ) as varchar(200)) as diff 
 	from [SIXDB1].[CNAStagingForPandora].[dbo].[PanTP44_GA_staging_dipendenze] dd
 ) gg
 where gg.diff <>'0'
@@ -229,8 +229,8 @@ go
 update dd set dd.colupd = dbo.FromNameListToPositionList(dd.classe,dd.colupd_nomi)  
 from [SIXDB1].[CNAStagingForPandora].[dbo].[PanP44_staging_dipendenze] dd
 
-select 'PanP44_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff from  (
-	select dd.classe , dd.pacco, cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',', '')) ) -  (LEN(dd.colupd_nomi) - LEN(REPLACE(dd.colupd_nomi, ',', '')) ) as varchar(200)) as diff 
+select 'PanP44_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff + ':'+ gg.zeri from  (
+	select dd.classe , dd.pacco, cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',0', 'z')) )  as varchar(200)) as zeri , cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',', '')) ) -  (LEN(dd.colupd_nomi) - LEN(REPLACE(dd.colupd_nomi, ',', '')) ) as varchar(200)) as diff 
 	from [SIXDB1].[CNAStagingForPandora].[dbo].[PanP44_staging_dipendenze] dd
 ) gg
 where gg.diff <>'0'
@@ -245,8 +245,8 @@ go
 update dd set dd.colupd = dbo.FromNameListToPositionList(dd.classe,dd.colupd_nomi)  
 from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA72_staging_dipendenze] dd
 
-select 'PanA72_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff from  (
-	select dd.classe , dd.pacco, cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',', '')) ) -  (LEN(dd.colupd_nomi) - LEN(REPLACE(dd.colupd_nomi, ',', '')) ) as varchar(200)) as diff 
+select 'PanA72_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff + ':'+ gg.zeri from  (
+	select dd.classe , dd.pacco, cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',0', 'z')) )  as varchar(200)) as zeri , cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',', '')) ) -  (LEN(dd.colupd_nomi) - LEN(REPLACE(dd.colupd_nomi, ',', '')) ) as varchar(200)) as diff 
 	from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA72_staging_dipendenze] dd
 ) gg
 where gg.diff <>'0'
@@ -261,8 +261,8 @@ go
 update dd set dd.colupd = dbo.FromNameListToPositionList(dd.classe,dd.colupd_nomi)  
 from [SIXDB1].[CNAStagingForPandora].[dbo].[PanP72_staging_dipendenze] dd
 
-select 'PanP72_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff from  (
-	select dd.classe , dd.pacco, cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',', '')) ) -  (LEN(dd.colupd_nomi) - LEN(REPLACE(dd.colupd_nomi, ',', '')) ) as varchar(200)) as diff 
+select 'PanP72_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff + ':'+ gg.zeri from  (
+	select dd.classe , dd.pacco, cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',0', 'z')) )  as varchar(200)) as zeri , cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',', '')) ) -  (LEN(dd.colupd_nomi) - LEN(REPLACE(dd.colupd_nomi, ',', '')) ) as varchar(200)) as diff 
 	from [SIXDB1].[CNAStagingForPandora].[dbo].[PanP72_staging_dipendenze] dd
 ) gg
 where gg.diff <>'0'
@@ -277,8 +277,8 @@ go
 update dd set dd.colupd = dbo.FromNameListToPositionList(dd.classe,dd.colupd_nomi)  
 from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA45_staging_dipendenze] dd
 
-select 'PanA45_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff from  (
-	select dd.classe , dd.pacco, cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',', '')) ) -  (LEN(dd.colupd_nomi) - LEN(REPLACE(dd.colupd_nomi, ',', '')) ) as varchar(200)) as diff 
+select 'PanA45_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff + ':'+ gg.zeri from  (
+	select dd.classe , dd.pacco, cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',0', 'z')) )  as varchar(200)) as zeri , cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',', '')) ) -  (LEN(dd.colupd_nomi) - LEN(REPLACE(dd.colupd_nomi, ',', '')) ) as varchar(200)) as diff 
 	from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA45_staging_dipendenze] dd
 ) gg
 where gg.diff <>'0'
@@ -293,8 +293,8 @@ go
 update dd set dd.colupd = dbo.FromNameListToPositionList(dd.classe,dd.colupd_nomi)  
 from [SIXDB1].[CNAStagingForPandora].[dbo].[PanP45_staging_dipendenze] dd
 
-select 'PanP45_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff from  (
-	select dd.classe , dd.pacco, cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',', '')) ) -  (LEN(dd.colupd_nomi) - LEN(REPLACE(dd.colupd_nomi, ',', '')) ) as varchar(200)) as diff 
+select 'PanP45_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff + ':'+ gg.zeri from  (
+	select dd.classe , dd.pacco, cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',0', 'z')) )  as varchar(200)) as zeri , cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',', '')) ) -  (LEN(dd.colupd_nomi) - LEN(REPLACE(dd.colupd_nomi, ',', '')) ) as varchar(200)) as diff 
 	from [SIXDB1].[CNAStagingForPandora].[dbo].[PanP45_staging_dipendenze] dd
 ) gg
 where gg.diff <>'0'
@@ -309,8 +309,8 @@ go
 update dd set dd.colupd = dbo.FromNameListToPositionList(dd.classe,dd.colupd_nomi)  
 from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA10_staging_dipendenze] dd
 
-select 'PanA10_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff from  (
-	select dd.classe , dd.pacco, cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',', '')) ) -  (LEN(dd.colupd_nomi) - LEN(REPLACE(dd.colupd_nomi, ',', '')) ) as varchar(200)) as diff 
+select 'PanA10_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff + ':'+ gg.zeri from  (
+	select dd.classe , dd.pacco, cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',0', 'z')) )  as varchar(200)) as zeri , cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',', '')) ) -  (LEN(dd.colupd_nomi) - LEN(REPLACE(dd.colupd_nomi, ',', '')) ) as varchar(200)) as diff 
 	from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA10_staging_dipendenze] dd
 ) gg
 where gg.diff <>'0'
@@ -325,8 +325,8 @@ go
 update dd set dd.colupd = dbo.FromNameListToPositionList(dd.classe,dd.colupd_nomi)  
 from [SIXDB1].[CNAStagingForPandora].[dbo].[PanP10_staging_dipendenze] dd
 
-select 'PanP10_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff from  (
-	select dd.classe , dd.pacco, cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',', '')) ) -  (LEN(dd.colupd_nomi) - LEN(REPLACE(dd.colupd_nomi, ',', '')) ) as varchar(200)) as diff 
+select 'PanP10_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff + ':'+ gg.zeri from  (
+	select dd.classe , dd.pacco, cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',0', 'z')) )  as varchar(200)) as zeri , cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',', '')) ) -  (LEN(dd.colupd_nomi) - LEN(REPLACE(dd.colupd_nomi, ',', '')) ) as varchar(200)) as diff 
 	from [SIXDB1].[CNAStagingForPandora].[dbo].[PanP10_staging_dipendenze] dd
 ) gg
 where gg.diff <>'0'

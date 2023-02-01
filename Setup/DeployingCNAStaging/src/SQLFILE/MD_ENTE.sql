@@ -1,7 +1,7 @@
 select cast(coalesce(( 
 --select (
 select ai.codice as 'ente/cod'
-,'2023.01.16' as 'ente/ver_mdpand'
+,'2023.01.17' as 'ente/ver_mdpand'
 ,av.codice_natura_giuridica as 'ente/natura_giuridica'
 ,ai.sigla as 'ente/sigla'
 ,ai.data_inizio_iva as 'ente/data_ini_attiv_iva'
@@ -185,6 +185,9 @@ select
 , case when dre.codice_comune is not null then dre.codice_comune else '999999' end as 'cod_comune'
 ,dre.localita as 'localita'
 ,dre.localita_estera as 'localita_estera'
+
+
+
 ,dre.cap as 'cap'
 ,dre.codice_nazione as 'nazione'
 ,dre.recapito_dmag as 'recapito_dmag'
@@ -227,10 +230,12 @@ select
 , case when za1vo.id_rp = dre.id_insed then 1 else 0 end as rp_attuale
  
 ,dre.flag_trasformazione  as 'flag_trasformazione'
+,case when isnull(lza1.cod_localita,'')='' then '00' else lza1.cod_localita end  as 'cod_localita'
 
 from 
 dati_indirizzi dre      join anagrafiche_id za1i on   za1i.codice_part=dre.codice_part and za1i.id_anagrafica=dre.id_anagrafica 
 						join anagrafiche_vr za1vo on  za1vo.codice_part=dre.codice_part and za1vo.id_anagrafica=dre.id_anagrafica  and za1vo.prog_vr = za1i.prog_vr_corr
+ 						left join localita lza1 on dre.codice_comune=lza1.cod_comune_riferimento and dre.localita=lza1.denominazione and  dre.localita is not null 
 where
   dre.id_anagrafica = ai.id_anagrafica and  dre.codice_part =  ai.codice_part
 
@@ -355,6 +360,7 @@ for xml path('attivita_fiscale_2007_md'),elements,Type) as 'ente/attivita_fiscal
 			,case when codice_comune is not null then codice_comune else '999999' end as 'cod_comune'
 			,localita as 'localita'
 			,localita_estera as 'localita_estera'
+			,case when isnull(cod_localita,'')='' then '00' else cod_localita end  as 'cod_localita'
 			,cap as 'cap'
 			,codice_nazione as 'nazione'
 			 ,flag_trasformazione as 'flag_trasformazione'
@@ -374,16 +380,22 @@ for xml path('attivita_fiscale_2007_md'),elements,Type) as 'ente/attivita_fiscal
 			end as flgrp
 			  from (
 	select 'RE' as tipo, av.codice_part,av.id_anagrafica,av.prog_vr,id_insed,toponimo,dreq.indirizzo,num_civico,dreq.codice_comune,dreq.localita,localita_estera,dreq.cap,dreq.codice_nazione,inizio_sl_re  as data_var_indirizzo,dreq.flag_trasformazione ,dreq.Telefono,dreq.fax,dreq.cellulare,dreq.email
-	from anagrafiche_vr av   join dati_indirizzi dreq on av.codice_part=dreq.codice_part and av.id_anagrafica=dreq.id_anagrafica
-	and dreq.id_insed=av.id_sl_re 
+	, lzq1.cod_localita 
+	from anagrafiche_vr av   join dati_indirizzi dreq on av.codice_part=dreq.codice_part and av.id_anagrafica=dreq.id_anagrafica and dreq.id_insed=av.id_sl_re 
+		left join localita lzq1 on dreq.codice_comune=lzq1.cod_comune_riferimento and dreq.localita=lzq1.denominazione and  dreq.localita is not null 
+
 	union all
 	select 'DF' as tipo, av.codice_part,av.id_anagrafica,av.prog_vr,id_insed,toponimo,ddf.indirizzo,num_civico,ddf.codice_comune,ddf.localita,localita_estera,ddf.cap,ddf.codice_nazione, inizio_df   as data_var_indirizzo,ddf.flag_trasformazione ,ddf.Telefono,ddf.fax,ddf.cellulare,ddf.email
-	from anagrafiche_vr av  join dati_indirizzi ddf on av.codice_part=ddf.codice_part and av.id_anagrafica=ddf.id_anagrafica
-	and ddf.id_insed=av.id_df
+	, lzq2.cod_localita 
+	from anagrafiche_vr av  join dati_indirizzi ddf on av.codice_part=ddf.codice_part and av.id_anagrafica=ddf.id_anagrafica and ddf.id_insed=av.id_df
+		left join localita lzq2 on ddf.codice_comune=lzq2.cod_comune_riferimento and ddf.localita=lzq2.denominazione and  ddf.localita is not null 
+
 	union all
 	select 'RP' as tipo, av.codice_part,av.id_anagrafica,av.prog_vr,id_insed,toponimo,drp.indirizzo,num_civico,drp.codice_comune,drp.localita,localita_estera,drp.cap,drp.codice_nazione, inizio_rp  as data_var_indirizzo,drp.flag_trasformazione ,drp.Telefono,drp.fax,drp.cellulare,drp.email
-	from anagrafiche_vr av  join dati_indirizzi drp on av.codice_part=drp.codice_part and av.id_anagrafica=drp.id_anagrafica
-	and drp.id_insed=av.id_rp
+	,lzq3.cod_localita 
+	from anagrafiche_vr av  join dati_indirizzi drp on av.codice_part=drp.codice_part and av.id_anagrafica=drp.id_anagrafica and drp.id_insed=av.id_rp
+		left join localita lzq3 on drp.codice_comune=lzq3.cod_comune_riferimento and drp.localita=lzq3.denominazione and  drp.localita is not null 
+
 	) as g where g.codice_part=avp.codice_part and g.id_anagrafica=avp.id_anagrafica and g.prog_vr=avp.prog_vr
 	  for xml path('indirizzo_i'), Type, elements)
 
@@ -420,8 +432,12 @@ for xml path('dati_indipendenti'),elements,Type) as 'ente/indipendenti'
 	,RF.codice as 'codice_raggr_fatt'
 	,RF.descrizione as 'descr_raggr_fatt'
 	,sc1.email as 'email'
+	,sc1.stato_servizio as 'stato_servizio'
+	,sc1.presentatore_alternativo as 'presentatore_alternativo'
 	,case when tcd.descrizione is not null then tcd.descrizione
 		  else sc1.a_cura_di end as 'a_cura_di_sc'
+	,case when tcdb.descrizione is not null then tcdb.descrizione
+		  else sc1.a_cura_di_back end as 'a_cura_di_sc_back'
 	--,(select codice from lista_valori lv where lv.id_lista_valori=sc1.id_motivo_inizio) as 'motivo_inizio_servizio'
 	--,(select codice from lista_valori lv where lv.id_lista_valori=sc1.id_motivo_fine) as 'motivo_fine_servizio'
 	,sc1.riferimento_commerciale as 'riferimento_commerciale'
@@ -434,6 +450,7 @@ for xml path('dati_indipendenti'),elements,Type) as 'ente/indipendenti'
 	join servizi s1 on s1.codice_part=sc1.codice_part and s1.id_servizio=so1.id_servizio and sc1.id_servizio=s1.id_servizio
 	left join centri_gestionali CG on sc1.codice_part=cg.codice_part and sc1.id_centro_gest=cg.id_centro_gest
 	left join [tab_cura_di] tcd on tcd.codice_part=sc1.codice_part and sc1.codice_cura_di=tcd.[codice_cura_di]
+	left join [tab_cura_di] tcdb on tcdb.codice_part=sc1.codice_part and sc1.codice_cura_di_back=tcdb.[codice_cura_di]
 	left JOIN raggruppamenti_fatture RF ON sc1.id_raggruppamento_fatture=RF.id_raggruppamento 
 	   AND sc1.codice_azienda_erogante=RF.codice_azienda 	AND sc1.codice_part=RF.codice_part
 	   
@@ -573,6 +590,8 @@ for xml path('dati_trasformazioni_md'),elements,Type) as 'ente/trasformazioni_md
 	select codice_cura_di ,a_cura_di,'INAIL' as xorigine from inail  where codice_part=ai.codice_part and id_anagrafica=ai.id_anagrafica
 	union all
 	select codice_cura_di ,a_cura_di,'' as xorigine from servizi_comprati  where codice_part=ai.codice_part and id_cliente=ai.id_anagrafica
+	union all
+	select codice_cura_di_back ,a_cura_di_back,'' as xorigine from servizi_comprati  where codice_part=ai.codice_part and id_cliente=ai.id_anagrafica
 	union all
 	select codice_cura_di ,a_cura_di,'' as xorigine from anagrafiche_inf  where codice_part=ai.codice_part and id_anagrafica=ai.id_anagrafica
 	)aaa_curadi
