@@ -52,16 +52,16 @@ Write-Output "MANUALE_01"
 merge2 -fileconfig .\config_data_CNAStagingForPandora.ps1 -filetemplate .\sqls\MANUALE_01-Pandora-triggers_pandora.sql -outfile "manuali\MANUALE_01-Pandora-triggers_pandora" -outfileextension ".sql" -outfiledir .\target
 Write-Output "MANUALE_04"
 merge2 -fileconfig .\config_data_CNAStagingForPandora.ps1 -filetemplate .\sqls\MANUALE_04-staging-pacchi-for-Pandora.sql -outfile "manuali\MANUALE_04-staging-pacchi-for-Pandora" -outfileextension ".sql" -outfiledir .\target
-Write-Output "MANUALE_05"
-merge2 -fileconfig .\config_data_CNAStagingForPandora.ps1 -filetemplate .\sqls\MANUALE_05-staging-dipendenze-pacchi-for-Pandora.sql -outfile "manuali\MANUALE_05-staging-dipendenze-pacchi-for-Pandora" -outfileextension ".sql" -outfiledir .\target
-Write-Output "MANUALE_05z"
-merge2 -fileconfig .\config_data_CNAStagingForPandora.ps1 -filetemplate .\sqls\MANUALE_05-z-staging-dipendenze-colupd.sql -outfile "manuali\MANUALE_05-z-staging-dipendenze-colupd" -outfileextension ".sql" -outfiledir .\target
 Write-Output "MANUALE_06t"
 merge2 -fileconfig .\config_data_CNAStagingForPandora.ps1 -filetemplate .\sqls\MANUALE_06-Md_triggers_AgenteSistemi.sql -outfile "manuali\MANUALE_06-Md_triggers_AgenteSistemi" -outfileextension ".sql" -outfiledir .\target
 Write-Output "MANUALE_06s"
 merge2 -fileconfig .\config_data_CNAStagingForPandora.ps1 -filetemplate .\sqls\MANUALE_06-Md_triggers_AgenteNoSistemi.sql -outfile "manuali\MANUALE_06-Md_triggers_AgenteNoSistemi" -outfileextension ".sql" -outfiledir .\target
 Write-Output "MANUALE_06n"
 merge2 -fileconfig .\config_data_CNAStagingForPandora.ps1 -filetemplate .\sqls\MANUALE_06-Md_init.sql -outfile "manuali\MANUALE_06-Md_init" -outfileextension ".sql" -outfiledir .\target
+Write-Output "MANUALE_05"
+merge2 -fileconfig .\config_data_CNAStagingForPandora.ps1 -filetemplate .\sqls\MANUALE_05-staging-dipendenze-pacchi-for-Pandora.sql -outfile "manuali\MANUALE_05-staging-dipendenze-pacchi-for-Pandora" -outfileextension ".sql" -outfiledir .\target
+Write-Output "MANUALE_05z"
+merge2 -fileconfig .\config_data_CNAStagingForPandora.ps1 -filetemplate .\sqls\MANUALE_05-z-staging-dipendenze-colupd.sql -outfile "manuali\MANUALE_05-z-staging-dipendenze-colupd" -outfileextension ".sql" -outfiledir .\target
 Write-Output "MANUALE_05all"
 Get-Content .\target\manuali\MANUALE_05-staging* | Set-Content .\target\manuali\MANUALE_05-ALL-staging-dipendenze-pacchi-for-Pandora.sql
 Write-Output "MANUALE_05all-z"

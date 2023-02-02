@@ -138,19 +138,22 @@ INSERT [dbo].[PanA60_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER],
   )  and  ai.id={1}', NULL, NULL)
 GO
 
-INSERT [dbo].[PanA60_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (29, N'MdEnte', N'trasformazioni', N'U', N'0', N'  select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
-  from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica  or ai.id_anagrafica = av.id_altro_ente)
-  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}', NULL, NULL)
+INSERT [dbo].[PanA60_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (29, N'MdEnte', N'trasformazioni', N'U', N'0', N'  select ai.codice_part as ''@codice_part'',av.id_altro_ente as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
+    from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica )
+						 join anagrafiche_id aa on ai.codice_part=aa.codice_part and (aa.id_anagrafica = av.id_altro_ente)
+  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}  ', NULL, NULL)
 GO
-INSERT [dbo].[PanA60_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (30, N'MdEnte', N'trasformazioni', N'I', N'0', N'  select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
-  from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica  or ai.id_anagrafica = av.id_altro_ente)
-  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}', NULL, NULL)
+INSERT [dbo].[PanA60_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (30, N'MdEnte', N'trasformazioni', N'I', N'0', N'  select ai.codice_part as ''@codice_part'',av.id_altro_ente as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
+  from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica )
+						 join anagrafiche_id aa on ai.codice_part=aa.codice_part and (aa.id_anagrafica = av.id_altro_ente)
+  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}  ', NULL, NULL)
 GO
 INSERT [dbo].[PanA60_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (31, N'MdEnte', N'trasformazioni', N'D', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName  from anagrafiche_id ai 
   where tipo_soggetto=''E''  AND dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0  and  ai.id={1}', NULL, NULL)
 GO
 
 
+ 
 
 SET IDENTITY_INSERT [dbo].[PanA60_staging_dipendenze] OFF
 GO
@@ -313,19 +316,22 @@ INSERT [dbo].[PanP60_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER],
   )  and  ai.id={1}', NULL, NULL)
 GO
 
-INSERT [dbo].[PanP60_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (29, N'MdEnte', N'trasformazioni', N'U', N'0', N'  select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
-  from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica  or ai.id_anagrafica = av.id_altro_ente)
-  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}', NULL, NULL)
+INSERT [dbo].[PanP60_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (29, N'MdEnte', N'trasformazioni', N'U', N'0', N'  select ai.codice_part as ''@codice_part'',av.id_altro_ente as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
+    from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica )
+						 join anagrafiche_id aa on ai.codice_part=aa.codice_part and (aa.id_anagrafica = av.id_altro_ente)
+  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}  ', NULL, NULL)
 GO
-INSERT [dbo].[PanP60_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (30, N'MdEnte', N'trasformazioni', N'I', N'0', N'  select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
-  from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica  or ai.id_anagrafica = av.id_altro_ente)
-  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}', NULL, NULL)
+INSERT [dbo].[PanP60_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (30, N'MdEnte', N'trasformazioni', N'I', N'0', N'  select ai.codice_part as ''@codice_part'',av.id_altro_ente as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
+  from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica )
+						 join anagrafiche_id aa on ai.codice_part=aa.codice_part and (aa.id_anagrafica = av.id_altro_ente)
+  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}  ', NULL, NULL)
 GO
 INSERT [dbo].[PanP60_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (31, N'MdEnte', N'trasformazioni', N'D', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName  from anagrafiche_id ai 
   where tipo_soggetto=''E''  AND dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0  and  ai.id={1}', NULL, NULL)
 GO
 
 
+ 
 
 SET IDENTITY_INSERT [dbo].[PanP60_staging_dipendenze] OFF
 GO
@@ -488,19 +494,22 @@ INSERT [dbo].[PanA42_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER],
   )  and  ai.id={1}', NULL, NULL)
 GO
 
-INSERT [dbo].[PanA42_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (29, N'MdEnte', N'trasformazioni', N'U', N'0', N'  select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
-  from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica  or ai.id_anagrafica = av.id_altro_ente)
-  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}', NULL, NULL)
+INSERT [dbo].[PanA42_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (29, N'MdEnte', N'trasformazioni', N'U', N'0', N'  select ai.codice_part as ''@codice_part'',av.id_altro_ente as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
+    from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica )
+						 join anagrafiche_id aa on ai.codice_part=aa.codice_part and (aa.id_anagrafica = av.id_altro_ente)
+  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}  ', NULL, NULL)
 GO
-INSERT [dbo].[PanA42_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (30, N'MdEnte', N'trasformazioni', N'I', N'0', N'  select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
-  from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica  or ai.id_anagrafica = av.id_altro_ente)
-  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}', NULL, NULL)
+INSERT [dbo].[PanA42_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (30, N'MdEnte', N'trasformazioni', N'I', N'0', N'  select ai.codice_part as ''@codice_part'',av.id_altro_ente as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
+  from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica )
+						 join anagrafiche_id aa on ai.codice_part=aa.codice_part and (aa.id_anagrafica = av.id_altro_ente)
+  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}  ', NULL, NULL)
 GO
 INSERT [dbo].[PanA42_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (31, N'MdEnte', N'trasformazioni', N'D', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName  from anagrafiche_id ai 
   where tipo_soggetto=''E''  AND dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0  and  ai.id={1}', NULL, NULL)
 GO
 
 
+ 
 
 SET IDENTITY_INSERT [dbo].[PanA42_staging_dipendenze] OFF
 GO
@@ -663,19 +672,22 @@ INSERT [dbo].[PanP42_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER],
   )  and  ai.id={1}', NULL, NULL)
 GO
 
-INSERT [dbo].[PanP42_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (29, N'MdEnte', N'trasformazioni', N'U', N'0', N'  select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
-  from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica  or ai.id_anagrafica = av.id_altro_ente)
-  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}', NULL, NULL)
+INSERT [dbo].[PanP42_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (29, N'MdEnte', N'trasformazioni', N'U', N'0', N'  select ai.codice_part as ''@codice_part'',av.id_altro_ente as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
+    from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica )
+						 join anagrafiche_id aa on ai.codice_part=aa.codice_part and (aa.id_anagrafica = av.id_altro_ente)
+  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}  ', NULL, NULL)
 GO
-INSERT [dbo].[PanP42_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (30, N'MdEnte', N'trasformazioni', N'I', N'0', N'  select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
-  from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica  or ai.id_anagrafica = av.id_altro_ente)
-  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}', NULL, NULL)
+INSERT [dbo].[PanP42_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (30, N'MdEnte', N'trasformazioni', N'I', N'0', N'  select ai.codice_part as ''@codice_part'',av.id_altro_ente as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
+  from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica )
+						 join anagrafiche_id aa on ai.codice_part=aa.codice_part and (aa.id_anagrafica = av.id_altro_ente)
+  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}  ', NULL, NULL)
 GO
 INSERT [dbo].[PanP42_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (31, N'MdEnte', N'trasformazioni', N'D', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName  from anagrafiche_id ai 
   where tipo_soggetto=''E''  AND dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0  and  ai.id={1}', NULL, NULL)
 GO
 
 
+ 
 
 SET IDENTITY_INSERT [dbo].[PanP42_staging_dipendenze] OFF
 GO
@@ -838,19 +850,22 @@ INSERT [dbo].[PanA12_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER],
   )  and  ai.id={1}', NULL, NULL)
 GO
 
-INSERT [dbo].[PanA12_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (29, N'MdEnte', N'trasformazioni', N'U', N'0', N'  select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
-  from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica  or ai.id_anagrafica = av.id_altro_ente)
-  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}', NULL, NULL)
+INSERT [dbo].[PanA12_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (29, N'MdEnte', N'trasformazioni', N'U', N'0', N'  select ai.codice_part as ''@codice_part'',av.id_altro_ente as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
+    from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica )
+						 join anagrafiche_id aa on ai.codice_part=aa.codice_part and (aa.id_anagrafica = av.id_altro_ente)
+  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}  ', NULL, NULL)
 GO
-INSERT [dbo].[PanA12_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (30, N'MdEnte', N'trasformazioni', N'I', N'0', N'  select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
-  from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica  or ai.id_anagrafica = av.id_altro_ente)
-  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}', NULL, NULL)
+INSERT [dbo].[PanA12_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (30, N'MdEnte', N'trasformazioni', N'I', N'0', N'  select ai.codice_part as ''@codice_part'',av.id_altro_ente as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
+  from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica )
+						 join anagrafiche_id aa on ai.codice_part=aa.codice_part and (aa.id_anagrafica = av.id_altro_ente)
+  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}  ', NULL, NULL)
 GO
 INSERT [dbo].[PanA12_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (31, N'MdEnte', N'trasformazioni', N'D', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName  from anagrafiche_id ai 
   where tipo_soggetto=''E''  AND dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0  and  ai.id={1}', NULL, NULL)
 GO
 
 
+ 
 
 SET IDENTITY_INSERT [dbo].[PanA12_staging_dipendenze] OFF
 GO
@@ -1013,19 +1028,22 @@ INSERT [dbo].[PanP12_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER],
   )  and  ai.id={1}', NULL, NULL)
 GO
 
-INSERT [dbo].[PanP12_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (29, N'MdEnte', N'trasformazioni', N'U', N'0', N'  select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
-  from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica  or ai.id_anagrafica = av.id_altro_ente)
-  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}', NULL, NULL)
+INSERT [dbo].[PanP12_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (29, N'MdEnte', N'trasformazioni', N'U', N'0', N'  select ai.codice_part as ''@codice_part'',av.id_altro_ente as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
+    from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica )
+						 join anagrafiche_id aa on ai.codice_part=aa.codice_part and (aa.id_anagrafica = av.id_altro_ente)
+  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}  ', NULL, NULL)
 GO
-INSERT [dbo].[PanP12_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (30, N'MdEnte', N'trasformazioni', N'I', N'0', N'  select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
-  from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica  or ai.id_anagrafica = av.id_altro_ente)
-  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}', NULL, NULL)
+INSERT [dbo].[PanP12_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (30, N'MdEnte', N'trasformazioni', N'I', N'0', N'  select ai.codice_part as ''@codice_part'',av.id_altro_ente as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
+  from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica )
+						 join anagrafiche_id aa on ai.codice_part=aa.codice_part and (aa.id_anagrafica = av.id_altro_ente)
+  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}  ', NULL, NULL)
 GO
 INSERT [dbo].[PanP12_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (31, N'MdEnte', N'trasformazioni', N'D', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName  from anagrafiche_id ai 
   where tipo_soggetto=''E''  AND dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0  and  ai.id={1}', NULL, NULL)
 GO
 
 
+ 
 
 SET IDENTITY_INSERT [dbo].[PanP12_staging_dipendenze] OFF
 GO
@@ -1188,19 +1206,22 @@ INSERT [dbo].[PanA81_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER],
   )  and  ai.id={1}', NULL, NULL)
 GO
 
-INSERT [dbo].[PanA81_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (29, N'MdEnte', N'trasformazioni', N'U', N'0', N'  select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
-  from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica  or ai.id_anagrafica = av.id_altro_ente)
-  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}', NULL, NULL)
+INSERT [dbo].[PanA81_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (29, N'MdEnte', N'trasformazioni', N'U', N'0', N'  select ai.codice_part as ''@codice_part'',av.id_altro_ente as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
+    from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica )
+						 join anagrafiche_id aa on ai.codice_part=aa.codice_part and (aa.id_anagrafica = av.id_altro_ente)
+  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}  ', NULL, NULL)
 GO
-INSERT [dbo].[PanA81_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (30, N'MdEnte', N'trasformazioni', N'I', N'0', N'  select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
-  from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica  or ai.id_anagrafica = av.id_altro_ente)
-  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}', NULL, NULL)
+INSERT [dbo].[PanA81_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (30, N'MdEnte', N'trasformazioni', N'I', N'0', N'  select ai.codice_part as ''@codice_part'',av.id_altro_ente as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
+  from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica )
+						 join anagrafiche_id aa on ai.codice_part=aa.codice_part and (aa.id_anagrafica = av.id_altro_ente)
+  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}  ', NULL, NULL)
 GO
 INSERT [dbo].[PanA81_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (31, N'MdEnte', N'trasformazioni', N'D', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName  from anagrafiche_id ai 
   where tipo_soggetto=''E''  AND dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0  and  ai.id={1}', NULL, NULL)
 GO
 
 
+ 
 
 SET IDENTITY_INSERT [dbo].[PanA81_staging_dipendenze] OFF
 GO
@@ -1363,19 +1384,22 @@ INSERT [dbo].[PanP81_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER],
   )  and  ai.id={1}', NULL, NULL)
 GO
 
-INSERT [dbo].[PanP81_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (29, N'MdEnte', N'trasformazioni', N'U', N'0', N'  select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
-  from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica  or ai.id_anagrafica = av.id_altro_ente)
-  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}', NULL, NULL)
+INSERT [dbo].[PanP81_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (29, N'MdEnte', N'trasformazioni', N'U', N'0', N'  select ai.codice_part as ''@codice_part'',av.id_altro_ente as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
+    from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica )
+						 join anagrafiche_id aa on ai.codice_part=aa.codice_part and (aa.id_anagrafica = av.id_altro_ente)
+  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}  ', NULL, NULL)
 GO
-INSERT [dbo].[PanP81_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (30, N'MdEnte', N'trasformazioni', N'I', N'0', N'  select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
-  from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica  or ai.id_anagrafica = av.id_altro_ente)
-  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}', NULL, NULL)
+INSERT [dbo].[PanP81_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (30, N'MdEnte', N'trasformazioni', N'I', N'0', N'  select ai.codice_part as ''@codice_part'',av.id_altro_ente as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
+  from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica )
+						 join anagrafiche_id aa on ai.codice_part=aa.codice_part and (aa.id_anagrafica = av.id_altro_ente)
+  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}  ', NULL, NULL)
 GO
 INSERT [dbo].[PanP81_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (31, N'MdEnte', N'trasformazioni', N'D', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName  from anagrafiche_id ai 
   where tipo_soggetto=''E''  AND dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0  and  ai.id={1}', NULL, NULL)
 GO
 
 
+ 
 
 SET IDENTITY_INSERT [dbo].[PanP81_staging_dipendenze] OFF
 GO
@@ -1538,19 +1562,22 @@ INSERT [dbo].[PanA71_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER],
   )  and  ai.id={1}', NULL, NULL)
 GO
 
-INSERT [dbo].[PanA71_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (29, N'MdEnte', N'trasformazioni', N'U', N'0', N'  select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
-  from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica  or ai.id_anagrafica = av.id_altro_ente)
-  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}', NULL, NULL)
+INSERT [dbo].[PanA71_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (29, N'MdEnte', N'trasformazioni', N'U', N'0', N'  select ai.codice_part as ''@codice_part'',av.id_altro_ente as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
+    from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica )
+						 join anagrafiche_id aa on ai.codice_part=aa.codice_part and (aa.id_anagrafica = av.id_altro_ente)
+  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}  ', NULL, NULL)
 GO
-INSERT [dbo].[PanA71_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (30, N'MdEnte', N'trasformazioni', N'I', N'0', N'  select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
-  from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica  or ai.id_anagrafica = av.id_altro_ente)
-  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}', NULL, NULL)
+INSERT [dbo].[PanA71_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (30, N'MdEnte', N'trasformazioni', N'I', N'0', N'  select ai.codice_part as ''@codice_part'',av.id_altro_ente as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
+  from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica )
+						 join anagrafiche_id aa on ai.codice_part=aa.codice_part and (aa.id_anagrafica = av.id_altro_ente)
+  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}  ', NULL, NULL)
 GO
 INSERT [dbo].[PanA71_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (31, N'MdEnte', N'trasformazioni', N'D', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName  from anagrafiche_id ai 
   where tipo_soggetto=''E''  AND dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0  and  ai.id={1}', NULL, NULL)
 GO
 
 
+ 
 
 SET IDENTITY_INSERT [dbo].[PanA71_staging_dipendenze] OFF
 GO
@@ -1713,19 +1740,22 @@ INSERT [dbo].[PanP71_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER],
   )  and  ai.id={1}', NULL, NULL)
 GO
 
-INSERT [dbo].[PanP71_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (29, N'MdEnte', N'trasformazioni', N'U', N'0', N'  select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
-  from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica  or ai.id_anagrafica = av.id_altro_ente)
-  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}', NULL, NULL)
+INSERT [dbo].[PanP71_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (29, N'MdEnte', N'trasformazioni', N'U', N'0', N'  select ai.codice_part as ''@codice_part'',av.id_altro_ente as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
+    from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica )
+						 join anagrafiche_id aa on ai.codice_part=aa.codice_part and (aa.id_anagrafica = av.id_altro_ente)
+  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}  ', NULL, NULL)
 GO
-INSERT [dbo].[PanP71_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (30, N'MdEnte', N'trasformazioni', N'I', N'0', N'  select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
-  from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica  or ai.id_anagrafica = av.id_altro_ente)
-  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}', NULL, NULL)
+INSERT [dbo].[PanP71_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (30, N'MdEnte', N'trasformazioni', N'I', N'0', N'  select ai.codice_part as ''@codice_part'',av.id_altro_ente as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
+  from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica )
+						 join anagrafiche_id aa on ai.codice_part=aa.codice_part and (aa.id_anagrafica = av.id_altro_ente)
+  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}  ', NULL, NULL)
 GO
 INSERT [dbo].[PanP71_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (31, N'MdEnte', N'trasformazioni', N'D', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName  from anagrafiche_id ai 
   where tipo_soggetto=''E''  AND dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0  and  ai.id={1}', NULL, NULL)
 GO
 
 
+ 
 
 SET IDENTITY_INSERT [dbo].[PanP71_staging_dipendenze] OFF
 GO
@@ -1888,19 +1918,22 @@ INSERT [dbo].[PanA74_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER],
   )  and  ai.id={1}', NULL, NULL)
 GO
 
-INSERT [dbo].[PanA74_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (29, N'MdEnte', N'trasformazioni', N'U', N'0', N'  select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
-  from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica  or ai.id_anagrafica = av.id_altro_ente)
-  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}', NULL, NULL)
+INSERT [dbo].[PanA74_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (29, N'MdEnte', N'trasformazioni', N'U', N'0', N'  select ai.codice_part as ''@codice_part'',av.id_altro_ente as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
+    from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica )
+						 join anagrafiche_id aa on ai.codice_part=aa.codice_part and (aa.id_anagrafica = av.id_altro_ente)
+  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}  ', NULL, NULL)
 GO
-INSERT [dbo].[PanA74_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (30, N'MdEnte', N'trasformazioni', N'I', N'0', N'  select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
-  from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica  or ai.id_anagrafica = av.id_altro_ente)
-  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}', NULL, NULL)
+INSERT [dbo].[PanA74_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (30, N'MdEnte', N'trasformazioni', N'I', N'0', N'  select ai.codice_part as ''@codice_part'',av.id_altro_ente as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
+  from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica )
+						 join anagrafiche_id aa on ai.codice_part=aa.codice_part and (aa.id_anagrafica = av.id_altro_ente)
+  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}  ', NULL, NULL)
 GO
 INSERT [dbo].[PanA74_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (31, N'MdEnte', N'trasformazioni', N'D', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName  from anagrafiche_id ai 
   where tipo_soggetto=''E''  AND dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0  and  ai.id={1}', NULL, NULL)
 GO
 
 
+ 
 
 SET IDENTITY_INSERT [dbo].[PanA74_staging_dipendenze] OFF
 GO
@@ -2063,19 +2096,22 @@ INSERT [dbo].[PanP74_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER],
   )  and  ai.id={1}', NULL, NULL)
 GO
 
-INSERT [dbo].[PanP74_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (29, N'MdEnte', N'trasformazioni', N'U', N'0', N'  select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
-  from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica  or ai.id_anagrafica = av.id_altro_ente)
-  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}', NULL, NULL)
+INSERT [dbo].[PanP74_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (29, N'MdEnte', N'trasformazioni', N'U', N'0', N'  select ai.codice_part as ''@codice_part'',av.id_altro_ente as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
+    from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica )
+						 join anagrafiche_id aa on ai.codice_part=aa.codice_part and (aa.id_anagrafica = av.id_altro_ente)
+  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}  ', NULL, NULL)
 GO
-INSERT [dbo].[PanP74_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (30, N'MdEnte', N'trasformazioni', N'I', N'0', N'  select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
-  from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica  or ai.id_anagrafica = av.id_altro_ente)
-  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}', NULL, NULL)
+INSERT [dbo].[PanP74_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (30, N'MdEnte', N'trasformazioni', N'I', N'0', N'  select ai.codice_part as ''@codice_part'',av.id_altro_ente as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
+  from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica )
+						 join anagrafiche_id aa on ai.codice_part=aa.codice_part and (aa.id_anagrafica = av.id_altro_ente)
+  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}  ', NULL, NULL)
 GO
 INSERT [dbo].[PanP74_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (31, N'MdEnte', N'trasformazioni', N'D', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName  from anagrafiche_id ai 
   where tipo_soggetto=''E''  AND dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0  and  ai.id={1}', NULL, NULL)
 GO
 
 
+ 
 
 SET IDENTITY_INSERT [dbo].[PanP74_staging_dipendenze] OFF
 GO
@@ -2238,19 +2274,22 @@ INSERT [dbo].[PanA44_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER],
   )  and  ai.id={1}', NULL, NULL)
 GO
 
-INSERT [dbo].[PanA44_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (29, N'MdEnte', N'trasformazioni', N'U', N'0', N'  select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
-  from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica  or ai.id_anagrafica = av.id_altro_ente)
-  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}', NULL, NULL)
+INSERT [dbo].[PanA44_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (29, N'MdEnte', N'trasformazioni', N'U', N'0', N'  select ai.codice_part as ''@codice_part'',av.id_altro_ente as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
+    from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica )
+						 join anagrafiche_id aa on ai.codice_part=aa.codice_part and (aa.id_anagrafica = av.id_altro_ente)
+  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}  ', NULL, NULL)
 GO
-INSERT [dbo].[PanA44_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (30, N'MdEnte', N'trasformazioni', N'I', N'0', N'  select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
-  from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica  or ai.id_anagrafica = av.id_altro_ente)
-  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}', NULL, NULL)
+INSERT [dbo].[PanA44_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (30, N'MdEnte', N'trasformazioni', N'I', N'0', N'  select ai.codice_part as ''@codice_part'',av.id_altro_ente as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
+  from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica )
+						 join anagrafiche_id aa on ai.codice_part=aa.codice_part and (aa.id_anagrafica = av.id_altro_ente)
+  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}  ', NULL, NULL)
 GO
 INSERT [dbo].[PanA44_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (31, N'MdEnte', N'trasformazioni', N'D', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName  from anagrafiche_id ai 
   where tipo_soggetto=''E''  AND dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0  and  ai.id={1}', NULL, NULL)
 GO
 
 
+ 
 
 SET IDENTITY_INSERT [dbo].[PanA44_staging_dipendenze] OFF
 GO
@@ -2413,19 +2452,22 @@ INSERT [dbo].[PanTP44_GA_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OP
   )  and  ai.id={1}', NULL, NULL)
 GO
 
-INSERT [dbo].[PanTP44_GA_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (29, N'MdEnte', N'trasformazioni', N'U', N'0', N'  select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
-  from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica  or ai.id_anagrafica = av.id_altro_ente)
-  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}', NULL, NULL)
+INSERT [dbo].[PanTP44_GA_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (29, N'MdEnte', N'trasformazioni', N'U', N'0', N'  select ai.codice_part as ''@codice_part'',av.id_altro_ente as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
+    from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica )
+						 join anagrafiche_id aa on ai.codice_part=aa.codice_part and (aa.id_anagrafica = av.id_altro_ente)
+  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}  ', NULL, NULL)
 GO
-INSERT [dbo].[PanTP44_GA_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (30, N'MdEnte', N'trasformazioni', N'I', N'0', N'  select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
-  from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica  or ai.id_anagrafica = av.id_altro_ente)
-  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}', NULL, NULL)
+INSERT [dbo].[PanTP44_GA_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (30, N'MdEnte', N'trasformazioni', N'I', N'0', N'  select ai.codice_part as ''@codice_part'',av.id_altro_ente as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
+  from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica )
+						 join anagrafiche_id aa on ai.codice_part=aa.codice_part and (aa.id_anagrafica = av.id_altro_ente)
+  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}  ', NULL, NULL)
 GO
 INSERT [dbo].[PanTP44_GA_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (31, N'MdEnte', N'trasformazioni', N'D', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName  from anagrafiche_id ai 
   where tipo_soggetto=''E''  AND dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0  and  ai.id={1}', NULL, NULL)
 GO
 
 
+ 
 
 SET IDENTITY_INSERT [dbo].[PanTP44_GA_staging_dipendenze] OFF
 GO
@@ -2588,19 +2630,22 @@ INSERT [dbo].[PanP44_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER],
   )  and  ai.id={1}', NULL, NULL)
 GO
 
-INSERT [dbo].[PanP44_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (29, N'MdEnte', N'trasformazioni', N'U', N'0', N'  select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
-  from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica  or ai.id_anagrafica = av.id_altro_ente)
-  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}', NULL, NULL)
+INSERT [dbo].[PanP44_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (29, N'MdEnte', N'trasformazioni', N'U', N'0', N'  select ai.codice_part as ''@codice_part'',av.id_altro_ente as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
+    from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica )
+						 join anagrafiche_id aa on ai.codice_part=aa.codice_part and (aa.id_anagrafica = av.id_altro_ente)
+  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}  ', NULL, NULL)
 GO
-INSERT [dbo].[PanP44_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (30, N'MdEnte', N'trasformazioni', N'I', N'0', N'  select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
-  from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica  or ai.id_anagrafica = av.id_altro_ente)
-  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}', NULL, NULL)
+INSERT [dbo].[PanP44_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (30, N'MdEnte', N'trasformazioni', N'I', N'0', N'  select ai.codice_part as ''@codice_part'',av.id_altro_ente as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
+  from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica )
+						 join anagrafiche_id aa on ai.codice_part=aa.codice_part and (aa.id_anagrafica = av.id_altro_ente)
+  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}  ', NULL, NULL)
 GO
 INSERT [dbo].[PanP44_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (31, N'MdEnte', N'trasformazioni', N'D', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName  from anagrafiche_id ai 
   where tipo_soggetto=''E''  AND dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0  and  ai.id={1}', NULL, NULL)
 GO
 
 
+ 
 
 SET IDENTITY_INSERT [dbo].[PanP44_staging_dipendenze] OFF
 GO
@@ -2763,19 +2808,22 @@ INSERT [dbo].[PanA72_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER],
   )  and  ai.id={1}', NULL, NULL)
 GO
 
-INSERT [dbo].[PanA72_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (29, N'MdEnte', N'trasformazioni', N'U', N'0', N'  select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
-  from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica  or ai.id_anagrafica = av.id_altro_ente)
-  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}', NULL, NULL)
+INSERT [dbo].[PanA72_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (29, N'MdEnte', N'trasformazioni', N'U', N'0', N'  select ai.codice_part as ''@codice_part'',av.id_altro_ente as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
+    from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica )
+						 join anagrafiche_id aa on ai.codice_part=aa.codice_part and (aa.id_anagrafica = av.id_altro_ente)
+  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}  ', NULL, NULL)
 GO
-INSERT [dbo].[PanA72_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (30, N'MdEnte', N'trasformazioni', N'I', N'0', N'  select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
-  from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica  or ai.id_anagrafica = av.id_altro_ente)
-  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}', NULL, NULL)
+INSERT [dbo].[PanA72_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (30, N'MdEnte', N'trasformazioni', N'I', N'0', N'  select ai.codice_part as ''@codice_part'',av.id_altro_ente as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
+  from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica )
+						 join anagrafiche_id aa on ai.codice_part=aa.codice_part and (aa.id_anagrafica = av.id_altro_ente)
+  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}  ', NULL, NULL)
 GO
 INSERT [dbo].[PanA72_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (31, N'MdEnte', N'trasformazioni', N'D', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName  from anagrafiche_id ai 
   where tipo_soggetto=''E''  AND dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0  and  ai.id={1}', NULL, NULL)
 GO
 
 
+ 
 
 SET IDENTITY_INSERT [dbo].[PanA72_staging_dipendenze] OFF
 GO
@@ -2938,19 +2986,22 @@ INSERT [dbo].[PanP72_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER],
   )  and  ai.id={1}', NULL, NULL)
 GO
 
-INSERT [dbo].[PanP72_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (29, N'MdEnte', N'trasformazioni', N'U', N'0', N'  select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
-  from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica  or ai.id_anagrafica = av.id_altro_ente)
-  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}', NULL, NULL)
+INSERT [dbo].[PanP72_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (29, N'MdEnte', N'trasformazioni', N'U', N'0', N'  select ai.codice_part as ''@codice_part'',av.id_altro_ente as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
+    from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica )
+						 join anagrafiche_id aa on ai.codice_part=aa.codice_part and (aa.id_anagrafica = av.id_altro_ente)
+  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}  ', NULL, NULL)
 GO
-INSERT [dbo].[PanP72_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (30, N'MdEnte', N'trasformazioni', N'I', N'0', N'  select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
-  from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica  or ai.id_anagrafica = av.id_altro_ente)
-  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}', NULL, NULL)
+INSERT [dbo].[PanP72_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (30, N'MdEnte', N'trasformazioni', N'I', N'0', N'  select ai.codice_part as ''@codice_part'',av.id_altro_ente as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
+  from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica )
+						 join anagrafiche_id aa on ai.codice_part=aa.codice_part and (aa.id_anagrafica = av.id_altro_ente)
+  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}  ', NULL, NULL)
 GO
 INSERT [dbo].[PanP72_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (31, N'MdEnte', N'trasformazioni', N'D', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName  from anagrafiche_id ai 
   where tipo_soggetto=''E''  AND dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0  and  ai.id={1}', NULL, NULL)
 GO
 
 
+ 
 
 SET IDENTITY_INSERT [dbo].[PanP72_staging_dipendenze] OFF
 GO
@@ -3113,19 +3164,22 @@ INSERT [dbo].[PanA45_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER],
   )  and  ai.id={1}', NULL, NULL)
 GO
 
-INSERT [dbo].[PanA45_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (29, N'MdEnte', N'trasformazioni', N'U', N'0', N'  select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
-  from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica  or ai.id_anagrafica = av.id_altro_ente)
-  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}', NULL, NULL)
+INSERT [dbo].[PanA45_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (29, N'MdEnte', N'trasformazioni', N'U', N'0', N'  select ai.codice_part as ''@codice_part'',av.id_altro_ente as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
+    from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica )
+						 join anagrafiche_id aa on ai.codice_part=aa.codice_part and (aa.id_anagrafica = av.id_altro_ente)
+  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}  ', NULL, NULL)
 GO
-INSERT [dbo].[PanA45_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (30, N'MdEnte', N'trasformazioni', N'I', N'0', N'  select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
-  from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica  or ai.id_anagrafica = av.id_altro_ente)
-  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}', NULL, NULL)
+INSERT [dbo].[PanA45_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (30, N'MdEnte', N'trasformazioni', N'I', N'0', N'  select ai.codice_part as ''@codice_part'',av.id_altro_ente as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
+  from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica )
+						 join anagrafiche_id aa on ai.codice_part=aa.codice_part and (aa.id_anagrafica = av.id_altro_ente)
+  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}  ', NULL, NULL)
 GO
 INSERT [dbo].[PanA45_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (31, N'MdEnte', N'trasformazioni', N'D', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName  from anagrafiche_id ai 
   where tipo_soggetto=''E''  AND dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0  and  ai.id={1}', NULL, NULL)
 GO
 
 
+ 
 
 SET IDENTITY_INSERT [dbo].[PanA45_staging_dipendenze] OFF
 GO
@@ -3288,19 +3342,22 @@ INSERT [dbo].[PanP45_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER],
   )  and  ai.id={1}', NULL, NULL)
 GO
 
-INSERT [dbo].[PanP45_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (29, N'MdEnte', N'trasformazioni', N'U', N'0', N'  select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
-  from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica  or ai.id_anagrafica = av.id_altro_ente)
-  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}', NULL, NULL)
+INSERT [dbo].[PanP45_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (29, N'MdEnte', N'trasformazioni', N'U', N'0', N'  select ai.codice_part as ''@codice_part'',av.id_altro_ente as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
+    from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica )
+						 join anagrafiche_id aa on ai.codice_part=aa.codice_part and (aa.id_anagrafica = av.id_altro_ente)
+  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}  ', NULL, NULL)
 GO
-INSERT [dbo].[PanP45_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (30, N'MdEnte', N'trasformazioni', N'I', N'0', N'  select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
-  from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica  or ai.id_anagrafica = av.id_altro_ente)
-  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}', NULL, NULL)
+INSERT [dbo].[PanP45_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (30, N'MdEnte', N'trasformazioni', N'I', N'0', N'  select ai.codice_part as ''@codice_part'',av.id_altro_ente as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
+  from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica )
+						 join anagrafiche_id aa on ai.codice_part=aa.codice_part and (aa.id_anagrafica = av.id_altro_ente)
+  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}  ', NULL, NULL)
 GO
 INSERT [dbo].[PanP45_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (31, N'MdEnte', N'trasformazioni', N'D', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName  from anagrafiche_id ai 
   where tipo_soggetto=''E''  AND dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0  and  ai.id={1}', NULL, NULL)
 GO
 
 
+ 
 
 SET IDENTITY_INSERT [dbo].[PanP45_staging_dipendenze] OFF
 GO
@@ -3463,19 +3520,22 @@ INSERT [dbo].[PanA10_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER],
   )  and  ai.id={1}', NULL, NULL)
 GO
 
-INSERT [dbo].[PanA10_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (29, N'MdEnte', N'trasformazioni', N'U', N'0', N'  select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
-  from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica  or ai.id_anagrafica = av.id_altro_ente)
-  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}', NULL, NULL)
+INSERT [dbo].[PanA10_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (29, N'MdEnte', N'trasformazioni', N'U', N'0', N'  select ai.codice_part as ''@codice_part'',av.id_altro_ente as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
+    from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica )
+						 join anagrafiche_id aa on ai.codice_part=aa.codice_part and (aa.id_anagrafica = av.id_altro_ente)
+  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}  ', NULL, NULL)
 GO
-INSERT [dbo].[PanA10_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (30, N'MdEnte', N'trasformazioni', N'I', N'0', N'  select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
-  from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica  or ai.id_anagrafica = av.id_altro_ente)
-  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}', NULL, NULL)
+INSERT [dbo].[PanA10_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (30, N'MdEnte', N'trasformazioni', N'I', N'0', N'  select ai.codice_part as ''@codice_part'',av.id_altro_ente as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
+  from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica )
+						 join anagrafiche_id aa on ai.codice_part=aa.codice_part and (aa.id_anagrafica = av.id_altro_ente)
+  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}  ', NULL, NULL)
 GO
 INSERT [dbo].[PanA10_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (31, N'MdEnte', N'trasformazioni', N'D', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName  from anagrafiche_id ai 
   where tipo_soggetto=''E''  AND dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0  and  ai.id={1}', NULL, NULL)
 GO
 
 
+ 
 
 SET IDENTITY_INSERT [dbo].[PanA10_staging_dipendenze] OFF
 GO
@@ -3638,19 +3698,22 @@ INSERT [dbo].[PanP10_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER],
   )  and  ai.id={1}', NULL, NULL)
 GO
 
-INSERT [dbo].[PanP10_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (29, N'MdEnte', N'trasformazioni', N'U', N'0', N'  select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
-  from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica  or ai.id_anagrafica = av.id_altro_ente)
-  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}', NULL, NULL)
+INSERT [dbo].[PanP10_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (29, N'MdEnte', N'trasformazioni', N'U', N'0', N'  select ai.codice_part as ''@codice_part'',av.id_altro_ente as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
+    from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica )
+						 join anagrafiche_id aa on ai.codice_part=aa.codice_part and (aa.id_anagrafica = av.id_altro_ente)
+  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}  ', NULL, NULL)
 GO
-INSERT [dbo].[PanP10_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (30, N'MdEnte', N'trasformazioni', N'I', N'0', N'  select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
-  from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica  or ai.id_anagrafica = av.id_altro_ente)
-  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}', NULL, NULL)
+INSERT [dbo].[PanP10_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (30, N'MdEnte', N'trasformazioni', N'I', N'0', N'  select ai.codice_part as ''@codice_part'',av.id_altro_ente as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
+  from anagrafiche_id ai join trasformazioni av on ai.codice_part=av.codice_part and (ai.id_anagrafica = av.id_anagrafica )
+						 join anagrafiche_id aa on ai.codice_part=aa.codice_part and (aa.id_anagrafica = av.id_altro_ente)
+  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  AND dbo.Get_SeHaServizio ( ai.codice_part,av.id_altro_ente ) >0 and  av.id={1}  ', NULL, NULL)
 GO
 INSERT [dbo].[PanP10_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (31, N'MdEnte', N'trasformazioni', N'D', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName  from anagrafiche_id ai 
   where tipo_soggetto=''E''  AND dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0  and  ai.id={1}', NULL, NULL)
 GO
 
 
+ 
 
 SET IDENTITY_INSERT [dbo].[PanP10_staging_dipendenze] OFF
 GO
