@@ -1406,42 +1406,42 @@ where  i.codice_part=sc.codice_part and i.id_anagrafica=sc.id_cliente and so.id_
 
 
 
-
-ALTER TABLE [dbo].[anagrafiche_id] DISABLE TRIGGER [anagrafiche_id_2Golem_iud_trg]
+ALTER TABLE
+  [dbo].[anagrafiche_id] DISABLE TRIGGER [anagrafiche_id_2Golem_iud_trg]
 Go
-
-ALTER TABLE [dbo].[anagrafiche_vr] DISABLE TRIGGER [anagrafiche_vr_2Golem_iud_trg]
+ALTER TABLE
+  [dbo].[anagrafiche_vr] DISABLE TRIGGER [anagrafiche_vr_2Golem_iud_trg]
 GO
-
-ALTER TABLE [dbo].[contatti] DISABLE TRIGGER [contatti_2Golem_iud_trg]
+ALTER TABLE
+  [dbo].[contatti] DISABLE TRIGGER [contatti_2Golem_iud_trg]
 GO
-
-ALTER TABLE [dbo].[indipendenti] DISABLE TRIGGER [indipendenti_2Golem_iud_trg]
+ALTER TABLE
+  [dbo].[indipendenti] DISABLE TRIGGER [indipendenti_2Golem_iud_trg]
 GO
-
-ALTER TABLE [dbo].[servizi_comprati] DISABLE TRIGGER [servizi_comprati_2Golem_iud_trg]
+ALTER TABLE
+  [dbo].[servizi_comprati] DISABLE TRIGGER [servizi_comprati_2Golem_iud_trg]
 GO
-
-ALTER TABLE [dbo].[attivita_fiscale_2007] DISABLE TRIGGER [attivita_fiscale_2007_2Golem_iud_trg]
+ALTER TABLE
+  [dbo].[attivita_fiscale_2007] DISABLE TRIGGER [attivita_fiscale_2007_2Golem_iud_trg]
 GO
-
-ALTER TABLE [dbo].[dati_indirizzi] DISABLE TRIGGER [dati_indirizzi_2Golem_iud_trg]
+ALTER TABLE
+  [dbo].[dati_indirizzi] DISABLE TRIGGER [dati_indirizzi_2Golem_iud_trg]
 GO
-
-ALTER TABLE [dbo].[anagrafiche_inf] DISABLE TRIGGER [anagrafiche_inf_2Golem_iud_trg]
+ALTER TABLE
+  [dbo].[anagrafiche_inf] DISABLE TRIGGER [anagrafiche_inf_2Golem_iud_trg]
 GO
-
-ALTER TABLE [dbo].[inail] DISABLE TRIGGER [inail_2Golem_iud_trg]
+ALTER TABLE
+  [dbo].[inail] DISABLE TRIGGER [inail_2Golem_iud_trg]
 GO
-
-ALTER TABLE [dbo].[inps] DISABLE TRIGGER [inps_2Golem_iud_trg]
+ALTER TABLE
+  [dbo].[inps] DISABLE TRIGGER [inps_2Golem_iud_trg]
 GO
-
-ALTER TABLE [dbo].[divisione_art36] DISABLE TRIGGER [divisione_art36_2Golem_iud_trg]
+ALTER TABLE
+  [dbo].[divisione_art36] DISABLE TRIGGER [divisione_art36_2Golem_iud_trg]
 GO
-
-ALTER TABLE [dbo].[pec] DISABLE TRIGGER [pec_2Golem_iud_trg]
+ALTER TABLE
+  [dbo].[pec] DISABLE TRIGGER [pec_2Golem_iud_trg]
 GO
-
-ALTER TABLE [dbo].[trasformazioni] disable trigger [trasformazioni_2Golem_iud_trg]
+ALTER TABLE
+  [dbo].[trasformazioni] disable trigger [trasformazioni_2Golem_iud_trg]
 GO
