@@ -39,11 +39,16 @@ USE [CNAStaging]
 
 
 
+/*
+
+DA ESEGUIRE SOLO NEL GIORNO DEL PASSAGGIO DEFINITIVO, non nei giorni precedenti
 
 SELECT *  into [dbo].[ZZ_{dbtag}_staging_dipendenze]  FROM [dbo].[{dbtag}_staging_dipendenze]  where PACCO like 'pan%';
 delete  FROM [dbo].[{dbtag}_staging_dipendenze]  where PACCO like 'pan%';
 GO
 
+
+*/
 
 
 delete from [dbo].[{dbtag}_staging_pacchi] where pacco in ('BidiPc','BidiPe','BidiCo') ;
