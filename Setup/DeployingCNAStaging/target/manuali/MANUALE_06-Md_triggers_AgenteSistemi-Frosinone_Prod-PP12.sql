@@ -209,7 +209,7 @@ begin
     end;
 end;
 
-
+go
 
 
 ALTER TABLE [dbo].[DIPENDENTE] DISABLE TRIGGER [DIPENDENTE_2Golem_iud_trg]

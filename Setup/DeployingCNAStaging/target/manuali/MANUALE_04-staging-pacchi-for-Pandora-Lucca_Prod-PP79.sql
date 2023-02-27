@@ -8,7 +8,7 @@ GO
 
 -- attenzione alla data tappo!
 declare @dDataTappo VARCHAR(20); --datetime;
-set @dDataTappo = '2023-02-20'; -- cast('2099-12-31' as datetime);
+set @dDataTappo = '2099-12-31'; -- cast('2099-12-31' as datetime);
 
 INSERT INTO  neb.CONFIGURAZIONI(CHIAVE, NOME, DESCRIZIONE, CHIAVE_PADRE, VALORE_INIZIALE)
 VALUES ('anagrafiche', 'anagrafiche', 'Chiavi di configurazione ricevitore Pandora->Md', NULL, NULL)
@@ -21,7 +21,6 @@ VALUES ('anagrafiche.gestoreAnagrafico.tappoPandora2Md', 'tappoPandora2Md', 'dat
 'anagrafiche.gestoreAnagrafico', @dDataTappo)
 ;
 go
-
 
 
 

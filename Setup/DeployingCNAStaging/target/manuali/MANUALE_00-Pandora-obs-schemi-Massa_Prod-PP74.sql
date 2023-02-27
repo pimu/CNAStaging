@@ -187,8 +187,7 @@ ALTER TABLE [obs].[subscription] ADD  CONSTRAINT [DF_subscription_update_date]  
 ALTER TABLE [obs].[subscription] ADD  CONSTRAINT [DF_subscription_date_cre]  DEFAULT (getdate()) FOR [date_upd]
 GO
 
-ALTER TABLE [obs].[ops_log_all] ADD agente varchar(64)
-GO
+
 ALTER TABLE [obs].[ops_log_all_old] ADD agente varchar(64)
 GO
 

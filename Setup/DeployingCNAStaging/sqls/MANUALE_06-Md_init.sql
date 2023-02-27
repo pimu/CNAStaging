@@ -37,6 +37,15 @@ GO
 
 USE [CNAStaging]
 
+
+
+
+SELECT *  into [dbo].[ZZ_{dbtag}_staging_dipendenze]  FROM [dbo].[{dbtag}_staging_dipendenze]  where PACCO like 'pan%';
+delete  FROM [dbo].[{dbtag}_staging_dipendenze]  where PACCO like 'pan%';
+GO
+
+
+
 delete from [dbo].[{dbtag}_staging_pacchi] where pacco in ('BidiPc','BidiPe','BidiCo') ;
 
 INSERT [dbo].[{dbtag}_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (98, N'BidiPc', N'pacco per bidirezionalita pec', N'FILE:PANDORA_PEC.sql', N'Query xml per BIDREZIONALE PEC', N'Pandora.PEC_ENTE')
