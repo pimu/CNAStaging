@@ -37,6 +37,20 @@ GO
 
 USE [CNAStaging]
 
+
+
+/*
+
+DA ESEGUIRE SOLO NEL GIORNO DEL PASSAGGIO DEFINITIVO, non nei giorni precedenti
+
+SELECT *  into [dbo].[ZZ_PA12_staging_dipendenze]  FROM [dbo].[PA12_staging_dipendenze]  where PACCO like 'pan%';
+delete  FROM [dbo].[PA12_staging_dipendenze]  where PACCO like 'pan%';
+GO
+
+
+*/
+
+
 delete from [dbo].[PA12_staging_pacchi] where pacco in ('BidiPc','BidiPe','BidiCo') ;
 
 INSERT [dbo].[PA12_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (98, N'BidiPc', N'pacco per bidirezionalita pec', N'FILE:PANDORA_PEC.sql', N'Query xml per BIDREZIONALE PEC', N'Pandora.PEC_ENTE')

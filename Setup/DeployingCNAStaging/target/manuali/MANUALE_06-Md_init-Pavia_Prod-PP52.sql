@@ -39,17 +39,17 @@ USE [CNAStaging]
 
 
 
-SELECT *   into [dbo].[ZZ_PP52_staging_dipendenze]
-  FROM [CNAStaging].[dbo].[PP52_staging_dipendenze]
-  where PACCO like 'pan%';
+/*
 
-  
-delete  FROM [CNAStaging].[dbo].[PP52_staging_dipendenze]
-  where PACCO like 'pan%';
+DA ESEGUIRE SOLO NEL GIORNO DEL PASSAGGIO DEFINITIVO, non nei giorni precedenti
+
+SELECT *  into [dbo].[ZZ_PP52_staging_dipendenze]  FROM [dbo].[PP52_staging_dipendenze]  where PACCO like 'pan%';
+delete  FROM [dbo].[PP52_staging_dipendenze]  where PACCO like 'pan%';
+GO
 
 
+*/
 
-delete from [dbo].[PP52_staging_pacchi] where pacco in ('BidiPc','BidiPe','BidiCo') ;
 
 delete from [dbo].[PP52_staging_pacchi] where pacco in ('BidiPc','BidiPe','BidiCo') ;
 
