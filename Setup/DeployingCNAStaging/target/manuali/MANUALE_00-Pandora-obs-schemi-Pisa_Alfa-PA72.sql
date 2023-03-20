@@ -365,4 +365,4 @@ if (not(exists(select * from [obs].subscription where name=(@nomeStaging))))
 
 select * from [obs].subscription
 --- fine Roba Pietro/Agnese  (eseguita su PandoraProd10_LauraC)
- 
+ select * from  [obs].Md_Properties

@@ -180,16 +180,16 @@
 
 		</route>
 
-	<route trace="false" autoStartup="true">
-		<from uri="jmsgbltx:Tess.PA80.privatequeue"/>
-		<transacted ref="PROPAGATION_REQUIRES_NEW"/>
+		<route trace="false" autoStartup="true">
+			<from uri="jmsgbltx:Tess.PA80.privatequeue"/>
+			<transacted ref="PROPAGATION_REQUIRES_NEW"/>
 
-		<multicast>
-			<to uri="file:\\\\broker2\\esbshr\\FuseEsbStorage\\Tess\\Alfa\\PA80\\Msg?fileName=${date:now:yyyyMMdd}/Blob-${date:now:yyyyMMddHHmmssSSS}.Xml" />
-			<to uri="jmsgbltx:queue:Domin1.Alfa.Out" />
-			<to uri="jmsgbltx:topic:TestAndreaMD" />
-		</multicast>
-	</route>
+			<multicast>
+				<to uri="file:\\\\broker2\\esbshr\\FuseEsbStorage\\Tess\\Alfa\\PA80\\Msg?fileName=${date:now:yyyyMMdd}/Blob-${date:now:yyyyMMddHHmmssSSS}.Xml" />
+				<to uri="jmsgbltx:queue:Domin1.Alfa.Out" />
+				<to uri="jmsgbltx:topic:TestAndreaMD" />
+			</multicast>
+		</route>
 
 
 		</camelContext>

@@ -365,4 +365,4 @@ if (not(exists(select * from [{observed.sqlschema}].subscription where name=(@no
 
 select * from [{observed.sqlschema}].subscription
 --- fine Roba Pietro/Agnese  (eseguita su PandoraProd10_LauraC)
- 
+ select * from  [{observed.sqlschema}].Md_Properties

@@ -3,7 +3,7 @@ USE [CNAStagingForPandora]
 GO
 
 
-delete from [dbo].[PanP44_staging_dipendenze] where oid between 2 and 31;
+delete from [dbo].[PanP44_staging_dipendenze] where oid between 2 and 33;
 go
 
 SET IDENTITY_INSERT [dbo].[PanP44_staging_dipendenze] ON 
@@ -152,6 +152,18 @@ INSERT [dbo].[PanP44_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER],
   where tipo_soggetto=''E''  AND dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0  and  ai.id={1}', NULL, NULL)
 GO
 
+INSERT [dbo].[PanP44_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (32, N'MdPers', N'privacy', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!PERSONA_TABLE?''  as DummyName from anagrafiche_id ai 
+  join privacy xx on ai.codice_part=xx.codice_part and ai.id_anagrafica = xx.id_anagrafica  
+  where  tipo_soggetto=''P'' AND TIPO_ENTE=''P'' 
+  and  (  dbo.Get_SeHaServizioAgentMd ( ai.codice_part, ai.id_anagrafica,''{6}'' ) >0
+  OR EXISTS (SELECT 1 FROM indipendenti I    WHERE   i.codice_part=ai.codice_part and i.id_indipendente=ai.id_anagrafica 
+  AND dbo.Get_SeHaServizioAgentMd ( i.codice_part, i.id_anagrafica,''{6}'' ) >0 ) 
+  )   and  xx.id={1}', NULL, NULL)
+GO
+INSERT [dbo].[PanP44_staging_dipendenze] ([OID], [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES (33, N'MdEnte', N'privacy', N'*', N'0', N'  select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?''  as DummyName 
+  from anagrafiche_id ai join privacy xx on ai.codice_part=xx.codice_part and ai.id_anagrafica = xx.id_anagrafica  
+  where ai.tipo_soggetto=''E''   AND dbo.Get_SeHaServizio ( ai.codice_part,ai.id_anagrafica ) >0  and  xx.id={1}', NULL, NULL)
+GO
 
  
 

@@ -180,16 +180,16 @@
 
 		</route>
 
-	<route trace="false" autoStartup="true">
-		<from uri="jmsgbltx:Amb.PP80.privatequeue"/>
-		<transacted ref="PROPAGATION_REQUIRES_NEW"/>
-		
-		<multicast>
-			<to uri="file:\\\\broker1\\esbshr\\FuseEsbStorage\\Amb\\Prod\\PP80\\Msg?fileName=${date:now:yyyyMMdd}/Blob-${date:now:yyyyMMddHHmmssSSS}.Xml" />
-			<to uri="targetactivemqF24:queue:Servizi.Amb.Prod.Out" />
-		</multicast>
-	</route>
-
+		<route trace="false" autoStartup="true">
+			<from uri="jmsgbltx:Amb.PP80.privatequeue"/>
+			<transacted ref="PROPAGATION_REQUIRES_NEW"/>
+			
+			<multicast>
+				<to uri="file:\\\\broker1\\esbshr\\FuseEsbStorage\\Amb\\Prod\\PP80\\Msg?fileName=${date:now:yyyyMMdd}/Blob-${date:now:yyyyMMddHHmmssSSS}.Xml" />
+				<to uri="targetactivemqF24:queue:Servizi.Amb.Prod.Out" />
+			</multicast>
+		</route>
+	
 		<route trace="false" autoStartup="true">
 			<from uri="jmsgbltx:Tess.PP80.privatequeue"/>
 			<transacted ref="PROPAGATION_REQUIRES_NEW"/>
