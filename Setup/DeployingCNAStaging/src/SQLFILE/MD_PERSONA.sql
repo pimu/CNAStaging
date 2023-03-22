@@ -1,7 +1,7 @@
 select cast(coalesce((
 select 
 	 ai.codice as 'pers/codice'  
-	,'2023.01.17' as 'pers/ver_mdpand'
+	,'2023.03.13' as 'pers/ver_mdpand'
 	,av.codice_fiscale as 'pers/cod_fiscale'
 	,ai.cognome as 'pers/cognome'
 	,ai.nome as 'pers/nome'
@@ -45,7 +45,8 @@ select
 	, left(ai.nota1,80) as 'pers/clientep/nota1'
     , left(ai.nota2,80) as 'pers/clientep/nota2'
 	, left(ai.nota3,80) as 'pers/clientep/nota3'
-    , av.data_cessazione_servizi as  'pers/clientep/fine_cliente_p'
+	,av.data_fine_validita as 'pers/clientep/fine_amministrazione'
+    ,av.data_cessazione_servizi as  'pers/clientep/fine_cliente_p'
     ,ainf.cas_fisc_delega as 'pers/clientep/delega_cassetto_fiscale'
     ,ainf.cas_fisc_data_attivazione as 'pers/clientep/data_attivazione_cassetto_fisc'
     ,ainf.cas_fisc_data_revoca as 'pers/clientep/data_revoca_cassetto_fiscale'
@@ -163,6 +164,26 @@ select
 where  sc1.codice_part=ai.codice_part and sc1.id_cliente=ai.id_anagrafica  and sc1.id_md is not null
 for xml path('dati_servizio_comprato'),elements ,Type) as 'pers/servizi_comprati'
 	
+
+--privacy
+,(
+	SELECT 
+		codice_azienda
+	,inizio
+	,fine
+	,(select top 1 codice from lista_valori lv where lv.id_lista_valori=py.id_consenso and lv.nome_campo='consenso' and lv.codice_part=py.codice_part) as 'consenso'
+	,md_flag_trattamento_196
+	,md_flag_mkt
+	,md_flag_diffusione_internet
+	,md_flag_comunic_altri_soci
+	--,(select top 1 codice from lista_valori lv where lv.id_lista_valori=py.informativa and lv.nome_campo='informativa' and lv.codice_part=py.codice_part) as 'informativa'
+	,informativa 
+	,id_pandora
+
+	FROM privacy py
+	where ai.codice_part = py.codice_part and ai.id_anagrafica = py.id_anagrafica  --and  ai.codice = py.codice_azienda
+for xml path('dati_privacy_persona_md'), elements,Type) as 'pers/privacy'
+
 
 ,(
 	select distinct  t1.codice_cura_di as id_cura_di, t1.codice_cura_di, t1.descrizione,t1.inizio,t1.fine,t1.uff,t1.cod  from (

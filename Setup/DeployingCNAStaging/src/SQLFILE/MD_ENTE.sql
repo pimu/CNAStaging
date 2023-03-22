@@ -1,7 +1,7 @@
 select cast(coalesce(( 
 --select (
 select ai.codice as 'ente/cod'
-,'2023.01.17' as 'ente/ver_mdpand'
+,'2023.03.13' as 'ente/ver_mdpand'
 ,av.codice_natura_giuridica as 'ente/natura_giuridica'
 ,ai.sigla as 'ente/sigla'
 ,ai.data_inizio_iva as 'ente/data_ini_attiv_iva'
@@ -75,7 +75,7 @@ select ai.codice as 'ente/cod'
 
 ,inf.codice_cura_di as 'ente/cliente_cna/codice_cura_di'
 ,inf.a_cura_di as 'ente/cliente_cna/a_cura_di'
---,ai.note as 'ente/cliente_cna/nota_1_2_3'  -- dovrà essere rimosso
+--,ai.note as 'ente/cliente_cna/nota_1_2_3'  -- dovrÃ  essere rimosso
 ,left(ai.nota1,80) as 'ente/cliente_cna/nota1' 
 ,left(ai.nota2,80) as 'ente/cliente_cna/nota2' 
 ,left(ai.nota3,80) as 'ente/cliente_cna/nota3' 
@@ -349,6 +349,9 @@ for xml path('attivita_fiscale_2007_md'),elements,Type) as 'ente/attivita_fiscal
 	,(select top 1 codice from lista_valori lv where lv.id_lista_valori=i.id_firmato_delega and lv.nome_campo='firmato_delega_indip' and lv.codice_part=i.codice_part) as 'indip/firmato_delega'
 
 
+ 
+ 
+
 	,(select tipo as 'tipo'
 			,codice_part
 			,id_anagrafica
@@ -523,6 +526,27 @@ for xml path('dati_societa_socia'),elements,Type) as 'ente/societa_socie_md'
 
 for xml path('dati_inps_md'),elements,Type) as 'ente/inps_md'
  
+
+--privacy
+,(
+	SELECT 
+		codice_azienda
+	,inizio
+	,fine
+	,(select top 1 codice from lista_valori lv where lv.id_lista_valori=py.id_consenso and lv.nome_campo='consenso' and lv.codice_part=py.codice_part) as 'consenso'
+	,md_flag_trattamento_196
+	,md_flag_mkt
+	,md_flag_diffusione_internet
+	,md_flag_comunic_altri_soci
+	--,(select top 1 codice from lista_valori lv where lv.id_lista_valori=py.informativa and lv.nome_campo='informativa' and lv.codice_part=py.codice_part) as 'informativa'
+	,informativa 
+	,id_pandora
+
+	FROM privacy py
+	where ai.codice_part = py.codice_part and ai.id_anagrafica = py.id_anagrafica  --and  ai.codice = py.codice_azienda
+for xml path('dati_privacy_ente_md'), elements,Type) as 'ente/privacy'
+
+
 --art36
 ,(
 	SELECT 
@@ -537,6 +561,8 @@ for xml path('dati_inps_md'),elements,Type) as 'ente/inps_md'
 
 for xml path('dati_art36_md'),elements,Type) as 'ente/divisioni_art36_md'
  
+
+
 
 --div_trasf
 ,(
@@ -668,7 +694,7 @@ for xml path('dati_ente_sto_md'),elements,Type) as 'ente/ente_sto_md'
   left join ( select cc2.*, row_number() over (partition by id_anagrafica  order by flag_default desc ) as rncc2   from contatti cc2 ) cc on cc.codice_part=ai.codice_part and cc.id_anagrafica=ai.id_anagrafica and rncc2 =1
   left join inail ina on ina.codice_part=ai.codice_part and ina.id_anagrafica=ai.id_anagrafica
  where ai.tipo_soggetto='E' -- and so.id_md is not null
--- and ai.id_anagrafica=147
+ --and ai.id_anagrafica=147
  and ai.id_anagrafica=@id_anagrafica and  ai.codice_part=@codice_part
  and exists (select 1 from servizi_comprati sc
   	left join servizi_offerti so on so.codice_part=sc.codice_part and so.id_servizio_off=sc.id_servizio_off --and so.id_md is not null
@@ -680,3 +706,4 @@ for xml path('dati_ente_sto_md'),elements,Type) as 'ente/ente_sto_md'
 --select 147 as 'anagrafiche_id/oid' for xml path(''), elements xsinil -- 22436
 select @id_anagrafica as 'ente/oid',@codice_part as 'ente/codice_part' for xml path(''), elements xsinil
 )) as xml)
+ 
