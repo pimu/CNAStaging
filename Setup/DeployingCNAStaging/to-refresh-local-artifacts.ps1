@@ -4,7 +4,7 @@ Push-Location $PSScriptRoot
 ### not override new fun in module MergeModule!!!
 ###. .\combinefiles.ps1
 
-if  ($null -eq $(get-module -Name MergeModule)) { 
+if  ($null -eq $(get-mcd ..odule -Name MergeModule)) { 
     if (Test-path ".\MergeModule.psm1") { 
         Import-Module .\MergeModule.psm1 
     } else { 
