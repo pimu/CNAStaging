@@ -40,7 +40,7 @@ Facendo un esempio, dato un ambiente di cui fare il rollout, diciamo PA12 (ambie
     - config file
         - CNAStagingForPandora_Service_exe-Frosinone_Alfa-PA12.config
 
-- eseguire il command file **to-deploy-with-creation-Frosinone_Alfa-PA12.bat** che se tutto andra' bene, avra' creato sulla macchina scelta, in genere broker1 o broker2, il Windows service **CNAStagingForPandora_PA12.Service** nello stato stopped
+- eseguire il command file **target\to-deploy-with-creation-Frosinone_Alfa-PA12.bat** che se tutto andra' bene, avra' creato sulla macchina scelta, in genere broker1 o broker2, il Windows service **CNAStagingForPandora_PA12.Service** nello stato stopped
 
 
 ## esecuzione del deployment di uno specifico ambiente 
