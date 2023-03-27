@@ -1,0 +1,79 @@
+01 - Olbia-Tempio
+02 - Torino
+03 - Biella
+04 - Umbria
+05 - PMI Modena
+06 - Terni
+09 - Cagliari
+10 - Roma
+11 - Viterbo
+12 - Frosinone
+13 - Latina
+15 - Nuoro
+21 - Rovigo
+22 - Treviso Conegliano
+23 - Treviso Castelfranco
+24 - Treviso
+26 - Vicenza
+30 - Trieste
+31 - Friuli-Venezia Giulia
+32 - Gorizia
+33 - Bolzano
+34 - Foggia
+35 - Brindisi
+36 - Barletta Andria Trani
+37 - Bari
+40 - Bologna
+41 - Ferrara
+42 - Forlì;
+43 - Imola
+44 - Modena
+45 - Reggio Emilia
+46 - Parma
+47 - Piacenza
+48 - Ravenna
+49 - Rimini
+50 - Milano
+51 - Mantova
+52 - Pavia
+53 - Varese
+54 - Bergamo
+55 - Como-Limbiate
+56 - Brescia
+57 - Cremona
+60 - Ancona
+61 - Macerata
+62 - Pesaro-Urbino
+64 - Trapani
+65 - Palermo
+66 - Sassari
+67 - Potenza
+68 - Taranto
+70 - Firenze
+71 - Livorno
+72 - Pisa
+73 - Siena
+74 - Massa-Carrara
+75 - Prato
+76 - Arezzo
+77 - Pistoia
+78 - Grosseto
+79 - Lucca
+80 - Genova
+81 - La Spezia
+85 - Cosenza
+86 - Catanzaro
+87 - Reggio Calabria
+89 - Pescara
+91 - Nebula
+92 - Studi BPoint
+93 - Teramo
+94 - Chieti
+95 - Aziendale
+96 - Regione E/R
+97 - CAF Nazionale
+98 - Epasa Nazionale
+AZ - Azienda
+NZ - Nazionale
+PM - Modena Test
+ST - Studi

@@ -2,7 +2,7 @@
 USE [MD_PA71]
 GO
 
-
+--------- versione no sistemi
 ------------ attenzione alle modifiche per province 60,62,81 Ancona, Pesaro, la spezia
 
 -- persona, dati_indirizzo da trattare 
@@ -395,11 +395,11 @@ ALTER TABLE [dbo].[DIPENDENTE] ENABLE TRIGGER [DIPENDENTE_2Golem_iud_trg]
 GO
 
 
-ALTER TABLE [dbo].[DIPENDENTE] ENABLE TRIGGER [DIPENDENTE_2Golem_iud_trg]
+ALTER TABLE [dbo].[DIPENDENTE] DISABLE TRIGGER [DIPENDENTE_2Golem_iud_trg]
 GO
-ALTER TABLE [dbo].[PEC] ENABLE TRIGGER [PEC_2Golem_iud_trg]
+ALTER TABLE [dbo].[PEC] DISABLE TRIGGER [PEC_2Golem_iud_trg]
 GO
-ALTER TABLE [dbo].[DATI_INDIRIZZO] ENABLE TRIGGER [DATI_INDIRIZZO_2Golem_iud_trg]
+ALTER TABLE [dbo].[DATI_INDIRIZZO] DISABLE TRIGGER [DATI_INDIRIZZO_2Golem_iud_trg]
 GO
-ALTER TABLE [dbo].[PERSONA] ENABLE TRIGGER [PERSONA_2Golem_iud_trg]
+ALTER TABLE [dbo].[PERSONA] DISABLE TRIGGER [PERSONA_2Golem_iud_trg]
 GO

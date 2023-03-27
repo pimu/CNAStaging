@@ -2,7 +2,7 @@
 USE [MD_PP92]
 GO
 
-
+--------- versione no sistemi
 ------------ attenzione alle modifiche per province 60,62,81 Ancona, Pesaro, la spezia
 
 -- persona, dati_indirizzo da trattare 
