@@ -29,7 +29,7 @@ if  ($null -eq $(get-module -Name MergeModule)) {
 ## {Pandora.dbname}             example: CNAStagingForPandora      descrizione: db Staging
 ## {Pandora.dbuser}             example: CNAStageUser              descrizione: user per db Staging
 Write-Output "Create-User-for-Pandora"
-merge2 -fileconfig .\config_data_CNAStagingForPandora.ps1 -filetemplate .\sqls\Template-Create-User-for-Pandora.sql -outfile "Create-User-for-Pandora" -outfileextension ".sql" -outfiledir .\target 
+merge2 -fileconficd g .\config_data_CNAStagingForPandora.ps1 -filetemplate .\sqls\Template-Create-User-for-Pandora.sql -outfile "Create-User-for-Pandora" -outfileextension ".sql" -outfiledir .\target 
 
 # 		b) prepare sql file for service subscription to MD
 

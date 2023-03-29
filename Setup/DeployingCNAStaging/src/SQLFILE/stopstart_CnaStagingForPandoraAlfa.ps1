@@ -13,6 +13,7 @@ sc.exe \\broker2 stop CnaStagingForPandora_PA52.service
 sc.exe \\broker2 stop CnaStagingForPandora_PA48.service
 sc.exe \\broker2 stop CnaStagingForPandora_PA80.service
 sc.exe \\broker2 stop CnaStagingForPandora_PA04.service
+sc.exe \\broker2 stop CnaStagingForPandora_PA51.service
 sc.exe \\broker2 start CnaStagingForPandora_PA10.service
 sc.exe \\broker2 start CnaStagingForPandora_PA12.service
 sc.exe \\broker2 start CnaStagingForPandora_PA81.service
@@ -28,3 +29,4 @@ sc.exe \\broker2 start CnaStagingForPandora_PA52.service
 sc.exe \\broker2 start CnaStagingForPandora_PA48.service
 sc.exe \\broker2 start CnaStagingForPandora_PA80.service
 sc.exe \\broker2 start CnaStagingForPandora_PA04.service
+sc.exe \\broker2 start CnaStagingForPandora_PA51.service
