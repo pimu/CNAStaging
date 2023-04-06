@@ -196,7 +196,7 @@ select
 ,dre.fax
 ,dre.cellulare
 ,dre.email
- 
+,dre.circoscrizione as 'circoscrizione'
 ,case when za1vo.id_sl_re = dre.id_insed then dre.sl_re else 0 end  as 'sl'
 ,case when za1vo.id_sl_re = dre.id_insed then dre.inizio_sl_re else null end as 'inizio_sl'
 ,case when za1vo.id_sl_re = dre.id_insed then  dre.fine_sl_re  else null end as 'fine_sl'
