@@ -1,0 +1,76 @@
+<blob ambiente="PROD" classe="DIPENDENTE" data_creazione="2023-04-19T13:01:33" provincia="42" rootpacco="xanagrafiche_id" tipoevento="U" tipoxml="Pandora.COLLEGHI2" utente="CNAStaging">
+    <xanagrafiche_id>
+        <codice_azienda>00515007</codice_azienda>
+        <rs_azienda>CNA SERVIZI FORLI'-CESENA SOCIETA' COOP.VA CONS. PER AZIONI</rs_azienda>
+        <oid>3796</oid>
+        <tipo_soggetto>P</tipo_soggetto>
+        <tipo_ente>P</tipo_ente>
+        <codice>P2036356</codice>
+        <cognome>PARASCIANI</cognome>
+        <nome>BARBARA</nome>
+        <data_nascita>1966-06-14T00:00:00</data_nascita>
+        <luogo_nascita>FORLI'</luogo_nascita>
+        <prov_nascita>FC</prov_nascita>
+        <lingua>IT</lingua>
+        <inf>
+            <comune_ente_doc_riconoscimento>999999</comune_ente_doc_riconoscimento>
+        </inf>
+        <varianti>
+            <forzatura_cod_fiscale>0</forzatura_cod_fiscale>
+            <stato_civile>3</stato_civile>
+            <var_st_civile_aaaamm>200709</var_st_civile_aaaamm>
+            <codice_fiscale>PRSBBR66H54D704B</codice_fiscale>
+            <omo_codice>0</omo_codice>
+            <cod_meccanografico>2718</cod_meccanografico>
+            <data_assunzione>2023-04-03T00:00:00</data_assunzione>
+            <xsedi>
+                <xsede>
+                    <ute_upd>Md2Pandora</ute_upd>
+                    <recapito_dmag>0</recapito_dmag>
+                    <sede_fondo_dmag>0</sede_fondo_dmag>
+                    <cod_indirizzo>4</cod_indirizzo>
+                    <df>1</df>
+                    <rp>0</rp>
+                    <re>0</re>
+                    <tipo_mov>V</tipo_mov>
+                    <data_inizio>2016-10-01T00:00:00</data_inizio>
+                    <oid_dati_indirizzo>87033</oid_dati_indirizzo>
+                    <cap>47122</cap>
+                    <codice_comune>040012</codice_comune>
+                    <toponimo>VIA</toponimo>
+                    <indirizzo>ISONZO</indirizzo>
+                    <num_civico>107       </num_civico>
+                    <comune>FORLI'</comune>
+                    <codice_provincia>040</codice_provincia>
+                    <provincia>FC</provincia>
+                    <codice_nazione>ITA</codice_nazione>
+                </xsede>
+                <xsede>
+                    <ute_upd>Md2Pandora</ute_upd>
+                    <recapito_dmag>0</recapito_dmag>
+                    <sede_fondo_dmag>0</sede_fondo_dmag>
+                    <cod_indirizzo>5</cod_indirizzo>
+                    <df>0</df>
+                    <rp>1</rp>
+                    <re>1</re>
+                    <tipo_mov>V</tipo_mov>
+                    <data_inizio>2018-10-01T00:00:00</data_inizio>
+                    <oid_dati_indirizzo>87033</oid_dati_indirizzo>
+                    <cap>47122</cap>
+                    <codice_comune>040012</codice_comune>
+                    <toponimo>VIA</toponimo>
+                    <indirizzo>ROMA</indirizzo>
+                    <num_civico>107       </num_civico>
+                    <comune>FORLI'</comune>
+                    <codice_provincia>040</codice_provincia>
+                    <provincia>FC</provincia>
+                    <codice_nazione>ITA</codice_nazione>
+                </xsede>
+            </xsedi>
+        </varianti>
+        <xcontatti>
+            <cellulare>3291540009   </cellulare>
+            <email>barbaraparasciani@gmail.com</email>
+        </xcontatti>
+    </xanagrafiche_id>
+</blob>

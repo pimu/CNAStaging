@@ -1,0 +1,77 @@
+<blob ambiente="ALFA" classe="DATI_INDIRIZZO" data_creazione="2022-07-04T16:27:21" provincia="45" rootpacco="xanagrafiche_id" tipoevento="I" tipoxml="Pandora.COLLEGHI2" utente="CNAStaging">
+   <xanagrafiche_id>
+  <codice_azienda>03906254</codice_azienda>
+  <rs_azienda>CNA SERVIZI S.C.R.L.</rs_azienda>
+  <cna_sitema_oid>2</cna_sitema_oid>
+  <dipendente_oid>36714</dipendente_oid>
+  <persona_oid>89009</persona_oid>
+  <tipo_soggetto>P</tipo_soggetto>
+  <tipo_ente>P</tipo_ente>
+  <codice>P2083380</codice>
+  <cognome>FRATI</cognome>
+  <nome>MICHELA</nome>
+  <data_nascita>1970-02-10T00:00:00</data_nascita>
+  <luogo_nascita>CAMAIORE</luogo_nascita>
+  <prov_nascita>LU</prov_nascita>
+  <lingua>IT</lingua>
+  <inf>
+    <comune_ente_doc_riconoscimento>999999</comune_ente_doc_riconoscimento>
+  </inf>
+  <varianti>
+    <forzatura_cod_fiscale>0</forzatura_cod_fiscale>
+    <codice_fiscale>FRTMHL70B50B455F</codice_fiscale>
+    <omo_codice>0</omo_codice>
+    <cod_meccanografico>0994</cod_meccanografico>
+    <data_assunzione>2013-03-01T00:00:00</data_assunzione>
+    <data_licenziamento>2014-08-08T00:00:00</data_licenziamento>
+    <xsedi>
+      <xsede>
+        <ute_upd>Md2Pandora</ute_upd>
+        <recapito_dmag>0</recapito_dmag>
+        <sede_fondo_dmag>0</sede_fondo_dmag>
+        <cod_indirizzo>1</cod_indirizzo>
+        <df>1</df>
+        <rp>0</rp>
+        <re>1</re>
+        <tipo_mov>N</tipo_mov>
+        <data_inizio>1900-01-01T00:00:00</data_inizio>
+        <oid_dati_indirizzo>90132</oid_dati_indirizzo>
+        <cap>55049</cap>
+        <codice_comune>046033</codice_comune>
+        <toponimo>VIA</toponimo>
+        <indirizzo>MANFREDO BERTINI</indirizzo>
+        <num_civico>127       </num_civico>
+        <comune>VIAREGGIO</comune>
+        <codice_provincia>046</codice_provincia>
+        <provincia>LU</provincia>
+        <codice_nazione>ITA</codice_nazione>
+      </xsede>
+      <xsede>
+        <ute_upd>Md2Pandora</ute_upd>
+        <recapito_dmag>0</recapito_dmag>
+        <sede_fondo_dmag>0</sede_fondo_dmag>
+        <cod_indirizzo>2</cod_indirizzo>
+        <df>0</df>
+        <rp>1</rp>
+        <re>0</re>
+        <tipo_mov>V</tipo_mov>
+        <data_inizio>2015-03-19T00:00:00</data_inizio>
+        <oid_dati_indirizzo>102422</oid_dati_indirizzo>
+        <cap>42020</cap>
+        <codice_comune>035030</codice_comune>
+        <toponimo>VIA</toponimo>
+        <indirizzo>CAMILLO PRAMPOLINI</indirizzo>
+        <num_civico>18        </num_civico>
+        <comune>QUATTRO CASTELLA</comune>
+        <codice_provincia>035</codice_provincia>
+        <provincia>RE</provincia>
+        <codice_nazione>ITA</codice_nazione>
+      </xsede>
+          
+    </xsedi>
+  </varianti>
+  <xcontatti>
+    <email>michelafrati@hotmail.com</email>
+  </xcontatti>
+</xanagrafiche_id>
+</blob>
