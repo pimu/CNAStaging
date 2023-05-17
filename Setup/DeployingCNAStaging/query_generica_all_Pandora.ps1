@@ -9,9 +9,14 @@
 #
 # &"C:\Users\atozzi\OneDrive - InfoCert Spa\PwShell\query_generica_all_Pandora.ps1" |ConvertTo-Csv|Out-File DatiPandora.csv
 
-$arrayA = @("Prod")
-#$arrayA = @("Alfa")
+#$arrayA = @("Prod")
+$arrayA = @("Alfa")
 $arrayP = @("04","10","12","21","26","31","33","40","41","42","43","44","45","46","47","48","49","51","52","55","56","60","61","62","71","72","74","78","79","80","81","89","92","IN","CF","CF2","SX","BN","NebAn","NebCosmos","NebLi","NebMo","NebPc","Ottima","PiGreco")
+
+
+
+$arrayA = @("Prod")
+$arrayP = @("04","60","CF")
 
 #  GA ALFA
 #$arrayP = @("04","10","12","21","33","41","42","43","44","45","48","49","51","52","71","72","74","78","79","80","81","92")
