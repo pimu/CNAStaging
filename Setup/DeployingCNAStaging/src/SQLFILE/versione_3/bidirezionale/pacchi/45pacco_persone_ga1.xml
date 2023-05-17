@@ -1,0 +1,67 @@
+<blob ambiente="ALFA" classe="PERSONA" data_creazione="2020-04-01T09:52:55" provincia="45"
+  rootpacco="PDanagrafiche_id" tipoevento="I" tipoxml="Pandora.PERSONE_GA" utente="CNAStaging">
+  <PDanagrafiche_id>
+    <oid>39867</oid>
+    <tipo_soggetto>P</tipo_soggetto>
+    <tipo_ente>P</tipo_ente>
+    <codice>P2048646</codice>
+    <cognome>CAVALCA</cognome>
+    <nome>RICCARDO</nome>
+    <data_nascita>1961-02-23T00:00:00</data_nascita>
+    <luogo_nascita>REGGIO NELL'EMILIA</luogo_nascita>
+    <prov_nascita>RE</prov_nascita>
+    <lingua>IT</lingua>
+    <nota>2018 - Abbinato pagante</nota>
+    <se_cliente_or_indipendente>I</se_cliente_or_indipendente>
+    <PDvarianti>
+      <forzatura_cod_fiscale>0</forzatura_cod_fiscale>
+      <stato_civile>1</stato_civile>
+      <codice_fiscale>CVLRCR61B23H223L</codice_fiscale>
+      <omo_codice>0</omo_codice>
+      <PDsedi>
+        <PDsede>
+          <ute_upd>Md2Pandora</ute_upd>
+          <recapito_dmag>0</recapito_dmag>
+          <sede_fondo_dmag>0</sede_fondo_dmag>
+          <cod_indirizzo>2</cod_indirizzo>
+          <df>0</df>
+          <rp>1</rp>
+          <re>1</re>
+          <tipo_mov>N</tipo_mov>
+          <data_inizio>2022-11-01T00:00:00</data_inizio>
+          <oid_dati_indirizzo>181182</oid_dati_indirizzo>
+          <cap>42020</cap>
+          <codice_comune>035030</codice_comune>
+          <toponimo>VIA</toponimo>
+          <indirizzo>E. MONTALE</indirizzo>
+          <num_civico>5 </num_civico>
+          <comune>QUATTRO CASTELLA</comune>
+          <codice_provincia>035</codice_provincia>
+          <provincia>RE</provincia>
+          <codice_nazione>ITA</codice_nazione>
+        </PDsede>
+        <PDsede>
+          <ute_upd>Md2Pandora</ute_upd>
+          <recapito_dmag>0</recapito_dmag>
+          <sede_fondo_dmag>0</sede_fondo_dmag>
+          <cod_indirizzo>3</cod_indirizzo>
+          <df>1</df>
+          <rp>0</rp>
+          <re>0</re>
+          <tipo_mov>N</tipo_mov>
+          <data_inizio>2022-11-01T00:00:00</data_inizio>
+          <oid_dati_indirizzo>181182</oid_dati_indirizzo>
+          <cap>42020</cap>
+          <codice_comune>035030</codice_comune>
+          <toponimo>VIA</toponimo>
+          <indirizzo>SACCO E VANZETTI</indirizzo>
+          <num_civico>5 </num_civico>
+          <comune>QUATTRO CASTELLA</comune>
+          <codice_provincia>035</codice_provincia>
+          <provincia>RE</provincia>
+          <codice_nazione>ITA</codice_nazione>
+        </PDsede>
+      </PDsedi>
+    </PDvarianti>
+  </PDanagrafiche_id>
+</blob>
