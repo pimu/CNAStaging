@@ -69,7 +69,8 @@ Archivia_Distribuisci  "PA10","PA12","PA81","PA42","PA44","PA45","PA71","PA72","
 
 $global:alfaprod = "Prod"
 $global:broker="broker1"
-Archivia_Distribuisci  "PP10","PP12","PP81","PP42","PP44","PP45","PP71","PP72","PP74","PP79","PP78","PP52","PP80","PP04","PP51","PP41","PP48","PP49","PP89"
+Archivia_Distribuisci  "PP10","PP12","PP81","PP42","PP44","PP45","PP71","PP72","PP74","PP79","PP78","PP52","PP80","PP04","PP51","PP41","PP48","PP49","PP89","PP33","PP43","PP92"
+
 
 #Copy-Item D:\Temp\PowerShellcommands.csv -ToSession $destsession -PassThru
  
