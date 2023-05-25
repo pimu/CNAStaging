@@ -5,7 +5,7 @@ go
 update dd set dd.colupd = dbo.FromNameListToPositionList(dd.classe,dd.colupd_nomi)  
 from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA60_staging_dipendenze] dd
 
-select 'PanA60_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff + ':'+ gg.zeri from  (
+select 'PanA60_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff + ':'+ gg.zeri as elenco_errori from  (
 	select dd.classe , dd.pacco, cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',0', 'z')) )  as varchar(200)) as zeri , cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',', '')) ) -  (LEN(dd.colupd_nomi) - LEN(REPLACE(dd.colupd_nomi, ',', '')) ) as varchar(200)) as diff 
 	from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA60_staging_dipendenze] dd
 ) gg
@@ -21,7 +21,7 @@ go
 update dd set dd.colupd = dbo.FromNameListToPositionList(dd.classe,dd.colupd_nomi)  
 from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA33_staging_dipendenze] dd
 
-select 'PanA33_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff + ':'+ gg.zeri from  (
+select 'PanA33_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff + ':'+ gg.zeri as elenco_errori from  (
 	select dd.classe , dd.pacco, cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',0', 'z')) )  as varchar(200)) as zeri , cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',', '')) ) -  (LEN(dd.colupd_nomi) - LEN(REPLACE(dd.colupd_nomi, ',', '')) ) as varchar(200)) as diff 
 	from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA33_staging_dipendenze] dd
 ) gg
@@ -37,7 +37,7 @@ go
 update dd set dd.colupd = dbo.FromNameListToPositionList(dd.classe,dd.colupd_nomi)  
 from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA92_staging_dipendenze] dd
 
-select 'PanA92_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff + ':'+ gg.zeri from  (
+select 'PanA92_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff + ':'+ gg.zeri as elenco_errori from  (
 	select dd.classe , dd.pacco, cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',0', 'z')) )  as varchar(200)) as zeri , cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',', '')) ) -  (LEN(dd.colupd_nomi) - LEN(REPLACE(dd.colupd_nomi, ',', '')) ) as varchar(200)) as diff 
 	from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA92_staging_dipendenze] dd
 ) gg
@@ -53,7 +53,7 @@ go
 update dd set dd.colupd = dbo.FromNameListToPositionList(dd.classe,dd.colupd_nomi)  
 from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA41_staging_dipendenze] dd
 
-select 'PanA41_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff + ':'+ gg.zeri from  (
+select 'PanA41_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff + ':'+ gg.zeri as elenco_errori from  (
 	select dd.classe , dd.pacco, cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',0', 'z')) )  as varchar(200)) as zeri , cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',', '')) ) -  (LEN(dd.colupd_nomi) - LEN(REPLACE(dd.colupd_nomi, ',', '')) ) as varchar(200)) as diff 
 	from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA41_staging_dipendenze] dd
 ) gg
@@ -69,9 +69,25 @@ go
 update dd set dd.colupd = dbo.FromNameListToPositionList(dd.classe,dd.colupd_nomi)  
 from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA42_staging_dipendenze] dd
 
-select 'PanA42_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff + ':'+ gg.zeri from  (
+select 'PanA42_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff + ':'+ gg.zeri as elenco_errori from  (
 	select dd.classe , dd.pacco, cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',0', 'z')) )  as varchar(200)) as zeri , cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',', '')) ) -  (LEN(dd.colupd_nomi) - LEN(REPLACE(dd.colupd_nomi, ',', '')) ) as varchar(200)) as diff 
 	from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA42_staging_dipendenze] dd
+) gg
+where gg.diff <>'0' or gg.zeri > 0
+go
+-------------------------------------------------------------------------------
+
+
+-------------------------------------------------------------------------------
+Use PandoraAlfa31
+go
+
+update dd set dd.colupd = dbo.FromNameListToPositionList(dd.classe,dd.colupd_nomi)  
+from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA31_staging_dipendenze] dd
+
+select 'PanA31_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff + ':'+ gg.zeri as elenco_errori from  (
+	select dd.classe , dd.pacco, cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',0', 'z')) )  as varchar(200)) as zeri , cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',', '')) ) -  (LEN(dd.colupd_nomi) - LEN(REPLACE(dd.colupd_nomi, ',', '')) ) as varchar(200)) as diff 
+	from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA31_staging_dipendenze] dd
 ) gg
 where gg.diff <>'0' or gg.zeri > 0
 go
@@ -85,7 +101,7 @@ go
 update dd set dd.colupd = dbo.FromNameListToPositionList(dd.classe,dd.colupd_nomi)  
 from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA12_staging_dipendenze] dd
 
-select 'PanA12_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff + ':'+ gg.zeri from  (
+select 'PanA12_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff + ':'+ gg.zeri as elenco_errori from  (
 	select dd.classe , dd.pacco, cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',0', 'z')) )  as varchar(200)) as zeri , cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',', '')) ) -  (LEN(dd.colupd_nomi) - LEN(REPLACE(dd.colupd_nomi, ',', '')) ) as varchar(200)) as diff 
 	from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA12_staging_dipendenze] dd
 ) gg
@@ -101,7 +117,7 @@ go
 update dd set dd.colupd = dbo.FromNameListToPositionList(dd.classe,dd.colupd_nomi)  
 from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA80_staging_dipendenze] dd
 
-select 'PanA80_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff + ':'+ gg.zeri from  (
+select 'PanA80_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff + ':'+ gg.zeri as elenco_errori from  (
 	select dd.classe , dd.pacco, cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',0', 'z')) )  as varchar(200)) as zeri , cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',', '')) ) -  (LEN(dd.colupd_nomi) - LEN(REPLACE(dd.colupd_nomi, ',', '')) ) as varchar(200)) as diff 
 	from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA80_staging_dipendenze] dd
 ) gg
@@ -117,7 +133,7 @@ go
 update dd set dd.colupd = dbo.FromNameListToPositionList(dd.classe,dd.colupd_nomi)  
 from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA78_staging_dipendenze] dd
 
-select 'PanA78_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff + ':'+ gg.zeri from  (
+select 'PanA78_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff + ':'+ gg.zeri as elenco_errori from  (
 	select dd.classe , dd.pacco, cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',0', 'z')) )  as varchar(200)) as zeri , cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',', '')) ) -  (LEN(dd.colupd_nomi) - LEN(REPLACE(dd.colupd_nomi, ',', '')) ) as varchar(200)) as diff 
 	from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA78_staging_dipendenze] dd
 ) gg
@@ -133,7 +149,7 @@ go
 update dd set dd.colupd = dbo.FromNameListToPositionList(dd.classe,dd.colupd_nomi)  
 from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA43_staging_dipendenze] dd
 
-select 'PanA43_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff + ':'+ gg.zeri from  (
+select 'PanA43_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff + ':'+ gg.zeri as elenco_errori from  (
 	select dd.classe , dd.pacco, cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',0', 'z')) )  as varchar(200)) as zeri , cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',', '')) ) -  (LEN(dd.colupd_nomi) - LEN(REPLACE(dd.colupd_nomi, ',', '')) ) as varchar(200)) as diff 
 	from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA43_staging_dipendenze] dd
 ) gg
@@ -149,7 +165,7 @@ go
 update dd set dd.colupd = dbo.FromNameListToPositionList(dd.classe,dd.colupd_nomi)  
 from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA81_staging_dipendenze] dd
 
-select 'PanA81_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff + ':'+ gg.zeri from  (
+select 'PanA81_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff + ':'+ gg.zeri as elenco_errori from  (
 	select dd.classe , dd.pacco, cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',0', 'z')) )  as varchar(200)) as zeri , cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',', '')) ) -  (LEN(dd.colupd_nomi) - LEN(REPLACE(dd.colupd_nomi, ',', '')) ) as varchar(200)) as diff 
 	from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA81_staging_dipendenze] dd
 ) gg
@@ -165,7 +181,7 @@ go
 update dd set dd.colupd = dbo.FromNameListToPositionList(dd.classe,dd.colupd_nomi)  
 from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA71_staging_dipendenze] dd
 
-select 'PanA71_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff + ':'+ gg.zeri from  (
+select 'PanA71_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff + ':'+ gg.zeri as elenco_errori from  (
 	select dd.classe , dd.pacco, cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',0', 'z')) )  as varchar(200)) as zeri , cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',', '')) ) -  (LEN(dd.colupd_nomi) - LEN(REPLACE(dd.colupd_nomi, ',', '')) ) as varchar(200)) as diff 
 	from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA71_staging_dipendenze] dd
 ) gg
@@ -181,7 +197,7 @@ go
 update dd set dd.colupd = dbo.FromNameListToPositionList(dd.classe,dd.colupd_nomi)  
 from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA79_staging_dipendenze] dd
 
-select 'PanA79_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff + ':'+ gg.zeri from  (
+select 'PanA79_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff + ':'+ gg.zeri as elenco_errori from  (
 	select dd.classe , dd.pacco, cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',0', 'z')) )  as varchar(200)) as zeri , cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',', '')) ) -  (LEN(dd.colupd_nomi) - LEN(REPLACE(dd.colupd_nomi, ',', '')) ) as varchar(200)) as diff 
 	from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA79_staging_dipendenze] dd
 ) gg
@@ -197,7 +213,7 @@ go
 update dd set dd.colupd = dbo.FromNameListToPositionList(dd.classe,dd.colupd_nomi)  
 from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA51_staging_dipendenze] dd
 
-select 'PanA51_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff + ':'+ gg.zeri from  (
+select 'PanA51_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff + ':'+ gg.zeri as elenco_errori from  (
 	select dd.classe , dd.pacco, cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',0', 'z')) )  as varchar(200)) as zeri , cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',', '')) ) -  (LEN(dd.colupd_nomi) - LEN(REPLACE(dd.colupd_nomi, ',', '')) ) as varchar(200)) as diff 
 	from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA51_staging_dipendenze] dd
 ) gg
@@ -213,7 +229,7 @@ go
 update dd set dd.colupd = dbo.FromNameListToPositionList(dd.classe,dd.colupd_nomi)  
 from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA74_staging_dipendenze] dd
 
-select 'PanA74_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff + ':'+ gg.zeri from  (
+select 'PanA74_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff + ':'+ gg.zeri as elenco_errori from  (
 	select dd.classe , dd.pacco, cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',0', 'z')) )  as varchar(200)) as zeri , cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',', '')) ) -  (LEN(dd.colupd_nomi) - LEN(REPLACE(dd.colupd_nomi, ',', '')) ) as varchar(200)) as diff 
 	from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA74_staging_dipendenze] dd
 ) gg
@@ -229,7 +245,7 @@ go
 update dd set dd.colupd = dbo.FromNameListToPositionList(dd.classe,dd.colupd_nomi)  
 from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA44_staging_dipendenze] dd
 
-select 'PanA44_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff + ':'+ gg.zeri from  (
+select 'PanA44_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff + ':'+ gg.zeri as elenco_errori from  (
 	select dd.classe , dd.pacco, cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',0', 'z')) )  as varchar(200)) as zeri , cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',', '')) ) -  (LEN(dd.colupd_nomi) - LEN(REPLACE(dd.colupd_nomi, ',', '')) ) as varchar(200)) as diff 
 	from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA44_staging_dipendenze] dd
 ) gg
@@ -245,7 +261,7 @@ go
 update dd set dd.colupd = dbo.FromNameListToPositionList(dd.classe,dd.colupd_nomi)  
 from [SIXDB1].[CNAStagingForPandora].[dbo].[PanTP44_GA_staging_dipendenze] dd
 
-select 'PanTP44_GA_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff + ':'+ gg.zeri from  (
+select 'PanTP44_GA_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff + ':'+ gg.zeri as elenco_errori from  (
 	select dd.classe , dd.pacco, cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',0', 'z')) )  as varchar(200)) as zeri , cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',', '')) ) -  (LEN(dd.colupd_nomi) - LEN(REPLACE(dd.colupd_nomi, ',', '')) ) as varchar(200)) as diff 
 	from [SIXDB1].[CNAStagingForPandora].[dbo].[PanTP44_GA_staging_dipendenze] dd
 ) gg
@@ -261,7 +277,7 @@ go
 update dd set dd.colupd = dbo.FromNameListToPositionList(dd.classe,dd.colupd_nomi)  
 from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA52_staging_dipendenze] dd
 
-select 'PanA52_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff + ':'+ gg.zeri from  (
+select 'PanA52_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff + ':'+ gg.zeri as elenco_errori from  (
 	select dd.classe , dd.pacco, cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',0', 'z')) )  as varchar(200)) as zeri , cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',', '')) ) -  (LEN(dd.colupd_nomi) - LEN(REPLACE(dd.colupd_nomi, ',', '')) ) as varchar(200)) as diff 
 	from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA52_staging_dipendenze] dd
 ) gg
@@ -277,7 +293,7 @@ go
 update dd set dd.colupd = dbo.FromNameListToPositionList(dd.classe,dd.colupd_nomi)  
 from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA89_staging_dipendenze] dd
 
-select 'PanA89_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff + ':'+ gg.zeri from  (
+select 'PanA89_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff + ':'+ gg.zeri as elenco_errori from  (
 	select dd.classe , dd.pacco, cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',0', 'z')) )  as varchar(200)) as zeri , cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',', '')) ) -  (LEN(dd.colupd_nomi) - LEN(REPLACE(dd.colupd_nomi, ',', '')) ) as varchar(200)) as diff 
 	from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA89_staging_dipendenze] dd
 ) gg
@@ -293,7 +309,7 @@ go
 update dd set dd.colupd = dbo.FromNameListToPositionList(dd.classe,dd.colupd_nomi)  
 from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA47_staging_dipendenze] dd
 
-select 'PanA47_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff + ':'+ gg.zeri from  (
+select 'PanA47_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff + ':'+ gg.zeri as elenco_errori from  (
 	select dd.classe , dd.pacco, cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',0', 'z')) )  as varchar(200)) as zeri , cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',', '')) ) -  (LEN(dd.colupd_nomi) - LEN(REPLACE(dd.colupd_nomi, ',', '')) ) as varchar(200)) as diff 
 	from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA47_staging_dipendenze] dd
 ) gg
@@ -309,7 +325,7 @@ go
 update dd set dd.colupd = dbo.FromNameListToPositionList(dd.classe,dd.colupd_nomi)  
 from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA72_staging_dipendenze] dd
 
-select 'PanA72_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff + ':'+ gg.zeri from  (
+select 'PanA72_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff + ':'+ gg.zeri as elenco_errori from  (
 	select dd.classe , dd.pacco, cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',0', 'z')) )  as varchar(200)) as zeri , cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',', '')) ) -  (LEN(dd.colupd_nomi) - LEN(REPLACE(dd.colupd_nomi, ',', '')) ) as varchar(200)) as diff 
 	from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA72_staging_dipendenze] dd
 ) gg
@@ -325,7 +341,7 @@ go
 update dd set dd.colupd = dbo.FromNameListToPositionList(dd.classe,dd.colupd_nomi)  
 from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA48_staging_dipendenze] dd
 
-select 'PanA48_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff + ':'+ gg.zeri from  (
+select 'PanA48_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff + ':'+ gg.zeri as elenco_errori from  (
 	select dd.classe , dd.pacco, cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',0', 'z')) )  as varchar(200)) as zeri , cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',', '')) ) -  (LEN(dd.colupd_nomi) - LEN(REPLACE(dd.colupd_nomi, ',', '')) ) as varchar(200)) as diff 
 	from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA48_staging_dipendenze] dd
 ) gg
@@ -341,7 +357,7 @@ go
 update dd set dd.colupd = dbo.FromNameListToPositionList(dd.classe,dd.colupd_nomi)  
 from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA45_staging_dipendenze] dd
 
-select 'PanA45_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff + ':'+ gg.zeri from  (
+select 'PanA45_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff + ':'+ gg.zeri as elenco_errori from  (
 	select dd.classe , dd.pacco, cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',0', 'z')) )  as varchar(200)) as zeri , cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',', '')) ) -  (LEN(dd.colupd_nomi) - LEN(REPLACE(dd.colupd_nomi, ',', '')) ) as varchar(200)) as diff 
 	from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA45_staging_dipendenze] dd
 ) gg
@@ -357,7 +373,7 @@ go
 update dd set dd.colupd = dbo.FromNameListToPositionList(dd.classe,dd.colupd_nomi)  
 from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA49_staging_dipendenze] dd
 
-select 'PanA49_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff + ':'+ gg.zeri from  (
+select 'PanA49_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff + ':'+ gg.zeri as elenco_errori from  (
 	select dd.classe , dd.pacco, cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',0', 'z')) )  as varchar(200)) as zeri , cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',', '')) ) -  (LEN(dd.colupd_nomi) - LEN(REPLACE(dd.colupd_nomi, ',', '')) ) as varchar(200)) as diff 
 	from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA49_staging_dipendenze] dd
 ) gg
@@ -373,7 +389,7 @@ go
 update dd set dd.colupd = dbo.FromNameListToPositionList(dd.classe,dd.colupd_nomi)  
 from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA10_staging_dipendenze] dd
 
-select 'PanA10_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff + ':'+ gg.zeri from  (
+select 'PanA10_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff + ':'+ gg.zeri as elenco_errori from  (
 	select dd.classe , dd.pacco, cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',0', 'z')) )  as varchar(200)) as zeri , cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',', '')) ) -  (LEN(dd.colupd_nomi) - LEN(REPLACE(dd.colupd_nomi, ',', '')) ) as varchar(200)) as diff 
 	from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA10_staging_dipendenze] dd
 ) gg
@@ -389,7 +405,7 @@ go
 update dd set dd.colupd = dbo.FromNameListToPositionList(dd.classe,dd.colupd_nomi)  
 from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA04_staging_dipendenze] dd
 
-select 'PanA04_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff + ':'+ gg.zeri from  (
+select 'PanA04_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff + ':'+ gg.zeri as elenco_errori from  (
 	select dd.classe , dd.pacco, cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',0', 'z')) )  as varchar(200)) as zeri , cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',', '')) ) -  (LEN(dd.colupd_nomi) - LEN(REPLACE(dd.colupd_nomi, ',', '')) ) as varchar(200)) as diff 
 	from [SIXDB1].[CNAStagingForPandora].[dbo].[PanA04_staging_dipendenze] dd
 ) gg

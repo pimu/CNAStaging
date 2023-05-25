@@ -177,7 +177,10 @@ begin
 	declare @dDataCess datetime, @dDataTappo datetime;
 	declare @cEscludiAzienda varchar(20) = '' ;
 
- 
+
+  if len(@codice_part) > 2 begin
+    return 0;
+  end
 
 	select  @dDataCess = v.data_cessazione_servizi from anagrafiche_id i inner join anagrafiche_vr v 
     on i.codice_part = v.codice_part and i.id_anagrafica = v.id_anagrafica and i.prog_vr_corr = v.prog_vr
