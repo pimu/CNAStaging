@@ -43,7 +43,7 @@ USE [CNAStaging]
 
 DA ESEGUIRE SOLO NEL GIORNO DEL PASSAGGIO DEFINITIVO, non nei giorni precedenti
 
-SELECT *  into [dbo].[ZZ_PP31_staging_dipendenze]  FROM [dbo].[PP31_staging_dipendenze]  where PACCO like 'pan%';
+SELECT *    FROM [dbo].[PP31_staging_dipendenze]  where PACCO like 'pan%';
 delete  FROM [dbo].[PP31_staging_dipendenze]  where PACCO like 'pan%';
 GO
 
