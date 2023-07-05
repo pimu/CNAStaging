@@ -14,6 +14,11 @@ ccpp.nota_1 as 'PDanagrafiche_id/nota1',
 ccpp.nota_2 as 'PDanagrafiche_id/nota2',
 ccpp.nota_3 as 'PDanagrafiche_id/nota3',
 ppp.nota as 'PDanagrafiche_id/nota',
+case when  ccpp.PERSONA is not null then 'C' else 
+	case when  exists (select 1 from INDIPENDENTE ind where ind.PERSONA = ppp.OID  )   then 'I'  
+	else 'X'
+	end   end as 'PDanagrafiche_id/se_cliente_or_indipendente',
+
 
   ppp.desc_attiv_complessiva  as 'PDanagrafiche_id/PDinf/desc_attiv_complessiva',
   ppp.tipo_doc_riconoscimento  as 'PDanagrafiche_id/PDinf/tipo_doc_riconoscimento',
@@ -29,6 +34,9 @@ ppp.nota as 'PDanagrafiche_id/nota',
   ppp.var_st_civile_aaaamm  as 'PDanagrafiche_id/PDvarianti/var_st_civile_aaaamm',
 ppp.COD_FISCALE as 'PDanagrafiche_id/PDvarianti/codice_fiscale',
 ppp.OMO_CODICE as 'PDanagrafiche_id/PDvarianti/omo_codice',
+
+
+
 
 ccpp.COD_UFFICIO as 'PDanagrafiche_id/PDvarianti/codice_ufficio',
 ccpp.INI_CLIENTE_P as 'PDanagrafiche_id/PDvarianti/data_inizio_validita',
@@ -82,12 +90,9 @@ coalesce((select UFF_RIF from ISTANZA where SEDE_TERRIT =  ccpp.COD_UFFICIO), cc
 						union all
 						select 'RP' as _tr, dre.*  from dati_indirizzo dre where persona = ppp.OID and RP=1
 					) A 
-				) AA where _rn <=1
+				) AA where _rntr <=1
 			) AAA where _rn2= 1
 		) di
-
-
-
 
 
 
@@ -98,11 +103,19 @@ ppp.E_MAIL as 'PDanagrafiche_id/PDcontatti/email'
 -- Estrazione servizi
 
 from PERSONA ppp
-inner join CLIENTE_P ccpp on ccpp.PERSONA = ppp.OID 
-where ppp.OID= @PERSONA_OID -- era !PERSONA_OID?
+left join CLIENTE_P ccpp on ccpp.PERSONA = ppp.OID 
+--left join INDIPENDENTE ind on ind.PERSONA = ppp.OID 
+where ppp.CODICE is not NULL 
+	  and ppp.OID=@PERSONA_OID -- era !PERSONA_OID?
+	  --and ppp.OID=39867 -- era !PERSONA_OID?
       and ppp.CODICE is not NULL 
-			and isnull(ccpp.FINE_AMMINISTRAZIONE,getdate()) >= DATEADD(year,-1,GETDATE())
+			and (
+			(ccpp.PERSONA is not null and isnull(ccpp.FINE_AMMINISTRAZIONE,getdate()) >= DATEADD(year,-1,GETDATE()))
+			or
+			exists (select 1 from INDIPENDENTE ind where ind.PERSONA = ppp.OID  )
+			)
 for xml path('') --,elements xsinil
 ),(
 SELECT @PERSONA_OID  as 'PDanagrafiche_id/oid' for xml path('') --, elements xsinil
+--SELECT 39867  as 'PDanagrafiche_id/oid' for xml path('') --, elements xsinil
 )) as xml) -- era !PERSONA_OID?

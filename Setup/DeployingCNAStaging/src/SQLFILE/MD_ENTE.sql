@@ -107,7 +107,9 @@ select ai.codice as 'ente/cod'
 ,left(av.email_fatturazione,60) as 'ente/cliente_cna/email_fatturazione'
 ,(select top 1 codice from lista_valori lv where lv.id_lista_valori=inf.id_settore_adesione and lv.nome_campo='settore_adesione' and lv.codice_part=av.codice_part) as 'ente/cliente_cna/settore_adesione'
 ,(select top 1 codice from lista_valori lv where lv.id_lista_valori=inf.id_canale_informativo and lv.nome_campo='canale_informativo' and lv.codice_part=av.codice_part) as 'ente/cliente_cna/canale_informativo'
-
+,case 
+	when (select valore_iniziale from configurazioni where chiave='anagrafiche.gestoreAnagrafico.fdGestionePandora') = 1 then (select top 1 codice from lista_valori lv where lv.id_lista_valori=inf.id_fd and lv.nome_campo='fd' and lv.codice_part=av.codice_part)
+end as 'ente/cliente_cna/fd'
 --impresa
 
 ,inf.albo_coop_num_iscriz as 'ente/impresa/num_iscriz_albo_coop'
@@ -131,6 +133,7 @@ select ai.codice as 'ente/cod'
 ,inf.autotrasp_portata_carrozz_prev as 'ente/impresa/autotrasportatore/portata_carroz_prev'
 ,inf.autotrasp_portata_carrozz_sec as 'ente/impresa/autotrasportatore/portata_carroz_sec'
 ,inf.autotrasp_totale_portata as 'ente/impresa/autotrasportatore/totale_portata'
+,case when av.numero_cciaa is null and inf.autotrasp_inizio is null then null else inf.autotrasp_trasporti_internazionali end as 'ente/impresa/autotrasportatore/trasporti_internazionali'
 ,inf.autotrasp_trasporti_internazionali as 'ente/impresa/autotrasportatore/trasporti_internazionali'
 ,inf.autotrasp_tipo_carrozzeria_prev as 'ente/impresa/autotrasportatore/tipo_carrozzeria_prev'
 ,inf.autotrasp_tipo_carrozzeria_sec as 'ente/impresa/autotrasportatore/tipo_carrozzeria_sec'

@@ -12,7 +12,7 @@
 $arrayA = @("Prod")
 #$arrayA = @("Alfa") 
 
-#$arrayP = @("60")#,"60","CF"
+#$arrayP = @("44")#,"60","CF"
 
 # NOGA ALFA
 #$arrayP = @( "26", "40", "46", "55","56","60","61","62","IN","CF","CF2","SX","BN","NebAn","NebCosmos","NebLi","NebMo","NebPc","Ottima","PiGreco")
@@ -32,10 +32,10 @@ $arrayA = @("Prod")
 
 #da cavani
 #  TUTTI
-#$arrayP = @("04","10","12","21","26","31","33","40","41","42","43","44","45","46","47","48","49","51","52","55","56","60","61","62","71","72","74","78","79","80","81","89","92","IN","CF","CF2","SX","BN","NebAn","NebCosmos","NebLi","NebMo","NebPc","Ottima","PiGreco")
+#$arrayP = @("04","10","12","21","26","31","33","40","41","42","43","44","45","46","47","48","49","51","52","55","56","60","61","62","71","72","74","78","79","80","81","89","92","IN","CF","CF2","CF3","SX","BN","NebAn","NebCosmos","NebLi","NebMo","NebPc","Ottima","PiGreco")
 
 #  NO GA
-#$arrayP = @("21","26","40","46","55","56","60","61","62","IN","CF","CF2","SX","BN","NebAn","NebCosmos","NebLi","NebMo","NebPc","Ottima","PiGreco")
+#$arrayP = @("21","26","40","46","55","56","60","61","62","IN","CF","CF2","CF3","SX","BN","NebAn","NebCosmos","NebLi","NebMo","NebPc","Ottima","PiGreco")
 
 #  GA ALFA
 #$arrayP = @("04","10","12","31","33","41","42","43","44","45","47","48","49","51","52","71","72","74","78","79","80","81","89","92")
@@ -44,7 +44,6 @@ $arrayA = @("Prod")
 $arrayP = @("04","10","12","31","33","41","42","43","44","45","47","48","49","51","52","71","72","74","78","79","80","81","89","92")
 
 
- 
 
 
 $arrayA |ForEach-Object {
@@ -57,53 +56,16 @@ $arrayA |ForEach-Object {
             $amb = ""
         } 
         # Invoke-Sqlcmd -Encrypt Optional funziona solo per il modulo SqlServer 22.0 +  prima non ci vuole
+
         Invoke-Sqlcmd -Encrypt Optional -Database pandora$amb$pro -ServerInstance siaerdbpand -HostName siaerdbpand -Query "
 
+ 
+        with AA as
+        (select max(oid) as maxlog______  from obs.ops_log_all) 
+        , BB as ( select ops_log_last_oid from obs.subscription where name like 'StagingPan%')  
+        select cast('$amb$pro' as varchar(20)) as Ambiente , maxlog______  -ops_log_last_oid as dafare, maxlog______,ops_log_last_oid from AA,BB
 
-
-        GO
-        DROP PROCEDURE ANAGRAFICHE_COL_rkn
-        GO
-        DROP PROCEDURE ANAGRAFICHE_FOR_rkn
-        GO
-        DROP PROCEDURE ANAGRAFICHE_INF_rkn
-        GO
-        DROP PROCEDURE ANAGRAFICHE_RIS_rkn
-        GO
-        DROP PROCEDURE ANAGRAFICHE_UFFICI_PA_rkn
-        GO
-        DROP PROCEDURE ANAGRAFICHE_VR_rkn
-        GO
-        DROP PROCEDURE CONTATTI_rkn
-        GO
-        DROP PROCEDURE DATI_INDIRIZZI_rkn
-        GO
-        DROP PROCEDURE DICHIARAZIONI_INTENTO_rkn
-        GO
-        DROP PROCEDURE PREZZI_LISTINI_ACQUISTO_rkn
-        GO
-        DROP PROCEDURE FORNITORI_ARTICOLI_rkn
-        GO
-        DROP PROCEDURE LINEE_PRODUZIONE_rkn
-        GO
-        DROP PROCEDURE PERIODI_ENASARCO_ATT_rkn
-        GO
-        DROP PROCEDURE PERIODI_ENASARCO_PASS_rkn
-        GO
-        DROP PROCEDURE PRODUTTORI_FORNITORI_rkn
-        GO
-        DROP PROCEDURE REGIMI_SPLIT_PAYMENT_rkn
-        GO
-        DROP PROCEDURE SERVIZI_PRODUZIONE_rkn
-        GO
-        DROP PROCEDURE ANAGRAFICHE_ID_rkn
-        GO
-       
-        
-
-
-
-select cast('$amb$pro' as varchar(20)) as Ambiente , cast('Pandora$amb$pro' as varchar(20)) as Db , db_version from db_version;
+--select cast('$amb$pro' as varchar(20)) as Ambiente , cast('Pandora$amb$pro' as varchar(20)) as Db , db_version from db_version;
 
 		"
     }
