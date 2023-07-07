@@ -41,7 +41,7 @@ $arrayA = @("Prod")
 #$arrayP = @("04","10","12","31","33","41","42","43","44","45","47","48","49","51","52","71","72","74","78","79","80","81","89","92")
 
 #  GA PROD
-$arrayP = @("04","10","12","31","33","41","42","43","44","45","47","48","49","51","52","71","72","74","78","79","80","81","89","92")
+#$arrayP = @("04","10","12","31","33","41","42","43","44","45","47","48","49","51","52","71","72","74","78","79","80","81","89","92")
 
 
 
@@ -59,14 +59,26 @@ $arrayA |ForEach-Object {
 
         Invoke-Sqlcmd -Encrypt Optional -Database pandora$amb$pro -ServerInstance siaerdbpand -HostName siaerdbpand -Query "
 
- 
-        with AA as
-        (select max(oid) as maxlog______  from obs.ops_log_all) 
-        , BB as ( select ops_log_last_oid from obs.subscription where name like 'StagingPan%')  
-        select cast('$amb$pro' as varchar(20)) as Ambiente , maxlog______  -ops_log_last_oid as dafare, maxlog______,ops_log_last_oid from AA,BB
+        update anagrafiche_id set nome = nome where id_anagrafica in (
+                select distinct ente_oid from obs.ops_log_all where data_cre between '2023-07-01' and '2023-07-04'
+        );
+        go
 
---select cast('$amb$pro' as varchar(20)) as Ambiente , cast('Pandora$amb$pro' as varchar(20)) as Db , db_version from db_version;
+select cast('$amb$pro' as varchar(20)) as Ambiente , cast('Pandora$amb$pro' as varchar(20)) as Db , db_version from db_version;
 
 		"
     }
 }
+
+
+#
+#        with AA as
+#        (select max(oid) as maxlog______  from obs.ops_log_all) 
+#        , BB as ( select ops_log_last_oid from obs.subscription where name like 'StagingPan%')  
+#        select cast('$amb$pro' as varchar(20)) as Ambiente , maxlog______  -ops_log_last_oid as dafare, maxlog______,ops_log_last_oid from AA,BB
+#
+#
+#update anagrafiche_id set nome = nome where id_anagrafica in (
+#    select distinct ente_oid from obs.ops_log_all where data_cre between '2023-07-01' and '2023-07-04'
+#)
+
