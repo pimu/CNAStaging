@@ -75,7 +75,7 @@ select ai.codice as 'ente/cod'
 
 ,inf.codice_cura_di as 'ente/cliente_cna/codice_cura_di'
 ,inf.a_cura_di as 'ente/cliente_cna/a_cura_di'
---,ai.note as 'ente/cliente_cna/nota_1_2_3'  -- dovrÃ  essere rimosso
+--,ai.note as 'ente/cliente_cna/nota_1_2_3'  -- dovra' essere rimosso
 ,left(ai.nota1,80) as 'ente/cliente_cna/nota1' 
 ,left(ai.nota2,80) as 'ente/cliente_cna/nota2' 
 ,left(ai.nota3,80) as 'ente/cliente_cna/nota3' 
@@ -454,6 +454,9 @@ for xml path('dati_indipendenti'),elements,Type) as 'ente/indipendenti'
 		   else null
 	end as 'cod_impresa_rifer'
 	,sc1.produzione_elaborati_fine_anno as 'produzione_elaborati_fine_anno'
+	--,case 
+	--when (select valore_iniziale from configurazioni where chiave='anagrafiche.gestoreAnagrafico.fdGestionePandora') = 1 then sc1.data_incarico_antiriciclaggio
+--end as 'data_incarico_x_antiriciclaggio' work in progress
 	from servizi_comprati sc1
 	join servizi_offerti so1 on so1.codice_part=sc1.codice_part and so1.id_servizio_off=sc1.id_servizio_off  and so1.id_md > '000000'-- i servizi di default hanno id_md = '000000'   
 	join servizi s1 on s1.codice_part=sc1.codice_part and s1.id_servizio=so1.id_servizio and sc1.id_servizio=s1.id_servizio
@@ -679,7 +682,8 @@ from
 select  
 iii.id_anagrafica, iii.codice_part
 ,min(iii.prog_vr) as prog_vr
-,min(coalesce(iii.data_ins,iii.data_upd)) as data_ins
+--,min(coalesce(iii.data_ins,iii.data_upd)) as data_ins
+,max(iii.data_fine_validita) as data_ins
 ,min(iii.data_inizio_validita) as sto_inizio
 ,max(iii.data_fine_validita) sto_fine
 ,max(left(isnull(iii.ragione_sociale,'')+isnull(iii.denominazione,''),60)) as ragione_sociale

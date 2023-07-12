@@ -60,7 +60,7 @@ function Archivia_Distribuisci {
 
 $global:alfaprod = "Alfa"
 $global:broker="broker2"
-#Archivia_Distribuisci  "PA04","PA10","PA12","PA31","PA33","PA41","PA42","PA43","PA44","PA45","PA47","PA48","PA49","PA51","PA52" ,"PA71","PA72","PA74","PA78","PA79","PA80" ,"PA81","PA89","PA92"
+Archivia_Distribuisci  "PA04","PA10","PA12","PA31","PA33","PA41","PA42","PA43","PA44","PA45","PA47","PA48","PA49","PA51","PA52" ,"PA71","PA72","PA74","PA78","PA79","PA80" ,"PA81","PA89","PA92"
 
 
 $global:alfaprod = "Prod"
