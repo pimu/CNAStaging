@@ -70,5 +70,3 @@ Archivia_Distribuisci  "PP04","PP10","PP12","PP31","PP33","PP41","PP42","PP43","
 #Copy-Item D:\Temp\PowerShellcommands.csv -ToSession $destsession -PassThru
 
 
-
-
