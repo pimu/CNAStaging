@@ -18,19 +18,22 @@ GO
 
 */
 
-
-delete from [dbo].[PP60_staging_pacchi] where pacco in ('BidiPc','BidiPe','BidiCo') ;
-
-INSERT [dbo].[PP60_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (98, N'BidiPc', N'pacco per bidirezionalita pec', N'FILE:PANDORA_PEC.sql', N'Query xml per BIDREZIONALE PEC', N'Pandora.PEC_ENTE')
-GO
-INSERT [dbo].[PP60_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (99, N'BidiPe', N'pacco per bidirezionalita persona', N'FILE:PANDORA_PERSONE_GA.sql', N'Query xml per BIDREZIONALE PERSONA', N'Pandora.PERSONE_GA')
-GO
-INSERT [dbo].[PP60_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (100, N'BidiCo', N'pacco per bidirezionalita colleghi', N'FILE:PANDORA_COLLEGHI2.sql', N'Query xml per BIDREZIONALE COLLEGHI', N'Pandora.COLLEGHI2')
-GO
-
-
 delete from [dbo].[PP60_staging_dipendenze] where pacco in ('BidiPc','BidiPe','BidiCo') ;
 go
+
+delete from [dbo].[PP60_staging_pacchi] where pacco in ('BidiPc','BidiPe','BidiCo') ;
+go
+
+
+
+INSERT [dbo].[PP60_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP60_staging_pacchi] ) ,N'BidiPc', N'pacco per bidirezionalita pec', N'FILE:PANDORA_PEC.sql', N'Query xml per BIDREZIONALE PEC', N'Pandora.PEC_ENTE')
+GO
+INSERT [dbo].[PP60_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP60_staging_pacchi] ) ,N'BidiPe', N'pacco per bidirezionalita persona', N'FILE:PANDORA_PERSONE_GA.sql', N'Query xml per BIDREZIONALE PERSONA', N'Pandora.PERSONE_GA')
+GO
+INSERT [dbo].[PP60_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP60_staging_pacchi] )  , N'BidiCo', N'pacco per bidirezionalita colleghi', N'FILE:PANDORA_COLLEGHI2.sql', N'Query xml per BIDREZIONALE COLLEGHI', N'Pandora.COLLEGHI2')
+GO
+
+
 
 INSERT [dbo].[PP60_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'BidiPc', N'PEC', N'*', N'0', N'select {2} as ''@ENTE_OID'',''ENTE'' as ''!ENTE_TABLE?'' , p.oid as ''@PEC_OID'' from ENTE E join pec p on p.ente = e.oid where  p.oid={1} and dbo.Get_SeAgentPWClient(''{6}'') >0', NULL, NULL)
 GO
@@ -63,19 +66,22 @@ GO
 
 */
 
-
-delete from [dbo].[PP33_staging_pacchi] where pacco in ('BidiPc','BidiPe','BidiCo') ;
-
-INSERT [dbo].[PP33_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (98, N'BidiPc', N'pacco per bidirezionalita pec', N'FILE:PANDORA_PEC.sql', N'Query xml per BIDREZIONALE PEC', N'Pandora.PEC_ENTE')
-GO
-INSERT [dbo].[PP33_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (99, N'BidiPe', N'pacco per bidirezionalita persona', N'FILE:PANDORA_PERSONE_GA.sql', N'Query xml per BIDREZIONALE PERSONA', N'Pandora.PERSONE_GA')
-GO
-INSERT [dbo].[PP33_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (100, N'BidiCo', N'pacco per bidirezionalita colleghi', N'FILE:PANDORA_COLLEGHI2.sql', N'Query xml per BIDREZIONALE COLLEGHI', N'Pandora.COLLEGHI2')
-GO
-
-
 delete from [dbo].[PP33_staging_dipendenze] where pacco in ('BidiPc','BidiPe','BidiCo') ;
 go
+
+delete from [dbo].[PP33_staging_pacchi] where pacco in ('BidiPc','BidiPe','BidiCo') ;
+go
+
+
+
+INSERT [dbo].[PP33_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP33_staging_pacchi] ) ,N'BidiPc', N'pacco per bidirezionalita pec', N'FILE:PANDORA_PEC.sql', N'Query xml per BIDREZIONALE PEC', N'Pandora.PEC_ENTE')
+GO
+INSERT [dbo].[PP33_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP33_staging_pacchi] ) ,N'BidiPe', N'pacco per bidirezionalita persona', N'FILE:PANDORA_PERSONE_GA.sql', N'Query xml per BIDREZIONALE PERSONA', N'Pandora.PERSONE_GA')
+GO
+INSERT [dbo].[PP33_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP33_staging_pacchi] )  , N'BidiCo', N'pacco per bidirezionalita colleghi', N'FILE:PANDORA_COLLEGHI2.sql', N'Query xml per BIDREZIONALE COLLEGHI', N'Pandora.COLLEGHI2')
+GO
+
+
 
 INSERT [dbo].[PP33_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'BidiPc', N'PEC', N'*', N'0', N'select {2} as ''@ENTE_OID'',''ENTE'' as ''!ENTE_TABLE?'' , p.oid as ''@PEC_OID'' from ENTE E join pec p on p.ente = e.oid where  p.oid={1} and dbo.Get_SeAgentPWClient(''{6}'') >0', NULL, NULL)
 GO
@@ -108,19 +114,22 @@ GO
 
 */
 
-
-delete from [dbo].[PP92_staging_pacchi] where pacco in ('BidiPc','BidiPe','BidiCo') ;
-
-INSERT [dbo].[PP92_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (98, N'BidiPc', N'pacco per bidirezionalita pec', N'FILE:PANDORA_PEC.sql', N'Query xml per BIDREZIONALE PEC', N'Pandora.PEC_ENTE')
-GO
-INSERT [dbo].[PP92_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (99, N'BidiPe', N'pacco per bidirezionalita persona', N'FILE:PANDORA_PERSONE_GA.sql', N'Query xml per BIDREZIONALE PERSONA', N'Pandora.PERSONE_GA')
-GO
-INSERT [dbo].[PP92_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (100, N'BidiCo', N'pacco per bidirezionalita colleghi', N'FILE:PANDORA_COLLEGHI2.sql', N'Query xml per BIDREZIONALE COLLEGHI', N'Pandora.COLLEGHI2')
-GO
-
-
 delete from [dbo].[PP92_staging_dipendenze] where pacco in ('BidiPc','BidiPe','BidiCo') ;
 go
+
+delete from [dbo].[PP92_staging_pacchi] where pacco in ('BidiPc','BidiPe','BidiCo') ;
+go
+
+
+
+INSERT [dbo].[PP92_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP92_staging_pacchi] ) ,N'BidiPc', N'pacco per bidirezionalita pec', N'FILE:PANDORA_PEC.sql', N'Query xml per BIDREZIONALE PEC', N'Pandora.PEC_ENTE')
+GO
+INSERT [dbo].[PP92_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP92_staging_pacchi] ) ,N'BidiPe', N'pacco per bidirezionalita persona', N'FILE:PANDORA_PERSONE_GA.sql', N'Query xml per BIDREZIONALE PERSONA', N'Pandora.PERSONE_GA')
+GO
+INSERT [dbo].[PP92_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP92_staging_pacchi] )  , N'BidiCo', N'pacco per bidirezionalita colleghi', N'FILE:PANDORA_COLLEGHI2.sql', N'Query xml per BIDREZIONALE COLLEGHI', N'Pandora.COLLEGHI2')
+GO
+
+
 
 INSERT [dbo].[PP92_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'BidiPc', N'PEC', N'*', N'0', N'select {2} as ''@ENTE_OID'',''ENTE'' as ''!ENTE_TABLE?'' , p.oid as ''@PEC_OID'' from ENTE E join pec p on p.ente = e.oid where  p.oid={1} and dbo.Get_SeAgentPWClient(''{6}'') >0', NULL, NULL)
 GO
@@ -153,19 +162,22 @@ GO
 
 */
 
-
-delete from [dbo].[PP41_staging_pacchi] where pacco in ('BidiPc','BidiPe','BidiCo') ;
-
-INSERT [dbo].[PP41_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (98, N'BidiPc', N'pacco per bidirezionalita pec', N'FILE:PANDORA_PEC.sql', N'Query xml per BIDREZIONALE PEC', N'Pandora.PEC_ENTE')
-GO
-INSERT [dbo].[PP41_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (99, N'BidiPe', N'pacco per bidirezionalita persona', N'FILE:PANDORA_PERSONE_GA.sql', N'Query xml per BIDREZIONALE PERSONA', N'Pandora.PERSONE_GA')
-GO
-INSERT [dbo].[PP41_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (100, N'BidiCo', N'pacco per bidirezionalita colleghi', N'FILE:PANDORA_COLLEGHI2.sql', N'Query xml per BIDREZIONALE COLLEGHI', N'Pandora.COLLEGHI2')
-GO
-
-
 delete from [dbo].[PP41_staging_dipendenze] where pacco in ('BidiPc','BidiPe','BidiCo') ;
 go
+
+delete from [dbo].[PP41_staging_pacchi] where pacco in ('BidiPc','BidiPe','BidiCo') ;
+go
+
+
+
+INSERT [dbo].[PP41_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP41_staging_pacchi] ) ,N'BidiPc', N'pacco per bidirezionalita pec', N'FILE:PANDORA_PEC.sql', N'Query xml per BIDREZIONALE PEC', N'Pandora.PEC_ENTE')
+GO
+INSERT [dbo].[PP41_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP41_staging_pacchi] ) ,N'BidiPe', N'pacco per bidirezionalita persona', N'FILE:PANDORA_PERSONE_GA.sql', N'Query xml per BIDREZIONALE PERSONA', N'Pandora.PERSONE_GA')
+GO
+INSERT [dbo].[PP41_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP41_staging_pacchi] )  , N'BidiCo', N'pacco per bidirezionalita colleghi', N'FILE:PANDORA_COLLEGHI2.sql', N'Query xml per BIDREZIONALE COLLEGHI', N'Pandora.COLLEGHI2')
+GO
+
+
 
 INSERT [dbo].[PP41_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'BidiPc', N'PEC', N'*', N'0', N'select {2} as ''@ENTE_OID'',''ENTE'' as ''!ENTE_TABLE?'' , p.oid as ''@PEC_OID'' from ENTE E join pec p on p.ente = e.oid where  p.oid={1} and dbo.Get_SeAgentPWClient(''{6}'') >0', NULL, NULL)
 GO
@@ -198,19 +210,22 @@ GO
 
 */
 
-
-delete from [dbo].[PP42_staging_pacchi] where pacco in ('BidiPc','BidiPe','BidiCo') ;
-
-INSERT [dbo].[PP42_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (98, N'BidiPc', N'pacco per bidirezionalita pec', N'FILE:PANDORA_PEC.sql', N'Query xml per BIDREZIONALE PEC', N'Pandora.PEC_ENTE')
-GO
-INSERT [dbo].[PP42_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (99, N'BidiPe', N'pacco per bidirezionalita persona', N'FILE:PANDORA_PERSONE_GA.sql', N'Query xml per BIDREZIONALE PERSONA', N'Pandora.PERSONE_GA')
-GO
-INSERT [dbo].[PP42_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (100, N'BidiCo', N'pacco per bidirezionalita colleghi', N'FILE:PANDORA_COLLEGHI2.sql', N'Query xml per BIDREZIONALE COLLEGHI', N'Pandora.COLLEGHI2')
-GO
-
-
 delete from [dbo].[PP42_staging_dipendenze] where pacco in ('BidiPc','BidiPe','BidiCo') ;
 go
+
+delete from [dbo].[PP42_staging_pacchi] where pacco in ('BidiPc','BidiPe','BidiCo') ;
+go
+
+
+
+INSERT [dbo].[PP42_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP42_staging_pacchi] ) ,N'BidiPc', N'pacco per bidirezionalita pec', N'FILE:PANDORA_PEC.sql', N'Query xml per BIDREZIONALE PEC', N'Pandora.PEC_ENTE')
+GO
+INSERT [dbo].[PP42_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP42_staging_pacchi] ) ,N'BidiPe', N'pacco per bidirezionalita persona', N'FILE:PANDORA_PERSONE_GA.sql', N'Query xml per BIDREZIONALE PERSONA', N'Pandora.PERSONE_GA')
+GO
+INSERT [dbo].[PP42_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP42_staging_pacchi] )  , N'BidiCo', N'pacco per bidirezionalita colleghi', N'FILE:PANDORA_COLLEGHI2.sql', N'Query xml per BIDREZIONALE COLLEGHI', N'Pandora.COLLEGHI2')
+GO
+
+
 
 INSERT [dbo].[PP42_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'BidiPc', N'PEC', N'*', N'0', N'select {2} as ''@ENTE_OID'',''ENTE'' as ''!ENTE_TABLE?'' , p.oid as ''@PEC_OID'' from ENTE E join pec p on p.ente = e.oid where  p.oid={1} and dbo.Get_SeAgentPWClient(''{6}'') >0', NULL, NULL)
 GO
@@ -243,19 +258,22 @@ GO
 
 */
 
-
-delete from [dbo].[PP31_staging_pacchi] where pacco in ('BidiPc','BidiPe','BidiCo') ;
-
-INSERT [dbo].[PP31_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (98, N'BidiPc', N'pacco per bidirezionalita pec', N'FILE:PANDORA_PEC.sql', N'Query xml per BIDREZIONALE PEC', N'Pandora.PEC_ENTE')
-GO
-INSERT [dbo].[PP31_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (99, N'BidiPe', N'pacco per bidirezionalita persona', N'FILE:PANDORA_PERSONE_GA.sql', N'Query xml per BIDREZIONALE PERSONA', N'Pandora.PERSONE_GA')
-GO
-INSERT [dbo].[PP31_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (100, N'BidiCo', N'pacco per bidirezionalita colleghi', N'FILE:PANDORA_COLLEGHI2.sql', N'Query xml per BIDREZIONALE COLLEGHI', N'Pandora.COLLEGHI2')
-GO
-
-
 delete from [dbo].[PP31_staging_dipendenze] where pacco in ('BidiPc','BidiPe','BidiCo') ;
 go
+
+delete from [dbo].[PP31_staging_pacchi] where pacco in ('BidiPc','BidiPe','BidiCo') ;
+go
+
+
+
+INSERT [dbo].[PP31_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP31_staging_pacchi] ) ,N'BidiPc', N'pacco per bidirezionalita pec', N'FILE:PANDORA_PEC.sql', N'Query xml per BIDREZIONALE PEC', N'Pandora.PEC_ENTE')
+GO
+INSERT [dbo].[PP31_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP31_staging_pacchi] ) ,N'BidiPe', N'pacco per bidirezionalita persona', N'FILE:PANDORA_PERSONE_GA.sql', N'Query xml per BIDREZIONALE PERSONA', N'Pandora.PERSONE_GA')
+GO
+INSERT [dbo].[PP31_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP31_staging_pacchi] )  , N'BidiCo', N'pacco per bidirezionalita colleghi', N'FILE:PANDORA_COLLEGHI2.sql', N'Query xml per BIDREZIONALE COLLEGHI', N'Pandora.COLLEGHI2')
+GO
+
+
 
 INSERT [dbo].[PP31_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'BidiPc', N'PEC', N'*', N'0', N'select {2} as ''@ENTE_OID'',''ENTE'' as ''!ENTE_TABLE?'' , p.oid as ''@PEC_OID'' from ENTE E join pec p on p.ente = e.oid where  p.oid={1} and dbo.Get_SeAgentPWClient(''{6}'') >0', NULL, NULL)
 GO
@@ -288,19 +306,22 @@ GO
 
 */
 
-
-delete from [dbo].[PP12_staging_pacchi] where pacco in ('BidiPc','BidiPe','BidiCo') ;
-
-INSERT [dbo].[PP12_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (98, N'BidiPc', N'pacco per bidirezionalita pec', N'FILE:PANDORA_PEC.sql', N'Query xml per BIDREZIONALE PEC', N'Pandora.PEC_ENTE')
-GO
-INSERT [dbo].[PP12_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (99, N'BidiPe', N'pacco per bidirezionalita persona', N'FILE:PANDORA_PERSONE_GA.sql', N'Query xml per BIDREZIONALE PERSONA', N'Pandora.PERSONE_GA')
-GO
-INSERT [dbo].[PP12_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (100, N'BidiCo', N'pacco per bidirezionalita colleghi', N'FILE:PANDORA_COLLEGHI2.sql', N'Query xml per BIDREZIONALE COLLEGHI', N'Pandora.COLLEGHI2')
-GO
-
-
 delete from [dbo].[PP12_staging_dipendenze] where pacco in ('BidiPc','BidiPe','BidiCo') ;
 go
+
+delete from [dbo].[PP12_staging_pacchi] where pacco in ('BidiPc','BidiPe','BidiCo') ;
+go
+
+
+
+INSERT [dbo].[PP12_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP12_staging_pacchi] ) ,N'BidiPc', N'pacco per bidirezionalita pec', N'FILE:PANDORA_PEC.sql', N'Query xml per BIDREZIONALE PEC', N'Pandora.PEC_ENTE')
+GO
+INSERT [dbo].[PP12_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP12_staging_pacchi] ) ,N'BidiPe', N'pacco per bidirezionalita persona', N'FILE:PANDORA_PERSONE_GA.sql', N'Query xml per BIDREZIONALE PERSONA', N'Pandora.PERSONE_GA')
+GO
+INSERT [dbo].[PP12_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP12_staging_pacchi] )  , N'BidiCo', N'pacco per bidirezionalita colleghi', N'FILE:PANDORA_COLLEGHI2.sql', N'Query xml per BIDREZIONALE COLLEGHI', N'Pandora.COLLEGHI2')
+GO
+
+
 
 INSERT [dbo].[PP12_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'BidiPc', N'PEC', N'*', N'0', N'select {2} as ''@ENTE_OID'',''ENTE'' as ''!ENTE_TABLE?'' , p.oid as ''@PEC_OID'' from ENTE E join pec p on p.ente = e.oid where  p.oid={1} and dbo.Get_SeAgentPWClient(''{6}'') >0', NULL, NULL)
 GO
@@ -333,19 +354,22 @@ GO
 
 */
 
-
-delete from [dbo].[PP80_staging_pacchi] where pacco in ('BidiPc','BidiPe','BidiCo') ;
-
-INSERT [dbo].[PP80_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (98, N'BidiPc', N'pacco per bidirezionalita pec', N'FILE:PANDORA_PEC.sql', N'Query xml per BIDREZIONALE PEC', N'Pandora.PEC_ENTE')
-GO
-INSERT [dbo].[PP80_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (99, N'BidiPe', N'pacco per bidirezionalita persona', N'FILE:PANDORA_PERSONE_GA.sql', N'Query xml per BIDREZIONALE PERSONA', N'Pandora.PERSONE_GA')
-GO
-INSERT [dbo].[PP80_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (100, N'BidiCo', N'pacco per bidirezionalita colleghi', N'FILE:PANDORA_COLLEGHI2.sql', N'Query xml per BIDREZIONALE COLLEGHI', N'Pandora.COLLEGHI2')
-GO
-
-
 delete from [dbo].[PP80_staging_dipendenze] where pacco in ('BidiPc','BidiPe','BidiCo') ;
 go
+
+delete from [dbo].[PP80_staging_pacchi] where pacco in ('BidiPc','BidiPe','BidiCo') ;
+go
+
+
+
+INSERT [dbo].[PP80_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP80_staging_pacchi] ) ,N'BidiPc', N'pacco per bidirezionalita pec', N'FILE:PANDORA_PEC.sql', N'Query xml per BIDREZIONALE PEC', N'Pandora.PEC_ENTE')
+GO
+INSERT [dbo].[PP80_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP80_staging_pacchi] ) ,N'BidiPe', N'pacco per bidirezionalita persona', N'FILE:PANDORA_PERSONE_GA.sql', N'Query xml per BIDREZIONALE PERSONA', N'Pandora.PERSONE_GA')
+GO
+INSERT [dbo].[PP80_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP80_staging_pacchi] )  , N'BidiCo', N'pacco per bidirezionalita colleghi', N'FILE:PANDORA_COLLEGHI2.sql', N'Query xml per BIDREZIONALE COLLEGHI', N'Pandora.COLLEGHI2')
+GO
+
+
 
 INSERT [dbo].[PP80_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'BidiPc', N'PEC', N'*', N'0', N'select {2} as ''@ENTE_OID'',''ENTE'' as ''!ENTE_TABLE?'' , p.oid as ''@PEC_OID'' from ENTE E join pec p on p.ente = e.oid where  p.oid={1} and dbo.Get_SeAgentPWClient(''{6}'') >0', NULL, NULL)
 GO
@@ -378,19 +402,22 @@ GO
 
 */
 
-
-delete from [dbo].[PP78_staging_pacchi] where pacco in ('BidiPc','BidiPe','BidiCo') ;
-
-INSERT [dbo].[PP78_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (98, N'BidiPc', N'pacco per bidirezionalita pec', N'FILE:PANDORA_PEC.sql', N'Query xml per BIDREZIONALE PEC', N'Pandora.PEC_ENTE')
-GO
-INSERT [dbo].[PP78_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (99, N'BidiPe', N'pacco per bidirezionalita persona', N'FILE:PANDORA_PERSONE_GA.sql', N'Query xml per BIDREZIONALE PERSONA', N'Pandora.PERSONE_GA')
-GO
-INSERT [dbo].[PP78_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (100, N'BidiCo', N'pacco per bidirezionalita colleghi', N'FILE:PANDORA_COLLEGHI2.sql', N'Query xml per BIDREZIONALE COLLEGHI', N'Pandora.COLLEGHI2')
-GO
-
-
 delete from [dbo].[PP78_staging_dipendenze] where pacco in ('BidiPc','BidiPe','BidiCo') ;
 go
+
+delete from [dbo].[PP78_staging_pacchi] where pacco in ('BidiPc','BidiPe','BidiCo') ;
+go
+
+
+
+INSERT [dbo].[PP78_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP78_staging_pacchi] ) ,N'BidiPc', N'pacco per bidirezionalita pec', N'FILE:PANDORA_PEC.sql', N'Query xml per BIDREZIONALE PEC', N'Pandora.PEC_ENTE')
+GO
+INSERT [dbo].[PP78_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP78_staging_pacchi] ) ,N'BidiPe', N'pacco per bidirezionalita persona', N'FILE:PANDORA_PERSONE_GA.sql', N'Query xml per BIDREZIONALE PERSONA', N'Pandora.PERSONE_GA')
+GO
+INSERT [dbo].[PP78_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP78_staging_pacchi] )  , N'BidiCo', N'pacco per bidirezionalita colleghi', N'FILE:PANDORA_COLLEGHI2.sql', N'Query xml per BIDREZIONALE COLLEGHI', N'Pandora.COLLEGHI2')
+GO
+
+
 
 INSERT [dbo].[PP78_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'BidiPc', N'PEC', N'*', N'0', N'select {2} as ''@ENTE_OID'',''ENTE'' as ''!ENTE_TABLE?'' , p.oid as ''@PEC_OID'' from ENTE E join pec p on p.ente = e.oid where  p.oid={1} and dbo.Get_SeAgentPWClient(''{6}'') >0', NULL, NULL)
 GO
@@ -423,19 +450,22 @@ GO
 
 */
 
-
-delete from [dbo].[PP43_staging_pacchi] where pacco in ('BidiPc','BidiPe','BidiCo') ;
-
-INSERT [dbo].[PP43_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (98, N'BidiPc', N'pacco per bidirezionalita pec', N'FILE:PANDORA_PEC.sql', N'Query xml per BIDREZIONALE PEC', N'Pandora.PEC_ENTE')
-GO
-INSERT [dbo].[PP43_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (99, N'BidiPe', N'pacco per bidirezionalita persona', N'FILE:PANDORA_PERSONE_GA.sql', N'Query xml per BIDREZIONALE PERSONA', N'Pandora.PERSONE_GA')
-GO
-INSERT [dbo].[PP43_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (100, N'BidiCo', N'pacco per bidirezionalita colleghi', N'FILE:PANDORA_COLLEGHI2.sql', N'Query xml per BIDREZIONALE COLLEGHI', N'Pandora.COLLEGHI2')
-GO
-
-
 delete from [dbo].[PP43_staging_dipendenze] where pacco in ('BidiPc','BidiPe','BidiCo') ;
 go
+
+delete from [dbo].[PP43_staging_pacchi] where pacco in ('BidiPc','BidiPe','BidiCo') ;
+go
+
+
+
+INSERT [dbo].[PP43_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP43_staging_pacchi] ) ,N'BidiPc', N'pacco per bidirezionalita pec', N'FILE:PANDORA_PEC.sql', N'Query xml per BIDREZIONALE PEC', N'Pandora.PEC_ENTE')
+GO
+INSERT [dbo].[PP43_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP43_staging_pacchi] ) ,N'BidiPe', N'pacco per bidirezionalita persona', N'FILE:PANDORA_PERSONE_GA.sql', N'Query xml per BIDREZIONALE PERSONA', N'Pandora.PERSONE_GA')
+GO
+INSERT [dbo].[PP43_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP43_staging_pacchi] )  , N'BidiCo', N'pacco per bidirezionalita colleghi', N'FILE:PANDORA_COLLEGHI2.sql', N'Query xml per BIDREZIONALE COLLEGHI', N'Pandora.COLLEGHI2')
+GO
+
+
 
 INSERT [dbo].[PP43_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'BidiPc', N'PEC', N'*', N'0', N'select {2} as ''@ENTE_OID'',''ENTE'' as ''!ENTE_TABLE?'' , p.oid as ''@PEC_OID'' from ENTE E join pec p on p.ente = e.oid where  p.oid={1} and dbo.Get_SeAgentPWClient(''{6}'') >0', NULL, NULL)
 GO
@@ -468,19 +498,22 @@ GO
 
 */
 
-
-delete from [dbo].[PP81_staging_pacchi] where pacco in ('BidiPc','BidiPe','BidiCo') ;
-
-INSERT [dbo].[PP81_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (98, N'BidiPc', N'pacco per bidirezionalita pec', N'FILE:PANDORA_PEC.sql', N'Query xml per BIDREZIONALE PEC', N'Pandora.PEC_ENTE')
-GO
-INSERT [dbo].[PP81_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (99, N'BidiPe', N'pacco per bidirezionalita persona', N'FILE:PANDORA_PERSONE_GA.sql', N'Query xml per BIDREZIONALE PERSONA', N'Pandora.PERSONE_GA')
-GO
-INSERT [dbo].[PP81_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (100, N'BidiCo', N'pacco per bidirezionalita colleghi', N'FILE:PANDORA_COLLEGHI2.sql', N'Query xml per BIDREZIONALE COLLEGHI', N'Pandora.COLLEGHI2')
-GO
-
-
 delete from [dbo].[PP81_staging_dipendenze] where pacco in ('BidiPc','BidiPe','BidiCo') ;
 go
+
+delete from [dbo].[PP81_staging_pacchi] where pacco in ('BidiPc','BidiPe','BidiCo') ;
+go
+
+
+
+INSERT [dbo].[PP81_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP81_staging_pacchi] ) ,N'BidiPc', N'pacco per bidirezionalita pec', N'FILE:PANDORA_PEC.sql', N'Query xml per BIDREZIONALE PEC', N'Pandora.PEC_ENTE')
+GO
+INSERT [dbo].[PP81_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP81_staging_pacchi] ) ,N'BidiPe', N'pacco per bidirezionalita persona', N'FILE:PANDORA_PERSONE_GA.sql', N'Query xml per BIDREZIONALE PERSONA', N'Pandora.PERSONE_GA')
+GO
+INSERT [dbo].[PP81_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP81_staging_pacchi] )  , N'BidiCo', N'pacco per bidirezionalita colleghi', N'FILE:PANDORA_COLLEGHI2.sql', N'Query xml per BIDREZIONALE COLLEGHI', N'Pandora.COLLEGHI2')
+GO
+
+
 
 INSERT [dbo].[PP81_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'BidiPc', N'PEC', N'*', N'0', N'select {2} as ''@ENTE_OID'',''ENTE'' as ''!ENTE_TABLE?'' , p.oid as ''@PEC_OID'' from ENTE E join pec p on p.ente = e.oid where  p.oid={1} and dbo.Get_SeAgentPWClient(''{6}'') >0', NULL, NULL)
 GO
@@ -513,19 +546,22 @@ GO
 
 */
 
-
-delete from [dbo].[PP71_staging_pacchi] where pacco in ('BidiPc','BidiPe','BidiCo') ;
-
-INSERT [dbo].[PP71_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (98, N'BidiPc', N'pacco per bidirezionalita pec', N'FILE:PANDORA_PEC.sql', N'Query xml per BIDREZIONALE PEC', N'Pandora.PEC_ENTE')
-GO
-INSERT [dbo].[PP71_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (99, N'BidiPe', N'pacco per bidirezionalita persona', N'FILE:PANDORA_PERSONE_GA.sql', N'Query xml per BIDREZIONALE PERSONA', N'Pandora.PERSONE_GA')
-GO
-INSERT [dbo].[PP71_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (100, N'BidiCo', N'pacco per bidirezionalita colleghi', N'FILE:PANDORA_COLLEGHI2.sql', N'Query xml per BIDREZIONALE COLLEGHI', N'Pandora.COLLEGHI2')
-GO
-
-
 delete from [dbo].[PP71_staging_dipendenze] where pacco in ('BidiPc','BidiPe','BidiCo') ;
 go
+
+delete from [dbo].[PP71_staging_pacchi] where pacco in ('BidiPc','BidiPe','BidiCo') ;
+go
+
+
+
+INSERT [dbo].[PP71_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP71_staging_pacchi] ) ,N'BidiPc', N'pacco per bidirezionalita pec', N'FILE:PANDORA_PEC.sql', N'Query xml per BIDREZIONALE PEC', N'Pandora.PEC_ENTE')
+GO
+INSERT [dbo].[PP71_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP71_staging_pacchi] ) ,N'BidiPe', N'pacco per bidirezionalita persona', N'FILE:PANDORA_PERSONE_GA.sql', N'Query xml per BIDREZIONALE PERSONA', N'Pandora.PERSONE_GA')
+GO
+INSERT [dbo].[PP71_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP71_staging_pacchi] )  , N'BidiCo', N'pacco per bidirezionalita colleghi', N'FILE:PANDORA_COLLEGHI2.sql', N'Query xml per BIDREZIONALE COLLEGHI', N'Pandora.COLLEGHI2')
+GO
+
+
 
 INSERT [dbo].[PP71_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'BidiPc', N'PEC', N'*', N'0', N'select {2} as ''@ENTE_OID'',''ENTE'' as ''!ENTE_TABLE?'' , p.oid as ''@PEC_OID'' from ENTE E join pec p on p.ente = e.oid where  p.oid={1} and dbo.Get_SeAgentPWClient(''{6}'') >0', NULL, NULL)
 GO
@@ -558,19 +594,22 @@ GO
 
 */
 
-
-delete from [dbo].[PP79_staging_pacchi] where pacco in ('BidiPc','BidiPe','BidiCo') ;
-
-INSERT [dbo].[PP79_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (98, N'BidiPc', N'pacco per bidirezionalita pec', N'FILE:PANDORA_PEC.sql', N'Query xml per BIDREZIONALE PEC', N'Pandora.PEC_ENTE')
-GO
-INSERT [dbo].[PP79_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (99, N'BidiPe', N'pacco per bidirezionalita persona', N'FILE:PANDORA_PERSONE_GA.sql', N'Query xml per BIDREZIONALE PERSONA', N'Pandora.PERSONE_GA')
-GO
-INSERT [dbo].[PP79_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (100, N'BidiCo', N'pacco per bidirezionalita colleghi', N'FILE:PANDORA_COLLEGHI2.sql', N'Query xml per BIDREZIONALE COLLEGHI', N'Pandora.COLLEGHI2')
-GO
-
-
 delete from [dbo].[PP79_staging_dipendenze] where pacco in ('BidiPc','BidiPe','BidiCo') ;
 go
+
+delete from [dbo].[PP79_staging_pacchi] where pacco in ('BidiPc','BidiPe','BidiCo') ;
+go
+
+
+
+INSERT [dbo].[PP79_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP79_staging_pacchi] ) ,N'BidiPc', N'pacco per bidirezionalita pec', N'FILE:PANDORA_PEC.sql', N'Query xml per BIDREZIONALE PEC', N'Pandora.PEC_ENTE')
+GO
+INSERT [dbo].[PP79_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP79_staging_pacchi] ) ,N'BidiPe', N'pacco per bidirezionalita persona', N'FILE:PANDORA_PERSONE_GA.sql', N'Query xml per BIDREZIONALE PERSONA', N'Pandora.PERSONE_GA')
+GO
+INSERT [dbo].[PP79_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP79_staging_pacchi] )  , N'BidiCo', N'pacco per bidirezionalita colleghi', N'FILE:PANDORA_COLLEGHI2.sql', N'Query xml per BIDREZIONALE COLLEGHI', N'Pandora.COLLEGHI2')
+GO
+
+
 
 INSERT [dbo].[PP79_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'BidiPc', N'PEC', N'*', N'0', N'select {2} as ''@ENTE_OID'',''ENTE'' as ''!ENTE_TABLE?'' , p.oid as ''@PEC_OID'' from ENTE E join pec p on p.ente = e.oid where  p.oid={1} and dbo.Get_SeAgentPWClient(''{6}'') >0', NULL, NULL)
 GO
@@ -603,19 +642,22 @@ GO
 
 */
 
-
-delete from [dbo].[PP51_staging_pacchi] where pacco in ('BidiPc','BidiPe','BidiCo') ;
-
-INSERT [dbo].[PP51_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (98, N'BidiPc', N'pacco per bidirezionalita pec', N'FILE:PANDORA_PEC.sql', N'Query xml per BIDREZIONALE PEC', N'Pandora.PEC_ENTE')
-GO
-INSERT [dbo].[PP51_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (99, N'BidiPe', N'pacco per bidirezionalita persona', N'FILE:PANDORA_PERSONE_GA.sql', N'Query xml per BIDREZIONALE PERSONA', N'Pandora.PERSONE_GA')
-GO
-INSERT [dbo].[PP51_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (100, N'BidiCo', N'pacco per bidirezionalita colleghi', N'FILE:PANDORA_COLLEGHI2.sql', N'Query xml per BIDREZIONALE COLLEGHI', N'Pandora.COLLEGHI2')
-GO
-
-
 delete from [dbo].[PP51_staging_dipendenze] where pacco in ('BidiPc','BidiPe','BidiCo') ;
 go
+
+delete from [dbo].[PP51_staging_pacchi] where pacco in ('BidiPc','BidiPe','BidiCo') ;
+go
+
+
+
+INSERT [dbo].[PP51_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP51_staging_pacchi] ) ,N'BidiPc', N'pacco per bidirezionalita pec', N'FILE:PANDORA_PEC.sql', N'Query xml per BIDREZIONALE PEC', N'Pandora.PEC_ENTE')
+GO
+INSERT [dbo].[PP51_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP51_staging_pacchi] ) ,N'BidiPe', N'pacco per bidirezionalita persona', N'FILE:PANDORA_PERSONE_GA.sql', N'Query xml per BIDREZIONALE PERSONA', N'Pandora.PERSONE_GA')
+GO
+INSERT [dbo].[PP51_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP51_staging_pacchi] )  , N'BidiCo', N'pacco per bidirezionalita colleghi', N'FILE:PANDORA_COLLEGHI2.sql', N'Query xml per BIDREZIONALE COLLEGHI', N'Pandora.COLLEGHI2')
+GO
+
+
 
 INSERT [dbo].[PP51_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'BidiPc', N'PEC', N'*', N'0', N'select {2} as ''@ENTE_OID'',''ENTE'' as ''!ENTE_TABLE?'' , p.oid as ''@PEC_OID'' from ENTE E join pec p on p.ente = e.oid where  p.oid={1} and dbo.Get_SeAgentPWClient(''{6}'') >0', NULL, NULL)
 GO
@@ -648,19 +690,22 @@ GO
 
 */
 
-
-delete from [dbo].[PP74_staging_pacchi] where pacco in ('BidiPc','BidiPe','BidiCo') ;
-
-INSERT [dbo].[PP74_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (98, N'BidiPc', N'pacco per bidirezionalita pec', N'FILE:PANDORA_PEC.sql', N'Query xml per BIDREZIONALE PEC', N'Pandora.PEC_ENTE')
-GO
-INSERT [dbo].[PP74_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (99, N'BidiPe', N'pacco per bidirezionalita persona', N'FILE:PANDORA_PERSONE_GA.sql', N'Query xml per BIDREZIONALE PERSONA', N'Pandora.PERSONE_GA')
-GO
-INSERT [dbo].[PP74_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (100, N'BidiCo', N'pacco per bidirezionalita colleghi', N'FILE:PANDORA_COLLEGHI2.sql', N'Query xml per BIDREZIONALE COLLEGHI', N'Pandora.COLLEGHI2')
-GO
-
-
 delete from [dbo].[PP74_staging_dipendenze] where pacco in ('BidiPc','BidiPe','BidiCo') ;
 go
+
+delete from [dbo].[PP74_staging_pacchi] where pacco in ('BidiPc','BidiPe','BidiCo') ;
+go
+
+
+
+INSERT [dbo].[PP74_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP74_staging_pacchi] ) ,N'BidiPc', N'pacco per bidirezionalita pec', N'FILE:PANDORA_PEC.sql', N'Query xml per BIDREZIONALE PEC', N'Pandora.PEC_ENTE')
+GO
+INSERT [dbo].[PP74_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP74_staging_pacchi] ) ,N'BidiPe', N'pacco per bidirezionalita persona', N'FILE:PANDORA_PERSONE_GA.sql', N'Query xml per BIDREZIONALE PERSONA', N'Pandora.PERSONE_GA')
+GO
+INSERT [dbo].[PP74_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP74_staging_pacchi] )  , N'BidiCo', N'pacco per bidirezionalita colleghi', N'FILE:PANDORA_COLLEGHI2.sql', N'Query xml per BIDREZIONALE COLLEGHI', N'Pandora.COLLEGHI2')
+GO
+
+
 
 INSERT [dbo].[PP74_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'BidiPc', N'PEC', N'*', N'0', N'select {2} as ''@ENTE_OID'',''ENTE'' as ''!ENTE_TABLE?'' , p.oid as ''@PEC_OID'' from ENTE E join pec p on p.ente = e.oid where  p.oid={1} and dbo.Get_SeAgentPWClient(''{6}'') >0', NULL, NULL)
 GO
@@ -693,19 +738,22 @@ GO
 
 */
 
-
-delete from [dbo].[PP44_staging_pacchi] where pacco in ('BidiPc','BidiPe','BidiCo') ;
-
-INSERT [dbo].[PP44_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (98, N'BidiPc', N'pacco per bidirezionalita pec', N'FILE:PANDORA_PEC.sql', N'Query xml per BIDREZIONALE PEC', N'Pandora.PEC_ENTE')
-GO
-INSERT [dbo].[PP44_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (99, N'BidiPe', N'pacco per bidirezionalita persona', N'FILE:PANDORA_PERSONE_GA.sql', N'Query xml per BIDREZIONALE PERSONA', N'Pandora.PERSONE_GA')
-GO
-INSERT [dbo].[PP44_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (100, N'BidiCo', N'pacco per bidirezionalita colleghi', N'FILE:PANDORA_COLLEGHI2.sql', N'Query xml per BIDREZIONALE COLLEGHI', N'Pandora.COLLEGHI2')
-GO
-
-
 delete from [dbo].[PP44_staging_dipendenze] where pacco in ('BidiPc','BidiPe','BidiCo') ;
 go
+
+delete from [dbo].[PP44_staging_pacchi] where pacco in ('BidiPc','BidiPe','BidiCo') ;
+go
+
+
+
+INSERT [dbo].[PP44_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP44_staging_pacchi] ) ,N'BidiPc', N'pacco per bidirezionalita pec', N'FILE:PANDORA_PEC.sql', N'Query xml per BIDREZIONALE PEC', N'Pandora.PEC_ENTE')
+GO
+INSERT [dbo].[PP44_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP44_staging_pacchi] ) ,N'BidiPe', N'pacco per bidirezionalita persona', N'FILE:PANDORA_PERSONE_GA.sql', N'Query xml per BIDREZIONALE PERSONA', N'Pandora.PERSONE_GA')
+GO
+INSERT [dbo].[PP44_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP44_staging_pacchi] )  , N'BidiCo', N'pacco per bidirezionalita colleghi', N'FILE:PANDORA_COLLEGHI2.sql', N'Query xml per BIDREZIONALE COLLEGHI', N'Pandora.COLLEGHI2')
+GO
+
+
 
 INSERT [dbo].[PP44_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'BidiPc', N'PEC', N'*', N'0', N'select {2} as ''@ENTE_OID'',''ENTE'' as ''!ENTE_TABLE?'' , p.oid as ''@PEC_OID'' from ENTE E join pec p on p.ente = e.oid where  p.oid={1} and dbo.Get_SeAgentPWClient(''{6}'') >0', NULL, NULL)
 GO
@@ -738,19 +786,22 @@ GO
 
 */
 
-
-delete from [dbo].[PP52_staging_pacchi] where pacco in ('BidiPc','BidiPe','BidiCo') ;
-
-INSERT [dbo].[PP52_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (98, N'BidiPc', N'pacco per bidirezionalita pec', N'FILE:PANDORA_PEC.sql', N'Query xml per BIDREZIONALE PEC', N'Pandora.PEC_ENTE')
-GO
-INSERT [dbo].[PP52_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (99, N'BidiPe', N'pacco per bidirezionalita persona', N'FILE:PANDORA_PERSONE_GA.sql', N'Query xml per BIDREZIONALE PERSONA', N'Pandora.PERSONE_GA')
-GO
-INSERT [dbo].[PP52_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (100, N'BidiCo', N'pacco per bidirezionalita colleghi', N'FILE:PANDORA_COLLEGHI2.sql', N'Query xml per BIDREZIONALE COLLEGHI', N'Pandora.COLLEGHI2')
-GO
-
-
 delete from [dbo].[PP52_staging_dipendenze] where pacco in ('BidiPc','BidiPe','BidiCo') ;
 go
+
+delete from [dbo].[PP52_staging_pacchi] where pacco in ('BidiPc','BidiPe','BidiCo') ;
+go
+
+
+
+INSERT [dbo].[PP52_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP52_staging_pacchi] ) ,N'BidiPc', N'pacco per bidirezionalita pec', N'FILE:PANDORA_PEC.sql', N'Query xml per BIDREZIONALE PEC', N'Pandora.PEC_ENTE')
+GO
+INSERT [dbo].[PP52_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP52_staging_pacchi] ) ,N'BidiPe', N'pacco per bidirezionalita persona', N'FILE:PANDORA_PERSONE_GA.sql', N'Query xml per BIDREZIONALE PERSONA', N'Pandora.PERSONE_GA')
+GO
+INSERT [dbo].[PP52_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP52_staging_pacchi] )  , N'BidiCo', N'pacco per bidirezionalita colleghi', N'FILE:PANDORA_COLLEGHI2.sql', N'Query xml per BIDREZIONALE COLLEGHI', N'Pandora.COLLEGHI2')
+GO
+
+
 
 INSERT [dbo].[PP52_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'BidiPc', N'PEC', N'*', N'0', N'select {2} as ''@ENTE_OID'',''ENTE'' as ''!ENTE_TABLE?'' , p.oid as ''@PEC_OID'' from ENTE E join pec p on p.ente = e.oid where  p.oid={1} and dbo.Get_SeAgentPWClient(''{6}'') >0', NULL, NULL)
 GO
@@ -783,19 +834,22 @@ GO
 
 */
 
-
-delete from [dbo].[PP89_staging_pacchi] where pacco in ('BidiPc','BidiPe','BidiCo') ;
-
-INSERT [dbo].[PP89_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (98, N'BidiPc', N'pacco per bidirezionalita pec', N'FILE:PANDORA_PEC.sql', N'Query xml per BIDREZIONALE PEC', N'Pandora.PEC_ENTE')
-GO
-INSERT [dbo].[PP89_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (99, N'BidiPe', N'pacco per bidirezionalita persona', N'FILE:PANDORA_PERSONE_GA.sql', N'Query xml per BIDREZIONALE PERSONA', N'Pandora.PERSONE_GA')
-GO
-INSERT [dbo].[PP89_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (100, N'BidiCo', N'pacco per bidirezionalita colleghi', N'FILE:PANDORA_COLLEGHI2.sql', N'Query xml per BIDREZIONALE COLLEGHI', N'Pandora.COLLEGHI2')
-GO
-
-
 delete from [dbo].[PP89_staging_dipendenze] where pacco in ('BidiPc','BidiPe','BidiCo') ;
 go
+
+delete from [dbo].[PP89_staging_pacchi] where pacco in ('BidiPc','BidiPe','BidiCo') ;
+go
+
+
+
+INSERT [dbo].[PP89_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP89_staging_pacchi] ) ,N'BidiPc', N'pacco per bidirezionalita pec', N'FILE:PANDORA_PEC.sql', N'Query xml per BIDREZIONALE PEC', N'Pandora.PEC_ENTE')
+GO
+INSERT [dbo].[PP89_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP89_staging_pacchi] ) ,N'BidiPe', N'pacco per bidirezionalita persona', N'FILE:PANDORA_PERSONE_GA.sql', N'Query xml per BIDREZIONALE PERSONA', N'Pandora.PERSONE_GA')
+GO
+INSERT [dbo].[PP89_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP89_staging_pacchi] )  , N'BidiCo', N'pacco per bidirezionalita colleghi', N'FILE:PANDORA_COLLEGHI2.sql', N'Query xml per BIDREZIONALE COLLEGHI', N'Pandora.COLLEGHI2')
+GO
+
+
 
 INSERT [dbo].[PP89_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'BidiPc', N'PEC', N'*', N'0', N'select {2} as ''@ENTE_OID'',''ENTE'' as ''!ENTE_TABLE?'' , p.oid as ''@PEC_OID'' from ENTE E join pec p on p.ente = e.oid where  p.oid={1} and dbo.Get_SeAgentPWClient(''{6}'') >0', NULL, NULL)
 GO
@@ -828,19 +882,22 @@ GO
 
 */
 
-
-delete from [dbo].[PP47_staging_pacchi] where pacco in ('BidiPc','BidiPe','BidiCo') ;
-
-INSERT [dbo].[PP47_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (98, N'BidiPc', N'pacco per bidirezionalita pec', N'FILE:PANDORA_PEC.sql', N'Query xml per BIDREZIONALE PEC', N'Pandora.PEC_ENTE')
-GO
-INSERT [dbo].[PP47_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (99, N'BidiPe', N'pacco per bidirezionalita persona', N'FILE:PANDORA_PERSONE_GA.sql', N'Query xml per BIDREZIONALE PERSONA', N'Pandora.PERSONE_GA')
-GO
-INSERT [dbo].[PP47_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (100, N'BidiCo', N'pacco per bidirezionalita colleghi', N'FILE:PANDORA_COLLEGHI2.sql', N'Query xml per BIDREZIONALE COLLEGHI', N'Pandora.COLLEGHI2')
-GO
-
-
 delete from [dbo].[PP47_staging_dipendenze] where pacco in ('BidiPc','BidiPe','BidiCo') ;
 go
+
+delete from [dbo].[PP47_staging_pacchi] where pacco in ('BidiPc','BidiPe','BidiCo') ;
+go
+
+
+
+INSERT [dbo].[PP47_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP47_staging_pacchi] ) ,N'BidiPc', N'pacco per bidirezionalita pec', N'FILE:PANDORA_PEC.sql', N'Query xml per BIDREZIONALE PEC', N'Pandora.PEC_ENTE')
+GO
+INSERT [dbo].[PP47_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP47_staging_pacchi] ) ,N'BidiPe', N'pacco per bidirezionalita persona', N'FILE:PANDORA_PERSONE_GA.sql', N'Query xml per BIDREZIONALE PERSONA', N'Pandora.PERSONE_GA')
+GO
+INSERT [dbo].[PP47_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP47_staging_pacchi] )  , N'BidiCo', N'pacco per bidirezionalita colleghi', N'FILE:PANDORA_COLLEGHI2.sql', N'Query xml per BIDREZIONALE COLLEGHI', N'Pandora.COLLEGHI2')
+GO
+
+
 
 INSERT [dbo].[PP47_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'BidiPc', N'PEC', N'*', N'0', N'select {2} as ''@ENTE_OID'',''ENTE'' as ''!ENTE_TABLE?'' , p.oid as ''@PEC_OID'' from ENTE E join pec p on p.ente = e.oid where  p.oid={1} and dbo.Get_SeAgentPWClient(''{6}'') >0', NULL, NULL)
 GO
@@ -873,19 +930,22 @@ GO
 
 */
 
-
-delete from [dbo].[PP72_staging_pacchi] where pacco in ('BidiPc','BidiPe','BidiCo') ;
-
-INSERT [dbo].[PP72_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (98, N'BidiPc', N'pacco per bidirezionalita pec', N'FILE:PANDORA_PEC.sql', N'Query xml per BIDREZIONALE PEC', N'Pandora.PEC_ENTE')
-GO
-INSERT [dbo].[PP72_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (99, N'BidiPe', N'pacco per bidirezionalita persona', N'FILE:PANDORA_PERSONE_GA.sql', N'Query xml per BIDREZIONALE PERSONA', N'Pandora.PERSONE_GA')
-GO
-INSERT [dbo].[PP72_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (100, N'BidiCo', N'pacco per bidirezionalita colleghi', N'FILE:PANDORA_COLLEGHI2.sql', N'Query xml per BIDREZIONALE COLLEGHI', N'Pandora.COLLEGHI2')
-GO
-
-
 delete from [dbo].[PP72_staging_dipendenze] where pacco in ('BidiPc','BidiPe','BidiCo') ;
 go
+
+delete from [dbo].[PP72_staging_pacchi] where pacco in ('BidiPc','BidiPe','BidiCo') ;
+go
+
+
+
+INSERT [dbo].[PP72_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP72_staging_pacchi] ) ,N'BidiPc', N'pacco per bidirezionalita pec', N'FILE:PANDORA_PEC.sql', N'Query xml per BIDREZIONALE PEC', N'Pandora.PEC_ENTE')
+GO
+INSERT [dbo].[PP72_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP72_staging_pacchi] ) ,N'BidiPe', N'pacco per bidirezionalita persona', N'FILE:PANDORA_PERSONE_GA.sql', N'Query xml per BIDREZIONALE PERSONA', N'Pandora.PERSONE_GA')
+GO
+INSERT [dbo].[PP72_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP72_staging_pacchi] )  , N'BidiCo', N'pacco per bidirezionalita colleghi', N'FILE:PANDORA_COLLEGHI2.sql', N'Query xml per BIDREZIONALE COLLEGHI', N'Pandora.COLLEGHI2')
+GO
+
+
 
 INSERT [dbo].[PP72_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'BidiPc', N'PEC', N'*', N'0', N'select {2} as ''@ENTE_OID'',''ENTE'' as ''!ENTE_TABLE?'' , p.oid as ''@PEC_OID'' from ENTE E join pec p on p.ente = e.oid where  p.oid={1} and dbo.Get_SeAgentPWClient(''{6}'') >0', NULL, NULL)
 GO
@@ -918,19 +978,22 @@ GO
 
 */
 
-
-delete from [dbo].[PP48_staging_pacchi] where pacco in ('BidiPc','BidiPe','BidiCo') ;
-
-INSERT [dbo].[PP48_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (98, N'BidiPc', N'pacco per bidirezionalita pec', N'FILE:PANDORA_PEC.sql', N'Query xml per BIDREZIONALE PEC', N'Pandora.PEC_ENTE')
-GO
-INSERT [dbo].[PP48_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (99, N'BidiPe', N'pacco per bidirezionalita persona', N'FILE:PANDORA_PERSONE_GA.sql', N'Query xml per BIDREZIONALE PERSONA', N'Pandora.PERSONE_GA')
-GO
-INSERT [dbo].[PP48_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (100, N'BidiCo', N'pacco per bidirezionalita colleghi', N'FILE:PANDORA_COLLEGHI2.sql', N'Query xml per BIDREZIONALE COLLEGHI', N'Pandora.COLLEGHI2')
-GO
-
-
 delete from [dbo].[PP48_staging_dipendenze] where pacco in ('BidiPc','BidiPe','BidiCo') ;
 go
+
+delete from [dbo].[PP48_staging_pacchi] where pacco in ('BidiPc','BidiPe','BidiCo') ;
+go
+
+
+
+INSERT [dbo].[PP48_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP48_staging_pacchi] ) ,N'BidiPc', N'pacco per bidirezionalita pec', N'FILE:PANDORA_PEC.sql', N'Query xml per BIDREZIONALE PEC', N'Pandora.PEC_ENTE')
+GO
+INSERT [dbo].[PP48_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP48_staging_pacchi] ) ,N'BidiPe', N'pacco per bidirezionalita persona', N'FILE:PANDORA_PERSONE_GA.sql', N'Query xml per BIDREZIONALE PERSONA', N'Pandora.PERSONE_GA')
+GO
+INSERT [dbo].[PP48_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP48_staging_pacchi] )  , N'BidiCo', N'pacco per bidirezionalita colleghi', N'FILE:PANDORA_COLLEGHI2.sql', N'Query xml per BIDREZIONALE COLLEGHI', N'Pandora.COLLEGHI2')
+GO
+
+
 
 INSERT [dbo].[PP48_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'BidiPc', N'PEC', N'*', N'0', N'select {2} as ''@ENTE_OID'',''ENTE'' as ''!ENTE_TABLE?'' , p.oid as ''@PEC_OID'' from ENTE E join pec p on p.ente = e.oid where  p.oid={1} and dbo.Get_SeAgentPWClient(''{6}'') >0', NULL, NULL)
 GO
@@ -963,19 +1026,22 @@ GO
 
 */
 
-
-delete from [dbo].[PP45_staging_pacchi] where pacco in ('BidiPc','BidiPe','BidiCo') ;
-
-INSERT [dbo].[PP45_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (98, N'BidiPc', N'pacco per bidirezionalita pec', N'FILE:PANDORA_PEC.sql', N'Query xml per BIDREZIONALE PEC', N'Pandora.PEC_ENTE')
-GO
-INSERT [dbo].[PP45_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (99, N'BidiPe', N'pacco per bidirezionalita persona', N'FILE:PANDORA_PERSONE_GA.sql', N'Query xml per BIDREZIONALE PERSONA', N'Pandora.PERSONE_GA')
-GO
-INSERT [dbo].[PP45_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (100, N'BidiCo', N'pacco per bidirezionalita colleghi', N'FILE:PANDORA_COLLEGHI2.sql', N'Query xml per BIDREZIONALE COLLEGHI', N'Pandora.COLLEGHI2')
-GO
-
-
 delete from [dbo].[PP45_staging_dipendenze] where pacco in ('BidiPc','BidiPe','BidiCo') ;
 go
+
+delete from [dbo].[PP45_staging_pacchi] where pacco in ('BidiPc','BidiPe','BidiCo') ;
+go
+
+
+
+INSERT [dbo].[PP45_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP45_staging_pacchi] ) ,N'BidiPc', N'pacco per bidirezionalita pec', N'FILE:PANDORA_PEC.sql', N'Query xml per BIDREZIONALE PEC', N'Pandora.PEC_ENTE')
+GO
+INSERT [dbo].[PP45_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP45_staging_pacchi] ) ,N'BidiPe', N'pacco per bidirezionalita persona', N'FILE:PANDORA_PERSONE_GA.sql', N'Query xml per BIDREZIONALE PERSONA', N'Pandora.PERSONE_GA')
+GO
+INSERT [dbo].[PP45_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP45_staging_pacchi] )  , N'BidiCo', N'pacco per bidirezionalita colleghi', N'FILE:PANDORA_COLLEGHI2.sql', N'Query xml per BIDREZIONALE COLLEGHI', N'Pandora.COLLEGHI2')
+GO
+
+
 
 INSERT [dbo].[PP45_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'BidiPc', N'PEC', N'*', N'0', N'select {2} as ''@ENTE_OID'',''ENTE'' as ''!ENTE_TABLE?'' , p.oid as ''@PEC_OID'' from ENTE E join pec p on p.ente = e.oid where  p.oid={1} and dbo.Get_SeAgentPWClient(''{6}'') >0', NULL, NULL)
 GO
@@ -1008,19 +1074,22 @@ GO
 
 */
 
-
-delete from [dbo].[PP49_staging_pacchi] where pacco in ('BidiPc','BidiPe','BidiCo') ;
-
-INSERT [dbo].[PP49_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (98, N'BidiPc', N'pacco per bidirezionalita pec', N'FILE:PANDORA_PEC.sql', N'Query xml per BIDREZIONALE PEC', N'Pandora.PEC_ENTE')
-GO
-INSERT [dbo].[PP49_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (99, N'BidiPe', N'pacco per bidirezionalita persona', N'FILE:PANDORA_PERSONE_GA.sql', N'Query xml per BIDREZIONALE PERSONA', N'Pandora.PERSONE_GA')
-GO
-INSERT [dbo].[PP49_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (100, N'BidiCo', N'pacco per bidirezionalita colleghi', N'FILE:PANDORA_COLLEGHI2.sql', N'Query xml per BIDREZIONALE COLLEGHI', N'Pandora.COLLEGHI2')
-GO
-
-
 delete from [dbo].[PP49_staging_dipendenze] where pacco in ('BidiPc','BidiPe','BidiCo') ;
 go
+
+delete from [dbo].[PP49_staging_pacchi] where pacco in ('BidiPc','BidiPe','BidiCo') ;
+go
+
+
+
+INSERT [dbo].[PP49_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP49_staging_pacchi] ) ,N'BidiPc', N'pacco per bidirezionalita pec', N'FILE:PANDORA_PEC.sql', N'Query xml per BIDREZIONALE PEC', N'Pandora.PEC_ENTE')
+GO
+INSERT [dbo].[PP49_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP49_staging_pacchi] ) ,N'BidiPe', N'pacco per bidirezionalita persona', N'FILE:PANDORA_PERSONE_GA.sql', N'Query xml per BIDREZIONALE PERSONA', N'Pandora.PERSONE_GA')
+GO
+INSERT [dbo].[PP49_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP49_staging_pacchi] )  , N'BidiCo', N'pacco per bidirezionalita colleghi', N'FILE:PANDORA_COLLEGHI2.sql', N'Query xml per BIDREZIONALE COLLEGHI', N'Pandora.COLLEGHI2')
+GO
+
+
 
 INSERT [dbo].[PP49_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'BidiPc', N'PEC', N'*', N'0', N'select {2} as ''@ENTE_OID'',''ENTE'' as ''!ENTE_TABLE?'' , p.oid as ''@PEC_OID'' from ENTE E join pec p on p.ente = e.oid where  p.oid={1} and dbo.Get_SeAgentPWClient(''{6}'') >0', NULL, NULL)
 GO
@@ -1053,19 +1122,22 @@ GO
 
 */
 
-
-delete from [dbo].[PP10_staging_pacchi] where pacco in ('BidiPc','BidiPe','BidiCo') ;
-
-INSERT [dbo].[PP10_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (98, N'BidiPc', N'pacco per bidirezionalita pec', N'FILE:PANDORA_PEC.sql', N'Query xml per BIDREZIONALE PEC', N'Pandora.PEC_ENTE')
-GO
-INSERT [dbo].[PP10_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (99, N'BidiPe', N'pacco per bidirezionalita persona', N'FILE:PANDORA_PERSONE_GA.sql', N'Query xml per BIDREZIONALE PERSONA', N'Pandora.PERSONE_GA')
-GO
-INSERT [dbo].[PP10_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (100, N'BidiCo', N'pacco per bidirezionalita colleghi', N'FILE:PANDORA_COLLEGHI2.sql', N'Query xml per BIDREZIONALE COLLEGHI', N'Pandora.COLLEGHI2')
-GO
-
-
 delete from [dbo].[PP10_staging_dipendenze] where pacco in ('BidiPc','BidiPe','BidiCo') ;
 go
+
+delete from [dbo].[PP10_staging_pacchi] where pacco in ('BidiPc','BidiPe','BidiCo') ;
+go
+
+
+
+INSERT [dbo].[PP10_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP10_staging_pacchi] ) ,N'BidiPc', N'pacco per bidirezionalita pec', N'FILE:PANDORA_PEC.sql', N'Query xml per BIDREZIONALE PEC', N'Pandora.PEC_ENTE')
+GO
+INSERT [dbo].[PP10_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP10_staging_pacchi] ) ,N'BidiPe', N'pacco per bidirezionalita persona', N'FILE:PANDORA_PERSONE_GA.sql', N'Query xml per BIDREZIONALE PERSONA', N'Pandora.PERSONE_GA')
+GO
+INSERT [dbo].[PP10_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP10_staging_pacchi] )  , N'BidiCo', N'pacco per bidirezionalita colleghi', N'FILE:PANDORA_COLLEGHI2.sql', N'Query xml per BIDREZIONALE COLLEGHI', N'Pandora.COLLEGHI2')
+GO
+
+
 
 INSERT [dbo].[PP10_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'BidiPc', N'PEC', N'*', N'0', N'select {2} as ''@ENTE_OID'',''ENTE'' as ''!ENTE_TABLE?'' , p.oid as ''@PEC_OID'' from ENTE E join pec p on p.ente = e.oid where  p.oid={1} and dbo.Get_SeAgentPWClient(''{6}'') >0', NULL, NULL)
 GO
@@ -1098,19 +1170,22 @@ GO
 
 */
 
-
-delete from [dbo].[PP04_staging_pacchi] where pacco in ('BidiPc','BidiPe','BidiCo') ;
-
-INSERT [dbo].[PP04_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (98, N'BidiPc', N'pacco per bidirezionalita pec', N'FILE:PANDORA_PEC.sql', N'Query xml per BIDREZIONALE PEC', N'Pandora.PEC_ENTE')
-GO
-INSERT [dbo].[PP04_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (99, N'BidiPe', N'pacco per bidirezionalita persona', N'FILE:PANDORA_PERSONE_GA.sql', N'Query xml per BIDREZIONALE PERSONA', N'Pandora.PERSONE_GA')
-GO
-INSERT [dbo].[PP04_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (100, N'BidiCo', N'pacco per bidirezionalita colleghi', N'FILE:PANDORA_COLLEGHI2.sql', N'Query xml per BIDREZIONALE COLLEGHI', N'Pandora.COLLEGHI2')
-GO
-
-
 delete from [dbo].[PP04_staging_dipendenze] where pacco in ('BidiPc','BidiPe','BidiCo') ;
 go
+
+delete from [dbo].[PP04_staging_pacchi] where pacco in ('BidiPc','BidiPe','BidiCo') ;
+go
+
+
+
+INSERT [dbo].[PP04_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP04_staging_pacchi] ) ,N'BidiPc', N'pacco per bidirezionalita pec', N'FILE:PANDORA_PEC.sql', N'Query xml per BIDREZIONALE PEC', N'Pandora.PEC_ENTE')
+GO
+INSERT [dbo].[PP04_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP04_staging_pacchi] ) ,N'BidiPe', N'pacco per bidirezionalita persona', N'FILE:PANDORA_PERSONE_GA.sql', N'Query xml per BIDREZIONALE PERSONA', N'Pandora.PERSONE_GA')
+GO
+INSERT [dbo].[PP04_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP04_staging_pacchi] )  , N'BidiCo', N'pacco per bidirezionalita colleghi', N'FILE:PANDORA_COLLEGHI2.sql', N'Query xml per BIDREZIONALE COLLEGHI', N'Pandora.COLLEGHI2')
+GO
+
+
 
 INSERT [dbo].[PP04_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'BidiPc', N'PEC', N'*', N'0', N'select {2} as ''@ENTE_OID'',''ENTE'' as ''!ENTE_TABLE?'' , p.oid as ''@PEC_OID'' from ENTE E join pec p on p.ente = e.oid where  p.oid={1} and dbo.Get_SeAgentPWClient(''{6}'') >0', NULL, NULL)
 GO

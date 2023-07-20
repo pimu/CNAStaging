@@ -38,6 +38,18 @@ Get-Content .\target\manuali\MANUALE_06-z-Md_in_dipendenze*Alfa* | Set-Content .
 Get-Content .\target\manuali\MANUALE_06-z-Md_in_dipendenze*Prod* | Set-Content .\target\manuali\MANUALE-ALL_06-z-Md_in_dipendenze-pacchi-for-Pandora_prod.sql
 
 
+Write-Output "MANUALE_05"
+merge2 -fileconfig .\config_data_CNAStagingForPandora.ps1 -filetemplate .\sqls\MANUALE_05-staging-dipendenze-pacchi-for-Pandora.sql -outfile "manuali\MANUALE_05-staging-dipendenze-pacchi-for-Pandora" -outfileextension ".sql" -outfiledir .\target
+Write-Output "MANUALE_05z"
+merge2 -fileconfig .\config_data_CNAStagingForPandora.ps1 -filetemplate .\sqls\MANUALE_05-z-staging-dipendenze-colupd.sql -outfile "manuali\MANUALE_05-z-staging-dipendenze-colupd" -outfileextension ".sql" -outfiledir .\target
+
+Write-Output "MANUALE_05all"
+Get-Content .\target\manuali\MANUALE_05-staging*Alfa* | Set-Content .\target\manuali\MANUALE_05-ALL-staging-dipendenze-pacchi-for-Pandora_alfa.sql
+Get-Content .\target\manuali\MANUALE_05-staging*Prod* | Set-Content .\target\manuali\MANUALE_05-ALL-staging-dipendenze-pacchi-for-Pandora_prod.sql
+Write-Output "MANUALE_05all-z"
+Get-Content .\target\manuali\MANUALE_05-z-staging*Alfa* | Set-Content .\target\manuali\MANUALE_05-ALL-z-staging-dipendenze-pacchi-for-Pandora_alfa.sql
+Get-Content .\target\manuali\MANUALE_05-z-staging*Prod* | Set-Content .\target\manuali\MANUALE_05-ALL-z-staging-dipendenze-pacchi-for-Pandora_prod.sql
+
 
 
 
@@ -77,20 +89,8 @@ Write-Output "MANUALE_06s"
 merge2 -fileconfig .\config_data_CNAStagingForPandora.ps1 -filetemplate .\sqls\MANUALE_06-Md_triggers_AgenteNoSistemi.sql -outfile "manuali\MANUALE_06-Md_triggers_AgenteNoSistemi" -outfileextension ".sql" -outfiledir .\target
 Write-Output "MANUALE_06n"
 merge2 -fileconfig .\config_data_CNAStagingForPandora.ps1 -filetemplate .\sqls\MANUALE_06-Md_init.sql -outfile "manuali\MANUALE_06-Md_init" -outfileextension ".sql" -outfiledir .\target
-Write-Output "MANUALE_05"
-merge2 -fileconfig .\config_data_CNAStagingForPandora.ps1 -filetemplate .\sqls\MANUALE_05-staging-dipendenze-pacchi-for-Pandora.sql -outfile "manuali\MANUALE_05-staging-dipendenze-pacchi-for-Pandora" -outfileextension ".sql" -outfiledir .\target
-Write-Output "MANUALE_05z"
-merge2 -fileconfig .\config_data_CNAStagingForPandora.ps1 -filetemplate .\sqls\MANUALE_05-z-staging-dipendenze-colupd.sql -outfile "manuali\MANUALE_05-z-staging-dipendenze-colupd" -outfileextension ".sql" -outfiledir .\target
 
 
-
-
-Write-Output "MANUALE_05all"
-Get-Content .\target\manuali\MANUALE_05-staging*Alfa* | Set-Content .\target\manuali\MANUALE_05-ALL-staging-dipendenze-pacchi-for-Pandora_alfa.sql
-Get-Content .\target\manuali\MANUALE_05-staging*Prod* | Set-Content .\target\manuali\MANUALE_05-ALL-staging-dipendenze-pacchi-for-Pandora_prod.sql
-Write-Output "MANUALE_05all-z"
-Get-Content .\target\manuali\MANUALE_05-z-staging*Alfa* | Set-Content .\target\manuali\MANUALE_05-ALL-z-staging-dipendenze-pacchi-for-Pandora_alfa.sql
-Get-Content .\target\manuali\MANUALE_05-z-staging*Prod* | Set-Content .\target\manuali\MANUALE_05-ALL-z-staging-dipendenze-pacchi-for-Pandora_prod.sql
 
 # 	2) prepare file .config
 

@@ -18,19 +18,22 @@ GO
 
 */
 
-
-delete from [dbo].[PP41_staging_pacchi] where pacco in ('BidiPc','BidiPe','BidiCo') ;
-
-INSERT [dbo].[PP41_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (98, N'BidiPc', N'pacco per bidirezionalita pec', N'FILE:PANDORA_PEC.sql', N'Query xml per BIDREZIONALE PEC', N'Pandora.PEC_ENTE')
-GO
-INSERT [dbo].[PP41_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (99, N'BidiPe', N'pacco per bidirezionalita persona', N'FILE:PANDORA_PERSONE_GA.sql', N'Query xml per BIDREZIONALE PERSONA', N'Pandora.PERSONE_GA')
-GO
-INSERT [dbo].[PP41_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (100, N'BidiCo', N'pacco per bidirezionalita colleghi', N'FILE:PANDORA_COLLEGHI2.sql', N'Query xml per BIDREZIONALE COLLEGHI', N'Pandora.COLLEGHI2')
-GO
-
-
 delete from [dbo].[PP41_staging_dipendenze] where pacco in ('BidiPc','BidiPe','BidiCo') ;
 go
+
+delete from [dbo].[PP41_staging_pacchi] where pacco in ('BidiPc','BidiPe','BidiCo') ;
+go
+
+
+
+INSERT [dbo].[PP41_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP41_staging_pacchi] ) ,N'BidiPc', N'pacco per bidirezionalita pec', N'FILE:PANDORA_PEC.sql', N'Query xml per BIDREZIONALE PEC', N'Pandora.PEC_ENTE')
+GO
+INSERT [dbo].[PP41_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP41_staging_pacchi] ) ,N'BidiPe', N'pacco per bidirezionalita persona', N'FILE:PANDORA_PERSONE_GA.sql', N'Query xml per BIDREZIONALE PERSONA', N'Pandora.PERSONE_GA')
+GO
+INSERT [dbo].[PP41_staging_pacchi] ( oid, [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES ( (select max(oid)+1 from [dbo].[PP41_staging_pacchi] )  , N'BidiCo', N'pacco per bidirezionalita colleghi', N'FILE:PANDORA_COLLEGHI2.sql', N'Query xml per BIDREZIONALE COLLEGHI', N'Pandora.COLLEGHI2')
+GO
+
+
 
 INSERT [dbo].[PP41_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'BidiPc', N'PEC', N'*', N'0', N'select {2} as ''@ENTE_OID'',''ENTE'' as ''!ENTE_TABLE?'' , p.oid as ''@PEC_OID'' from ENTE E join pec p on p.ente = e.oid where  p.oid={1} and dbo.Get_SeAgentPWClient(''{6}'') >0', NULL, NULL)
 GO
