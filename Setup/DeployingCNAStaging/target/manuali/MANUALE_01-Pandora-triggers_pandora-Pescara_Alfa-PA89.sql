@@ -449,6 +449,11 @@ begin
   declare @oidTable int;
   declare @golemUser varchar(50);
 
+  DECLARE @Cinfo VARBINARY(128)  
+      SELECT @Cinfo = Context_Info()  
+      IF @Cinfo = 0x66666  
+            RETURN  
+
   set @oidTable = 0;
   set @table_name = 'anagrafiche_id';
   select top 1 @ambi=Ambiente, @prov=Provincia, @golemUser=GolemUser from obs.Md_Properties;
@@ -529,6 +534,11 @@ begin
   declare @prov tinyint;
   declare @oidTable int;
   declare @golemUser varchar(50);
+
+    DECLARE @Cinfo VARBINARY(128)  
+      SELECT @Cinfo = Context_Info()  
+      IF @Cinfo = 0x66666  
+            RETURN 
 
   set @oidTable = 0;
   set @table_name = 'anagrafiche_vr';
@@ -611,6 +621,11 @@ begin
   declare @oidTable int;
   declare @golemUser varchar(50);
 
+    DECLARE @Cinfo VARBINARY(128)  
+      SELECT @Cinfo = Context_Info()  
+      IF @Cinfo = 0x66666  
+            RETURN 
+
   set @oidTable = 0;
   set @table_name = 'contatti';
   select top 1 @ambi=Ambiente, @prov=Provincia, @golemUser=GolemUser from obs.Md_Properties;
@@ -685,6 +700,11 @@ begin
   declare @prov tinyint;
   declare @oidTable int;
   declare @golemUser varchar(50);
+
+    DECLARE @Cinfo VARBINARY(128)  
+      SELECT @Cinfo = Context_Info()  
+      IF @Cinfo = 0x66666  
+            RETURN 
 
   set @oidTable = 0;
   set @table_name = 'indipendenti';
@@ -763,6 +783,11 @@ begin
   declare @oidTable int;
   declare @golemUser varchar(50);
 
+    DECLARE @Cinfo VARBINARY(128)  
+      SELECT @Cinfo = Context_Info()  
+      IF @Cinfo = 0x66666  
+            RETURN 
+
   set @oidTable = 0;
   set @table_name = 'servizi_comprati';
   select top 1 @ambi=Ambiente, @prov=Provincia, @golemUser=GolemUser from obs.Md_Properties;
@@ -835,6 +860,11 @@ begin
   declare @oidTable int;
   declare @golemUser varchar(50);
 
+    DECLARE @Cinfo VARBINARY(128)  
+      SELECT @Cinfo = Context_Info()  
+      IF @Cinfo = 0x66666  
+            RETURN 
+
   set @oidTable = 0;
   set @table_name = 'attivita_fiscale_2007';
   select top 1 @ambi=Ambiente, @prov=Provincia, @golemUser=GolemUser from obs.Md_Properties;
@@ -906,6 +936,11 @@ begin
   declare @oidTable int;
   declare @golemUser varchar(50);
 
+    DECLARE @Cinfo VARBINARY(128)  
+      SELECT @Cinfo = Context_Info()  
+      IF @Cinfo = 0x66666  
+            RETURN 
+
   set @oidTable = 0;
   set @table_name = 'dati_indirizzi';
   select top 1 @ambi=Ambiente, @prov=Provincia, @golemUser=GolemUser from obs.Md_Properties;
@@ -968,6 +1003,11 @@ begin
   declare @oidTable int;
   declare @golemUser varchar(50);
 
+    DECLARE @Cinfo VARBINARY(128)  
+      SELECT @Cinfo = Context_Info()  
+      IF @Cinfo = 0x66666  
+            RETURN 
+
   set @oidTable = 0;
   set @table_name = 'anagrafiche_inf';
   select top 1 @ambi=Ambiente, @prov=Provincia, @golemUser=GolemUser from obs.Md_Properties;
@@ -1029,6 +1069,11 @@ begin
   declare @prov tinyint;
   declare @oidTable int;
   declare @golemUser varchar(50);
+
+    DECLARE @Cinfo VARBINARY(128)  
+      SELECT @Cinfo = Context_Info()  
+      IF @Cinfo = 0x66666  
+            RETURN 
 
   set @oidTable = 0;
   set @table_name = 'inail';
@@ -1103,6 +1148,11 @@ begin
   declare @prov tinyint;
   declare @oidTable int;
   declare @golemUser varchar(50);
+
+  DECLARE @Cinfo VARBINARY(128)  
+      SELECT @Cinfo = Context_Info()  
+      IF @Cinfo = 0x66666  
+            RETURN 
 
   set @oidTable = 0;
   set @table_name = 'inps';
@@ -1179,6 +1229,11 @@ begin
   declare @oidTable int;
   declare @golemUser varchar(50);
 
+    DECLARE @Cinfo VARBINARY(128)  
+      SELECT @Cinfo = Context_Info()  
+      IF @Cinfo = 0x66666  
+            RETURN 
+
   set @oidTable = 0;
   set @table_name = 'divisione_art36';
   select top 1 @ambi=Ambiente, @prov=Provincia, @golemUser=GolemUser from obs.Md_Properties;
@@ -1253,6 +1308,11 @@ begin
   declare @prov tinyint;
   declare @oidTable int;
   declare @golemUser varchar(50);
+
+    DECLARE @Cinfo VARBINARY(128)  
+      SELECT @Cinfo = Context_Info()  
+      IF @Cinfo = 0x66666  
+            RETURN 
 
   set @oidTable = 0;
   set @table_name = 'pec';
@@ -1330,6 +1390,11 @@ begin
   declare @oidTable int;
   declare @golemUser varchar(50);
 
+    DECLARE @Cinfo VARBINARY(128)  
+      SELECT @Cinfo = Context_Info()  
+      IF @Cinfo = 0x66666  
+            RETURN 
+
   set @oidTable = 0;
   set @table_name = 'trasformazioni';
   select top 1 @ambi=Ambiente, @prov=Provincia, @golemUser=GolemUser from obs.Md_Properties;
@@ -1403,6 +1468,11 @@ begin
   declare @prov tinyint;
   declare @oidTable int;
   declare @golemUser varchar(50);
+
+    DECLARE @Cinfo VARBINARY(128)  
+      SELECT @Cinfo = Context_Info()  
+      IF @Cinfo = 0x66666  
+            RETURN 
 
   set @oidTable = 0;
   set @table_name = 'privacy';

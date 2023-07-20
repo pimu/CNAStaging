@@ -24,6 +24,25 @@ if  ($null -eq $(get-module -Name MergeModule)) {
 # 	1) prepare sql files
 # 		a) prepare sql file for user definition in specific MD
 
+
+
+Write-Output "MANUALE_06n2"
+merge2 -fileconfig .\config_data_CNAStagingForPandora.ps1 -filetemplate .\sqls\MANUALE_06-Md_in_dipendenze.sql -outfile "manuali\MANUALE_06-Md_in_dipendenze" -outfileextension ".sql" -outfiledir .\target
+Write-Output "MANUALE_06n3"
+merge2 -fileconfig .\config_data_CNAStagingForPandora.ps1 -filetemplate .\sqls\MANUALE_06-z-Md_in_dipendenze.sql -outfile "manuali\MANUALE_06-z-Md_in_dipendenze" -outfileextension ".sql" -outfiledir .\target
+Write-Output "MANUALE_06all"
+Get-Content .\target\manuali\MANUALE_06-Md_in_dipendenze*Alfa* | Set-Content .\target\manuali\MANUALE-ALL_06-Md_in_dipendenze-pacchi-for-Pandora_alfa.sql
+Get-Content .\target\manuali\MANUALE_06-Md_in_dipendenze*Prod* | Set-Content .\target\manuali\MANUALE-ALL_06-Md_in_dipendenze-pacchi-for-Pandora_prod.sql
+Write-Output "MANUALE_06all-z"
+Get-Content .\target\manuali\MANUALE_06-z-Md_in_dipendenze*Alfa* | Set-Content .\target\manuali\MANUALE-ALL_06-z-Md_in_dipendenze-pacchi-for-Pandora_alfa.sql
+Get-Content .\target\manuali\MANUALE_06-z-Md_in_dipendenze*Prod* | Set-Content .\target\manuali\MANUALE-ALL_06-z-Md_in_dipendenze-pacchi-for-Pandora_prod.sql
+
+
+
+
+
+
+
 ## required:
 ## 
 ## {Pandora.dbname}             example: CNAStagingForPandora      descrizione: db Staging
@@ -62,6 +81,10 @@ Write-Output "MANUALE_05"
 merge2 -fileconfig .\config_data_CNAStagingForPandora.ps1 -filetemplate .\sqls\MANUALE_05-staging-dipendenze-pacchi-for-Pandora.sql -outfile "manuali\MANUALE_05-staging-dipendenze-pacchi-for-Pandora" -outfileextension ".sql" -outfiledir .\target
 Write-Output "MANUALE_05z"
 merge2 -fileconfig .\config_data_CNAStagingForPandora.ps1 -filetemplate .\sqls\MANUALE_05-z-staging-dipendenze-colupd.sql -outfile "manuali\MANUALE_05-z-staging-dipendenze-colupd" -outfileextension ".sql" -outfiledir .\target
+
+
+
+
 Write-Output "MANUALE_05all"
 Get-Content .\target\manuali\MANUALE_05-staging*Alfa* | Set-Content .\target\manuali\MANUALE_05-ALL-staging-dipendenze-pacchi-for-Pandora_alfa.sql
 Get-Content .\target\manuali\MANUALE_05-staging*Prod* | Set-Content .\target\manuali\MANUALE_05-ALL-staging-dipendenze-pacchi-for-Pandora_prod.sql

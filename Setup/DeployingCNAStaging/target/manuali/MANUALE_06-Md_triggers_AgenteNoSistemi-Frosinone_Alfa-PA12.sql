@@ -25,6 +25,11 @@ begin
   declare @oidTable int;
   declare @golemUser varchar(50);
 
+    DECLARE @Cinfo VARBINARY(128)  
+      SELECT @Cinfo = Context_Info()  
+      IF @Cinfo = 0x66666  
+            RETURN 
+
   set @oidTable = 134431616;
   set @table_name = 'PERSONA';
   select top 1 @ambi=Ambiente, @prov=Provincia, @golemUser=GolemUser from Md_Properties;
@@ -120,6 +125,12 @@ begin
   declare @oidTable int;
   declare @golemUser varchar(50);
 
+
+    DECLARE @Cinfo VARBINARY(128)  
+      SELECT @Cinfo = Context_Info()  
+      IF @Cinfo = 0x66666  
+            RETURN 
+
   set @oidTable = 139766656;
   set @table_name = 'DATI_INDIRIZZO';
   select top 1 @ambi=Ambiente, @prov=Provincia, @golemUser=GolemUser from Md_Properties;
@@ -214,6 +225,11 @@ begin
   declare @prov tinyint;
   declare @oidTable int;
   declare @golemUser varchar(50);
+
+    DECLARE @Cinfo VARBINARY(128)  
+      SELECT @Cinfo = Context_Info()  
+      IF @Cinfo = 0x66666  
+            RETURN 
 
   set @oidTable = 140428928;
   set @table_name = 'PEC';
@@ -313,6 +329,11 @@ begin
   declare @prov tinyint;
   declare @oidTable int;
   declare @golemUser varchar(50);
+
+  DECLARE @Cinfo VARBINARY(128)  
+      SELECT @Cinfo = Context_Info()  
+      IF @Cinfo = 0x66666  
+            RETURN 
 
   set @oidTable = 134448640;
   set @table_name = 'DIPENDENTE';

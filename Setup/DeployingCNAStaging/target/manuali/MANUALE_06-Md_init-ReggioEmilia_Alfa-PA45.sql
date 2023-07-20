@@ -32,6 +32,68 @@ GO
 
 
 
+ 
+create FUNCTION [dbo].[FromNameListToPositionListB](@CLASSE varchar(64), @colupd_nomi varchar(MAX))
+RETURNS varchar(2000)
+AS
+begin
+
+IF (@colupd_nomi is NULL) RETURN NULL
+
+set @colupd_nomi = replace(@colupd_nomi,char(13),'');
+set @colupd_nomi = replace(@colupd_nomi,char(10),'');
+set @colupd_nomi = ltrim(rtrim(@colupd_nomi))+',';
+set @colupd_nomi = replace(@colupd_nomi,',',';');
+set @colupd_nomi = replace(@colupd_nomi,';','  ;  '); 
+
+
+declare @result varchar(2000)
+declare @errori varchar(2000)
+set @result =''
+set @errori =''
+
+SELECT @result = @result + isnull(cast(C.Colid-1 as varchar(12)),'0') + ','
+FROM 
+(SELECT ltrim(rtrim([Value])) as campo, pos  FROM [dbo].[inline_split_me_with_index]( @colupd_nomi  ,';')) I
+left join SYSCOLUMNS C ON C.name = I.campo
+left JOIN SYSOBJECTS O ON C.ID = O.ID 
+WHERE (O.NAME =@CLASSE or O.name is null) 
+order by i.pos
+
+/*
+SELECT   @errori = @errori +  i.campo +','
+FROM 
+(SELECT ltrim(rtrim([Value])) as campo, pos  FROM [dbo].[inline_split_me_with_index]( @colupd_nomi  ,';')) I
+left join SYSCOLUMNS C ON C.name = I.campo
+left JOIN SYSOBJECTS O ON C.ID = O.ID 
+WHERE  O.name is null
+order by i.pos
+
+
+if LEN(@errori)>1 begin
+	set @errori ='campi non trovati:'
+	RAISERROR (  @errori,0,1);
+end 
+
+
+SELECT @result = @result + cast(C.Colid-1 as varchar(12)) + ',' FROM SYSCOLUMNS C
+INNER JOIN SYSOBJECTS O
+ON C.ID = O.ID WHERE O.NAME =@CLASSE
+AND C.NAME IN (SELECT ltrim(rtrim([Value])) FROM [dbo].[inline_split_me_with_index]( @colupd_nomi  ,';'))
+order by C.Colid
+*/
+
+/*
+controllo
+
+
+*/
+
+
+RETURN substring(@result,1,LEN(@result)-1)  
+
+END
+go
 
 
 
@@ -43,35 +105,14 @@ USE [CNAStaging]
 
 DA ESEGUIRE SOLO NEL GIORNO DEL PASSAGGIO DEFINITIVO, non nei giorni precedenti
 
+
+USE [CNAStaging]
 SELECT *  into [dbo].[ZZ_PA45_staging_dipendenze]  FROM [dbo].[PA45_staging_dipendenze]  where PACCO like 'pan%';
 delete  FROM [dbo].[PA45_staging_dipendenze]  where PACCO like 'pan%';
 GO
 
 
 */
-
-
-delete from [dbo].[PA45_staging_pacchi] where pacco in ('BidiPc','BidiPe','BidiCo') ;
-
-INSERT [dbo].[PA45_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (98, N'BidiPc', N'pacco per bidirezionalita pec', N'FILE:PANDORA_PEC.sql', N'Query xml per BIDREZIONALE PEC', N'Pandora.PEC_ENTE')
-GO
-INSERT [dbo].[PA45_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (99, N'BidiPe', N'pacco per bidirezionalita persona', N'FILE:PANDORA_PERSONE_GA.sql', N'Query xml per BIDREZIONALE PERSONA', N'Pandora.PERSONE_GA')
-GO
-INSERT [dbo].[PA45_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (100, N'BidiCo', N'pacco per bidirezionalita colleghi', N'FILE:PANDORA_COLLEGHI2.sql', N'Query xml per BIDREZIONALE COLLEGHI', N'Pandora.COLLEGHI2')
-GO
-
-
-delete from [dbo].[PA45_staging_dipendenze] where pacco in ('BidiPc','BidiPe','BidiCo') ;
-go
-
-INSERT [dbo].[PA45_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'BidiPc', N'PEC', N'*', N'0', N'select {2} as ''@ENTE_OID'',''ENTE'' as ''!ENTE_TABLE?'' , p.oid as ''@PEC_OID'' from ENTE E join pec p on p.ente = e.oid where  p.oid={1} and dbo.Get_SeAgentPWClient(''{6}'') >0', NULL, NULL)
-GO
-INSERT [dbo].[PA45_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'BidiPe', N'PERSONA', N'*', N'0', N'select {1} as ''@PERSONA_OID'',''PERSONA'' as ''!PERSONA_TABLE?'' from persona p where  p.oid={1} and dbo.Get_SeAgentPWClient(''{6}'') >0', NULL, NULL)
-GO
-INSERT [dbo].[PA45_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'BidiPe', N'DATI_INDIRIZZO', N'*', N'0', N'select {3} as ''@PERSONA_OID'',''PERSONA'' as ''!PERSONA_TABLE?'' from persona p join dati_indirizzo di on p.oid=di.persona where   di.oid={1}  and dbo.Get_SeAgentPWClient(''{6}'') >0', '	COD_COMUNE,INDIRIZZO,NUM_CIVICO,CAP,LOCALITA,TOPONIMO', '19,15,17,22,18,16')
-GO
-INSERT [dbo].[PA45_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'BidiCo', N'DIPENDENTE', N'*', N'0', N'WITH X as (select ROW_NUMBER() over (partition by DIPENDENTE.PERSONA, CNA_SISTEMA.OID order by DIPENDENTE.DATA_ASS desc) as InvPos, DIPENDENTE.PERSONA as ''@PERSONA_OID'', ''PERSONA'' as ''!PERSONA_TABLE?'', CNA_SISTEMA.OID as ''@CNA_SISTEMA_OID'' , DIPENDENTE.OID as  ''@DIPENDENTE_OID'' FROM DIPENDENTE join ENTE on ENTE.OID=DIPENDENTE.ENTE join CNA_SISTEMA on CNA_SISTEMA.ENTE=ENTE.OID and CNA_SISTEMA.GESTIONALE = ''P'') select * from X where InvPos=1 and [@DIPENDENTE_OID]={1}', NULL, NULL)
-GO
 
 
 
