@@ -90,7 +90,7 @@ coalesce((select UFF_RIF from ISTANZA where SEDE_TERRIT =  ccpp.COD_UFFICIO), cc
 						union all
 						select 'RP' as _tr, dre.*  from dati_indirizzo dre where persona = ppp.OID and RP=1
 					) A 
-				) AA where _rntr <=1
+				) AA where _rn <=1
 			) AAA where _rn2= 1
 		) di
 
@@ -103,16 +103,16 @@ ppp.E_MAIL as 'PDanagrafiche_id/PDcontatti/email'
 -- Estrazione servizi
 
 from PERSONA ppp
-left join CLIENTE_P ccpp on ccpp.PERSONA = ppp.OID 
---left join INDIPENDENTE ind on ind.PERSONA = ppp.OID 
-where ppp.CODICE is not NULL 
-	  and ppp.OID=@PERSONA_OID -- era !PERSONA_OID?
-	  --and ppp.OID=39867 -- era !PERSONA_OID?
+inner join CLIENTE_P ccpp on ccpp.PERSONA = ppp.OID 
+--left join CLIENTE_P ccpp on ccpp.PERSONA = ppp.OID 
+where ppp.OID= @PERSONA_OID -- era !PERSONA_OID? 
+
+--and ppp.OID=39867 -- era !PERSONA_OID?
       and ppp.CODICE is not NULL 
 			and (
 			(ccpp.PERSONA is not null and isnull(ccpp.FINE_AMMINISTRAZIONE,getdate()) >= DATEADD(year,-1,GETDATE()))
-			or
-			exists (select 1 from INDIPENDENTE ind where ind.PERSONA = ppp.OID  )
+			-- or 
+			--exists (select 1 from INDIPENDENTE ind where ind.PERSONA = ppp.OID  )
 			)
 for xml path('') --,elements xsinil
 ),(

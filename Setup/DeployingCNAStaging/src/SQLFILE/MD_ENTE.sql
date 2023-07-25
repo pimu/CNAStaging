@@ -358,54 +358,54 @@ for xml path('attivita_fiscale_2007_md'),elements,Type) as 'ente/attivita_fiscal
  
  
 
-	,(select tipo as 'tipo'
+	,(select id_insed as 'tipo'
 			,codice_part
 			,id_anagrafica
 			,prog_vr
 			,id_insed as 'cod_indirizzo'
-			,toponimo as 'toponimo'
-			,indirizzo as 'indirizzo'
+			,drp.toponimo as 'toponimo'
+			,drp.indirizzo as 'indirizzo'
 			,rtrim(num_civico) as 'num_civico'
-			,case when codice_comune is not null then codice_comune else '999999' end as 'cod_comune'
-			,localita as 'localita'
-			,localita_estera as 'localita_estera'
+			,	case 
+			when codice_comune is not null then codice_comune
+			else '999999'
+			end  as 'cod_comune'
+			,drp.localita as 'localita'
+			,drp.localita_estera as 'localita_estera'
 			,case when isnull(cod_localita,'')='' then '00' else cod_localita end  as 'cod_localita'
-			,cap as 'cap'
-			,codice_nazione as 'nazione'
-			 ,flag_trasformazione as 'flag_trasformazione'
-			,data_var_indirizzo as 'data_var_indirizzo'	
-			,g.telefono
-			,g.fax
-			,g.cellulare
-			,g.email
-			,case when avp.id_sl_re is not null and avp.id_sl_re=g.id_insed then '1' 
-					else '0' 
-					end as flgre
-			,case when avp.id_df is not null and avp.id_df=g.id_insed then '1' 
-					else '0' 
-					end as flgdf			
-			,case when avp.id_rp is not null and avp.id_rp=g.id_insed then '1' 
-					else '0' 
-			end as flgrp
-			  from (
-	select 'RE' as tipo, av.codice_part,av.id_anagrafica,av.prog_vr,id_insed,toponimo,dreq.indirizzo,num_civico,dreq.codice_comune,dreq.localita,localita_estera,dreq.cap,dreq.codice_nazione,inizio_sl_re  as data_var_indirizzo,dreq.flag_trasformazione ,dreq.Telefono,dreq.fax,dreq.cellulare,dreq.email
-	, lzq1.cod_localita 
-	from anagrafiche_vr av   join dati_indirizzi dreq on av.codice_part=dreq.codice_part and av.id_anagrafica=dreq.id_anagrafica and dreq.id_insed=av.id_sl_re 
-		left join localita lzq1 on dreq.codice_comune=lzq1.cod_comune_riferimento and dreq.localita=lzq1.denominazione and  dreq.localita is not null 
+			,drp.cap as 'cap'
+			,drp.codice_nazione as 'nazione'
+ 			,drp.flag_trasformazione as 'flag_trasformazione'
+			,case when drp.inizio_sl_re is not null then inizio_sl_re
+				  when drp.inizio_df is not null then inizio_df
+					else inizio_rp
+			end  as 'data_var_indirizzo'	
+            ,drp.telefono
+			,drp.fax
+			,drp.cellulare
+			,drp.email
+			, sl_re as flgre
+			,df  as flgdf			
+			,rp  as flgrp
+			 
+	-- select 'RE' as tipo, av.codice_part,av.id_anagrafica,av.prog_vr,id_insed,toponimo,dreq.indirizzo,num_civico,dreq.codice_comune,dreq.localita,localita_estera,dreq.cap,dreq.codice_nazione,inizio_sl_re  as data_var_indirizzo,dreq.flag_trasformazione ,dreq.Telefono,dreq.fax,dreq.cellulare,dreq.email
+	-- , lzq1.cod_localita 
+	-- from anagrafiche_vr av   join dati_indirizzi dreq on av.codice_part=dreq.codice_part and av.id_anagrafica=dreq.id_anagrafica and dreq.id_insed=av.id_sl_re 
+		-- left join localita lzq1 on dreq.codice_comune=lzq1.cod_comune_riferimento and dreq.localita=lzq1.denominazione and  dreq.localita is not null 
 
-	union all
-	select 'DF' as tipo, av.codice_part,av.id_anagrafica,av.prog_vr,id_insed,toponimo,ddf.indirizzo,num_civico,ddf.codice_comune,ddf.localita,localita_estera,ddf.cap,ddf.codice_nazione, inizio_df   as data_var_indirizzo,ddf.flag_trasformazione ,ddf.Telefono,ddf.fax,ddf.cellulare,ddf.email
-	, lzq2.cod_localita 
-	from anagrafiche_vr av  join dati_indirizzi ddf on av.codice_part=ddf.codice_part and av.id_anagrafica=ddf.id_anagrafica and ddf.id_insed=av.id_df
-		left join localita lzq2 on ddf.codice_comune=lzq2.cod_comune_riferimento and ddf.localita=lzq2.denominazione and  ddf.localita is not null 
+	-- union all
+	-- select 'DF' as tipo, av.codice_part,av.id_anagrafica,av.prog_vr,id_insed,toponimo,ddf.indirizzo,num_civico,ddf.codice_comune,ddf.localita,localita_estera,ddf.cap,ddf.codice_nazione, inizio_df   as data_var_indirizzo,ddf.flag_trasformazione ,ddf.Telefono,ddf.fax,ddf.cellulare,ddf.email
+	-- , lzq2.cod_localita 
+	-- from anagrafiche_vr av  join dati_indirizzi ddf on av.codice_part=ddf.codice_part and av.id_anagrafica=ddf.id_anagrafica and ddf.id_insed=av.id_df
+		-- left join localita lzq2 on ddf.codice_comune=lzq2.cod_comune_riferimento and ddf.localita=lzq2.denominazione and  ddf.localita is not null 
 
-	union all
-	select 'RP' as tipo, av.codice_part,av.id_anagrafica,av.prog_vr,id_insed,toponimo,drp.indirizzo,num_civico,drp.codice_comune,drp.localita,localita_estera,drp.cap,drp.codice_nazione, inizio_rp  as data_var_indirizzo,drp.flag_trasformazione ,drp.Telefono,drp.fax,drp.cellulare,drp.email
-	,lzq3.cod_localita 
-	from anagrafiche_vr av  join dati_indirizzi drp on av.codice_part=drp.codice_part and av.id_anagrafica=drp.id_anagrafica and drp.id_insed=av.id_rp
+	-- union all
+	-- select 'RP' as tipo, av.codice_part,av.id_anagrafica,av.prog_vr,id_insed,toponimo,drp.indirizzo,num_civico,drp.codice_comune,drp.localita,localita_estera,drp.cap,drp.codice_nazione, inizio_rp  as data_var_indirizzo,drp.flag_trasformazione ,drp.Telefono,drp.fax,drp.cellulare,drp.email
+	-- ,lzq3.cod_localita 
+	from  dati_indirizzi drp 
 		left join localita lzq3 on drp.codice_comune=lzq3.cod_comune_riferimento and drp.localita=lzq3.denominazione and  drp.localita is not null 
-
-	) as g where g.codice_part=avp.codice_part and g.id_anagrafica=avp.id_anagrafica and g.prog_vr=avp.prog_vr
+        where drp.codice_part=avp.codice_part and drp.id_anagrafica=avp.id_anagrafica -- and g.prog_vr=av.prog_vr
+	 --where g.codice_part=avp.codice_part and g.id_anagrafica=avp.id_anagrafica 
 	  for xml path('indirizzo_i'), Type, elements)
 
 	 from indipendenti i  join anagrafiche_id api  on api.id_anagrafica=i.id_indipendente and api.tipo_soggetto='P' and i.codice_part=api.codice_part
