@@ -49,9 +49,11 @@ function Archivia_Distribuisci {
         $cStr1 = "sc.exe " + $bbbroker + " stop " + "CnaStagingForPandora_" + $acE + ".service"
         Add-Content -Path $destips1 -Value $cStr1
     }
-    foreach ($acE in $acElencoProvince) {
-        $cStr1 = "sc.exe " + $bbbroker + " start " + "CnaStagingForPandora_" + $acE + ".service"
-        Add-Content -Path $destips1 -Value $cStr1
+    for ($num = 1 ; $num -le 2 ; $num++){    
+        foreach ($acE in $acElencoProvince) {
+            $cStr1 = "sc.exe " + $bbbroker + " start " + "CnaStagingForPandora_" + $acE + ".service"
+            Add-Content -Path $destips1 -Value $cStr1
+        }
     }
 
     Invoke-Item $destips1

@@ -48,6 +48,7 @@
 										<xs:element name="nota1" type="xs:string" />
 										<xs:element name="nota2" type="xs:string" />
 										<xs:element name="nota3" type="xs:string" />
+										<xs:element name="fine_amministrazione" type="xs:date" />
 										<xs:element name="fine_cliente_p" type="xs:date" />
 										<xs:element name="delega_cassetto_fiscale" type="xs:int" /> <!-- ######## bit -->
 										<xs:element name="data_attivazione_cassetto_fisc" type="xs:dateTime" />
@@ -73,6 +74,7 @@
 													<xs:element name="cod_comune" type="xs:string" />
 													<xs:element name="localita" type="xs:string" />
 													<xs:element name="localita_estera" type="xs:string" /> <!--  va in localita quando estero -->
+													<xs:element name="cod_localita" type="xs:string" />
 													<xs:element name="cap" type="xs:string" />
 													<xs:element name="nazione" type="xs:string" /> <!--  varchar3 -->
 													<xs:element name="flag_trasformazione" type="xs:string" />
@@ -106,6 +108,7 @@
 													<xs:element name="sc_motivo_inizio" type="xs:string" />
 													<xs:element name="sc_motivo_fine" type="xs:string" />
 													<xs:element name="a_cura_di_sc" type="xs:string" />
+													<xs:element name="a_cura_di_sc_back" type="xs:string" />
 													<xs:element name="tipo_servizio" type="xs:string" />
 													<xs:element name="tipo_compenso" type="xs:string" />
 													<xs:element name="campo_prov" type="xs:string" />
@@ -115,6 +118,8 @@
 													<xs:element name="prov_dec1" type="xs:string" />
 													<xs:element name="prov_dec2" type="xs:string" />
 													<xs:element name="email" type="xs:string" />
+													<xs:element name="stato_servizio" type="xs:string" />
+													<xs:element name="presentatore_alternativo" type="xs:string" />
 													<xs:element name="riferimento_commerciale" type="xs:string" />
 													<xs:element name="codice_raggr_fatt" type="xs:string" /> <!-- 20 caratteri x ROMA   -->
 													<xs:element name="descr_raggr_fatt" type="xs:string" /> <!-- 240 caratteri x ROMA   -->
@@ -150,6 +155,29 @@
 													<xs:element name="procura" type="xs:string" /> <!-- 2 caratteri -->
 													<xs:element name="canone_omaggio" type="xs:string" /> <!-- bit -->
 													<xs:element name="pubblicazione_ri_omaggio" type="xs:string" /> <!-- bit -->
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+
+							<xs:element name="privacy">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element maxOccurs="unbounded" name="dati_privacy_persona_md">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="codice_azienda" type="xs:string" />
+													<xs:element name="inizio" type="xs:date" />
+													<xs:element name="fine" type="xs:date" />
+													<xs:element name="consenso" type="xs:string" />
+													<xs:element name="md_flag_trattamento_196" type="xs:string" />
+													<xs:element name="md_flag_mkt" type="xs:string" />
+													<xs:element name="md_flag_diffusione_internet" type="xs:string" />
+													<xs:element name="md_flag_comunic_altri_soci" type="xs:string" />
+													<xs:element name="informativa" type="xs:string" />
+													<xs:element name="id_pandora" type="xs:string" />
 												</xs:sequence>
 											</xs:complexType>
 										</xs:element>

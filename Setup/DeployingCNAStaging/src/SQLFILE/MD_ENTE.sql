@@ -134,7 +134,7 @@ end as 'ente/cliente_cna/fd'
 ,inf.autotrasp_portata_carrozz_sec as 'ente/impresa/autotrasportatore/portata_carroz_sec'
 ,inf.autotrasp_totale_portata as 'ente/impresa/autotrasportatore/totale_portata'
 ,case when av.numero_cciaa is null and inf.autotrasp_inizio is null then null else inf.autotrasp_trasporti_internazionali end as 'ente/impresa/autotrasportatore/trasporti_internazionali'
-,inf.autotrasp_trasporti_internazionali as 'ente/impresa/autotrasportatore/trasporti_internazionali'
+--,inf.autotrasp_trasporti_internazionali as 'ente/impresa/autotrasportatore/trasporti_internazionali'
 ,inf.autotrasp_tipo_carrozzeria_prev as 'ente/impresa/autotrasportatore/tipo_carrozzeria_prev'
 ,inf.autotrasp_tipo_carrozzeria_sec as 'ente/impresa/autotrasportatore/tipo_carrozzeria_sec'
 ,inf.autotrasp_rinnovo_iscriz_albo as 'ente/impresa/autotrasportatore/rinnovo_iscriz_albo'
@@ -227,6 +227,11 @@ select
 ,dre.inizio_up as 'inizio_up'
 ,dre.fine_up as 'fine_up'
 
+,case when dre.fine_sc is null then dre.up else 0 end      as 'sc'
+,dre.inizio_sc as 'inizio_sc'
+,dre.fine_sc as 'fine_sc'
+
+
 , (select min(iis) from (select dre.inizio_sl_re  as iis union select dre.inizio_df union select dre.inizio_ue union select dre.inizio_rp union select dre.inizio_ul union select dre.inizio_up) as q1) as 'sede_chiusa_inizio'
 , (select max(iiq) from (select dre.fine_sl_re  as iiq union select dre.fine_df union select dre.fine_ue union select dre.fine_rp union select dre.fine_ul union select dre.fine_up) as q2) as 'sede_chiusa_fine'
 
@@ -234,6 +239,7 @@ select
 , case when za1vo.id_df = dre.id_insed then 1 else 0 end as df_attuale
 , case when za1vo.id_ue = dre.id_insed then 1 else 0 end as ue_attuale
 , case when za1vo.id_rp = dre.id_insed then 1 else 0 end as rp_attuale
+
  
 ,dre.flag_trasformazione  as 'flag_trasformazione'
 ,case when isnull(lza1.cod_localita,'')='' then '00' else lza1.cod_localita end  as 'cod_localita'
