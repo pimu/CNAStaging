@@ -1,7 +1,7 @@
 select cast(coalesce(( 
 --select (
 select ai.codice as 'ente/cod'
-,'2023.05.23' as 'ente/ver_mdpand'
+,'2023.08.01' as 'ente/ver_mdpand'
 ,av.codice_natura_giuridica as 'ente/natura_giuridica'
 ,ai.sigla as 'ente/sigla'
 ,ai.data_inizio_iva as 'ente/data_ini_attiv_iva'
@@ -232,8 +232,8 @@ select
 ,dre.fine_sc as 'fine_sc'
 
 
-, (select min(iis) from (select dre.inizio_sl_re  as iis union select dre.inizio_df union select dre.inizio_ue union select dre.inizio_rp union select dre.inizio_ul union select dre.inizio_up) as q1) as 'sede_chiusa_inizio'
-, (select max(iiq) from (select dre.fine_sl_re  as iiq union select dre.fine_df union select dre.fine_ue union select dre.fine_rp union select dre.fine_ul union select dre.fine_up) as q2) as 'sede_chiusa_fine'
+, (select min(iis) from (select dre.inizio_sl_re  as iis union select dre.inizio_df union select dre.inizio_ue union select dre.inizio_rp union select dre.inizio_ul union select dre.inizio_up union select dre.inizio_sc) as q1) as 'sede_chiusa_inizio'
+, (select max(iiq) from (select dre.fine_sl_re  as iiq union select dre.fine_df union select dre.fine_ue union select dre.fine_rp union select dre.fine_ul union select dre.fine_up union select dre.fine_sc) as q2) as 'sede_chiusa_fine'
 
 , case when za1vo.id_sl_re = dre.id_insed then 1 else 0 end as sl_attuale
 , case when za1vo.id_df = dre.id_insed then 1 else 0 end as df_attuale
