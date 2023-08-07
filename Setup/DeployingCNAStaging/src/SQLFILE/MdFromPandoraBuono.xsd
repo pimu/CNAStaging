@@ -26,6 +26,7 @@
 							<xs:element name="telefono_sec" type="xs:string" />
 							<xs:element name="cellulare_sec" type="xs:string" />
 							<xs:element name="email_sec" type="xs:string" />
+							<xs:element name="sito_internet" type="xs:string" />
 							<xs:element name="sezione" type="xs:string" />
 
 							<xs:element name="tipo_ini_attiv" type="xs:string" />
@@ -353,6 +354,7 @@
 													<xs:element name="rp" type="xs:string" /> <!-- ######## bit -->
 													<xs:element name="ul" type="xs:string" /> <!-- ######## bit -->
 													<xs:element name="up" type="xs:string" /> <!-- ######## bit -->
+													<xs:element name="sc" type="xs:string" /> <!-- ######## bit -->
 
 													<xs:element name="data_ins" type="xs:date" />
 													 

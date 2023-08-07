@@ -1,7 +1,7 @@
 select cast(coalesce((
 select 
 	 ai.codice as 'pers/codice'  
-	,'3.2022.03.25' as 'pers/ver_mdpand'
+	,'2023.03.13' as 'pers/ver_mdpand'
 	,av.codice_fiscale as 'pers/cod_fiscale'
 	,ai.cognome as 'pers/cognome'
 	,ai.nome as 'pers/nome'
@@ -16,7 +16,7 @@ select
 	,ai.cas_prev_data_ritiro_delega as 'pers/data_ritiro_delega' -- fine cassetto prevvidenziale
 	,ainf.desc_attiv_complessiva as 'pers/desc_attiv_complessiva' -- inizio documento di riconoscimento
 	,ainf.doc_ric_tipo as 'pers/tipo_doc_riconoscimento'
-	,ainf.doc_ric_numero as 'pers/numero_doc_riconoscimento'
+	,rtrim(ainf.doc_ric_numero) as 'pers/numero_doc_riconoscimento'
 	,ainf.doc_ric_data_rilascio as 'pers/dt_rilascio_doc_riconoscimento'
 	,ainf.doc_ric_data_scadenza as 'pers/dt_fine_doc_riconoscimento'
 	,ainf.doc_ric_localita_nascita as 'pers/localita_nascita'
@@ -38,12 +38,18 @@ select
 
 	,ainf.titolo_studio as 'pers/titolo_studio'
 	,ainf.comune_nazionalita as 'pers/comune_nazionalita'
+	,(select top 1 codice_istat from nazioni nn where nn.codice_nazione=ainf.comune_nazionalita) as 'pers/comune_nazionalita_istat'
 	,ainf.data_scad_permesso_soggiorno as 'pers/data_scad_permesso_soggiorno'
-    , SUBSTRING( ai.note, 1, 80) as 'pers/nota'
+    ,ai.nota_persona as 'pers/nota_persona'
     ,(select top 1 codice from lista_valori lv where lv.id_lista_valori=ainf.id_invio_posta and lv.nome_campo='invio_posta' and lv.codice_part=av.codice_part) as 'pers/invio_posta'
-	, SUBSTRING( ai.note, 81, 80) as 'pers/clientep/nota_1'
-	, SUBSTRING( ai.note, 161, 80) as 'pers/clientep/nota_2'
-    , av.data_cessazione_servizi as  'pers/clientep/fine_cliente_p'
+	, left(ai.nota1,80) as 'pers/clientep/nota1'
+    , left(ai.nota2,80) as 'pers/clientep/nota2'
+	, left(ai.nota3,80) as 'pers/clientep/nota3'
+	,av.data_fine_validita as 'pers/clientep/fine_amministrazione'
+    ,av.data_cessazione_servizi as  'pers/clientep/fine_cliente_p'
+    ,ainf.cas_fisc_delega as 'pers/clientep/delega_cassetto_fiscale'
+    ,ainf.cas_fisc_data_attivazione as 'pers/clientep/data_attivazione_cassetto_fisc'
+    ,ainf.cas_fisc_data_revoca as 'pers/clientep/data_revoca_cassetto_fiscale'
 
 
 	,isnull(av.cod_ufficio_principale ,(select top 1 sc.codice_sede  from servizi_comprati sc
@@ -55,43 +61,55 @@ select
  , isnull(ai.inizio_cliente, CAST('1888-11-11' as datetime) ) as 'pers/clientep/ini_cliente'
 
 -- dati indirizzo
-	,(select tipo as 'tipo'
+	,(select 
+		     id_insed as 'tipo'
 			,codice_part
 			,id_anagrafica
 			,prog_vr
 			,id_insed as 'cod_indirizzo'
-			,toponimo as 'toponimo'
-			,indirizzo as 'indirizzo'
-			,num_civico as 'num_civico'
+			,drp.toponimo as 'toponimo'
+			,drp.indirizzo as 'indirizzo'
+			,rtrim(num_civico) as 'num_civico'
 			,	case 
 			when codice_comune is not null then codice_comune
 			else '999999'
 			end  as 'cod_comune'
-			,localita as 'localita'
-			,localita_estera as 'localita_estera'
-			,cap as 'cap'
-			,codice_nazione as 'nazione'
- 			,flag_trasformazione as 'flag_trasformazione'
-			,data_var_indirizzo as 'data_var_indirizzo'	
-            ,g.telefono
-			,g.fax
-			,g.cellulare
-			,g.email
-			  from (
-	select 'RE' as tipo, av.codice_part,av.id_anagrafica,av.prog_vr,id_insed,toponimo,dre.indirizzo,num_civico,dre.codice_comune,dre.localita,localita_estera,dre.cap,dre.codice_nazione,inizio_sl_re  as data_var_indirizzo,dre.flag_trasformazione ,dre.Telefono,dre.fax,dre.cellulare,dre.email
-	from anagrafiche_vr av   join dati_indirizzi dre on av.codice_part=dre.codice_part and av.id_anagrafica=dre.id_anagrafica
-	and dre.id_insed=av.id_sl_re 
-	union all
-	select 'DF' as tipo, av.codice_part,av.id_anagrafica,av.prog_vr,id_insed,toponimo,ddf.indirizzo,num_civico,ddf.codice_comune,ddf.localita,localita_estera,ddf.cap,ddf.codice_nazione, inizio_df   as data_var_indirizzo,ddf.flag_trasformazione ,ddf.Telefono,ddf.fax,ddf.cellulare,ddf.email
-	from anagrafiche_vr av  join dati_indirizzi ddf on av.codice_part=ddf.codice_part and av.id_anagrafica=ddf.id_anagrafica
-	and ddf.id_insed=av.id_df
-	union all
-	select 'RP' as tipo, av.codice_part,av.id_anagrafica,av.prog_vr,id_insed,toponimo,drp.indirizzo,num_civico,drp.codice_comune,drp.localita,localita_estera,drp.cap,drp.codice_nazione, inizio_rp  as data_var_indirizzo,drp.flag_trasformazione ,drp.Telefono,drp.fax,drp.cellulare,drp.email
-	from anagrafiche_vr av  join dati_indirizzi drp on av.codice_part=drp.codice_part and av.id_anagrafica=drp.id_anagrafica
-	and drp.id_insed=av.id_rp
-	) as g where g.codice_part=av.codice_part and g.id_anagrafica=av.id_anagrafica and g.prog_vr=av.prog_vr
+			,drp.localita as 'localita'
+			,drp.localita_estera as 'localita_estera'
+			,case when isnull(cod_localita,'')='' then '00' else cod_localita end  as 'cod_localita'
+			,drp.cap as 'cap'
+			,drp.codice_nazione as 'nazione'
+ 			,drp.flag_trasformazione as 'flag_trasformazione'
+			,case when drp.inizio_sl_re is not null then inizio_sl_re
+				  when drp.inizio_df is not null then inizio_df
+					else inizio_rp
+			end  as 'data_var_indirizzo'	
+            ,drp.telefono
+			,drp.fax
+			,drp.cellulare
+			,drp.email
+			, sl_re as flgre
+			,df  as flgdf			
+			,rp  as flgrp
+			  
+	--select 'RE' as tipo, av.codice_part,av.id_anagrafica,av.prog_vr,id_insed,toponimo,dre.indirizzo,num_civico,dre.codice_comune,dre.localita,localita_estera,dre.cap,dre.codice_nazione,inizio_sl_re  as data_var_indirizzo,dre.flag_trasformazione ,dre.Telefono,dre.fax,dre.cellulare,dre.email
+	--, lzq1.cod_localita 
+	--from anagrafiche_vr av   join dati_indirizzi dre on av.codice_part=dre.codice_part and av.id_anagrafica=dre.id_anagrafica	and dre.id_insed=av.id_sl_re 
+	--	left join localita lzq1 on dre.codice_comune=lzq1.cod_comune_riferimento and dre.localita=lzq1.denominazione and  dre.localita is not null 
+	--union all
+	--select 'DF' as tipo, av.codice_part,av.id_anagrafica,av.prog_vr,id_insed,toponimo,ddf.indirizzo,num_civico,ddf.codice_comune,ddf.localita,localita_estera,ddf.cap,ddf.codice_nazione, inizio_df   as data_var_indirizzo,ddf.flag_trasformazione ,ddf.Telefono,ddf.fax,ddf.cellulare,ddf.email
+	--, lzq2.cod_localita 
+	--from anagrafiche_vr av  join dati_indirizzi ddf on av.codice_part=ddf.codice_part and av.id_anagrafica=ddf.id_anagrafica	and ddf.id_insed=av.id_df
+	--	left join localita lzq2 on ddf.codice_comune=lzq2.cod_comune_riferimento and ddf.localita=lzq2.denominazione and  ddf.localita is not null 
+	--union all
+	--select 'RP' as tipo, av.codice_part,av.id_anagrafica,av.prog_vr,id_insed,toponimo,drp.indirizzo,num_civico,drp.codice_comune,drp.localita,localita_estera
+	--,drp.cap,drp.codice_nazione, inizio_rp  as data_var_indirizzo,drp.flag_trasformazione ,drp.Telefono,drp.fax,drp.cellulare,drp.email
+	--, lzq3.cod_localita 
+	from  dati_indirizzi drp 
+left join localita lzq3 on drp.codice_comune=lzq3.cod_comune_riferimento and drp.localita=lzq3.denominazione and  drp.localita is not null 
+	where drp.codice_part=av.codice_part and drp.id_anagrafica=av.id_anagrafica -- and g.prog_vr=av.prog_vr
 	  for xml path('indirizzo_i'), Type, elements) as 'pers/indirizzi'
-
+	  
 	  	-- servizi comprati
 ,(select 
 	s1.codice as 'codice_servizio' 
@@ -107,18 +125,24 @@ select
 	,case when sc1.id_motivo_fine is not null then (select lv.codice from lista_valori lv where nome_campo='sc_motivo_fine' and id_lista_valori=sc1.id_motivo_fine)
 		else null
 	end  as 'sc_motivo_fine'
-	,sc1.campo_prov as 'campo_prov'
-	,sc1.campo_prov_2 as 'campo_prov_2'
-	, sc1.nota_prov as 'nota_prov'
-	,sc1.nota_prov_2 as 'nota_prov_2'
+	,left(sc1.campo_prov,20) as 'campo_prov'
+	,left(sc1.campo_prov_2,40) as 'campo_prov_2'
+	,left(sc1.nota_prov,150) as 'nota_prov'
+	,left(sc1.nota_prov_2,256) as 'nota_prov_2'
 	,sc1.dec_prov  as 'prov_dec1'
 	,sc1.dec_prov_2 as 'prov_dec2' 
 	,sc1.codice_segmento as 'tipo_servizio'
+	,sc1.codice_azienda_erogante as 'codice_azienda_erogante'
 	,sc1.tipo_compenso as 'tipo_compenso'
 	,RF.codice as 'codice_raggr_fatt'
 	,RF.descrizione as 'descr_raggr_fatt'
+	,sc1.email as 'email'
+	,sc1.stato_servizio as 'stato_servizio'
+	,sc1.presentatore_alternativo as 'presentatore_alternativo'
 	,case when tcd.descrizione is not null then tcd.descrizione
 		  else sc1.a_cura_di end as 'a_cura_di_sc'
+	,case when tcdb.descrizione is not null then tcdb.descrizione
+		  else sc1.a_cura_di_back end as 'a_cura_di_sc_back'
 	--,(select codice from lista_valori lv where lv.id_lista_valori=sc1.id_motivo_inizio) as 'motivo_inizio_servizio'
 	--,(select codice from lista_valori lv where lv.id_lista_valori=sc1.id_motivo_fine) as 'motivo_fine_servizio'
 	,sc1.riferimento_commerciale as 'riferimento_commerciale'
@@ -131,12 +155,46 @@ select
 	join servizi s1 on s1.codice_part=sc1.codice_part and s1.id_servizio=so1.id_servizio and sc1.id_servizio=s1.id_servizio
 	left join centri_gestionali CG on sc1.codice_part=cg.codice_part and sc1.id_centro_gest=cg.id_centro_gest
 	left join [tab_cura_di] tcd on tcd.codice_part=sc1.codice_part and sc1.codice_cura_di=tcd.[codice_cura_di]
+	left join [tab_cura_di] tcdb on tcdb.codice_part=sc1.codice_part and sc1.codice_cura_di_back=tcdb.[codice_cura_di]
 	left JOIN raggruppamenti_fatture RF ON sc1.id_raggruppamento_fatture=RF.id_raggruppamento 
 	   AND sc1.codice_azienda_erogante=RF.codice_azienda 	AND sc1.codice_part=RF.codice_part
+	   AND NOT(sc1.codice_part ='45' and sc1.codice_azienda_erogante ='G1014502')
 
 where  sc1.codice_part=ai.codice_part and sc1.id_cliente=ai.id_anagrafica  and sc1.id_md is not null
 for xml path('dati_servizio_comprato'),elements ,Type) as 'pers/servizi_comprati'
 	
+
+--privacy
+,(
+	SELECT 
+		codice_azienda
+	,inizio
+	,fine
+	,(select top 1 codice from lista_valori lv where lv.id_lista_valori=py.id_consenso and lv.nome_campo='consenso' and lv.codice_part=py.codice_part) as 'consenso'
+	,md_flag_trattamento_196
+	,md_flag_mkt
+	,md_flag_diffusione_internet
+	,md_flag_comunic_altri_soci
+	--,(select top 1 codice from lista_valori lv where lv.id_lista_valori=py.informativa and lv.nome_campo='informativa' and lv.codice_part=py.codice_part) as 'informativa'
+	,informativa 
+	,id_pandora
+
+	FROM privacy py
+	where ai.codice_part = py.codice_part and ai.id_anagrafica = py.id_anagrafica  --and  ai.codice = py.codice_azienda
+for xml path('dati_privacy_persona_md'), elements,Type) as 'pers/privacy'
+
+
+,(
+	select distinct  t1.codice_cura_di as id_cura_di, t1.codice_cura_di, t1.descrizione,t1.inizio,t1.fine,t1.uff,t1.cod  from (
+	select codice_cura_di ,a_cura_di,'SERVIZI_COMPRATI' as origine from servizi_comprati  where codice_part=ai.codice_part and id_cliente=ai.id_anagrafica
+	union all
+	select codice_cura_di_back ,a_cura_di_back,'SERVIZI_COMPRATI' as xorigine from servizi_comprati  where codice_part=ai.codice_part and id_cliente=ai.id_anagrafica
+	union all
+	select codice_cura_di ,a_cura_di,'ANAGRAFICHE_INF' as origine from anagrafiche_inf  where codice_part=ai.codice_part and id_anagrafica=ai.id_anagrafica
+	)aaa_curadi
+	left join tab_cura_di t1 on aaa_curadi.codice_cura_di = t1.codice_cura_di 
+	where t1.codice_part is not null
+for xml path('dati_tab_cura_di_blb'),elements,Type) as 'pers/tab_cura_di_blb'
 
 --pec
  ,(
@@ -171,8 +229,8 @@ for xml path('dati_pec_md'),elements,Type) as 'pers/pec_md'
  from  anagrafiche_id ai join anagrafiche_vr av
  on ai.codice_part=av.codice_part and ai.id_anagrafica=av.id_anagrafica and ai.prog_vr_corr=av.prog_vr
  join anagrafiche_inf ainf on ainf.codice_part=ai.codice_part and ainf.id_anagrafica =ai.id_anagrafica
- left join contatti cc on cc.codice_part=ai.codice_part and cc.id_anagrafica=ai.id_anagrafica
- where ai.tipo_soggetto='P' and ai.tipo_ente='P' -- and so.id_md is not null
+  left join ( select cc2.*, row_number() over (partition by id_anagrafica  order by flag_default desc ) as rncc2   from contatti cc2 ) cc on cc.codice_part=ai.codice_part and cc.id_anagrafica=ai.id_anagrafica and rncc2 =1
+  where ai.tipo_soggetto='P' and ai.tipo_ente='P' -- and so.id_md is not null
 -- and ai.id_anagrafica = 99255
  and ai.id_anagrafica=@id_anagrafica and  ai.codice_part=@codice_part
  
