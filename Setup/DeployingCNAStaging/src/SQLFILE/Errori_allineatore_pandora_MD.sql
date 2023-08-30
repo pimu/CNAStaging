@@ -3,7 +3,7 @@ go
 
  
 declare @sql varchar(max) = '
-	declare @giorni int = 3;
+	declare @giorni int = 7;
 
 with aa  as (
 	select 
@@ -19,7 +19,7 @@ with aa  as (
 	from aa 
 	CROSS APPLY(SELECT CAST(REPLACE(aa.log_context,''encoding="UTF-8"'',''encoding="UTF-16"'') AS XML) ActionXml) A
  ), bb as (
-select  ab.*, isnull(isnull(ente.cod,persona.CODICE),isnull(Codice_xml,CODICEP_xml)) as Cod  from  ab 
+select  ab.*, isnull(isnull(Codice_xml,CODICEP_xml),isnull(ente.cod,persona.CODICE)) as Cod  from  ab 
 	left join $DB$.ente on ab.oid_xml = ente.oid
 	left join $DB$.persona on ab.oid_xml = persona.oid
   where l640log_context like ''%blob%''
@@ -69,6 +69,15 @@ select * from @t order by 1,2 desc;
  
 
 /*
+use md_pp44
+select * from neb.integration_service_log where log_id = 20452
+
+select * from persona where codice = 'AP011350'
+
+
+
+
+
 CREATE PROCEDURE _ExecSql(
 	@prov char(4),
 	@sql varchar(max)

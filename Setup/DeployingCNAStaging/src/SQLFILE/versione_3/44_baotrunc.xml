@@ -1,0 +1,66 @@
+<blob ambiente="ALFA" classe="anagrafiche_id" data_creazione="2023-08-08T11:57:57" provincia="44"
+    rootpacco="ente" tipoevento="U" tipoxml="Md.Ente" utente="CNAStaging">
+    <ente>
+        <cod>AP0005045</cod>
+        <ver_mdpand>2023.08.01</ver_mdpand>
+        <natura_giuridica>015</natura_giuridica>
+        <tipo_anagrafica>F</tipo_anagrafica>
+        <cod_fiscale>VCCNNA49A50F930B</cod_fiscale>
+        <partita_iva>01850090364</partita_iva>
+        <ragione_sociale>VACCARI ANNA</ragione_sociale>
+        <omo_codice>0</omo_codice>
+        <start_up>0</start_up>
+        <solo_iscritto_cciaa>0</solo_iscritto_cciaa>
+        <no_impresa>0</no_impresa>
+        <codice_lingua>I</codice_lingua>
+        <cliente_cna>
+            <cod_ufficio>002</cod_ufficio>
+            <ini_cliente>2022-01-01T00:00:00</ini_cliente>
+            <data_inizio_validita>2012-01-01</data_inizio_validita>
+            <delega_cassetto_fiscale>0</delega_cassetto_fiscale>
+            <delega_fatture_elettroniche>0</delega_fatture_elettroniche>
+            <conai_importatore>0</conai_importatore>
+            <conai_esportatore>0</conai_esportatore>
+            <conai_produttore>0</conai_produttore>
+            <conai_utilizzatore>0</conai_utilizzatore>
+        </cliente_cna>
+        <sedi_attuali_md>
+            <dati_attuali_sedi>
+                <cod_insed>1</cod_insed>
+                <toponimo>VIA </toponimo>
+                <indirizzo>MAVORA </indirizzo>
+                <num_civico>4/9</num_civico>
+                <cod_comune>036027</cod_comune>
+                <cap>41015</cap>
+                <nazione>ITA</nazione>
+                <recapito_dmag>0</recapito_dmag>
+                <sede_fondo_dmag>0</sede_fondo_dmag>
+                <sl>1</sl>
+                <inizio_sl>1900-01-01T00:00:00</inizio_sl>
+                <df>0</df>
+                <ue>0</ue>
+                <rp>0</rp>
+                <ul>0</ul>
+                <up>0</up>
+                <sc>0</sc>
+                <sede_chiusa_inizio>1900-01-01T00:00:00</sede_chiusa_inizio>
+                <sl_attuale>1</sl_attuale>
+                <df_attuale>0</df_attuale>
+                <ue_attuale>0</ue_attuale>
+                <rp_attuale>0</rp_attuale>
+                <cod_localita>00</cod_localita>
+            </dati_attuali_sedi>
+        </sedi_attuali_md>
+        <servizi_comprati>
+            <dati_servizio_comprato>
+                <codice_servizio>FS0001</codice_servizio>
+                <id_servizio_offerto>000285</id_servizio_offerto>
+                <id_servizio_comprato>A07728</id_servizio_comprato>
+                <inizio_servizio>2022-01-01</inizio_servizio>
+                <coduff_servcomp>002</coduff_servcomp>
+                <codice_azienda_erogante>02409720</codice_azienda_erogante>
+                <produzione_elaborati_fine_anno>0</produzione_elaborati_fine_anno>
+            </dati_servizio_comprato>
+        </servizi_comprati>
+    </ente>
+</blob>
