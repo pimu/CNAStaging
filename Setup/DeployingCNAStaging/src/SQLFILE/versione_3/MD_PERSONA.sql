@@ -150,6 +150,9 @@ left join localita lzq3 on drp.codice_comune=lzq3.cod_comune_riferimento and drp
 		   else null
 	end as 'cod_impresa_rifer'
 	,sc1.produzione_elaborati_fine_anno as 'produzione_elaborati_fine_anno'
+	,case 
+		when (select valore_iniziale from configurazioni where chiave='anagrafiche.gestoreAnagrafico.dataPerAntiricGestionePandora') = 1 then sc1.data_incarico_antiriciclaggio
+	end as 'data_incarico_antiriciclaggio' -- work in progress
 	from servizi_comprati sc1
 	join servizi_offerti so1 on so1.codice_part=sc1.codice_part and so1.id_servizio_off=sc1.id_servizio_off  and so1.id_md > '000000'-- i servizi di default hanno id_md = '000000'   
 	join servizi s1 on s1.codice_part=sc1.codice_part and s1.id_servizio=so1.id_servizio and sc1.id_servizio=s1.id_servizio

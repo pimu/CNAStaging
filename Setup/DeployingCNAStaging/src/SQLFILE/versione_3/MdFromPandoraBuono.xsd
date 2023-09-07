@@ -23,6 +23,10 @@
 							<xs:element name="fax" type="xs:string" />
 							<xs:element name="cellulare" type="xs:string" />
 							<xs:element name="email" type="xs:string" />
+							<xs:element name="telefono_sec" type="xs:string" />
+							<xs:element name="cellulare_sec" type="xs:string" />
+							<xs:element name="email_sec" type="xs:string" />
+							<xs:element name="sito_internet" type="xs:string" />
 							<xs:element name="sezione" type="xs:string" />
 
 							<xs:element name="tipo_ini_attiv" type="xs:string" />
@@ -50,6 +54,9 @@
 							<xs:element name="cod_attiv_istat_2007_ter" type="xs:string" />
 							<xs:element name="cod_attiv_istat_2007_quarta" type="xs:string" />
 							<xs:element name="cod_attiv_sind_sec" type="xs:string" />
+							<xs:element name="cod_attiv_sind_ter" type="xs:string" />
+							<xs:element name="cod_attiv_sind_quarta" type="xs:string" />
+
 							<xs:element name="codice_lingua" type="xs:string" />  <!-- ######## attenzione a gestire I che annulla il campo -->
 							
 							
@@ -71,7 +78,10 @@
 										<xs:element name="motivo_chiusura" type="xs:string" /> <!-- ######## 	[MOTIVO_CHIUSURA] [char](2) NULL, -->
 										<xs:element name="codice_cura_di" type="xs:string" /> <!-- ########## 202103 tab_cura_di varchar240 -->
 										<xs:element name="a_cura_di" type="xs:string" /> <!-- ########## 202103 tab_cura_di varchar240 -->
-										<xs:element name="nota_1_2_3" type="xs:string" /> <!-- da nota_1_2_3 	[NOTA_1][NOTA_2][NOTA_3] [varchar](80) NULL, -->
+										 
+										<xs:element name="nota1" type="xs:string" />
+										<xs:element name="nota2" type="xs:string" />
+										<xs:element name="nota3" type="xs:string" />
 										<xs:element name="data_inizio_validita" type="xs:date" /> <!-- ######## obbligat -->
 										<xs:element name="data_fine_validita" type="xs:date" />
 
@@ -94,7 +104,11 @@
 										<xs:element name="conai_esportatore" type="xs:int" /> <!-- ######## bit -->
 										<xs:element name="conai_produttore" type="xs:int" /> <!-- ######## bit -->
 										<xs:element name="conai_utilizzatore" type="xs:int" /> <!-- ######## bit -->
-
+										<xs:element name="email_fatturazione" type="xs:string" />
+										<xs:element name="settore_adesione" type="xs:string" />
+										<xs:element name="canale_informativo" type="xs:string" />
+										<xs:element name="fd" type="xs:string" />
+										
 									</xs:sequence>
 								</xs:complexType>
 							</xs:element>
@@ -142,6 +156,8 @@
 													<xs:element name="data_cessaz_aa" nillable="true" type="xs:date" />
 													<xs:element name="data_delibera_cessaz_albo_aa" nillable="true" type="xs:date" />
 													<xs:element name="data_domanda_iscr_aa" nillable="true" type="xs:date" />
+													<xs:element name="classificazione_mestiere_aa" type="xs:string" />
+													<xs:element name="motivo_cessaz_aa" nillable="true" type="xs:string" />
 												</xs:sequence>
 											</xs:complexType>
 										</xs:element>
@@ -153,6 +169,8 @@
 													<xs:element name="data_ini_attiv_ss" nillable="true" type="xs:date" />
 													<xs:element name="data_delibera_ss" nillable="true" type="xs:date" />
 													<xs:element name="data_cessaz_ss" nillable="true" type="xs:date" />
+													<xs:element name="data_domanda_ss" nillable="true" type="xs:date"/>
+													<xs:element name="motivo_cessaz_ss" nillable="true" type="xs:string" />
 												</xs:sequence>
 											</xs:complexType>
 										</xs:element>
@@ -162,6 +180,7 @@
 												<xs:sequence>
 													<xs:element name="ini_com" nillable="true" type="xs:date" />
 													<xs:element name="fine_com" nillable="true" type="xs:date" />
+													<xs:element name="compagnia_petrolifera" nillable="true" type="xs:string" />																										
 												</xs:sequence>
 											</xs:complexType>
 										</xs:element>
@@ -196,6 +215,7 @@
 										<xs:element name="dt_stampa_revoca" type="xs:dateTime" />
 										<xs:element name="data_cessazione_inail" type="xs:dateTime" />
 										<xs:element name="codice_cura_di" type="xs:string" />
+										<xs:element name="cod_cura_di" type="xs:string" />
 										<xs:element name="a_cura_di" type="xs:string" />
 
 										<xs:element name="autoriz_vidimazione_mono" type="xs:int" /> <!-- ######## bit -->
@@ -230,11 +250,10 @@
 								</xs:complexType>
 							</xs:element>
 
-
-							<xs:element name="sedi_md">
+							<xs:element name="sedi_attuali_md">
 								<xs:complexType>
 									<xs:sequence>
-										<xs:element maxOccurs="unbounded" name="dati_sedi">
+										<xs:element maxOccurs="unbounded" name="dati_attuali_sedi">
 											<xs:complexType>
 												<xs:sequence>
 													<xs:element name="cod_insed" type="xs:string" />
@@ -244,6 +263,7 @@
 													<xs:element name="cod_comune" type="xs:string" />
 													<xs:element name="localita" type="xs:string" />
 													<xs:element name="localita_estera" type="xs:string" />
+													<xs:element name="cod_localita" type="xs:string" />
 													<xs:element name="cap" type="xs:string" />
 													<xs:element name="nazione" type="xs:string" />
 
@@ -251,8 +271,9 @@
 													<xs:element name="sede_fondo_dmag" type="xs:string" /> <!-- ######## bit -->
 													<xs:element name="telefono" type="xs:string" />
 													<xs:element name="fax" type="xs:string" />
-												   <xs:element name="cellulare" type="xs:string" />
+												    <xs:element name="cellulare" type="xs:string" />
 													<xs:element name="email" type="xs:string" />
+													<xs:element name="circoscrizione" type="xs:string" />
 
 													<xs:element name="sl" type="xs:int" /> <!-- ######## bit -->
 													<xs:element name="inizio_sl" type="xs:date" />
@@ -278,13 +299,70 @@
 													<xs:element name="inizio_up" type="xs:date" />
 													<xs:element name="fine_up" type="xs:date" />
 
+													<xs:element name="sc" type="xs:int" /> <!-- ######## bit -->
+													<xs:element name="inizio_sc" type="xs:date" />
+													<xs:element name="fine_sc" type="xs:date" />
+
+													<xs:element name="sede_chiusa_inizio" type="xs:date" />
+													<xs:element name="sede_chiusa_fine" type="xs:date" />
+
+													<xs:element name="data_ins" type="xs:date" />
+													<xs:element name="vr_attuale" type="xs:int" /> <!-- ######## bit -->
 													<xs:element name="sl_attuale" type="xs:int" /> <!-- ######## bit -->
 													<xs:element name="df_attuale" type="xs:int" /> <!-- ######## bit -->
 													<xs:element name="ue_attuale" type="xs:int" /> <!-- ######## bit -->
 													<xs:element name="rp_attuale" type="xs:int" /> <!-- ######## bit -->
-													
+													<xs:element name="sc_attuale" type="xs:int" /> <!-- ######## bit -->
+													<xs:element name="se_sede_sto" type="xs:int" /> <!-- ######## bit -->
 													<xs:element name="flag_trasformazione" type="xs:string" />
 													
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+
+							<xs:element name="sedisto_md">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element maxOccurs="unbounded" name="dati_sedisto">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="cod_insed" type="xs:string" />
+													<xs:element name="toponimo" type="xs:string" />
+													<xs:element name="indirizzo" type="xs:string" />
+													<xs:element name="num_civico" type="xs:string" />
+													<xs:element name="cod_comune" type="xs:string" />
+													<xs:element name="localita" type="xs:string" />
+													<xs:element name="localita_estera" type="xs:string" />
+													<xs:element name="cap" type="xs:string" />
+													<xs:element name="nazione" type="xs:string" />
+
+													<xs:element name="recapito_dmag" type="xs:string" /> <!-- ######## bit -->
+													<xs:element name="sede_fondo_dmag" type="xs:string" /> <!-- ######## bit -->
+													<xs:element name="telefono" type="xs:string" />
+													<xs:element name="fax" type="xs:string" />
+												    <xs:element name="cellulare" type="xs:string" />
+													<xs:element name="email" type="xs:string" />
+													
+													<xs:element name="inizio_sede" type="xs:date" />
+													<xs:element name="fine_sede" type="xs:date" />
+													<xs:element name="sl" type="xs:string" /> <!-- ######## bit -->
+													<xs:element name="df" type="xs:string" /> <!-- ######## bit -->
+													<xs:element name="ue" type="xs:string" /> <!-- ######## bit -->
+													<xs:element name="rp" type="xs:string" /> <!-- ######## bit -->
+													<xs:element name="ul" type="xs:string" /> <!-- ######## bit -->
+													<xs:element name="up" type="xs:string" /> <!-- ######## bit -->
+													<xs:element name="sc" type="xs:string" /> <!-- ######## bit -->
+
+													<xs:element name="data_ins" type="xs:date" />
+													 
+													<xs:element name="sl_attuale" type="xs:string" /> <!-- ######## bit -->
+													<xs:element name="df_attuale" type="xs:string" /> <!-- ######## bit -->
+													<xs:element name="ue_attuale" type="xs:string" /> <!-- ######## bit -->
+													<xs:element name="rp_attuale" type="xs:string" /> <!-- ######## bit -->
+
 												</xs:sequence>
 											</xs:complexType>
 										</xs:element>
@@ -345,6 +423,7 @@
 																<xs:element name="cod_comune" type="xs:string" />
 																<xs:element name="localita" type="xs:string" />
 																<xs:element name="localita_estera" type="xs:string" /> <!--  va in localita quando estero -->
+																<xs:element name="cod_localita" type="xs:string" />
 																<xs:element name="cap" type="xs:string" />
 																<xs:element name="nazione" type="xs:string" /> <!--  varchar3 -->
 																<xs:element name="flag_trasformazione" type="xs:string" />
@@ -353,6 +432,9 @@
 																<xs:element name="fax" type="xs:string" />
 															   <xs:element name="cellulare" type="xs:string" />
 																<xs:element name="email" type="xs:string" />
+																<xs:element name="flgre" type="xs:string" />
+																<xs:element name="flgdf" type="xs:string" />
+																<xs:element name="flgrp" type="xs:string" />
 															</xs:sequence>
 														</xs:complexType>
 													</xs:element>
@@ -373,6 +455,7 @@
 																<xs:element name="data_inizio_inail" type="xs:date" />
 																<xs:element name="data_fine_inail" type="xs:date" />
 																<xs:element name="gruppo_voce_inail" type="xs:decimal" /> <!-- char1 -->
+																<xs:element name="firmato_delega" type="xs:string" /> <!-- char1 -->
 															</xs:sequence>
 														</xs:complexType>
 													</xs:element>
@@ -400,6 +483,7 @@
 													<xs:element name="sc_motivo_inizio" type="xs:string" />
 													<xs:element name="sc_motivo_fine" type="xs:string" />
 													<xs:element name="a_cura_di_sc" type="xs:string" />
+													<xs:element name="a_cura_di_sc_back" type="xs:string" />
 													<xs:element name="tipo_servizio" type="xs:string" />
 													<xs:element name="tipo_compenso" type="xs:string" />
 													<xs:element name="campo_prov" type="xs:string" />
@@ -408,11 +492,15 @@
 													<xs:element name="nota_prov_2" type="xs:string" />
 													<xs:element name="prov_dec1" type="xs:string" />
 													<xs:element name="prov_dec2" type="xs:string" />
+													<xs:element name="email" type="xs:string" />
+													<xs:element name="stato_servizio" type="xs:string" />
+													<xs:element name="presentatore_alternativo" type="xs:string" />
 													<xs:element name="riferimento_commerciale" type="xs:string" />
 													<xs:element name="codice_raggr_fatt" type="xs:string" /> <!-- 20 caratteri x ROMA   -->
 													<xs:element name="descr_raggr_fatt" type="xs:string" /> <!-- 240 caratteri x ROMA   -->
 													<xs:element name="cod_impresa_rifer" type="xs:string" />
 													<xs:element name="produzione_elaborati_fine_anno" type="xs:string" />
+													<xs:element name="data_incarico_antiriciclaggio" type="xs:date" />
 												</xs:sequence>
 											</xs:complexType>
 										</xs:element>
@@ -535,6 +623,31 @@
 							</xs:element>
 
 
+
+							<xs:element name="privacy">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element maxOccurs="unbounded" name="dati_privacy_ente_md">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="codice_azienda" type="xs:string" />
+													<xs:element name="inizio" type="xs:date" />
+													<xs:element name="fine" type="xs:date" />
+													<xs:element name="consenso" type="xs:string" />
+													<xs:element name="md_flag_trattamento_196" type="xs:string" />
+													<xs:element name="md_flag_mkt" type="xs:string" />
+													<xs:element name="md_flag_diffusione_internet" type="xs:string" />
+													<xs:element name="md_flag_comunic_altri_soci" type="xs:string" />
+													<xs:element name="informativa" type="xs:string" />
+													<xs:element name="id_pandora" type="xs:string" />
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+
+
 							<xs:element name="divTrasf_md">
 								<!-- divisione trasformazione con storia -->
 								<xs:complexType>
@@ -579,6 +692,28 @@
 							</xs:element>
 
 
+
+							<xs:element name="trasformazioni_md">
+								<!-- divisione liquidazione con storia -->
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element maxOccurs="unbounded" name="dati_trasformazioni_md">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="ente" type="xs:string" />
+													<xs:element name="altro_ente" type="xs:string" />
+													<xs:element name="data_ins" type="xs:date" />
+													<xs:element name="aaaa_riferimento" type="xs:string" />
+													<xs:element name="data_trasformazione" type="xs:date" />
+													<xs:element name="estinzione" type="xs:string" /> <!-- bit -->
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+
+
 							<xs:element name="ente_sto_md">
 								<!-- ente storia -->
 								<xs:complexType>
@@ -591,6 +726,7 @@
 													<xs:element name="ragione_sociale_prec" type="xs:string" />
 													<xs:element name="natura_giuridica_prec" type="xs:string" />
 													<xs:element name="fine_ng_prec" type="xs:date" />
+													<xs:element name="data_ins" type="xs:date" />
 													<xs:element name="sto_inizio" type="xs:date" />
 													<xs:element name="sto_fine" type="xs:date" />
 												</xs:sequence>
@@ -599,6 +735,30 @@
 									</xs:sequence>
 								</xs:complexType>
 							</xs:element>
+
+							<xs:element name="tab_cura_di_md">
+								<!-- divisione liquidazione con storia -->
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element maxOccurs="unbounded" name="dati_tab_cura_di_md">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="id_cura_di" type="xs:string" />
+													<xs:element name="codice_cura_di" type="xs:string" />
+													<xs:element name="descrizione" type="xs:string" />
+													<xs:element name="inizio" type="xs:date" />
+													<xs:element name="fine" type="xs:date" />
+													<xs:element name="uff" type="xs:string" />
+													<xs:element name="cod" type="xs:string" />
+													<xs:element name="origine" type="xs:string" />
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+
+
 
 						</xs:sequence>
 					</xs:complexType>

@@ -125,6 +125,7 @@
 													<xs:element name="descr_raggr_fatt" type="xs:string" /> <!-- 240 caratteri x ROMA   -->
 													<xs:element name="cod_impresa_rifer" type="xs:string" />
 													<xs:element name="produzione_elaborati_fine_anno" type="xs:string" />
+													<xs:element name="data_incarico_antiriciclaggio" type="xs:date" />
 												</xs:sequence>
 											</xs:complexType>
 										</xs:element>

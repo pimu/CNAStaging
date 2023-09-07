@@ -109,7 +109,7 @@ select ai.codice as 'ente/cod'
 ,(select top 1 codice from lista_valori lv where lv.id_lista_valori=inf.id_settore_adesione and lv.nome_campo='settore_adesione' and lv.codice_part=av.codice_part) as 'ente/cliente_cna/settore_adesione'
 ,(select top 1 codice from lista_valori lv where lv.id_lista_valori=inf.id_canale_informativo and lv.nome_campo='canale_informativo' and lv.codice_part=av.codice_part) as 'ente/cliente_cna/canale_informativo'
 ,case 
-	when (select valore_iniziale from configurazioni where chiave='anagrafiche.gestoreAnagrafico.fdGestionePandora') = 1 then (select top 1 codice from lista_valori lv where lv.id_lista_valori=inf.id_fd and lv.nome_campo='fd' and lv.codice_part=av.codice_part)
+	when (select valore_iniziale from configurazioni where chiave='anagrafiche.gestoreAnagrafico.fdGestionePandora') = 1 then (select top 1 codice from lista_valori lv where lv.id_lista_valori=inf.id_fd and lv.nome_campo='fDel' and lv.codice_part=av.codice_part)
 end as 'ente/cliente_cna/fd'
 --impresa
 
@@ -462,9 +462,9 @@ for xml path('dati_indipendenti'),elements,Type) as 'ente/indipendenti'
 		   else null
 	end as 'cod_impresa_rifer'
 	,sc1.produzione_elaborati_fine_anno as 'produzione_elaborati_fine_anno'
-	--,case 
-	--when (select valore_iniziale from configurazioni where chiave='anagrafiche.gestoreAnagrafico.fdGestionePandora') = 1 then sc1.data_incarico_antiriciclaggio
---end as 'data_incarico_x_antiriciclaggio' work in progress
+	,case 
+		when (select valore_iniziale from configurazioni where chiave='anagrafiche.gestoreAnagrafico.dataPerAntiricGestionePandora') = 1 then sc1.data_incarico_antiriciclaggio
+	end as 'data_incarico_antiriciclaggio' -- work in progress
 	from servizi_comprati sc1
 	join servizi_offerti so1 on so1.codice_part=sc1.codice_part and so1.id_servizio_off=sc1.id_servizio_off  and so1.id_md > '000000'-- i servizi di default hanno id_md = '000000'   
 	join servizi s1 on s1.codice_part=sc1.codice_part and s1.id_servizio=so1.id_servizio and sc1.id_servizio=s1.id_servizio
