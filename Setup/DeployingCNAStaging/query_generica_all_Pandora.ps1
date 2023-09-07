@@ -32,7 +32,7 @@ $arrayA = @("Alfa")
 
 #da cavani
 #  TUTTI
-#$arrayP = @("04","10","12","21","26","31","33","40","41","42","43","44","45","46","47","48","49","51","52","55","56","60","61","62","71","72","74","78","79","80","81","89","92","IN","CF","CF2","CF3","SX","BN","NebAn","NebCosmos","NebLi","NebMo","NebPc","Ottima","PiGreco")
+$arrayP = @("04","10","12","21","26","31","33","40","41","42","43","44","45","46","47","48","49","51","52","55","56","60","61","62","71","72","74","78","79","80","81","89","92","IN","CF","CF2","CF3","SX","BN","NebAn","NebCosmos","NebLi","NebMo","NebPc","Ottima","PiGreco")
 
 #  NO GA
 #$arrayP = @("21","26","40","46","55","56","60","61","62","IN","CF","CF2","CF3","SX","BN","NebAn","NebCosmos","NebLi","NebMo","NebPc","Ottima","PiGreco")
@@ -41,10 +41,10 @@ $arrayA = @("Alfa")
 #$arrayP = @("04","10","12","31","33","41","42","43","44","45","47","48","49","51","52","71","72","74","78","79","80","81","89","92")
 
 #  GA PROD
-$arrayP = @("04","10","12","31","33","41","42","43","44","45","47","48","49","51","52","71","72","74","78","79","80","81","89","92")
-$arrayP = @("04","10","12","31","33","41","42","43","44","45","47","48","49","51","52","72","74","78","79","80","81","89","92")
+#$arrayP = @("04","10","12","31","33","41","42","43","44","45","47","48","49","51","52","71","72","74","78","79","80","81","89","92")
 
-#$arrayP = @("04")#,"60","CF"
+
+#$arrayP = @("81")#,"60","CF"
 
 
 $arrayA |ForEach-Object {
@@ -63,22 +63,6 @@ $arrayA |ForEach-Object {
 
 
 
-insert into configurazioni (chiave, nome, descrizione, chiave_padre, valore_iniziale)
-values ('fatturazione.servFattDescCanone6', 'servFattDescCanone6', 'Descrizione scritta sui servizi fatturazione relativi a servizi a canone semestrale', 'fatturazione', '#descrizione#: canone semestre %1')
-;
-UPDATE TIPI_AVVISO
-SET template = 'Il documento numero ${p1.numDoc} del ${p1.dataDoc?string["dd/MM/yyyy]} protocollo ${p1.numProt} relativo all''anagrafica ${p1.anagrafica.datiIdentificativi} dell''importo di ${p1.totaleDocumento} euro e'' stato scartato dallo SDI con esito: ${p1.documentoSdi.statoSdi.descrizioneSdi}',
-    subject = 'Il documento: ${p1.defaultDescription} Ã¨ stato scartato dallo SDI'   
-WHERE codice_part = '71'
-AND mnemonico = 'SCARTO_FATTURE_SDI' 
-;
-
-update db_version
-set db_version = replace(db_version,'1.373.30','1.374.00')
-where branch = 'svil'
-;
-
-select * from db_version;
  
         
 select cast('$amb$pro' as varchar(20)) as Ambiente , cast('Pandora$amb$pro' as varchar(20)) as Db , db_version from db_version;
