@@ -9,8 +9,8 @@
 #
 # &"C:\Users\atozzi\OneDrive - InfoCert Spa\PwShell\query_generica_all_Pandora.ps1" |ConvertTo-Csv|Out-File DatiPandora.csv
 
-#$arrayA = @("Prod")
-$arrayA = @("Alfa") 
+$arrayA = @("Prod")
+#$arrayA = @("Alfa") 
 
 #$arrayP = @("44")#,"60","CF"
 
@@ -45,6 +45,8 @@ $arrayP = @("04","10","12","21","26","31","33","40","41","42","43","44","45","46
 
 
 #$arrayP = @("81")#,"60","CF"
+$arrayP = @("04","10","12","21","26","31","33","40","41","42","43","44","45","46","47","48","49","51","52","55","56","60","61","62","71","72","74","78","79","80","81","89","92","IN","CF","CF2","CF3","SX","BN","NebAn","NebCosmos","NebLi","NebMo","NebPc","Ottima","PiGreco")
+
 
 
 $arrayA |ForEach-Object {
@@ -63,9 +65,36 @@ $arrayA |ForEach-Object {
 
 
 
+
+       -- select cast('$amb$pro' as varchar(20)) as Ambiente____________ , cast('Pandora$amb$pro' as varchar(20)) as Db________________________________ , db_version as db_version________________________  from db_version;
+
  
-        
-select cast('$amb$pro' as varchar(20)) as Ambiente , cast('Pandora$amb$pro' as varchar(20)) as Db , db_version from db_version;
+        select
+        max(cast('$amb$pro' as varchar(20)) ) as Ambiente____________ 
+       -- ,sum(1) as nr_rec
+        ,sum(case when  (data_ins is null) then 1 else 0 end) as nr_null_data_ins
+        ,sum(case when  (ute_ins is null) then 1 else 0 end) as nr_null_ute_ins
+        ,sum(case when  (data_upd is null) then 1 else 0 end) as nr_null_data_upd
+        ,sum(case when  (ute_upd is null) then 1 else 0 end) as nr_null_ute_upd
+         from anagrafiche_inf
+
+         ;
+
+         with aa as (
+            SELECT  c.name, c.isnullable
+           FROM SYSCOLUMNS C
+           INNER JOIN SYSOBJECTS O
+           ON C.ID = O.ID WHERE O.NAME ='anagrafiche_inf' 
+           and  c.name in ( 'data_ins','ute_ins','data_upd','ute_upd' )
+           )
+           select 
+           sum(case when  (name = 'data_ins') then isnullable else 0 end) as nullable_data_ins
+           ,sum(case when  (name = 'ute_ins') then isnullable else 0 end) as nullable_ute_ins
+           ,sum(case when  (name = 'data_upd') then isnullable else 0 end) as nullable_data_upd
+           ,sum(case when  (name = 'ute_upd') then isnullable else 0 end) as nullable_ute_upd
+           from aa
+            ;
+           
 
 		"
     }

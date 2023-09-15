@@ -47,6 +47,7 @@
 							<xs:element name="desc_attiv_complessiva" type="xs:string" />
 							<xs:element name="data_num_dip_inps" type="xs:dateTime" />
 							<xs:element name="num_dip_inps" type="xs:integer" />
+							<xs:element name="anno_mese_dm" type="xs:string" />
 							<xs:element name="invio_posta" type="xs:string" />
 							<xs:element name="inv_newsletter" type="xs:string" />
 							<xs:element name="adesione_consorzio" type="xs:string" />

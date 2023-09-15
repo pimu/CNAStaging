@@ -43,7 +43,8 @@ select ai.codice as 'ente/cod'
  -- da [doc_ric_tipo] fibo a [doc_ric_localita_ente] sono di persona e non vanno presi
 --      ,doc_ric_tipo  ,doc_ric_numero  ,doc_ric_data_rilascio  ,doc_ric_data_scadenza  ,doc_ric_localita_nascita  ,doc_ric_ente_rilascio ,doc_ric_comune_ente  ,doc_ric_localita_ente
 ,inf.inps_data_num_dip as 'ente/data_num_dip_inps'  
-,inf.inps_num_dip as 'ente/num_dip_inps' 
+,inf.inps_num_dip as 'ente/num_dip_inps'
+,inf.inps_anno_mese_dm as 'ente/anno_mese_dm'
 
 ,(select top 1 codice from lista_valori lv where lv.id_lista_valori=inf.id_invio_posta and lv.nome_campo='invio_posta' and lv.codice_part=av.codice_part) as 'ente/invio_posta'
 ,(select top 1 codice from lista_valori lv where lv.id_lista_valori=inf.id_invio_newsletter and lv.nome_campo='inv_newsletter' and lv.codice_part=av.codice_part) as 'ente/inv_newsletter'
