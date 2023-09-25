@@ -14,11 +14,6 @@ ccpp.nota_1 as 'PDanagrafiche_id/nota1',
 ccpp.nota_2 as 'PDanagrafiche_id/nota2',
 ccpp.nota_3 as 'PDanagrafiche_id/nota3',
 ppp.nota as 'PDanagrafiche_id/nota',
-case when  ccpp.PERSONA is not null then 'C' else 
-	case when  exists (select 1 from INDIPENDENTE ind where ind.PERSONA = ppp.OID  )   then 'I'  
-	else 'X'
-	end   end as 'PDanagrafiche_id/se_cliente_or_indipendente',
-
 
   ppp.desc_attiv_complessiva  as 'PDanagrafiche_id/PDinf/desc_attiv_complessiva',
   ppp.tipo_doc_riconoscimento  as 'PDanagrafiche_id/PDinf/tipo_doc_riconoscimento',
@@ -35,24 +30,21 @@ case when  ccpp.PERSONA is not null then 'C' else
 ppp.COD_FISCALE as 'PDanagrafiche_id/PDvarianti/codice_fiscale',
 ppp.OMO_CODICE as 'PDanagrafiche_id/PDvarianti/omo_codice',
 
-
-
-
 ccpp.COD_UFFICIO as 'PDanagrafiche_id/PDvarianti/codice_ufficio',
 ccpp.INI_CLIENTE_P as 'PDanagrafiche_id/PDvarianti/data_inizio_validita',
 ccpp.FINE_CLIENTE_P as 'PDanagrafiche_id/PDvarianti/data_fine_servizi',
 case when  ccpp.FINE_AMMINISTRAZIONE > '20440101' then null else  ccpp.FINE_AMMINISTRAZIONE end as 'PDanagrafiche_id/PDvarianti/data_fine_validita',
 coalesce((select UFF_RIF from ISTANZA where SEDE_TERRIT =  ccpp.COD_UFFICIO), ccpp.COD_UFFICIO) as 'PDanagrafiche_id/PDvarianti/codice_sede',
 --sedi
-(      select 
+(      select distinct
             'Md2Pandora' as 'ute_upd'
 		   , 0 as 'recapito_dmag'
 		   , 0 as 'sede_fondo_dmag'
 		   , di.FLAG_TRASFORMAZIONE as 'flag_trasformazione'
 		   ,di.cod_indirizzo as 'cod_indirizzo'
-		,coalesce(di.DF2,'0') as 'df'
-		,coalesce(di.RP2,'0') as 'rp'
-		,coalesce(di.RE2,'0') as 're'
+		,coalesce(di.DF,'0') as 'df'
+		,coalesce(di.RP,'0') as 'rp'
+		,coalesce(di.RE,'0') as 're'
 		,di.TIPO_MOV as 'tipo_mov'
 		,di.DATA_VAR_INDIRIZZO as 'data_inizio'
 		,case when di.data_fino_al > '2044-01-01' then null else di.data_fino_al end as 'data_fine'
@@ -72,31 +64,21 @@ coalesce((select UFF_RIF from ISTANZA where SEDE_TERRIT =  ccpp.COD_UFFICIO), cc
 				else  (select top 1 n.NAZIONE_CHAR3 from NAZIONI n where di.NAZIONE=n.NAZIONE) end as 'codice_nazione'
 		from 
 		(		
-			select  AAA.* from (
-				select 
-				row_number() over (partition by  cod_indirizzo  order by AA.data_var_indirizzo desc   ) _rn2 
-				,sum( case when _tr = 'RE' then 1 else 0 end) over (partition by  cod_indirizzo order by AA.data_var_indirizzo desc   ) re2
-				,sum( case when _tr = 'DF' then 1 else 0 end) over (partition by  cod_indirizzo order by AA.data_var_indirizzo desc   ) df2
-				,sum( case when _tr = 'RP' then 1 else 0 end) over (partition by  cod_indirizzo order by AA.data_var_indirizzo desc   ) rp2
-				,AA.* from  (
-					select 
-					row_number() over (partition by  _tr,tipo_mov order by A.data_var_indirizzo desc   ) _rn 
-					,row_number() over (partition by  _tr order by A.data_var_indirizzo desc   ) _rntr
-					, first_value(data_var_indirizzo-1) over (partition by  _tr order by A.data_var_indirizzo desc rows between 1 preceding and 1 preceding  ) data_fino_al
+			select  
+			
+					 first_value(a.data_var_indirizzo-1) over (partition by  a.codice,_tr order by A.data_var_indirizzo desc rows between 1 preceding and 1 preceding  ) data_fino_al
 					,A.* from (
-						select 'RE' as _tr, dre.*  from dati_indirizzo dre where persona = ppp.OID and RE=1
+							select 'RE' as _tr, ppp.codice,dre.*  from dati_indirizzo dre join PERSONA ppp on ppp.oid=dre.persona  where dre.RE=1
 						union all
-						select 'DF' as _tr, dre.*  from dati_indirizzo dre where persona = ppp.OID  and DF=1
+						select 'DF' as _tr, ppp.codice,dre.*  from dati_indirizzo dre join PERSONA ppp on ppp.oid=dre.persona   where  dre.DF=1
 						union all
-						select 'RP' as _tr, dre.*  from dati_indirizzo dre where persona = ppp.OID and RP=1
+						select 'RP' as _tr, ppp.codice,dre.*  from dati_indirizzo dre join PERSONA ppp on ppp.oid=dre.persona  where  dre.RP=1
 					) A 
-				) AA where _rn <=1
-			) AAA where _rn2= 1
-		) di
-
-
-
-		 for xml path('PDsede'), elements, Type) as 'PDanagrafiche_id/PDvarianti/PDsedi',
+				--	where a.codice='P2028873'
+			--	) AA where _rn <=1
+			---) AAA --where _rn2= 1
+		) di  
+		where di.codice=ppp.codice		 for xml path('PDsede'), elements, Type) as 'PDanagrafiche_id/PDvarianti/PDsedi',
 ppp.PRE_TELEFONO + ppp.num_telefono as 'PDanagrafiche_id/PDcontatti/telefono',
 ppp.NUM_CELLULARE as 'PDanagrafiche_id/PDcontatti/cellulare',
 ppp.E_MAIL as 'PDanagrafiche_id/PDcontatti/email'
@@ -104,18 +86,10 @@ ppp.E_MAIL as 'PDanagrafiche_id/PDcontatti/email'
 
 from PERSONA ppp
 inner join CLIENTE_P ccpp on ccpp.PERSONA = ppp.OID 
---left join CLIENTE_P ccpp on ccpp.PERSONA = ppp.OID 
-where ppp.OID= @PERSONA_OID -- era !PERSONA_OID? 
-
---and ppp.OID=39867 -- era !PERSONA_OID?
+where ppp.OID= @PERSONA_OID -- era !PERSONA_OID?
       and ppp.CODICE is not NULL 
-			and (
-			(ccpp.PERSONA is not null and isnull(ccpp.FINE_AMMINISTRAZIONE,getdate()) >= DATEADD(year,-1,GETDATE()))
-			-- or 
-			--exists (select 1 from INDIPENDENTE ind where ind.PERSONA = ppp.OID  )
-			)
+			and isnull(ccpp.FINE_AMMINISTRAZIONE,getdate()) >= DATEADD(year,-1,GETDATE())
 for xml path('') --,elements xsinil
 ),(
 SELECT @PERSONA_OID  as 'PDanagrafiche_id/oid' for xml path('') --, elements xsinil
---SELECT 39867  as 'PDanagrafiche_id/oid' for xml path('') --, elements xsinil
 )) as xml) -- era !PERSONA_OID?
