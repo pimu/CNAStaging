@@ -235,14 +235,14 @@ for xml path('dati_pec_md'),elements,Type) as 'pers/pec_md'
   left join ( select cc2.*, row_number() over (partition by id_anagrafica  order by flag_default desc ) as rncc2   from contatti cc2 ) cc on cc.codice_part=ai.codice_part and cc.id_anagrafica=ai.id_anagrafica and rncc2 =1
   where ai.tipo_soggetto='P' and ai.tipo_ente='P' -- and so.id_md is not null
 -- and ai.id_anagrafica = 99255
- and ai.id_anagrafica=@id_anagrafica and  ai.codice_part=@codice_part
+ and ai.id_anagrafica=@id_anagrafica and  ai.codice_part=cast(@codice_part as varchar(20))
  
 
 
 --and ai.id_anagrafica=99255
 	for xml path(''), elements ),(
 --select 99255 as 'anagrafiche_id/oid',10 as 'anagrafiche_id/codice_part' for xml path(''), elements xsinil
-select @id_anagrafica as 'anagrafiche_id/oid',@codice_part as 'anagrafiche_id/codice_part' for xml path(''), elements xsinil
+select @id_anagrafica as 'anagrafiche_id/oid',cast(@codice_part as varchar(20)) as 'anagrafiche_id/codice_part' for xml path(''), elements xsinil
 )) as xml)
 
 

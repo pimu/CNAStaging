@@ -24,7 +24,7 @@ INSERT [dbo].[PanA60_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR]
 GO
 INSERT [dbo].[PanA60_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'MdEnte', N'contatti', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName from anagrafiche_id ai 
   join contatti c on ai.codice_part=c.codice_part and ai.id_anagrafica=c.id_anagrafica where tipo_soggetto=''E'' 
-  and dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0 and c.id={1}', N'telefono,fax,cellulare,email,telefono2,cellulare2,email2', N'9,11,7,5,6,10,12')
+  and dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0 and c.id={1}', N'telefono,fax,cellulare,email,telefono2,cellulare2,email2,sito_internet', N'9,11,7,5,6,10,12,17')
 GO
 INSERT [dbo].[PanA60_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'MdPers', N'anagrafiche_id', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!PERSONA_TABLE?'' as DummyName  
   from anagrafiche_id ai where tipo_soggetto=''P'' AND TIPO_ENTE=''P'' 
@@ -175,8 +175,7 @@ SELECT  cast(C.Colid-1 as varchar(12)) as colupd , C.Name
 FROM SYSCOLUMNS C
 INNER JOIN SYSOBJECTS O
 ON C.ID = O.ID WHERE O.NAME ='anagrafiche_vr' order by C.Colid
-email_fatturazione
-codice_ateco_sec
+
 
 
 update dd set dd.colupd = dbo.FromNameListToPositionList(dd.classe,dd.colupd_nomi)  
@@ -211,7 +210,7 @@ INSERT [dbo].[PanA33_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR]
 GO
 INSERT [dbo].[PanA33_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'MdEnte', N'contatti', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName from anagrafiche_id ai 
   join contatti c on ai.codice_part=c.codice_part and ai.id_anagrafica=c.id_anagrafica where tipo_soggetto=''E'' 
-  and dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0 and c.id={1}', N'telefono,fax,cellulare,email,telefono2,cellulare2,email2', N'9,11,7,5,6,10,12')
+  and dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0 and c.id={1}', N'telefono,fax,cellulare,email,telefono2,cellulare2,email2,sito_internet', N'9,11,7,5,6,10,12,17')
 GO
 INSERT [dbo].[PanA33_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'MdPers', N'anagrafiche_id', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!PERSONA_TABLE?'' as DummyName  
   from anagrafiche_id ai where tipo_soggetto=''P'' AND TIPO_ENTE=''P'' 
@@ -362,8 +361,7 @@ SELECT  cast(C.Colid-1 as varchar(12)) as colupd , C.Name
 FROM SYSCOLUMNS C
 INNER JOIN SYSOBJECTS O
 ON C.ID = O.ID WHERE O.NAME ='anagrafiche_vr' order by C.Colid
-email_fatturazione
-codice_ateco_sec
+
 
 
 update dd set dd.colupd = dbo.FromNameListToPositionList(dd.classe,dd.colupd_nomi)  
@@ -398,7 +396,7 @@ INSERT [dbo].[PanA92_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR]
 GO
 INSERT [dbo].[PanA92_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'MdEnte', N'contatti', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName from anagrafiche_id ai 
   join contatti c on ai.codice_part=c.codice_part and ai.id_anagrafica=c.id_anagrafica where tipo_soggetto=''E'' 
-  and dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0 and c.id={1}', N'telefono,fax,cellulare,email,telefono2,cellulare2,email2', N'9,11,7,5,6,10,12')
+  and dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0 and c.id={1}', N'telefono,fax,cellulare,email,telefono2,cellulare2,email2,sito_internet', N'9,11,7,5,6,10,12,17')
 GO
 INSERT [dbo].[PanA92_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'MdPers', N'anagrafiche_id', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!PERSONA_TABLE?'' as DummyName  
   from anagrafiche_id ai where tipo_soggetto=''P'' AND TIPO_ENTE=''P'' 
@@ -549,8 +547,7 @@ SELECT  cast(C.Colid-1 as varchar(12)) as colupd , C.Name
 FROM SYSCOLUMNS C
 INNER JOIN SYSOBJECTS O
 ON C.ID = O.ID WHERE O.NAME ='anagrafiche_vr' order by C.Colid
-email_fatturazione
-codice_ateco_sec
+
 
 
 update dd set dd.colupd = dbo.FromNameListToPositionList(dd.classe,dd.colupd_nomi)  
@@ -585,7 +582,7 @@ INSERT [dbo].[PanA41_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR]
 GO
 INSERT [dbo].[PanA41_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'MdEnte', N'contatti', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName from anagrafiche_id ai 
   join contatti c on ai.codice_part=c.codice_part and ai.id_anagrafica=c.id_anagrafica where tipo_soggetto=''E'' 
-  and dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0 and c.id={1}', N'telefono,fax,cellulare,email,telefono2,cellulare2,email2', N'9,11,7,5,6,10,12')
+  and dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0 and c.id={1}', N'telefono,fax,cellulare,email,telefono2,cellulare2,email2,sito_internet', N'9,11,7,5,6,10,12,17')
 GO
 INSERT [dbo].[PanA41_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'MdPers', N'anagrafiche_id', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!PERSONA_TABLE?'' as DummyName  
   from anagrafiche_id ai where tipo_soggetto=''P'' AND TIPO_ENTE=''P'' 
@@ -736,8 +733,7 @@ SELECT  cast(C.Colid-1 as varchar(12)) as colupd , C.Name
 FROM SYSCOLUMNS C
 INNER JOIN SYSOBJECTS O
 ON C.ID = O.ID WHERE O.NAME ='anagrafiche_vr' order by C.Colid
-email_fatturazione
-codice_ateco_sec
+
 
 
 update dd set dd.colupd = dbo.FromNameListToPositionList(dd.classe,dd.colupd_nomi)  
@@ -772,7 +768,7 @@ INSERT [dbo].[PanA42_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR]
 GO
 INSERT [dbo].[PanA42_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'MdEnte', N'contatti', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName from anagrafiche_id ai 
   join contatti c on ai.codice_part=c.codice_part and ai.id_anagrafica=c.id_anagrafica where tipo_soggetto=''E'' 
-  and dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0 and c.id={1}', N'telefono,fax,cellulare,email,telefono2,cellulare2,email2', N'9,11,7,5,6,10,12')
+  and dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0 and c.id={1}', N'telefono,fax,cellulare,email,telefono2,cellulare2,email2,sito_internet', N'9,11,7,5,6,10,12,17')
 GO
 INSERT [dbo].[PanA42_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'MdPers', N'anagrafiche_id', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!PERSONA_TABLE?'' as DummyName  
   from anagrafiche_id ai where tipo_soggetto=''P'' AND TIPO_ENTE=''P'' 
@@ -923,8 +919,7 @@ SELECT  cast(C.Colid-1 as varchar(12)) as colupd , C.Name
 FROM SYSCOLUMNS C
 INNER JOIN SYSOBJECTS O
 ON C.ID = O.ID WHERE O.NAME ='anagrafiche_vr' order by C.Colid
-email_fatturazione
-codice_ateco_sec
+
 
 
 update dd set dd.colupd = dbo.FromNameListToPositionList(dd.classe,dd.colupd_nomi)  
@@ -959,7 +954,7 @@ INSERT [dbo].[PanA31_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR]
 GO
 INSERT [dbo].[PanA31_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'MdEnte', N'contatti', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName from anagrafiche_id ai 
   join contatti c on ai.codice_part=c.codice_part and ai.id_anagrafica=c.id_anagrafica where tipo_soggetto=''E'' 
-  and dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0 and c.id={1}', N'telefono,fax,cellulare,email,telefono2,cellulare2,email2', N'9,11,7,5,6,10,12')
+  and dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0 and c.id={1}', N'telefono,fax,cellulare,email,telefono2,cellulare2,email2,sito_internet', N'9,11,7,5,6,10,12,17')
 GO
 INSERT [dbo].[PanA31_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'MdPers', N'anagrafiche_id', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!PERSONA_TABLE?'' as DummyName  
   from anagrafiche_id ai where tipo_soggetto=''P'' AND TIPO_ENTE=''P'' 
@@ -1110,8 +1105,7 @@ SELECT  cast(C.Colid-1 as varchar(12)) as colupd , C.Name
 FROM SYSCOLUMNS C
 INNER JOIN SYSOBJECTS O
 ON C.ID = O.ID WHERE O.NAME ='anagrafiche_vr' order by C.Colid
-email_fatturazione
-codice_ateco_sec
+
 
 
 update dd set dd.colupd = dbo.FromNameListToPositionList(dd.classe,dd.colupd_nomi)  
@@ -1146,7 +1140,7 @@ INSERT [dbo].[PanA12_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR]
 GO
 INSERT [dbo].[PanA12_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'MdEnte', N'contatti', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName from anagrafiche_id ai 
   join contatti c on ai.codice_part=c.codice_part and ai.id_anagrafica=c.id_anagrafica where tipo_soggetto=''E'' 
-  and dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0 and c.id={1}', N'telefono,fax,cellulare,email,telefono2,cellulare2,email2', N'9,11,7,5,6,10,12')
+  and dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0 and c.id={1}', N'telefono,fax,cellulare,email,telefono2,cellulare2,email2,sito_internet', N'9,11,7,5,6,10,12,17')
 GO
 INSERT [dbo].[PanA12_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'MdPers', N'anagrafiche_id', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!PERSONA_TABLE?'' as DummyName  
   from anagrafiche_id ai where tipo_soggetto=''P'' AND TIPO_ENTE=''P'' 
@@ -1297,8 +1291,7 @@ SELECT  cast(C.Colid-1 as varchar(12)) as colupd , C.Name
 FROM SYSCOLUMNS C
 INNER JOIN SYSOBJECTS O
 ON C.ID = O.ID WHERE O.NAME ='anagrafiche_vr' order by C.Colid
-email_fatturazione
-codice_ateco_sec
+
 
 
 update dd set dd.colupd = dbo.FromNameListToPositionList(dd.classe,dd.colupd_nomi)  
@@ -1333,7 +1326,7 @@ INSERT [dbo].[PanA80_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR]
 GO
 INSERT [dbo].[PanA80_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'MdEnte', N'contatti', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName from anagrafiche_id ai 
   join contatti c on ai.codice_part=c.codice_part and ai.id_anagrafica=c.id_anagrafica where tipo_soggetto=''E'' 
-  and dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0 and c.id={1}', N'telefono,fax,cellulare,email,telefono2,cellulare2,email2', N'9,11,7,5,6,10,12')
+  and dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0 and c.id={1}', N'telefono,fax,cellulare,email,telefono2,cellulare2,email2,sito_internet', N'9,11,7,5,6,10,12,17')
 GO
 INSERT [dbo].[PanA80_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'MdPers', N'anagrafiche_id', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!PERSONA_TABLE?'' as DummyName  
   from anagrafiche_id ai where tipo_soggetto=''P'' AND TIPO_ENTE=''P'' 
@@ -1484,8 +1477,7 @@ SELECT  cast(C.Colid-1 as varchar(12)) as colupd , C.Name
 FROM SYSCOLUMNS C
 INNER JOIN SYSOBJECTS O
 ON C.ID = O.ID WHERE O.NAME ='anagrafiche_vr' order by C.Colid
-email_fatturazione
-codice_ateco_sec
+
 
 
 update dd set dd.colupd = dbo.FromNameListToPositionList(dd.classe,dd.colupd_nomi)  
@@ -1520,7 +1512,7 @@ INSERT [dbo].[PanA78_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR]
 GO
 INSERT [dbo].[PanA78_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'MdEnte', N'contatti', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName from anagrafiche_id ai 
   join contatti c on ai.codice_part=c.codice_part and ai.id_anagrafica=c.id_anagrafica where tipo_soggetto=''E'' 
-  and dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0 and c.id={1}', N'telefono,fax,cellulare,email,telefono2,cellulare2,email2', N'9,11,7,5,6,10,12')
+  and dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0 and c.id={1}', N'telefono,fax,cellulare,email,telefono2,cellulare2,email2,sito_internet', N'9,11,7,5,6,10,12,17')
 GO
 INSERT [dbo].[PanA78_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'MdPers', N'anagrafiche_id', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!PERSONA_TABLE?'' as DummyName  
   from anagrafiche_id ai where tipo_soggetto=''P'' AND TIPO_ENTE=''P'' 
@@ -1671,8 +1663,7 @@ SELECT  cast(C.Colid-1 as varchar(12)) as colupd , C.Name
 FROM SYSCOLUMNS C
 INNER JOIN SYSOBJECTS O
 ON C.ID = O.ID WHERE O.NAME ='anagrafiche_vr' order by C.Colid
-email_fatturazione
-codice_ateco_sec
+
 
 
 update dd set dd.colupd = dbo.FromNameListToPositionList(dd.classe,dd.colupd_nomi)  
@@ -1707,7 +1698,7 @@ INSERT [dbo].[PanA43_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR]
 GO
 INSERT [dbo].[PanA43_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'MdEnte', N'contatti', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName from anagrafiche_id ai 
   join contatti c on ai.codice_part=c.codice_part and ai.id_anagrafica=c.id_anagrafica where tipo_soggetto=''E'' 
-  and dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0 and c.id={1}', N'telefono,fax,cellulare,email,telefono2,cellulare2,email2', N'9,11,7,5,6,10,12')
+  and dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0 and c.id={1}', N'telefono,fax,cellulare,email,telefono2,cellulare2,email2,sito_internet', N'9,11,7,5,6,10,12,17')
 GO
 INSERT [dbo].[PanA43_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'MdPers', N'anagrafiche_id', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!PERSONA_TABLE?'' as DummyName  
   from anagrafiche_id ai where tipo_soggetto=''P'' AND TIPO_ENTE=''P'' 
@@ -1858,8 +1849,7 @@ SELECT  cast(C.Colid-1 as varchar(12)) as colupd , C.Name
 FROM SYSCOLUMNS C
 INNER JOIN SYSOBJECTS O
 ON C.ID = O.ID WHERE O.NAME ='anagrafiche_vr' order by C.Colid
-email_fatturazione
-codice_ateco_sec
+
 
 
 update dd set dd.colupd = dbo.FromNameListToPositionList(dd.classe,dd.colupd_nomi)  
@@ -1894,7 +1884,7 @@ INSERT [dbo].[PanA81_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR]
 GO
 INSERT [dbo].[PanA81_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'MdEnte', N'contatti', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName from anagrafiche_id ai 
   join contatti c on ai.codice_part=c.codice_part and ai.id_anagrafica=c.id_anagrafica where tipo_soggetto=''E'' 
-  and dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0 and c.id={1}', N'telefono,fax,cellulare,email,telefono2,cellulare2,email2', N'9,11,7,5,6,10,12')
+  and dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0 and c.id={1}', N'telefono,fax,cellulare,email,telefono2,cellulare2,email2,sito_internet', N'9,11,7,5,6,10,12,17')
 GO
 INSERT [dbo].[PanA81_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'MdPers', N'anagrafiche_id', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!PERSONA_TABLE?'' as DummyName  
   from anagrafiche_id ai where tipo_soggetto=''P'' AND TIPO_ENTE=''P'' 
@@ -2045,8 +2035,7 @@ SELECT  cast(C.Colid-1 as varchar(12)) as colupd , C.Name
 FROM SYSCOLUMNS C
 INNER JOIN SYSOBJECTS O
 ON C.ID = O.ID WHERE O.NAME ='anagrafiche_vr' order by C.Colid
-email_fatturazione
-codice_ateco_sec
+
 
 
 update dd set dd.colupd = dbo.FromNameListToPositionList(dd.classe,dd.colupd_nomi)  
@@ -2081,7 +2070,7 @@ INSERT [dbo].[PanA71_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR]
 GO
 INSERT [dbo].[PanA71_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'MdEnte', N'contatti', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName from anagrafiche_id ai 
   join contatti c on ai.codice_part=c.codice_part and ai.id_anagrafica=c.id_anagrafica where tipo_soggetto=''E'' 
-  and dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0 and c.id={1}', N'telefono,fax,cellulare,email,telefono2,cellulare2,email2', N'9,11,7,5,6,10,12')
+  and dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0 and c.id={1}', N'telefono,fax,cellulare,email,telefono2,cellulare2,email2,sito_internet', N'9,11,7,5,6,10,12,17')
 GO
 INSERT [dbo].[PanA71_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'MdPers', N'anagrafiche_id', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!PERSONA_TABLE?'' as DummyName  
   from anagrafiche_id ai where tipo_soggetto=''P'' AND TIPO_ENTE=''P'' 
@@ -2232,8 +2221,7 @@ SELECT  cast(C.Colid-1 as varchar(12)) as colupd , C.Name
 FROM SYSCOLUMNS C
 INNER JOIN SYSOBJECTS O
 ON C.ID = O.ID WHERE O.NAME ='anagrafiche_vr' order by C.Colid
-email_fatturazione
-codice_ateco_sec
+
 
 
 update dd set dd.colupd = dbo.FromNameListToPositionList(dd.classe,dd.colupd_nomi)  
@@ -2268,7 +2256,7 @@ INSERT [dbo].[PanA79_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR]
 GO
 INSERT [dbo].[PanA79_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'MdEnte', N'contatti', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName from anagrafiche_id ai 
   join contatti c on ai.codice_part=c.codice_part and ai.id_anagrafica=c.id_anagrafica where tipo_soggetto=''E'' 
-  and dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0 and c.id={1}', N'telefono,fax,cellulare,email,telefono2,cellulare2,email2', N'9,11,7,5,6,10,12')
+  and dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0 and c.id={1}', N'telefono,fax,cellulare,email,telefono2,cellulare2,email2,sito_internet', N'9,11,7,5,6,10,12,17')
 GO
 INSERT [dbo].[PanA79_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'MdPers', N'anagrafiche_id', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!PERSONA_TABLE?'' as DummyName  
   from anagrafiche_id ai where tipo_soggetto=''P'' AND TIPO_ENTE=''P'' 
@@ -2419,8 +2407,7 @@ SELECT  cast(C.Colid-1 as varchar(12)) as colupd , C.Name
 FROM SYSCOLUMNS C
 INNER JOIN SYSOBJECTS O
 ON C.ID = O.ID WHERE O.NAME ='anagrafiche_vr' order by C.Colid
-email_fatturazione
-codice_ateco_sec
+
 
 
 update dd set dd.colupd = dbo.FromNameListToPositionList(dd.classe,dd.colupd_nomi)  
@@ -2455,7 +2442,7 @@ INSERT [dbo].[PanA51_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR]
 GO
 INSERT [dbo].[PanA51_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'MdEnte', N'contatti', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName from anagrafiche_id ai 
   join contatti c on ai.codice_part=c.codice_part and ai.id_anagrafica=c.id_anagrafica where tipo_soggetto=''E'' 
-  and dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0 and c.id={1}', N'telefono,fax,cellulare,email,telefono2,cellulare2,email2', N'9,11,7,5,6,10,12')
+  and dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0 and c.id={1}', N'telefono,fax,cellulare,email,telefono2,cellulare2,email2,sito_internet', N'9,11,7,5,6,10,12,17')
 GO
 INSERT [dbo].[PanA51_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'MdPers', N'anagrafiche_id', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!PERSONA_TABLE?'' as DummyName  
   from anagrafiche_id ai where tipo_soggetto=''P'' AND TIPO_ENTE=''P'' 
@@ -2606,8 +2593,7 @@ SELECT  cast(C.Colid-1 as varchar(12)) as colupd , C.Name
 FROM SYSCOLUMNS C
 INNER JOIN SYSOBJECTS O
 ON C.ID = O.ID WHERE O.NAME ='anagrafiche_vr' order by C.Colid
-email_fatturazione
-codice_ateco_sec
+
 
 
 update dd set dd.colupd = dbo.FromNameListToPositionList(dd.classe,dd.colupd_nomi)  
@@ -2642,7 +2628,7 @@ INSERT [dbo].[PanA74_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR]
 GO
 INSERT [dbo].[PanA74_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'MdEnte', N'contatti', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName from anagrafiche_id ai 
   join contatti c on ai.codice_part=c.codice_part and ai.id_anagrafica=c.id_anagrafica where tipo_soggetto=''E'' 
-  and dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0 and c.id={1}', N'telefono,fax,cellulare,email,telefono2,cellulare2,email2', N'9,11,7,5,6,10,12')
+  and dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0 and c.id={1}', N'telefono,fax,cellulare,email,telefono2,cellulare2,email2,sito_internet', N'9,11,7,5,6,10,12,17')
 GO
 INSERT [dbo].[PanA74_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'MdPers', N'anagrafiche_id', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!PERSONA_TABLE?'' as DummyName  
   from anagrafiche_id ai where tipo_soggetto=''P'' AND TIPO_ENTE=''P'' 
@@ -2793,8 +2779,7 @@ SELECT  cast(C.Colid-1 as varchar(12)) as colupd , C.Name
 FROM SYSCOLUMNS C
 INNER JOIN SYSOBJECTS O
 ON C.ID = O.ID WHERE O.NAME ='anagrafiche_vr' order by C.Colid
-email_fatturazione
-codice_ateco_sec
+
 
 
 update dd set dd.colupd = dbo.FromNameListToPositionList(dd.classe,dd.colupd_nomi)  
@@ -2829,7 +2814,7 @@ INSERT [dbo].[PanA44_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR]
 GO
 INSERT [dbo].[PanA44_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'MdEnte', N'contatti', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName from anagrafiche_id ai 
   join contatti c on ai.codice_part=c.codice_part and ai.id_anagrafica=c.id_anagrafica where tipo_soggetto=''E'' 
-  and dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0 and c.id={1}', N'telefono,fax,cellulare,email,telefono2,cellulare2,email2', N'9,11,7,5,6,10,12')
+  and dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0 and c.id={1}', N'telefono,fax,cellulare,email,telefono2,cellulare2,email2,sito_internet', N'9,11,7,5,6,10,12,17')
 GO
 INSERT [dbo].[PanA44_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'MdPers', N'anagrafiche_id', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!PERSONA_TABLE?'' as DummyName  
   from anagrafiche_id ai where tipo_soggetto=''P'' AND TIPO_ENTE=''P'' 
@@ -2980,8 +2965,7 @@ SELECT  cast(C.Colid-1 as varchar(12)) as colupd , C.Name
 FROM SYSCOLUMNS C
 INNER JOIN SYSOBJECTS O
 ON C.ID = O.ID WHERE O.NAME ='anagrafiche_vr' order by C.Colid
-email_fatturazione
-codice_ateco_sec
+
 
 
 update dd set dd.colupd = dbo.FromNameListToPositionList(dd.classe,dd.colupd_nomi)  
@@ -3016,7 +3000,7 @@ INSERT [dbo].[PanTP44_GA_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [
 GO
 INSERT [dbo].[PanTP44_GA_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'MdEnte', N'contatti', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName from anagrafiche_id ai 
   join contatti c on ai.codice_part=c.codice_part and ai.id_anagrafica=c.id_anagrafica where tipo_soggetto=''E'' 
-  and dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0 and c.id={1}', N'telefono,fax,cellulare,email,telefono2,cellulare2,email2', N'9,11,7,5,6,10,12')
+  and dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0 and c.id={1}', N'telefono,fax,cellulare,email,telefono2,cellulare2,email2,sito_internet', N'9,11,7,5,6,10,12,17')
 GO
 INSERT [dbo].[PanTP44_GA_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'MdPers', N'anagrafiche_id', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!PERSONA_TABLE?'' as DummyName  
   from anagrafiche_id ai where tipo_soggetto=''P'' AND TIPO_ENTE=''P'' 
@@ -3167,8 +3151,7 @@ SELECT  cast(C.Colid-1 as varchar(12)) as colupd , C.Name
 FROM SYSCOLUMNS C
 INNER JOIN SYSOBJECTS O
 ON C.ID = O.ID WHERE O.NAME ='anagrafiche_vr' order by C.Colid
-email_fatturazione
-codice_ateco_sec
+
 
 
 update dd set dd.colupd = dbo.FromNameListToPositionList(dd.classe,dd.colupd_nomi)  
@@ -3203,7 +3186,7 @@ INSERT [dbo].[PanA52_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR]
 GO
 INSERT [dbo].[PanA52_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'MdEnte', N'contatti', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName from anagrafiche_id ai 
   join contatti c on ai.codice_part=c.codice_part and ai.id_anagrafica=c.id_anagrafica where tipo_soggetto=''E'' 
-  and dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0 and c.id={1}', N'telefono,fax,cellulare,email,telefono2,cellulare2,email2', N'9,11,7,5,6,10,12')
+  and dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0 and c.id={1}', N'telefono,fax,cellulare,email,telefono2,cellulare2,email2,sito_internet', N'9,11,7,5,6,10,12,17')
 GO
 INSERT [dbo].[PanA52_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'MdPers', N'anagrafiche_id', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!PERSONA_TABLE?'' as DummyName  
   from anagrafiche_id ai where tipo_soggetto=''P'' AND TIPO_ENTE=''P'' 
@@ -3354,8 +3337,7 @@ SELECT  cast(C.Colid-1 as varchar(12)) as colupd , C.Name
 FROM SYSCOLUMNS C
 INNER JOIN SYSOBJECTS O
 ON C.ID = O.ID WHERE O.NAME ='anagrafiche_vr' order by C.Colid
-email_fatturazione
-codice_ateco_sec
+
 
 
 update dd set dd.colupd = dbo.FromNameListToPositionList(dd.classe,dd.colupd_nomi)  
@@ -3390,7 +3372,7 @@ INSERT [dbo].[PanA89_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR]
 GO
 INSERT [dbo].[PanA89_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'MdEnte', N'contatti', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName from anagrafiche_id ai 
   join contatti c on ai.codice_part=c.codice_part and ai.id_anagrafica=c.id_anagrafica where tipo_soggetto=''E'' 
-  and dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0 and c.id={1}', N'telefono,fax,cellulare,email,telefono2,cellulare2,email2', N'9,11,7,5,6,10,12')
+  and dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0 and c.id={1}', N'telefono,fax,cellulare,email,telefono2,cellulare2,email2,sito_internet', N'9,11,7,5,6,10,12,17')
 GO
 INSERT [dbo].[PanA89_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'MdPers', N'anagrafiche_id', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!PERSONA_TABLE?'' as DummyName  
   from anagrafiche_id ai where tipo_soggetto=''P'' AND TIPO_ENTE=''P'' 
@@ -3541,8 +3523,7 @@ SELECT  cast(C.Colid-1 as varchar(12)) as colupd , C.Name
 FROM SYSCOLUMNS C
 INNER JOIN SYSOBJECTS O
 ON C.ID = O.ID WHERE O.NAME ='anagrafiche_vr' order by C.Colid
-email_fatturazione
-codice_ateco_sec
+
 
 
 update dd set dd.colupd = dbo.FromNameListToPositionList(dd.classe,dd.colupd_nomi)  
@@ -3577,7 +3558,7 @@ INSERT [dbo].[PanA47_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR]
 GO
 INSERT [dbo].[PanA47_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'MdEnte', N'contatti', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName from anagrafiche_id ai 
   join contatti c on ai.codice_part=c.codice_part and ai.id_anagrafica=c.id_anagrafica where tipo_soggetto=''E'' 
-  and dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0 and c.id={1}', N'telefono,fax,cellulare,email,telefono2,cellulare2,email2', N'9,11,7,5,6,10,12')
+  and dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0 and c.id={1}', N'telefono,fax,cellulare,email,telefono2,cellulare2,email2,sito_internet', N'9,11,7,5,6,10,12,17')
 GO
 INSERT [dbo].[PanA47_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'MdPers', N'anagrafiche_id', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!PERSONA_TABLE?'' as DummyName  
   from anagrafiche_id ai where tipo_soggetto=''P'' AND TIPO_ENTE=''P'' 
@@ -3728,8 +3709,7 @@ SELECT  cast(C.Colid-1 as varchar(12)) as colupd , C.Name
 FROM SYSCOLUMNS C
 INNER JOIN SYSOBJECTS O
 ON C.ID = O.ID WHERE O.NAME ='anagrafiche_vr' order by C.Colid
-email_fatturazione
-codice_ateco_sec
+
 
 
 update dd set dd.colupd = dbo.FromNameListToPositionList(dd.classe,dd.colupd_nomi)  
@@ -3764,7 +3744,7 @@ INSERT [dbo].[PanA72_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR]
 GO
 INSERT [dbo].[PanA72_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'MdEnte', N'contatti', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName from anagrafiche_id ai 
   join contatti c on ai.codice_part=c.codice_part and ai.id_anagrafica=c.id_anagrafica where tipo_soggetto=''E'' 
-  and dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0 and c.id={1}', N'telefono,fax,cellulare,email,telefono2,cellulare2,email2', N'9,11,7,5,6,10,12')
+  and dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0 and c.id={1}', N'telefono,fax,cellulare,email,telefono2,cellulare2,email2,sito_internet', N'9,11,7,5,6,10,12,17')
 GO
 INSERT [dbo].[PanA72_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'MdPers', N'anagrafiche_id', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!PERSONA_TABLE?'' as DummyName  
   from anagrafiche_id ai where tipo_soggetto=''P'' AND TIPO_ENTE=''P'' 
@@ -3915,8 +3895,7 @@ SELECT  cast(C.Colid-1 as varchar(12)) as colupd , C.Name
 FROM SYSCOLUMNS C
 INNER JOIN SYSOBJECTS O
 ON C.ID = O.ID WHERE O.NAME ='anagrafiche_vr' order by C.Colid
-email_fatturazione
-codice_ateco_sec
+
 
 
 update dd set dd.colupd = dbo.FromNameListToPositionList(dd.classe,dd.colupd_nomi)  
@@ -3951,7 +3930,7 @@ INSERT [dbo].[PanA48_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR]
 GO
 INSERT [dbo].[PanA48_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'MdEnte', N'contatti', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName from anagrafiche_id ai 
   join contatti c on ai.codice_part=c.codice_part and ai.id_anagrafica=c.id_anagrafica where tipo_soggetto=''E'' 
-  and dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0 and c.id={1}', N'telefono,fax,cellulare,email,telefono2,cellulare2,email2', N'9,11,7,5,6,10,12')
+  and dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0 and c.id={1}', N'telefono,fax,cellulare,email,telefono2,cellulare2,email2,sito_internet', N'9,11,7,5,6,10,12,17')
 GO
 INSERT [dbo].[PanA48_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'MdPers', N'anagrafiche_id', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!PERSONA_TABLE?'' as DummyName  
   from anagrafiche_id ai where tipo_soggetto=''P'' AND TIPO_ENTE=''P'' 
@@ -4102,8 +4081,7 @@ SELECT  cast(C.Colid-1 as varchar(12)) as colupd , C.Name
 FROM SYSCOLUMNS C
 INNER JOIN SYSOBJECTS O
 ON C.ID = O.ID WHERE O.NAME ='anagrafiche_vr' order by C.Colid
-email_fatturazione
-codice_ateco_sec
+
 
 
 update dd set dd.colupd = dbo.FromNameListToPositionList(dd.classe,dd.colupd_nomi)  
@@ -4138,7 +4116,7 @@ INSERT [dbo].[PanA45_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR]
 GO
 INSERT [dbo].[PanA45_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'MdEnte', N'contatti', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName from anagrafiche_id ai 
   join contatti c on ai.codice_part=c.codice_part and ai.id_anagrafica=c.id_anagrafica where tipo_soggetto=''E'' 
-  and dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0 and c.id={1}', N'telefono,fax,cellulare,email,telefono2,cellulare2,email2', N'9,11,7,5,6,10,12')
+  and dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0 and c.id={1}', N'telefono,fax,cellulare,email,telefono2,cellulare2,email2,sito_internet', N'9,11,7,5,6,10,12,17')
 GO
 INSERT [dbo].[PanA45_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'MdPers', N'anagrafiche_id', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!PERSONA_TABLE?'' as DummyName  
   from anagrafiche_id ai where tipo_soggetto=''P'' AND TIPO_ENTE=''P'' 
@@ -4289,8 +4267,7 @@ SELECT  cast(C.Colid-1 as varchar(12)) as colupd , C.Name
 FROM SYSCOLUMNS C
 INNER JOIN SYSOBJECTS O
 ON C.ID = O.ID WHERE O.NAME ='anagrafiche_vr' order by C.Colid
-email_fatturazione
-codice_ateco_sec
+
 
 
 update dd set dd.colupd = dbo.FromNameListToPositionList(dd.classe,dd.colupd_nomi)  
@@ -4325,7 +4302,7 @@ INSERT [dbo].[PanA49_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR]
 GO
 INSERT [dbo].[PanA49_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'MdEnte', N'contatti', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName from anagrafiche_id ai 
   join contatti c on ai.codice_part=c.codice_part and ai.id_anagrafica=c.id_anagrafica where tipo_soggetto=''E'' 
-  and dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0 and c.id={1}', N'telefono,fax,cellulare,email,telefono2,cellulare2,email2', N'9,11,7,5,6,10,12')
+  and dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0 and c.id={1}', N'telefono,fax,cellulare,email,telefono2,cellulare2,email2,sito_internet', N'9,11,7,5,6,10,12,17')
 GO
 INSERT [dbo].[PanA49_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'MdPers', N'anagrafiche_id', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!PERSONA_TABLE?'' as DummyName  
   from anagrafiche_id ai where tipo_soggetto=''P'' AND TIPO_ENTE=''P'' 
@@ -4476,8 +4453,7 @@ SELECT  cast(C.Colid-1 as varchar(12)) as colupd , C.Name
 FROM SYSCOLUMNS C
 INNER JOIN SYSOBJECTS O
 ON C.ID = O.ID WHERE O.NAME ='anagrafiche_vr' order by C.Colid
-email_fatturazione
-codice_ateco_sec
+
 
 
 update dd set dd.colupd = dbo.FromNameListToPositionList(dd.classe,dd.colupd_nomi)  
@@ -4512,7 +4488,7 @@ INSERT [dbo].[PanA10_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR]
 GO
 INSERT [dbo].[PanA10_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'MdEnte', N'contatti', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName from anagrafiche_id ai 
   join contatti c on ai.codice_part=c.codice_part and ai.id_anagrafica=c.id_anagrafica where tipo_soggetto=''E'' 
-  and dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0 and c.id={1}', N'telefono,fax,cellulare,email,telefono2,cellulare2,email2', N'9,11,7,5,6,10,12')
+  and dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0 and c.id={1}', N'telefono,fax,cellulare,email,telefono2,cellulare2,email2,sito_internet', N'9,11,7,5,6,10,12,17')
 GO
 INSERT [dbo].[PanA10_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'MdPers', N'anagrafiche_id', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!PERSONA_TABLE?'' as DummyName  
   from anagrafiche_id ai where tipo_soggetto=''P'' AND TIPO_ENTE=''P'' 
@@ -4663,8 +4639,7 @@ SELECT  cast(C.Colid-1 as varchar(12)) as colupd , C.Name
 FROM SYSCOLUMNS C
 INNER JOIN SYSOBJECTS O
 ON C.ID = O.ID WHERE O.NAME ='anagrafiche_vr' order by C.Colid
-email_fatturazione
-codice_ateco_sec
+
 
 
 update dd set dd.colupd = dbo.FromNameListToPositionList(dd.classe,dd.colupd_nomi)  
@@ -4699,7 +4674,7 @@ INSERT [dbo].[PanA04_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR]
 GO
 INSERT [dbo].[PanA04_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'MdEnte', N'contatti', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!ENTE_TABLE?'' as DummyName from anagrafiche_id ai 
   join contatti c on ai.codice_part=c.codice_part and ai.id_anagrafica=c.id_anagrafica where tipo_soggetto=''E'' 
-  and dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0 and c.id={1}', N'telefono,fax,cellulare,email,telefono2,cellulare2,email2', N'9,11,7,5,6,10,12')
+  and dbo.Get_SeHaServizio( ai.codice_part,ai.id_anagrafica ) >0 and c.id={1}', N'telefono,fax,cellulare,email,telefono2,cellulare2,email2,sito_internet', N'9,11,7,5,6,10,12,17')
 GO
 INSERT [dbo].[PanA04_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'MdPers', N'anagrafiche_id', N'*', N'0', N'select ai.codice_part as ''@codice_part'',ai.id_anagrafica as ''@id_anagrafica'',''!PERSONA_TABLE?'' as DummyName  
   from anagrafiche_id ai where tipo_soggetto=''P'' AND TIPO_ENTE=''P'' 
@@ -4850,8 +4825,7 @@ SELECT  cast(C.Colid-1 as varchar(12)) as colupd , C.Name
 FROM SYSCOLUMNS C
 INNER JOIN SYSOBJECTS O
 ON C.ID = O.ID WHERE O.NAME ='anagrafiche_vr' order by C.Colid
-email_fatturazione
-codice_ateco_sec
+
 
 
 update dd set dd.colupd = dbo.FromNameListToPositionList(dd.classe,dd.colupd_nomi)  

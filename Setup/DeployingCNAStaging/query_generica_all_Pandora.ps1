@@ -42,10 +42,11 @@ $arrayP = @("04","10","12","21","26","31","33","40","41","42","43","44","45","46
 
 #  GA PROD
 #$arrayP = @("04","10","12","31","33","41","42","43","44","45","47","48","49","51","52","71","72","74","78","79","80","81","89","92")
-$arrayP = @("04","10","12","21","26","31","33","40","41","42","43","44","45","46","47","48","49","51","52","55","56","60","61","62","71","72","74","78","79","80","81","89","92","IN","CF","CF2","CF3","SX","BN","NebAn","NebCosmos","NebLi","NebMo","NebPc","Ottima","PiGreco")
 
 
-#$arrayP = @("81")#,"60","CF"
+#$arrayP = @( "44","45","46","47","48","49","51","52","55","56","60","61","62","71","72","74","78","79","80","81","89","92","IN","CF","CF2","CF3","SX","BN","NebAn","NebCosmos","NebLi","NebMo","NebPc","Ottima","PiGreco")
+
+#$arrayP = @("44","60","IN","SX")#,"60","CF"
 
 
 $arrayA |ForEach-Object {
@@ -67,16 +68,6 @@ $arrayA |ForEach-Object {
     GO
     ;
 
-    ALTER TABLE schemi_dati_produzione ADD nome_classe_loader varchar(240)
-    ;
-    GO
-    ;
-    ALTER TABLE documenti ADD dati_aggiuntivi text
-    ; -- varchar(max) in SQL Server
-    GO
-    ;
-
- 
 
 		"
     }

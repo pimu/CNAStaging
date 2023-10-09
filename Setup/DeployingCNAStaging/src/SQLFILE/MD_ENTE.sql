@@ -221,15 +221,18 @@ select
 ,case when za1vo.id_rp = dre.id_insed then dre.inizio_rp else null end    as 'inizio_rp'
 ,case when za1vo.id_rp = dre.id_insed then dre.fine_rp else null end     as 'fine_rp'
 
-,case when dre.fine_ul is null then dre.ul else 0 end      as 'ul'
+--,case when dre.fine_ul is null then dre.ul else 0 end      as 'ul'
+,  dre.ul      as 'ul'
 ,dre.inizio_ul as 'inizio_ul'
 ,dre.fine_ul as 'fine_ul'
 
-,case when dre.fine_up is null then dre.up else 0 end      as 'up'
+--,case when dre.fine_up is null then dre.up else 0 end      as 'up'
+,  dre.up       as 'up'
 ,dre.inizio_up as 'inizio_up'
 ,dre.fine_up as 'fine_up'
 
-,case when dre.fine_sc is null then dre.sc else 0 end      as 'sc'
+--,case when dre.fine_sc is null then dre.sc else 0 end      as 'sc'
+,  dre.sc       as 'sc'
 ,dre.inizio_sc as 'inizio_sc'
 ,dre.fine_sc as 'fine_sc'
 
@@ -714,7 +717,7 @@ for xml path('dati_ente_sto_md'),elements,Type) as 'ente/ente_sto_md'
   left join inail ina on ina.codice_part=ai.codice_part and ina.id_anagrafica=ai.id_anagrafica
  where ai.tipo_soggetto='E' -- and so.id_md is not null
  --and ai.id_anagrafica=147
- and ai.id_anagrafica=@id_anagrafica and  ai.codice_part=@codice_part
+ and ai.id_anagrafica=@id_anagrafica and  ai.codice_part=cast(@codice_part as varchar(20))
  and exists (select 1 from servizi_comprati sc
   	left join servizi_offerti so on so.codice_part=sc.codice_part and so.id_servizio_off=sc.id_servizio_off --and so.id_md is not null
  	left join servizi s on s.codice_part=sc.codice_part and s.id_servizio=so.id_servizio and sc.id_servizio=s.id_servizio
@@ -723,6 +726,6 @@ for xml path('dati_ente_sto_md'),elements,Type) as 'ente/ente_sto_md'
  
  	for xml path(''), elements ),(
 --select 147 as 'anagrafiche_id/oid' for xml path(''), elements xsinil -- 22436
-select @id_anagrafica as 'ente/oid',@codice_part as 'ente/codice_part' for xml path(''), elements xsinil
+select @id_anagrafica as 'ente/oid',cast(@codice_part as varchar(20)) as 'ente/codice_part' for xml path(''), elements xsinil
 )) as xml)
  
