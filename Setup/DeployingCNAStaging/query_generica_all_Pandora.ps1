@@ -9,8 +9,8 @@
 #
 # &"C:\Users\atozzi\OneDrive - InfoCert Spa\PwShell\query_generica_all_Pandora.ps1" |ConvertTo-Csv|Out-File DatiPandora.csv
 
-$arrayA = @("Prod")
-#$arrayA = @("Alfa") 
+#$arrayA = @("Prod")
+$arrayA = @("Alfa") 
 
 #$arrayP = @("44")#,"60","CF"
 
@@ -46,7 +46,7 @@ $arrayP = @("04","10","12","21","26","31","33","40","41","42","43","44","45","46
 
 #$arrayP = @( "44","45","46","47","48","49","51","52","55","56","60","61","62","71","72","74","78","79","80","81","89","92","IN","CF","CF2","CF3","SX","BN","NebAn","NebCosmos","NebLi","NebMo","NebPc","Ottima","PiGreco")
 
-#$arrayP = @("44","60","IN","SX")#,"60","CF"
+#$arrayP = @("NebAn")#,"60","CF"
 
 
 $arrayA |ForEach-Object {
@@ -67,6 +67,26 @@ $arrayA |ForEach-Object {
 
     GO
     ;
+
+     
+    update db_version
+    set db_version = replace(db_version,'1.374.00','1.374.21')
+    where branch = 'svil'
+    ; 
+        
+    ------------  da tenere permanentemente alla fine .. mettere in @build un valore come '#a'..'#z' per le subversioni (cambio codice ma non db)
+    
+    declare @build varchar(5) ='#2'
+    
+    update db_version
+    set db_version = SUBSTRING(db_version, 1, case when CHARINDEX('#', db_version) =0 then len (db_version) else CHARINDEX('#', db_version) -1 end ) + @build
+    where branch = 'svil'
+    
+     
+    select * from db_version;
+
+
+
 
 
 		"
