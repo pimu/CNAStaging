@@ -119,10 +119,10 @@ left join localita lzq3 on drp.codice_comune=lzq3.cod_comune_riferimento and drp
 	,sc1.data_inizio_validita as 'inizio_servizio'
 	,sc1.data_fine_validita as 'fine_servizio'
 	 ,coalesce(cg.codice,sc1.codice_sede) as 'coduff_servcomp'
-	,case when sc1.id_motivo_inizio is not null then (select lv.codice from lista_valori lv where nome_campo='sc_motivo_inizio' and id_lista_valori=sc1.id_motivo_inizio)
+	,case when sc1.id_motivo_inizio is not null then (select lv.codice from lista_valori lv where nome_campo='sc_motivo_inizio' and id_lista_valori=sc1.id_motivo_inizio and lv.codice_part=av.codice_part)
 		else null
 	end  as 'sc_motivo_inizio'
-	,case when sc1.id_motivo_fine is not null then (select lv.codice from lista_valori lv where nome_campo='sc_motivo_fine' and id_lista_valori=sc1.id_motivo_fine)
+	,case when sc1.id_motivo_fine is not null then (select lv.codice from lista_valori lv where nome_campo='sc_motivo_fine' and id_lista_valori=sc1.id_motivo_fine and lv.codice_part=av.codice_part)
 		else null
 	end  as 'sc_motivo_fine'
 	,left(sc1.campo_prov,20) as 'campo_prov'
@@ -140,7 +140,12 @@ left join localita lzq3 on drp.codice_comune=lzq3.cod_comune_riferimento and drp
 	,sc1.stato_servizio as 'stato_servizio'
 	,sc1.presentatore_alternativo as 'presentatore_alternativo'
 	,case when tcd.descrizione is not null then tcd.descrizione
-		  else sc1.a_cura_di end as 'a_cura_di_sc'
+		   else case 
+		  			when sc1.a_cura_di is  null then sc1.a_cura_di
+		  			when sc1.a_cura_di is not null and len(sc1.a_cura_di) <= 35 then sc1.a_cura_di
+		  			else substring(sc1.a_cura_di,1,35)
+		  		end 
+	end as 'a_cura_di_sc'
 	,case when tcdb.descrizione is not null then tcdb.descrizione
 		  else sc1.a_cura_di_back end as 'a_cura_di_sc_back'
 	--,(select codice from lista_valori lv where lv.id_lista_valori=sc1.id_motivo_inizio) as 'motivo_inizio_servizio'
@@ -227,6 +232,21 @@ for xml path('dati_tab_cura_di_blb'),elements,Type) as 'pers/tab_cura_di_blb'
 
 for xml path('dati_pec_md'),elements,Type) as 'pers/pec_md'
 
+
+--pensionati
+ ,(
+	SELECT 
+	  cod_ufficio
+	  ,data_adesione_fnap
+	  ,inizio
+	  ,fine
+	  ,lv.codice as adesione_da	
+	  from pensionati  p
+	  left join ( select * from lista_valori where nome_campo = 'adesione_da' and codice_part= ai.codice_part ) lv 
+	  		on p.codice_part = lv.codice_part and p.id_adesione_da = lv.id_lista_valori
+	  left join pensionati p on p.id_anagrafica=ai.id_anagrafica and p.codice_part=ai.codice_part
+	 where ai.codice_part = p.codice_part and ai.id_anagrafica = p.id_anagrafica  
+for xml path('dati_pensionati'),elements,Type) as 'pers/pens'
 
 
  from  anagrafiche_id ai join anagrafiche_vr av

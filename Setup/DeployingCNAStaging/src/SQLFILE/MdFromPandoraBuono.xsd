@@ -715,6 +715,29 @@
 							</xs:element>
 
 
+							<xs:element name="medico_competente_md">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element maxOccurs="unbounded" name="dati_medici_comp">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="id_pandora" type="xs:string" />
+													<xs:element name="cognome" type="xs:string" />
+													<xs:element name="nome" type="xs:string" />
+													<xs:element name="data_inizio" type="xs:date" />
+													<xs:element name="data_fine" type="xs:date" />
+													<xs:element name="codice_comune" type="xs:string" />
+													<xs:element name="toponimo" type="xs:string" /> 
+													<xs:element name="indirizzo" type="xs:string" />
+													<xs:element name="num_civico" type="xs:string" />
+													<xs:element name="localita" type="xs:string" />
+													<xs:element name="cap" type="xs:string" />													
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
 							<xs:element name="ente_sto_md">
 								<!-- ente storia -->
 								<xs:complexType>
@@ -758,6 +781,9 @@
 									</xs:sequence>
 								</xs:complexType>
 							</xs:element>
+
+
+
 
 
 

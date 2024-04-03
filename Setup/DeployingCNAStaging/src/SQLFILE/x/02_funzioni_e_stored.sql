@@ -1,53 +1,186 @@
  
-/****** Object:  StoredProcedure [dbo].[CtrlBudget_stampe_RIPA]    Script Date: 06/10/2023 18:44:07 ******/
+---###############################################################
 DROP PROCEDURE [dbo].[CtrlBudget_stampe_RIPA]
 GO
-/****** Object:  UserDefinedFunction [dbo].[CtrlBudget_Cal_GROUP]    Script Date: 06/10/2023 18:44:07 ******/
+DROP PROCEDURE [dbo].[CtrlBudget_stampe_CAL]
+GO
+---###############################################################
 DROP FUNCTION [dbo].[CtrlBudget_Cal_GROUP]
 GO
-/****** Object:  UserDefinedFunction [dbo].[SplitCerca]    Script Date: 06/10/2023 18:44:07 ******/
+---###############################################################
 DROP FUNCTION [dbo].[SplitCerca]
 GO
-/****** Object:  UserDefinedFunction [dbo].[Split]    Script Date: 06/10/2023 18:44:07 ******/
+---###############################################################
 DROP FUNCTION [dbo].[Split]
 GO
-/****** Object:  UserDefinedFunction [dbo].[GiorniDifferenza]    Script Date: 06/10/2023 18:44:07 ******/
+---###############################################################
 DROP FUNCTION [dbo].[GiorniDifferenza]
 GO
-/****** Object:  UserDefinedFunction [dbo].[CtrlBudget_Exp2BU]    Script Date: 06/10/2023 18:44:07 ******/
+---###############################################################
 DROP FUNCTION [dbo].[CtrlBudget_Exp2BU]
 GO
-/****** Object:  UserDefinedFunction [dbo].[CtrlBudget_Confronto]    Script Date: 06/10/2023 18:44:07 ******/
+---###############################################################
 DROP FUNCTION [dbo].[CtrlBudget_Confronto]
 GO
-/****** Object:  UserDefinedFunction [dbo].[CtrlBudget_Analitica_SF]    Script Date: 06/10/2023 18:44:07 ******/
+---###############################################################
 DROP FUNCTION [dbo].[CtrlBudget_Analitica_SF]
 GO
-/****** Object:  UserDefinedFunction [dbo].[CtrlBudget_Analitica_MIN]    Script Date: 06/10/2023 18:44:07 ******/
+---###############################################################
 DROP FUNCTION [dbo].[CtrlBudget_Analitica_MIN]
 GO
-/****** Object:  UserDefinedFunction [dbo].[CtrlBudget_Analitica_DOC]    Script Date: 06/10/2023 18:44:07 ******/
+---###############################################################
 DROP FUNCTION [dbo].[CtrlBudget_Analitica_DOC]
 GO
-/****** Object:  UserDefinedFunction [dbo].[CtrlBudget_Analitica_CO]    Script Date: 06/10/2023 18:44:07 ******/
+---###############################################################
 DROP FUNCTION [dbo].[CtrlBudget_Analitica_CO]
 GO
-/****** Object:  UserDefinedFunction [dbo].[CtrlBudget_Analitica_BUdiv]    Script Date: 06/10/2023 18:44:07 ******/
+---###############################################################
 DROP FUNCTION [dbo].[CtrlBudget_Analitica_BUdiv]
 GO
-/****** Object:  UserDefinedFunction [dbo].[CtrlBudget_Analitica_BU]    Script Date: 06/10/2023 18:44:07 ******/
+DROP FUNCTION [dbo].[CtrlBudget_Analitica_BUdivRighe]
+GO
+---###############################################################
 DROP FUNCTION [dbo].[CtrlBudget_Analitica_BU]
 GO
-/****** Object:  UserDefinedFunction [dbo].[CtrlBudget_Analitica_ALL]    Script Date: 06/10/2023 18:44:07 ******/
+---###############################################################
 DROP FUNCTION [dbo].[CtrlBudget_Analitica_ALL]
 GO
-/****** Object:  UserDefinedFunction [dbo].[CtrlBudget_Analitica_ALL]    Script Date: 06/10/2023 18:44:07 ******/
+---###############################################################
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
 GO
+
+
+
+
+create FUNCTION  [dbo].[GiorniDifferenza]
+ ( @data_da datetime ,	@data_a datetime , @dataB_da datetime ,	@dataB_a datetime ) 
+RETURNS int
+AS
+BEGIN
+declare @ngiorni int;
+declare @date_max_da datetime = Case When @data_da > @dataB_da  Then @data_da Else @dataB_da End ;
+declare @date_min_a datetime = Case When @data_a < @dataB_a  Then @data_a Else @dataB_a End ;
+set @ngiorni = datediff(DAY,@date_max_da,@date_min_a)+1
+if (@ngiorni <0)  set @ngiorni =0;
+RETURN @ngiorni;
+--    |-----------------------------|
+--         |----------------|
+END
+
+GO
+/****** Object:  UserDefinedFunction [dbo].[Split]    Script Date: 06/10/2023 18:44:07 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+
+create FUNCTION [dbo].[Split](@String varchar(8000), @Delimiter char(1))     
+returns @temptable TABLE (items varchar(8000))     
+as     
+begin     
+	declare @idx int     
+	declare @slice varchar(8000)     
+    
+	select @idx = 1     
+		if len(@String)<1 or @String is null  return     
+    
+	while @idx!= 0     
+	begin     
+		set @idx = charindex(@Delimiter,@String)     
+		if @idx!=0     
+			set @slice = left(@String,@idx - 1)     
+		else     
+			set @slice = @String     
+		
+		if(len(@slice)>0)
+			insert into @temptable(Items) values(@slice)     
+
+		set @String = right(@String,len(@String) - @idx )     
+		if len(@String) = 0 break     
+	end 
+return     
+end
+
+
+
+
+
+GO
+/****** Object:  UserDefinedFunction [dbo].[SplitCerca]    Script Date: 06/10/2023 18:44:07 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+-- restituisce una sottostringa che, a partire dal punto in viene trovata la stringa @cosacerco, toglie fino alla fine il testo
+-- ad esempio
+-- @stringainiziale = SERVIZI CED: canone periodo 01/01/2011
+-- @cosacerco = : canone
+-- risultato --> SERVIZI CED
+
  
-CREATE FUNCTION [dbo].[CtrlBudget_Analitica_ALL] (@Anno varchar(4), @CodicePart varchar(10),@CodiceAzienda varchar(10),@InvertiSegno char(1)='N')
+CREATE  FUNCTION [dbo].[SplitCerca](@StringaIniziale varchar(8000),@cosacerco varchar(200))     
+
+returns    varchar(5000)       
+as   
+
+
+begin 
+
+
+    declare @StringaFinale varchar(500) 
+    declare @StringaMozzata varchar(500)   
+	declare @idx int
+    declare @idx2 int 
+    declare @PosizioneUltimoSpazio int    
+	declare @slice varchar(8000)     
+    
+	select @idx = 1
+	select @idx2 = 1
+	select @PosizioneUltimoSpazio = 0
+     
+		if len(@StringaIniziale)<1 or @StringaIniziale is null  return     null
+    
+	     set @idx = PATINDEX ( @cosacerco , @StringaIniziale )
+	     --set @idx = PATINDEX ( '%: canone%' , @StringaIniziale )
+
+		 --set @idx = charindex('canone',@StringaIniziale)     
+        if @idx = 0  set @StringaFinale=@StringaIniziale	
+		if @idx <= 40 and @idx <> 0   set @StringaFinale = left(@StringaIniziale,@idx -1)    
+		else 
+		 begin 
+		   
+		    --set @StringaFinale = substring(@StringaIniziale,1,40)  
+		    select  @StringaMozzata=substring(@StringaIniziale,1,40)
+		    if ( substring(@StringaMozzata,40,1)= '') set @StringaFinale=@StringaMozzata
+		      else
+		         begin
+	  				 while @idx2 != 41   
+					 begin
+					  if( SUBSTRING( @StringaIniziale,@idx2,1) = '') set @PosizioneUltimoSpazio =@idx2
+					  set @idx2 =@idx2+1     
+					 end
+			         
+		              if @PosizioneUltimoSpazio <> 0 set @StringaFinale = left(@StringaIniziale,@PosizioneUltimoSpazio - 1)   
+		              else set @StringaFinale = left(@StringaIniziale,40) 
+		          end   
+		  end
+return  @StringaFinale 
+end
+
+GO
+/****** Object:  UserDefinedFunction [dbo].[CtrlBudget_Cal_GROUP]    Script Date: 06/10/2023 18:44:07 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+
+ 
+create FUNCTION [dbo].[CtrlBudget_Analitica_ALL] (@Anno varchar(4), @CodicePart varchar(10),@CodiceAzienda varchar(10),@InvertiSegno char(1)='N')
 RETURNS @CtrlBudget_Analitica_ALL TABLE 
 (
 	[id_reg_analitica] [numeric](12, 0)  NULL,
@@ -99,6 +232,22 @@ BEGIN
  -- rispetto alle regole con cui normalmente viene interpretato il segno contabile
 
 
+ declare @abilitaBU as varchar(200),@abilitaSF as varchar(200);
+
+set @abilitaBU =  coalesce(
+(select cv.valore from configurazioni_valori cv where cv.chiave = 'contabilita.gestioneBudget.abilitaBudget' and cv.codice_azienda = @CodiceAzienda),
+(select cp.valore from configurazioni_valori_part cp where cp.chiave = 'contabilita.gestioneBudget.abilitaBudget' and cp.codice_part = @CodicePart),
+(select c.valore_iniziale from configurazioni c where c.chiave = 'contabilita.gestioneBudget.abilitaBudget')
+) 
+
+set @abilitaSF =  coalesce(
+(select cv.valore from configurazioni_valori cv where cv.chiave = 'contabilita.gestioneBudget.abilitaServiziFatturazione' and cv.codice_azienda = @CodiceAzienda),
+(select cp.valore from configurazioni_valori_part cp where cp.chiave = 'contabilita.gestioneBudget.abilitaServiziFatturazione' and cp.codice_part = @CodicePart),
+(select c.valore_iniziale from configurazioni c where c.chiave = 'contabilita.gestioneBudget.abilitaServiziFatturazione')
+) 
+
+
+
  insert into @CtrlBudget_Analitica_ALL (
 id_reg_analitica,tree_path,id_sottoconto,tipoBU,codice_azienda,codice_part,codice_sede,id_evento,prog_riclass1,id_centro_riclass1,prog_riclass2,id_centro_riclass2,
 id_centro_gest,id_centro_costo,id_divisione,data_comp_a,data_comp_da,id_centro_attivita,id_pdc,importo,segno,id_conto,codice_sottoconto,codice_template_fiscale,descrizione_riga_budget,
@@ -107,9 +256,12 @@ select
 	id_reg_analitica,tree_path,id_sottoconto,tipoBU,codice_azienda,codice_part,codice_sede,id_evento,prog_riclass1,id_centro_riclass1,prog_riclass2,id_centro_riclass2,
 	id_centro_gest,id_centro_costo,id_divisione,data_comp_a,data_comp_da,id_centro_attivita,id_pdc,importo,segno,id_conto,codice_sottoconto,codice_template_fiscale,descrizione_riga_budget,
 	 s.ImportoGG,  s.Mese_1, s.Mese_2 , s.Mese_3, s.Mese_4 , s.Mese_5 , s.Mese_6 , s.Mese_7 , s.Mese_8 , s.Mese_9 , s.Mese_10 , s.Mese_11, s.Mese_12 , s.Importo_Periodo
-	from CtrlBudget_Analitica_BU (@Anno , @CodicePart,@CodiceAzienda,@InvertiSegno) b
+
+	from CtrlBudget_Analitica_BU (@Anno , @CodicePart,@CodiceAzienda,@InvertiSegno) b 
 	cross apply 
     CtrlBudget_Analitica_BUdiv (@Anno,b.data_comp_da,b.data_comp_a,b.importo) s
+	where @abilitaBU ='1'
+
 union all
 select 
 	id_reg_analitica,tree_path,id_sottoconto,tipoBU,codazienda,codpart,SedeEmissioneDoc,id_evento,prog_riclass1,id_centro_riclass1,prog_riclass2,id_centro_riclass2,
@@ -129,6 +281,8 @@ select
 	from CtrlBudget_Analitica_SF (@Anno , @CodicePart,@CodiceAzienda,@InvertiSegno) b
 	cross apply 
     CtrlBudget_Analitica_BUdiv (@Anno,b.data_comp_da,b.data_comp_a,b.importo) s
+	where @abilitaSF ='1'
+
 RETURN
 END
 ;
@@ -5247,130 +5401,6 @@ GO
 SET QUOTED_IDENTIFIER ON
 GO
 
-create FUNCTION  [dbo].[GiorniDifferenza]
- ( @data_da datetime ,	@data_a datetime , @dataB_da datetime ,	@dataB_a datetime ) 
-RETURNS int
-AS
-BEGIN
-declare @ngiorni int;
-declare @date_max_da datetime = Case When @data_da > @dataB_da  Then @data_da Else @dataB_da End ;
-declare @date_min_a datetime = Case When @data_a < @dataB_a  Then @data_a Else @dataB_a End ;
-set @ngiorni = datediff(DAY,@date_max_da,@date_min_a)+1
-if (@ngiorni <0)  set @ngiorni =0;
-RETURN @ngiorni;
---    |-----------------------------|
---         |----------------|
-END
-
-GO
-/****** Object:  UserDefinedFunction [dbo].[Split]    Script Date: 06/10/2023 18:44:07 ******/
-SET ANSI_NULLS ON
-GO
-SET QUOTED_IDENTIFIER ON
-GO
-
-
-create FUNCTION [dbo].[Split](@String varchar(8000), @Delimiter char(1))     
-returns @temptable TABLE (items varchar(8000))     
-as     
-begin     
-	declare @idx int     
-	declare @slice varchar(8000)     
-    
-	select @idx = 1     
-		if len(@String)<1 or @String is null  return     
-    
-	while @idx!= 0     
-	begin     
-		set @idx = charindex(@Delimiter,@String)     
-		if @idx!=0     
-			set @slice = left(@String,@idx - 1)     
-		else     
-			set @slice = @String     
-		
-		if(len(@slice)>0)
-			insert into @temptable(Items) values(@slice)     
-
-		set @String = right(@String,len(@String) - @idx )     
-		if len(@String) = 0 break     
-	end 
-return     
-end
-
-
-
-
-
-GO
-/****** Object:  UserDefinedFunction [dbo].[SplitCerca]    Script Date: 06/10/2023 18:44:07 ******/
-SET ANSI_NULLS ON
-GO
-SET QUOTED_IDENTIFIER ON
-GO
-
--- restituisce una sottostringa che, a partire dal punto in viene trovata la stringa @cosacerco, toglie fino alla fine il testo
--- ad esempio
--- @stringainiziale = SERVIZI CED: canone periodo 01/01/2011
--- @cosacerco = : canone
--- risultato --> SERVIZI CED
-
- 
-CREATE  FUNCTION [dbo].[SplitCerca](@StringaIniziale varchar(8000),@cosacerco varchar(200))     
-
-returns    varchar(5000)       
-as   
-
-
-begin 
-
-
-    declare @StringaFinale varchar(500) 
-    declare @StringaMozzata varchar(500)   
-	declare @idx int
-    declare @idx2 int 
-    declare @PosizioneUltimoSpazio int    
-	declare @slice varchar(8000)     
-    
-	select @idx = 1
-	select @idx2 = 1
-	select @PosizioneUltimoSpazio = 0
-     
-		if len(@StringaIniziale)<1 or @StringaIniziale is null  return     null
-    
-	     set @idx = PATINDEX ( @cosacerco , @StringaIniziale )
-	     --set @idx = PATINDEX ( '%: canone%' , @StringaIniziale )
-
-		 --set @idx = charindex('canone',@StringaIniziale)     
-        if @idx = 0  set @StringaFinale=@StringaIniziale	
-		if @idx <= 40 and @idx <> 0   set @StringaFinale = left(@StringaIniziale,@idx -1)    
-		else 
-		 begin 
-		   
-		    --set @StringaFinale = substring(@StringaIniziale,1,40)  
-		    select  @StringaMozzata=substring(@StringaIniziale,1,40)
-		    if ( substring(@StringaMozzata,40,1)= '') set @StringaFinale=@StringaMozzata
-		      else
-		         begin
-	  				 while @idx2 != 41   
-					 begin
-					  if( SUBSTRING( @StringaIniziale,@idx2,1) = '') set @PosizioneUltimoSpazio =@idx2
-					  set @idx2 =@idx2+1     
-					 end
-			         
-		              if @PosizioneUltimoSpazio <> 0 set @StringaFinale = left(@StringaIniziale,@PosizioneUltimoSpazio - 1)   
-		              else set @StringaFinale = left(@StringaIniziale,40) 
-		          end   
-		  end
-return  @StringaFinale 
-end
-
-GO
-/****** Object:  UserDefinedFunction [dbo].[CtrlBudget_Cal_GROUP]    Script Date: 06/10/2023 18:44:07 ******/
-SET ANSI_NULLS ON
-GO
-SET QUOTED_IDENTIFIER ON
-GO
-
 
 CREATE FUNCTION [dbo].[CtrlBudget_Cal_GROUP] ( @codice_azienda varchar(30),@id_sb numeric(12, 0))
 RETURNS TABLE
@@ -5765,3 +5795,230 @@ print '[Importo 0:' + cast(@prova1 as varchar(30)) + '][Importo 1:' +  cast(@pro
 END
 ;
 GO
+
+
+
+
+  
+  create FUNCTION [dbo].[CtrlBudget_Analitica_BUdivRighe] (@Anno varchar(4),
+    @data_comp_da datetime, @data_comp_a datetime ,	 @importo numeric(16, 2)    )
+  RETURNS @rv TABLE 
+  (
+      Mese int NOT NULL,
+      Anno int NOT NULL,
+      AnnoMese int not null,
+      DataCursore datetime NOT NULL,
+      GGMese int  NULL,
+      DataEvento datetime NULL,
+      ImportoMese numeric(16, 2) NULL 
+  )
+  AS 
+  -- Returns 
+  BEGIN
+  
+  declare @giorni int =  DATEDIFF(day, @data_comp_da, @data_comp_a)+1;
+  declare @importogg  float =  cast(@importo as float) / cast(@giorni as float);
+  
+  DECLARE @i int = 0;
+  
+  WHILE @i < 12
+  BEGIN
+      SET @i = @i + 1
+      insert into @rv ( Anno,mese, AnnoMese ,DataCursore, DataEvento)
+  values  ( cast(@Anno as int), @i, cast(@Anno as int)*12 + @i 
+      , cast(@anno+'-' + cast(@i as varchar(2)) + '-1' as datetime)
+      , cast(@anno+'-' + cast(@i as varchar(2)) + '-15' as datetime)
+  )
+  END
+  
+  
+   update @rv set GGMese = dbo.GiorniDifferenza (@data_comp_da,@data_comp_a,DataCursore, EOMONTH(DataCursore) ); 
+   delete from  @rv where GGMese <=0
+  
+   DECLARE @nMeseMax int = (select max(AnnoMese) from @rv);
+   DECLARE @nMeseMin int = (select min(AnnoMese) from @rv);
+   if ( @nMeseMin = @nMeseMax) 
+   begin
+       update @rv set DataEvento = @data_comp_da  ; 
+   end ;
+  
+    if ( @nMeseMax > @nMeseMin) 
+   begin
+       update @rv set DataEvento = @data_comp_da where AnnoMese = @nMeseMin  ; 
+       update @rv set DataEvento = @data_comp_a where AnnoMese = @nMeseMax 
+   end ;
+  
+    DECLARE @nGG int = (select sum(GGMese) from @rv);
+    DECLARE @ImportoAnno numeric(16, 2) = cast(round(cast(@nGG as float) * @importogg,2) as numeric(16, 2))
+    update @rv set ImportoMese = cast(round(cast(GGMese as float) * @importogg,2) as numeric(16, 2))  ;
+  
+   DECLARE @ImportoResto numeric(16, 2) = @ImportoAnno - (select sum(ImportoMese) from @rv);
+   update @rv set ImportoMese = ImportoMese + @ImportoResto where AnnoMese = @nMeseMax ;
+  
+   
+     RETURN
+  END;
+GO
+
+
+
+
+
+   
+   
+  create procedure [dbo].[CtrlBudget_stampe_CAL] (@Anno varchar(4), @CodicePart varchar(10),@CodiceAzienda varchar(10)
+      ,@InvertiSegno char(1)='N' ,@nIdEsercizio numeric(12, 0),@dDaData datetime ,@dAData datetime ,@nIdSb numeric(12, 0))
+  AS 
+   
+  begin
+  
+  declare @scc TABLE  (
+      codice_azienda varchar(30) NOT NULL,
+      id_sbc numeric(12, 0) NOT NULL,
+      id_sb numeric(12, 0) NOT NULL,
+      tree_path varchar(240) NOT NULL,
+      tipo_CtrlBudget varchar(6) NOT NULL,
+      codice_part varchar(20) NULL,
+      codice_template_fiscale varchar(20) NULL,
+      id_pdc numeric(12, 0) NULL,
+      prog_riclass1 numeric(2, 0) NULL,
+      id_centro_riclass1 numeric(12, 0) NULL,
+      prog_riclass2 numeric(2, 0) NULL,
+      id_centro_riclass2 numeric(12, 0) NULL,
+      id_evento numeric(12, 0) NULL,
+      id_centro_attivita numeric(12, 0) NULL,
+      id_centro_costo numeric(12, 0) NULL,
+      id_centro_gest numeric(12, 0) NULL,
+      id_Sottoconto numeric(12, 0) NULL,
+      id_Conto numeric(12, 0) NULL,
+      id_Divisione numeric(12, 0) NULL,
+      id_Esercizio_Budget numeric(4, 0) NULL,
+      anno int NULL,
+      mese int NULL,
+      data_Riferimento datetime NULL,
+      segno int NULL,
+      importo numeric(16, 2) NULL,
+      importoCO numeric(16, 2) NULL,
+      importoBU numeric(16, 2) NULL,
+      delta numeric(16, 2) NULL,
+      tipo_mastro varchar(3) NULL,
+      importoCO1PA numeric(16, 2) NULL,
+      importoCO2PP numeric(16, 2) NULL,
+      importoCO3EC numeric(16, 2) NULL,
+      importoCO4ER numeric(16, 2) NULL,
+      importoCO_PM numeric(16, 2) NULL,
+      importoCO_EM numeric(16, 2) NULL,
+      importoBU1PA numeric(16, 2) NULL,
+      importoBU2PP numeric(16, 2) NULL,
+      importoBU3EC numeric(16, 2) NULL,
+      importoBU4ER numeric(16, 2) NULL,
+      importoBU_PM numeric(16, 2) NULL,
+      importoBU_EM numeric(16, 2) NULL,
+      id_reg_analitica numeric(12, 0) NULL,
+      documento varchar(64) NULL,
+      importoSF1PA numeric(16, 2) NULL,
+      importoSF2PP numeric(16, 2) NULL,
+      importoSF3EC numeric(16, 2) NULL,
+      importoSF4ER numeric(16, 2) NULL,
+      importoSF_PM numeric(16, 2) NULL,
+      importoSF_EM numeric(16, 2) NULL
+  )
+  
+  delete from stampe_ctrlbudget_cal where codice_azienda = @CodiceAzienda and id_sb = @nIdSb;
+  
+  INSERT INTO @scc
+             (
+             codice_azienda ,id_sbc ,id_sb ,tree_path ,tipo_CtrlBudget ,codice_part 
+             ,codice_template_fiscale ,id_pdc ,prog_riclass1 ,id_centro_riclass1
+             ,prog_riclass2 ,id_centro_riclass2 ,id_evento ,id_centro_attivita ,id_centro_costo ,id_centro_gest
+             ,id_Sottoconto ,id_Conto ,id_Divisione ,id_Esercizio_Budget
+             ,anno ,mese ,data_Riferimento ,segno ,importo 
+             ,importoCO ,importoBU ,delta ,tipo_mastro 
+             ,id_reg_analitica ,documento
+             ,importoCO1PA ,importoCO2PP ,importoCO3EC ,importoCO4ER ,importoCO_PM ,importoCO_EM
+             ,importoBU1PA ,importoBU2PP ,importoBU3EC ,importoBU4ER ,importoBU_PM ,importoBU_EM
+             ,importoSF1PA ,importoSF2PP ,importoSF3EC ,importoSF4ER ,importoSF_PM ,importoSF_EM
+             )
+  select 
+   b.codice_azienda, RN, @nIdSb,coalesce(b.tree_path,''),b.tipoBU,b.codice_part
+  ,b.codice_template_fiscale,b.id_pdc,b.prog_riclass1,b.id_centro_riclass1
+  ,b.prog_riclass2,b.id_centro_riclass2,b.id_evento,b.id_centro_attivita ,b.id_centro_costo ,b.id_centro_gest
+  ,b.id_sottoconto,b.id_conto,b.id_divisione,@nIdEsercizio
+  ,s.anno, s.mese, s.DataEvento,segno,s.ImportoMese
+  ,0,0,0,c.tipo_mastro
+  ,id_reg_analitica,  descrizione_riga_budget
+  ,case when c.tipo_mastro = '1PA' and b.tipoBU = 'CO' then s.ImportoMese else 0 end 
+  ,case when c.tipo_mastro = '2PP' and b.tipoBU = 'CO' then s.ImportoMese else 0 end * -1
+  ,case when c.tipo_mastro = '3EC' and b.tipoBU = 'CO' then s.ImportoMese else 0 end  * -1
+  ,case when c.tipo_mastro = '4ER' and b.tipoBU = 'CO' then s.ImportoMese else 0 end  * -1 -- dopo
+  ,case when c.tipo_mastro = '1PA' or c.tipo_mastro = '2PP' and b.tipoBU = 'CO' then s.ImportoMese else 0 end
+  ,0
+  ,case when c.tipo_mastro = '1PA' and b.tipoBU = 'BU' then s.ImportoMese else 0 end 
+  ,case when c.tipo_mastro = '2PP' and b.tipoBU = 'BU' then s.ImportoMese else 0 end
+  ,case when c.tipo_mastro = '3EC' and b.tipoBU = 'BU' then s.ImportoMese else 0 end * -1 -- dopo
+  ,case when c.tipo_mastro = '4ER' and b.tipoBU = 'BU' then s.ImportoMese else 0 end
+  ,(case when c.tipo_mastro = '2PP' and b.tipoBU = 'BU' then s.ImportoMese else 0 end *-1) +
+    case when c.tipo_mastro = '1PA' and b.tipoBU = 'BU' then s.ImportoMese else 0 end
+  ,0
+  ,case when c.tipo_mastro = '1PA' and b.tipoBU = 'SF' then s.ImportoMese else 0 end 
+  ,case when c.tipo_mastro = '2PP' and b.tipoBU = 'SF' then s.ImportoMese else 0 end * -1
+  ,case when c.tipo_mastro = '3EC' and b.tipoBU = 'SF' then s.ImportoMese else 0 end * -1
+  ,case when c.tipo_mastro = '4ER' and b.tipoBU = 'SF' then s.ImportoMese else 0 end
+  ,case when c.tipo_mastro = '1PA' or c.tipo_mastro = '2PP' and b.tipoBU = 'SF' then s.ImportoMese else 0 end
+  ,0
+  
+      from CtrlBudget_Analitica_ALL (@Anno,@codicepart,@codiceAzienda,@InvertiSegno)    b 
+      left join conti c on b.id_conto = c.id_conto and  b.codice_template_fiscale = c.codice_template_fiscale 
+                  and  b.id_pdc = c.id_pdc and  b.codice_part = c.codice_part
+      cross apply 
+      CtrlBudget_Analitica_BUdivRighe (@Anno,b.data_comp_da,b.data_comp_a,
+          b.Importo * case when sign(b.Importo)= sign(b.Importo_Periodo) then	1  else -1 end
+      ) s;
+  
+  
+  update @scc set 
+  importoCO_EM =  importoCO3EC + importoCO4ER,
+  importoBU_EM =  importoBU3EC + importoBU4ER,
+  importoSF_EM =  importoSF3EC + importoSF4ER,
+  importoCO =  importoCO3EC + importoCO4ER,
+  importoBU =  importoBU3EC + importoBU4ER,
+  delta = (importoCO3EC + importoCO4ER) - (importoBU3EC + importoBU4ER)
+  
+  
+  delete from @scc where importoCO_EM =0 and  importoBU_EM =0 and  importoSF_EM =0
+  
+  INSERT INTO stampe_ctrlbudget_cal
+             (codice_azienda           ,id_sbc           ,id_sb           ,tree_path           ,tipo_CtrlBudget
+             ,codice_part           ,codice_template_fiscale           ,id_pdc           ,prog_riclass1           ,id_centro_riclass1
+             ,prog_riclass2           ,id_centro_riclass2           ,id_evento           ,id_centro_attivita           ,id_centro_costo
+             ,id_centro_gest           ,id_Sottoconto           ,id_Conto           ,id_Divisione           ,id_Esercizio_Budget
+             ,anno           ,mese           ,data_Riferimento           ,segno           ,importo
+             ,importoCO           ,importoBU           ,delta           ,tipo_mastro           ,importoCO1PA
+             ,importoCO2PP           ,importoCO3EC           ,importoCO4ER           ,importoCO_PM           ,importoCO_EM
+             ,importoBU1PA           ,importoBU2PP           ,importoBU3EC           ,importoBU4ER           ,importoBU_PM
+             ,importoBU_EM           ,id_reg_analitica           ,documento           ,importoSF1PA           ,importoSF2PP
+             ,importoSF3EC           ,importoSF4ER           ,importoSF_PM           ,importoSF_EM)
+  select
+              codice_azienda           ,ROW_NUMBER() OVER (order by @nIdSb)            ,id_sb           ,tree_path           ,tipo_CtrlBudget
+             ,codice_part           ,codice_template_fiscale           ,id_pdc           ,prog_riclass1           ,id_centro_riclass1
+             ,prog_riclass2           ,id_centro_riclass2           ,id_evento           ,id_centro_attivita           ,id_centro_costo
+             ,id_centro_gest           ,id_Sottoconto           ,id_Conto           ,id_Divisione           ,id_Esercizio_Budget
+             ,anno           ,mese           ,data_Riferimento           ,segno           ,importo
+             ,importoCO           ,importoBU           ,delta           ,tipo_mastro           ,importoCO1PA
+             ,importoCO2PP           ,importoCO3EC           ,importoCO4ER           ,importoCO_PM           ,importoCO_EM
+             ,importoBU1PA           ,importoBU2PP           ,importoBU3EC           ,importoBU4ER           ,importoBU_PM
+             ,importoBU_EM           ,id_reg_analitica           ,documento           ,importoSF1PA           ,importoSF2PP
+             ,importoSF3EC           ,importoSF4ER           ,importoSF_PM           ,importoSF_EM
+             from @scc
+  
+  DECLARE @RC int 
+  EXECUTE @RC =  CtrlBudget_stampe_RIPA  @nIdSb  , @codiceAzienda
+  
+  
+  
+  
+   -- @Inversione e' usato per invertire (quando vale 'S') il segno_contabile finale di tutti gli importi contabili (importo, importoGG e Importo_mese)
+   -- rispetto alle regole con cui normalmente viene interpretato il segno contabile
+  
+  END
+  ;

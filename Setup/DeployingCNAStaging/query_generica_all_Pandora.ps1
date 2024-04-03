@@ -9,8 +9,9 @@
 #
 # &"C:\Users\atozzi\OneDrive - InfoCert Spa\PwShell\query_generica_all_Pandora.ps1" |ConvertTo-Csv|Out-File DatiPandora.csv
 
-#$arrayA = @("Prod")
-$arrayA = @("Alfa") 
+
+$arrayA = @("Prod") 
+#$arrayA = @("Alfa")
 
 #$arrayP = @("44")#,"60","CF"
 
@@ -35,19 +36,17 @@ $arrayA = @("Alfa")
 $arrayP = @("04","10","12","21","26","31","33","40","41","42","43","44","45","46","47","48","49","51","52","55","56","60","61","62","71","72","74","78","79","80","81","89","92","IN","CF","CF2","CF3","SX","BN","NebAn","NebCosmos","NebLi","NebMo","NebPc","Ottima","PiGreco")
 
 #  NO GA
-#$arrayP = @("21","26","40","46","55","56","60","61","62","IN","CF","CF2","CF3","SX","BN","NebAn","NebCosmos","NebLi","NebMo","NebPc","Ottima","PiGreco")
+#$arrayP = @("21","26","40", "55","56", "61","62","IN","CF","CF2","CF3","SX","BN","NebAn","NebCosmos","NebLi","NebMo","NebPc","Ottima","PiGreco")
 
 #  GA ALFA
 #$arrayP = @("04","10","12","31","33","41","42","43","44","45","47","48","49","51","52","71","72","74","78","79","80","81","89","92")
 
 #  GA PROD
-#$arrayP = @("04","10","12","31","33","41","42","43","44","45","47","48","49","51","52","71","72","74","78","79","80","81","89","92")
+#$arrayP = @("04","10","12","31","33","41","42","43","44","45","46","47","48","49","51","52","60","71","72","74","78","79","80","81","89","92")
 
-
-#$arrayP = @( "44","45","46","47","48","49","51","52","55","56","60","61","62","71","72","74","78","79","80","81","89","92","IN","CF","CF2","CF3","SX","BN","NebAn","NebCosmos","NebLi","NebMo","NebPc","Ottima","PiGreco")
-
-#$arrayP = @("NebAn")#,"60","CF"
-
+ 
+ 
+ 
 
 $arrayA |ForEach-Object {
     $ambi = $_
@@ -63,34 +62,50 @@ $arrayA |ForEach-Object {
         Invoke-Sqlcmd -Encrypt Optional -Database pandora$amb$pro -ServerInstance siaerdbpand -HostName siaerdbpand -Query "
 
 
-    select cast('$amb$pro' as varchar(20)) as Ambiente____________ , cast('Pandora$amb$pro' as varchar(20)) as Db________________________________ , db_version as db_version________________________  from db_version;
 
-    GO
-    ;
+ 
 
-     
-    update db_version
-    set db_version = replace(db_version,'1.374.00','1.374.21')
-    where branch = 'svil'
-    ; 
+        select cast('$amb$pro' as varchar(20)) as Ambiente  ,
         
-    ------------  da tenere permanentemente alla fine .. mettere in @build un valore come '#a'..'#z' per le subversioni (cambio codice ma non db)
-    
-    declare @build varchar(5) ='#2'
-    
-    update db_version
-    set db_version = SUBSTRING(db_version, 1, case when CHARINDEX('#', db_version) =0 then len (db_version) else CHARINDEX('#', db_version) -1 end ) + @build
-    where branch = 'svil'
-    
-     
-    select * from db_version;
+(select count(*)  from  tipi_avviso_azienda ) as crm_tot,
+(select count(*)  from  tipi_avviso_azienda where    flag_attivo = 1)  as crm_flag_attivo,
+(select count(*)  from  tipi_avviso_azienda where  flag_attivo = 1 and numero_avvisi_presenti >0)  as  flag_attivo_avvisi,
+(select count(*)  from  tipi_avviso_azienda where  flag_attivo = 1 and data_ultimo_aggiornamento > '2024-04-01')  as  flag_attivo_oggi 
 
 
 
+ 
+
+go
 
 
+
+ 
+
+
+ 
 		"
     }
+
+
+
+
+
+#
+
+#
+#
+#go
+#;
+#/
+
+
 }
 
  
+
+
+
+
+
+

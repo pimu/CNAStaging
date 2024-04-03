@@ -1533,6 +1533,84 @@ GO
 
 
 
+/****** O 17 ******/
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+CREATE trigger [dbo].[medici_competenti_2Golem_iud_trg] on [dbo].[medici_competenti] after insert, update, delete 
+as
+begin
+  SET NOCOUNT ON;
+  declare @table_name nvarchar(64);
+  declare @op char(1);
+  declare @ci int;
+  declare @cd int;
+  declare @ambi nchar(4);
+  declare @prov tinyint;
+  declare @oidTable int;
+  declare @golemUser varchar(50);
+
+    DECLARE @Cinfo VARBINARY(128)  
+      SELECT @Cinfo = Context_Info()  
+      IF @Cinfo = 0x66666  
+            RETURN 
+
+  set @oidTable = 0;
+  set @table_name = 'medici_competenti';
+  select top 1 @ambi=Ambiente, @prov=Provincia, @golemUser=GolemUser from obs.Md_Properties;
+  
+  select @ci = count(*) from inserted;
+  select @cd = count(*) from deleted;
+  
+  -- Inserisco tutte le operazioni in ops_log_all
+  if(@ci = @cd)
+    begin -- UPDATE
+      -- Inserisco i dati nel Log
+      insert into obs.ops_log_all(agente, table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status
+                              ,data_cre, 
+							  ente_oid, 
+							  persona_oid, 
+							  before_version)
+      select SYSTEM_USER, @table_name, @oidTable, 'U', i.id, 0x000000000000000000000000, COLUMNS_UPDATED(), 0, getdate(),  i.id_anagrafica, NULL, --i.ENTE --, i.PERSONA, 
+	  NULL 
+	  from inserted i inner join deleted d on i.id=d.id;
+    end;
+   else if(@ci = 0)
+    begin -- DELETE
+      -- Inserisco i dati nel Log
+      insert into obs.ops_log_all(agente, table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status
+                              ,data_cre, ente_oid, persona_oid,extra)
+      --select SYSTEM_USER, @table_name, @oidTable, 'D', dbo.ToOID(i.codice_part,i.id_anagrafica), 0x000000000000000000000000, null, 0, getdate(),  dbo.ToOID(i.codice_part,i.id_anagrafica), NULL --i.PERSONA
+	  select SYSTEM_USER, @table_name, @oidTable, 'D', ai.id, 0x000000000000000000000000, null, 0, getdate(),  i.id_anagrafica, NULL, 'DEL ID=' + cast(i.id as varchar(20))  --i.PERSONA
+      from deleted i join anagrafiche_id ai on i.codice_part = ai.codice_part and i.id_anagrafica = ai.id_anagrafica;
+    end;
+  else if(@cd = 0)
+    begin -- INSERT
+     
+      -- Inserisco i dati nel Log
+      insert into obs.ops_log_all(agente, table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status
+                              , data_cre, ente_oid, persona_oid)
+      --select SYSTEM_USER, @table_name, @oidTable, 'I', dbo.ToOID(i.codice_part,i.id_anagrafica), 
+	  select SYSTEM_USER, @table_name, @oidTable, 'I', i.id,  0x0000000000000000000000,  null, 0 , getdate(),  i.id_anagrafica, NULL --i.PERSONA
+     
+      
+      from inserted i;
+    end;
+    
+ -- Inserisco solo le operazioni di MD in ops_log
+ 
+ if SYSTEM_USER = @golemUser return;
+      
+end;
+GO
+ALTER TABLE [dbo].[medici_competenti] ENABLE TRIGGER [medici_competenti_2Golem_iud_trg]
+GO
+
+
+
  -- disable
 
 
@@ -1579,6 +1657,8 @@ GO
 ALTER TABLE [dbo].[privacy] disable trigger [privacy_2Golem_iud_trg]
 GO
 
+ALTER TABLE [dbo].[medici_competenti] disable trigger [medici_competenti_2Golem_iud_trg]
+GO
 
 
 /*

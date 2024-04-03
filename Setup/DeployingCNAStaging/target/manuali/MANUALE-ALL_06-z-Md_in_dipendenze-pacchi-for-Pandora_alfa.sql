@@ -232,6 +232,24 @@ where gg.diff <>'0' or gg.zeri > 0
 go
 -------------------------------------------------------------------------------
 
+USE [MD_PA61]
+GO
+
+
+-------------------------------------------------------------------------------
+USE [MD_PA61]
+go
+
+update dd set dd.colupd = dbo.FromNameListToPositionListB(dd.classe,dd.colupd_nomi)  
+from [SIXDB1].[CNAStaging].[dbo].[PA61_staging_dipendenze] dd where pacco like 'Bidi%' and colupd_nomi is not null;
+
+select 'PA61_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff + ':'+ gg.zeri as elenco_errori from  (
+	select dd.classe , dd.pacco, cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',0', 'z')) )  as varchar(200)) as zeri , cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',', '')) ) -  (LEN(dd.colupd_nomi) - LEN(REPLACE(dd.colupd_nomi, ',', '')) ) as varchar(200)) as diff 
+	from [SIXDB1].[CNAStaging].[dbo].[PA61_staging_dipendenze] dd where pacco like 'Bidi%' and colupd_nomi is not null ) gg
+where gg.diff <>'0' or gg.zeri > 0
+go
+-------------------------------------------------------------------------------
+
 USE [MD_PA51]
 GO
 
@@ -304,6 +322,24 @@ where gg.diff <>'0' or gg.zeri > 0
 go
 -------------------------------------------------------------------------------
 
+USE [MD_PA46]
+GO
+
+
+-------------------------------------------------------------------------------
+USE [MD_PA46]
+go
+
+update dd set dd.colupd = dbo.FromNameListToPositionListB(dd.classe,dd.colupd_nomi)  
+from [SIXDB1].[CNAStaging].[dbo].[PA46_staging_dipendenze] dd where pacco like 'Bidi%' and colupd_nomi is not null;
+
+select 'PA46_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff + ':'+ gg.zeri as elenco_errori from  (
+	select dd.classe , dd.pacco, cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',0', 'z')) )  as varchar(200)) as zeri , cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',', '')) ) -  (LEN(dd.colupd_nomi) - LEN(REPLACE(dd.colupd_nomi, ',', '')) ) as varchar(200)) as diff 
+	from [SIXDB1].[CNAStaging].[dbo].[PA46_staging_dipendenze] dd where pacco like 'Bidi%' and colupd_nomi is not null ) gg
+where gg.diff <>'0' or gg.zeri > 0
+go
+-------------------------------------------------------------------------------
+
 USE [MD_PA52]
 GO
 
@@ -318,6 +354,24 @@ from [SIXDB1].[CNAStaging].[dbo].[PA52_staging_dipendenze] dd where pacco like '
 select 'PA52_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff + ':'+ gg.zeri as elenco_errori from  (
 	select dd.classe , dd.pacco, cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',0', 'z')) )  as varchar(200)) as zeri , cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',', '')) ) -  (LEN(dd.colupd_nomi) - LEN(REPLACE(dd.colupd_nomi, ',', '')) ) as varchar(200)) as diff 
 	from [SIXDB1].[CNAStaging].[dbo].[PA52_staging_dipendenze] dd where pacco like 'Bidi%' and colupd_nomi is not null ) gg
+where gg.diff <>'0' or gg.zeri > 0
+go
+-------------------------------------------------------------------------------
+
+USE [MD_PA62]
+GO
+
+
+-------------------------------------------------------------------------------
+USE [MD_PA62]
+go
+
+update dd set dd.colupd = dbo.FromNameListToPositionListB(dd.classe,dd.colupd_nomi)  
+from [SIXDB1].[CNAStaging].[dbo].[PA62_staging_dipendenze] dd where pacco like 'Bidi%' and colupd_nomi is not null;
+
+select 'PA62_' + gg.classe + ' '+ gg.pacco + ':'+ gg.diff + ':'+ gg.zeri as elenco_errori from  (
+	select dd.classe , dd.pacco, cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',0', 'z')) )  as varchar(200)) as zeri , cast((LEN(dd.colupd) - LEN(REPLACE(dd.colupd, ',', '')) ) -  (LEN(dd.colupd_nomi) - LEN(REPLACE(dd.colupd_nomi, ',', '')) ) as varchar(200)) as diff 
+	from [SIXDB1].[CNAStaging].[dbo].[PA62_staging_dipendenze] dd where pacco like 'Bidi%' and colupd_nomi is not null ) gg
 where gg.diff <>'0' or gg.zeri > 0
 go
 -------------------------------------------------------------------------------

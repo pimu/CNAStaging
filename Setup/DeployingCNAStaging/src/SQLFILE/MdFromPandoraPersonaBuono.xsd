@@ -205,7 +205,30 @@
 									</xs:sequence>
 								</xs:complexType>
 							</xs:element>
-
+							
+							<xs:element name="pens">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element maxOccurs="unbounded" name="dati_pensionati">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="cod_ufficio" type="xs:string" />
+													<xs:element name="data_adesione_fnap" type="xs:date" />
+													<xs:element name="inizio" type="xs:date" />
+													<xs:element name="fine" type="xs:date" />
+													<xs:element name="adesione_da" type="xs:string" />
+													<xs:element name="md_flag_trattamento_196" type="xs:string" />
+													<xs:element name="md_flag_mkt" type="xs:string" />
+													<xs:element name="md_flag_diffusione_internet" type="xs:string" />
+													<xs:element name="md_flag_comunic_altri_soci" type="xs:string" />
+													<xs:element name="informativa" type="xs:string" />
+													<xs:element name="id_pandora" type="xs:string" />
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
 						</xs:sequence>
 					</xs:complexType>
 				</xs:element>

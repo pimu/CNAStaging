@@ -1,18 +1,24 @@
 
+
+
 USE [MD_PA31]
 GO
-
+ 
 --------- versione no sistemi
------------- attenzione alle modifiche per province 60,62,81 Ancona, Pesaro, la spezia
+------------ attenzione alle modifiche per province 60,61,62,81     Ancona, Macerata, Pesaro, la spezia
 
 -- persona, dati_indirizzo da trattare 
+ 
 
-/****** Object:  Trigger [dbo].[PERSONA_2Golem_iud_trg]    Script Date: 15/02/2022 19:11:02 ******/
+GO
+/****** Object:  Trigger [dbo].[PERSONA_2Golem_iud_trg]    Script Date: 18/11/2021 17:10:30 USE [MD_PA60]******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
 GO
-ALTER trigger [dbo].[PERSONA_2Golem_iud_trg] on [dbo].[PERSONA] after insert, update, delete 
+--drop trigger [dbo].[PERSONA_2Golem_iud_trg] 
+go
+CREATE trigger [dbo].[PERSONA_2Golem_iud_trg] on [dbo].[PERSONA] after insert, update, delete 
 as
 begin
   SET NOCOUNT ON;
@@ -37,13 +43,19 @@ begin
   select @ci = count(*) from inserted;
   select @cd = count(*) from deleted;
   
-  -- Inserisco tutte le operazioni in ops_log_all
+   -- Inserisco tutte le operazioni in ops_log_all
   if(@ci = @cd)
     begin -- UPDATE
-      -- Inserisco i dati nel Log
-      insert into ops_log_all(agente,table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status
-                              ,data_cre, ente_oid, persona_oid, before_version)
-      select i.user_upd,@table_name, @oidTable, 'U', i.OID, i.PKEY, COLUMNS_UPDATED(), 0, getdate(), NULL, i.Oid, cast(d.VERSION as binary(8))
+     
+     
+     
+     
+     
+     
+     
+     -- Inserisco i dati nel Log ########___#####
+      insert into ops_log_all(agente,table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status ,data_cre, ente_oid, persona_oid, before_version)
+      select i.user_upd, @table_name, @oidTable, 'U', i.OID, i.PKEY, COLUMNS_UPDATED(), 0, getdate(), NULL, i.Oid, cast(d.VERSION as binary(8))
       from inserted i inner join deleted d on i.OID = d.OID;
     end;
    else if(@ci = 0)
@@ -51,7 +63,7 @@ begin
       -- Inserisco i dati nel Log
       insert into ops_log_all(agente,table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status
                               ,data_cre, ente_oid, persona_oid)
-      select i.user_upd,@table_name, @oidTable, 'D', i.OID, i.PKEY, null, 0, getdate(), NULL, i.Oid
+      select  i.user_upd, @table_name, @oidTable, 'D', i.OID, i.PKEY, null, 0, getdate(), NULL, i.Oid
       from deleted i;
     end;
   else if(@cd = 0)
@@ -66,7 +78,7 @@ begin
       -- Inserisco i dati nel Log
       insert into ops_log_all(agente,table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status
                               , data_cre, ente_oid, persona_oid)
-      select i.user_upd,@table_name, @oidTable, 'I', i.OID, 
+      select  i.user_upd, @table_name, @oidTable, 'I', i.OID, 
       case when (i.PKEY = 0x00)  or (SUBSTRING(CONVERT( varchar(32), PKEY, 2), 1, 16) = '0000000000000000')
       then dbo.CreatePkey(@oidTable, @prov, @ambi, i.OID) else i.PKEY end, null, 0
              , getdate(), NULL, i.Oid
@@ -107,12 +119,17 @@ begin
 end;
 
 
-/****** Object:  Trigger [dbo].[DATI_INDIRIZZO_2Golem_iud_trg]    Script Date: 15/02/2022 19:11:54 ******/
+
+
+GO
+/****** Object:  Trigger [dbo].[DATI_INDIRIZZO_2Golem_iud_trg]    Script Date: 18/11/2021 17:11:18USE [MD_PA60] ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
 GO
-ALTER trigger [dbo].[DATI_INDIRIZZO_2Golem_iud_trg] on [dbo].[DATI_INDIRIZZO] after insert, update, delete 
+--drop trigger [dbo].[DATI_INDIRIZZO_2Golem_iud_trg] 
+go
+CREATE trigger [dbo].[DATI_INDIRIZZO_2Golem_iud_trg] on [dbo].[DATI_INDIRIZZO] after insert, update, delete 
 as
 begin
   SET NOCOUNT ON;
@@ -124,7 +141,6 @@ begin
   declare @prov tinyint;
   declare @oidTable int;
   declare @golemUser varchar(50);
-
 
     DECLARE @Cinfo VARBINARY(128)  
       SELECT @Cinfo = Context_Info()  
@@ -144,7 +160,7 @@ begin
       -- Inserisco i dati nel Log
       insert into ops_log_all(agente,table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status
                               ,data_cre, ente_oid, persona_oid, before_version)
-      select i.user_upd,@table_name, @oidTable, 'U', i.OID, i.PKEY, COLUMNS_UPDATED(), 0, getdate(), NULL, i.PERSONA, cast(d.VERSION as binary(8))
+      select  i.user_upd,@table_name, @oidTable, 'U', i.OID, i.PKEY, COLUMNS_UPDATED(), 0, getdate(), NULL, i.PERSONA, cast(d.VERSION as binary(8))
       from inserted i inner join deleted d on i.OID = d.OID;
     end;
    else if(@ci = 0)
@@ -152,7 +168,7 @@ begin
       -- Inserisco i dati nel Log
       insert into ops_log_all(agente,table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status
                               ,data_cre, ente_oid, persona_oid)
-      select i.user_upd,@table_name, @oidTable, 'D', i.OID, i.PKEY, null, 0, getdate(), NULL, i.PERSONA
+      select  i.user_upd,@table_name, @oidTable, 'D', i.OID, i.PKEY, null, 0, getdate(), NULL, i.PERSONA
       from deleted i;
     end;
   else if(@cd = 0)
@@ -167,7 +183,7 @@ begin
       -- Inserisco i dati nel Log
       insert into ops_log_all(agente,table_name, table_oid, operation, record_oid, record_pkey, cols_upd, status
                               , data_cre, ente_oid, persona_oid)
-      select i.user_upd,@table_name, @oidTable, 'I', i.OID, 
+      select  i.user_upd, @table_name, @oidTable, 'I', i.OID, 
       case when (i.PKEY = 0x00)  or (SUBSTRING(CONVERT( varchar(32), PKEY, 2), 1, 16) = '0000000000000000')
       then dbo.CreatePkey(@oidTable, @prov, @ambi, i.OID) else i.PKEY end, null, 0
              , getdate(), NULL, i.PERSONA
@@ -206,6 +222,14 @@ begin
       from inserted;
     end;
 end;
+
+
+
+
+
+
+
+
 
 
 /****** Object:  Trigger [dbo].[PEC_2Golem_iud_trg]    Script Date: 21/02/2022 16:11:30 ******/

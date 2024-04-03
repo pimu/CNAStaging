@@ -1,4 +1,6 @@
  
+DROP PROCEDURE [dbo].[CtrlBudget_stampe_CAL]
+GO
 /****** Object:  StoredProcedure [dbo].[CtrlBudget_stampe_RIPA]    Script Date: 06/10/2023 18:44:07 ******/
 DROP PROCEDURE [dbo].[CtrlBudget_stampe_RIPA]
 GO
@@ -23,6 +25,8 @@ GO
 /****** Object:  UserDefinedFunction [dbo].[CtrlBudget_Analitica_SF]    Script Date: 06/10/2023 18:44:07 ******/
 DROP FUNCTION [dbo].[CtrlBudget_Analitica_SF]
 GO
+DROP FUNCTION [dbo].[CtrlBudget_Analitica_SF2]
+GO
 /****** Object:  UserDefinedFunction [dbo].[CtrlBudget_Analitica_MIN]    Script Date: 06/10/2023 18:44:07 ******/
 DROP FUNCTION [dbo].[CtrlBudget_Analitica_MIN]
 GO
@@ -35,19 +39,153 @@ GO
 /****** Object:  UserDefinedFunction [dbo].[CtrlBudget_Analitica_BUdiv]    Script Date: 06/10/2023 18:44:07 ******/
 DROP FUNCTION [dbo].[CtrlBudget_Analitica_BUdiv]
 GO
+DROP FUNCTION [dbo].[CtrlBudget_Analitica_BUdivRighe]
+GO
 /****** Object:  UserDefinedFunction [dbo].[CtrlBudget_Analitica_BU]    Script Date: 06/10/2023 18:44:07 ******/
 DROP FUNCTION [dbo].[CtrlBudget_Analitica_BU]
 GO
 /****** Object:  UserDefinedFunction [dbo].[CtrlBudget_Analitica_ALL]    Script Date: 06/10/2023 18:44:07 ******/
 DROP FUNCTION [dbo].[CtrlBudget_Analitica_ALL]
 GO
+
+ 
 /****** Object:  UserDefinedFunction [dbo].[CtrlBudget_Analitica_ALL]    Script Date: 06/10/2023 18:44:07 ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
 GO
+
+
+
+
+create FUNCTION  [dbo].[GiorniDifferenza]
+ ( @data_da datetime ,	@data_a datetime , @dataB_da datetime ,	@dataB_a datetime ) 
+RETURNS int
+AS
+BEGIN
+declare @ngiorni int;
+declare @date_max_da datetime = Case When @data_da > @dataB_da  Then @data_da Else @dataB_da End ;
+declare @date_min_a datetime = Case When @data_a < @dataB_a  Then @data_a Else @dataB_a End ;
+set @ngiorni = datediff(DAY,@date_max_da,@date_min_a)+1
+if (@ngiorni <0)  set @ngiorni =0;
+RETURN @ngiorni;
+--    |-----------------------------|
+--         |----------------|
+END
+
+GO
+/****** Object:  UserDefinedFunction [dbo].[Split]    Script Date: 06/10/2023 18:44:07 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+
+create FUNCTION [dbo].[Split](@String varchar(8000), @Delimiter char(1))     
+returns @temptable TABLE (items varchar(8000))     
+as     
+begin     
+	declare @idx int     
+	declare @slice varchar(8000)     
+    
+	select @idx = 1     
+		if len(@String)<1 or @String is null  return     
+    
+	while @idx!= 0     
+	begin     
+		set @idx = charindex(@Delimiter,@String)     
+		if @idx!=0     
+			set @slice = left(@String,@idx - 1)     
+		else     
+			set @slice = @String     
+		
+		if(len(@slice)>0)
+			insert into @temptable(Items) values(@slice)     
+
+		set @String = right(@String,len(@String) - @idx )     
+		if len(@String) = 0 break     
+	end 
+return     
+end
+
+
+
+
+
+GO
+/****** Object:  UserDefinedFunction [dbo].[SplitCerca]    Script Date: 06/10/2023 18:44:07 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+-- restituisce una sottostringa che, a partire dal punto in viene trovata la stringa @cosacerco, toglie fino alla fine il testo
+-- ad esempio
+-- @stringainiziale = SERVIZI CED: canone periodo 01/01/2011
+-- @cosacerco = : canone
+-- risultato --> SERVIZI CED
+
  
-CREATE FUNCTION [dbo].[CtrlBudget_Analitica_ALL] (@Anno varchar(4), @CodicePart varchar(10),@CodiceAzienda varchar(10),@InvertiSegno char(1)='N')
+CREATE  FUNCTION [dbo].[SplitCerca](@StringaIniziale varchar(8000),@cosacerco varchar(200))     
+
+returns    varchar(5000)       
+as   
+
+
+begin 
+
+
+    declare @StringaFinale varchar(500) 
+    declare @StringaMozzata varchar(500)   
+	declare @idx int
+    declare @idx2 int 
+    declare @PosizioneUltimoSpazio int    
+	declare @slice varchar(8000)     
+    
+	select @idx = 1
+	select @idx2 = 1
+	select @PosizioneUltimoSpazio = 0
+     
+		if len(@StringaIniziale)<1 or @StringaIniziale is null  return     null
+    
+	     set @idx = PATINDEX ( @cosacerco , @StringaIniziale )
+	     --set @idx = PATINDEX ( '%: canone%' , @StringaIniziale )
+
+		 --set @idx = charindex('canone',@StringaIniziale)     
+        if @idx = 0  set @StringaFinale=@StringaIniziale	
+		if @idx <= 40 and @idx <> 0   set @StringaFinale = left(@StringaIniziale,@idx -1)    
+		else 
+		 begin 
+		   
+		    --set @StringaFinale = substring(@StringaIniziale,1,40)  
+		    select  @StringaMozzata=substring(@StringaIniziale,1,40)
+		    if ( substring(@StringaMozzata,40,1)= '') set @StringaFinale=@StringaMozzata
+		      else
+		         begin
+	  				 while @idx2 != 41   
+					 begin
+					  if( SUBSTRING( @StringaIniziale,@idx2,1) = '') set @PosizioneUltimoSpazio =@idx2
+					  set @idx2 =@idx2+1     
+					 end
+			         
+		              if @PosizioneUltimoSpazio <> 0 set @StringaFinale = left(@StringaIniziale,@PosizioneUltimoSpazio - 1)   
+		              else set @StringaFinale = left(@StringaIniziale,40) 
+		          end   
+		  end
+return  @StringaFinale 
+end
+
+GO
+/****** Object:  UserDefinedFunction [dbo].[CtrlBudget_Cal_GROUP]    Script Date: 06/10/2023 18:44:07 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+
+ 
+ 
+create FUNCTION [dbo].[CtrlBudget_Analitica_ALL] (@Anno varchar(4), @CodicePart varchar(10),@CodiceAzienda varchar(10),@InvertiSegno char(1)='N')
 RETURNS @CtrlBudget_Analitica_ALL TABLE 
 (
 	[id_reg_analitica] [numeric](12, 0)  NULL,
@@ -98,19 +236,24 @@ BEGIN
  -- @Inversione e' usato per invertire (quando vale 'S') il segno_contabile finale di tutti gli importi contabili (importo, importoGG e Importo_mese)
  -- rispetto alle regole con cui normalmente viene interpretato il segno contabile
 
+ declare @abilitaBU as varchar(200),@abilitaSF as varchar(200);
+
+set @abilitaBU =  coalesce(
+(select cv.valore from configurazioni_valori cv where cv.chiave = 'contabilita.gestioneBudget.abilitaBudget' and cv.codice_azienda = @CodiceAzienda),
+(select cp.valore from configurazioni_valori_part cp where cp.chiave = 'contabilita.gestioneBudget.abilitaBudget' and cp.codice_part = @CodicePart),
+(select c.valore_iniziale from configurazioni c where c.chiave = 'contabilita.gestioneBudget.abilitaBudget')
+) 
+
+set @abilitaSF =  coalesce(
+(select cv.valore from configurazioni_valori cv where cv.chiave = 'contabilita.gestioneBudget.abilitaServiziFatturazione' and cv.codice_azienda = @CodiceAzienda),
+(select cp.valore from configurazioni_valori_part cp where cp.chiave = 'contabilita.gestioneBudget.abilitaServiziFatturazione' and cp.codice_part = @CodicePart),
+(select c.valore_iniziale from configurazioni c where c.chiave = 'contabilita.gestioneBudget.abilitaServiziFatturazione')
+) 
 
  insert into @CtrlBudget_Analitica_ALL (
 id_reg_analitica,tree_path,id_sottoconto,tipoBU,codice_azienda,codice_part,codice_sede,id_evento,prog_riclass1,id_centro_riclass1,prog_riclass2,id_centro_riclass2,
 id_centro_gest,id_centro_costo,id_divisione,data_comp_a,data_comp_da,id_centro_attivita,id_pdc,importo,segno,id_conto,codice_sottoconto,codice_template_fiscale,descrizione_riga_budget,
  ImportoGG, Mese_1,Mese_2 ,Mese_3,Mese_4 ,Mese_5 ,Mese_6 ,Mese_7 ,Mese_8 ,Mese_9 ,Mese_10 ,Mese_11,Mese_12 ,Importo_Periodo )
-select 
-	id_reg_analitica,tree_path,id_sottoconto,tipoBU,codice_azienda,codice_part,codice_sede,id_evento,prog_riclass1,id_centro_riclass1,prog_riclass2,id_centro_riclass2,
-	id_centro_gest,id_centro_costo,id_divisione,data_comp_a,data_comp_da,id_centro_attivita,id_pdc,importo,segno,id_conto,codice_sottoconto,codice_template_fiscale,descrizione_riga_budget,
-	 s.ImportoGG,  s.Mese_1, s.Mese_2 , s.Mese_3, s.Mese_4 , s.Mese_5 , s.Mese_6 , s.Mese_7 , s.Mese_8 , s.Mese_9 , s.Mese_10 , s.Mese_11, s.Mese_12 , s.Importo_Periodo
-	from CtrlBudget_Analitica_BU (@Anno , @CodicePart,@CodiceAzienda,@InvertiSegno) b
-	cross apply 
-    CtrlBudget_Analitica_BUdiv (@Anno,b.data_comp_da,b.data_comp_a,b.importo) s
-union all
 select 
 	id_reg_analitica,tree_path,id_sottoconto,tipoBU,codazienda,codpart,SedeEmissioneDoc,id_evento,prog_riclass1,id_centro_riclass1,prog_riclass2,id_centro_riclass2,
 	id_centro_gest,id_centro_costo,id_divisione,
@@ -121,7 +264,26 @@ select
 	id_centro_attivita,id_pdc,importo,segno,id_conto,codice,codice_template_fiscale,'',
 	ImportoGG, Mese_1,Mese_2 ,Mese_3,Mese_4 ,Mese_5 ,Mese_6 ,Mese_7 ,Mese_8 ,Mese_9 ,Mese_10 ,Mese_11,Mese_12 ,Importo_mese
 	from CtrlBudget_Analitica_CO (@Anno , @CodicePart,@CodiceAzienda,@InvertiSegno) where importo <> 0
-union all
+
+if ( @abilitaBU ='1') begin
+ insert into @CtrlBudget_Analitica_ALL (
+id_reg_analitica,tree_path,id_sottoconto,tipoBU,codice_azienda,codice_part,codice_sede,id_evento,prog_riclass1,id_centro_riclass1,prog_riclass2,id_centro_riclass2,
+id_centro_gest,id_centro_costo,id_divisione,data_comp_a,data_comp_da,id_centro_attivita,id_pdc,importo,segno,id_conto,codice_sottoconto,codice_template_fiscale,descrizione_riga_budget,
+ ImportoGG, Mese_1,Mese_2 ,Mese_3,Mese_4 ,Mese_5 ,Mese_6 ,Mese_7 ,Mese_8 ,Mese_9 ,Mese_10 ,Mese_11,Mese_12 ,Importo_Periodo )
+select 
+	id_reg_analitica,tree_path,id_sottoconto,tipoBU,codice_azienda,codice_part,codice_sede,id_evento,prog_riclass1,id_centro_riclass1,prog_riclass2,id_centro_riclass2,
+	id_centro_gest,id_centro_costo,id_divisione,data_comp_a,data_comp_da,id_centro_attivita,id_pdc,importo,segno,id_conto,codice_sottoconto,codice_template_fiscale,descrizione_riga_budget,
+	 s.ImportoGG,  s.Mese_1, s.Mese_2 , s.Mese_3, s.Mese_4 , s.Mese_5 , s.Mese_6 , s.Mese_7 , s.Mese_8 , s.Mese_9 , s.Mese_10 , s.Mese_11, s.Mese_12 , s.Importo_Periodo
+	from CtrlBudget_Analitica_BU (@Anno , @CodicePart,@CodiceAzienda,@InvertiSegno) b 
+	cross apply 
+    CtrlBudget_Analitica_BUdiv (@Anno,b.data_comp_da,b.data_comp_a,b.importo) s
+end
+
+if ( @abilitaSF ='1') begin
+ insert into @CtrlBudget_Analitica_ALL (
+id_reg_analitica,tree_path,id_sottoconto,tipoBU,codice_azienda,codice_part,codice_sede,id_evento,prog_riclass1,id_centro_riclass1,prog_riclass2,id_centro_riclass2,
+id_centro_gest,id_centro_costo,id_divisione,data_comp_a,data_comp_da,id_centro_attivita,id_pdc,importo,segno,id_conto,codice_sottoconto,codice_template_fiscale,descrizione_riga_budget,
+ ImportoGG, Mese_1,Mese_2 ,Mese_3,Mese_4 ,Mese_5 ,Mese_6 ,Mese_7 ,Mese_8 ,Mese_9 ,Mese_10 ,Mese_11,Mese_12 ,Importo_Periodo )
 select 
 	id_reg_analitica,tree_path,id_sottoconto,tipoBU,codice_azienda,codice_part,codice_sede,id_evento,prog_riclass1,id_centro_riclass1,prog_riclass2,id_centro_riclass2,
 	id_centro_gest,id_centro_costo,id_divisione,data_comp_a,data_comp_da,id_centro_attivita,id_pdc,importo,segno,id_conto,codice_sottoconto,codice_template_fiscale,descrizione_riga_budget,
@@ -129,6 +291,8 @@ select
 	from CtrlBudget_Analitica_SF (@Anno , @CodicePart,@CodiceAzienda,@InvertiSegno) b
 	cross apply 
     CtrlBudget_Analitica_BUdiv (@Anno,b.data_comp_da,b.data_comp_a,b.importo) s
+end
+
 RETURN
 END
 ;
@@ -136,11 +300,6 @@ END
 
 
 
-GO
-/****** Object:  UserDefinedFunction [dbo].[CtrlBudget_Analitica_BU]    Script Date: 06/10/2023 18:44:07 ******/
-SET ANSI_NULLS ON
-GO
-SET QUOTED_IDENTIFIER ON
 GO
 
 
@@ -4602,6 +4761,253 @@ select * from aziende
 END
 
 GO
+
+
+/****** Object:  UserDefinedFunction [dbo].[CtrlBudget_Analitica_SF2]    Script Date: 18/01/2024 10:57:04 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+  ;
+  
+  
+  
+  
+  
+  
+  create FUNCTION [dbo].[CtrlBudget_Analitica_SF2] (@Anno varchar(4), @CodicePart varchar(10),@CodiceAzienda varchar(10),@InvertiSegno char(1)='N')
+  RETURNS @CtrlBudget_Analitica_SF2 TABLE 
+  (
+      [id_reg_analitica] [numeric](12, 0)  NULL,
+      [tree_path] [varchar](240) NULL,
+      [id_sottoconto] [numeric](12, 0) NULL,
+      [tipoBU] [varchar](2) NOT NULL,
+      [codice_azienda] [varchar](30) NOT NULL,
+      [codice_part] [varchar](20) NOT NULL,
+      [codice_sede] [varchar](20) NOT NULL,
+      [id_evento] [numeric](12, 0) NULL,
+      [prog_riclass1] [numeric](2, 0) NULL,
+      [id_centro_riclass1] [numeric](12, 0) NULL,
+      [prog_riclass2] [numeric](2, 0) NULL,
+      [id_centro_riclass2] [numeric](12, 0) NULL,
+      [id_centro_gest] [numeric](12, 0) NULL,
+      [id_centro_costo] [numeric](12, 0) NULL,
+      [id_divisione] [numeric](12, 0) NULL,
+      [data_comp_a] [datetime] NULL,
+      [data_comp_da] [datetime] NULL,
+      [id_centro_attivita] [numeric](12, 0) NULL,
+      [id_pdc] [numeric](12, 0) NULL,
+      [importo] [numeric](16, 2) NULL,
+      [segno] [numeric](1, 0)  NULL,
+      [id_conto] [numeric](12, 0) NULL,
+      [codice_sottoconto] [varchar](30) NULL,
+      descrizione_riga_budget [varchar](30) NULL,
+      [codice_template_fiscale] [varchar](60) NULL,
+      uuid_sf varchar (64) null
+      ,[RN] INT NOT NULL IDENTITY(1,1)
+      , PRIMARY KEY CLUSTERED (rn)
+  )
+  AS 
+  -- Returns 
+  BEGIN
+  
+    declare @Inversione int = case when @InvertiSegno in ('S','T','V','1') then -1 else 1 end;
+    declare @dInizioanno datetime = CONVERT(DATETIME, @anno +'-01-01', 102) ;
+    declare @dFineanno datetime = CONVERT(DATETIME, @anno +'-12-31', 102) ;
+    declare @nIdDivisione int;
+  
+      set @nIdDivisione = (select top 1  id_divisione from divisioni d where d.codice_azienda = @CodiceAzienda and stato ='A' and  	codice_part = @CodicePart order by 1);
+  
+  --set @CodicePart = right(db_name(), 2);
+  
+  
+  --truncate table [dbo].[RPT_Pnd_servizifatturabili]
+  --	IF OBJECT_ID(N'tempdb..#tmp_righedoc1') IS NOT NULL BEGIN DROP TABLE #tmp_righedoc1 END 
+  --	IF OBJECT_ID(N'tempdb..#tmp_righedoc2') IS NOT NULL BEGIN drop table #tmp_righedoc2 END 
+  --	IF OBJECT_ID(N'tempdb..#tmp_comp') IS NOT NULL begin drop table #tmp_comp END
+  
+  
+    
+  --aa_tmp_comp as (
+  --select
+  --	distinct codice_azienda,	id_documento,	id_competenza,	data_comp_da,	data_comp_a 
+  --	  from competenze
+  --)
+  --, aa_tmp_righedoc1 as(
+  --
+  --select
+  --	rd1.codice_azienda,	rd1.id_documento,	min(rd1.id_riga_documento) as min_idrigadoc,	rd1.importo,	rd1.prezzo_v,	rd1.id_articolo,	rd1.descrizione,
+  --	cp.data_comp_da,	cp.data_comp_a 
+  --from
+  --	righe_documento rd1
+  --	left outer join aa_tmp_comp cp on cp.codice_azienda = rd1.codice_azienda and cp.id_documento = rd1.id_documento 	and cp.id_competenza = rd1.id_competenza
+  --group by
+  --	rd1.codice_azienda,	rd1.id_documento,	rd1.importo,	rd1.prezzo_v,	rd1.id_articolo,	rd1.descrizione,	cp.data_comp_da,	cp.data_comp_a
+  --), aa_tmp_righedoc2 as(
+  --
+  --select
+  --	rd2.codice_azienda,	min(rd2.id_documento) as min_id_documento,	rd2.id_documento_npf,	rd2.id_riga_documento_npf  
+  --from
+  --	righe_documento rd2
+  --	join documenti d2 on d2.codice_azienda = rd2.codice_azienda	and d2.id_documento = rd2.id_documento
+  --group by
+  --	rd2.codice_azienda,	rd2.id_documento_npf,	rd2.id_riga_documento_npf
+  --)
+  --, 
+  
+  
+   insert into @CtrlBudget_Analitica_SF2 (
+  id_reg_analitica, tree_path, id_sottoconto, tipoBU, codice_azienda
+  ,codice_part, codice_sede, descrizione_riga_budget ,id_evento
+  ,prog_riclass1, id_centro_riclass1, prog_riclass2, id_centro_riclass2, id_centro_gest
+  ,id_centro_costo, id_divisione, data_comp_a, data_comp_da, id_centro_attivita
+  ,id_pdc,importo, segno, id_conto, codice_sottoconto
+  ,codice_template_fiscale, uuid_sf
+   )
+   select
+   ROW_NUMBER() OVER(ORDER BY (SELECT NULL)) AS RN  
+          , isnull( s.tree_path, c.tree_path) as tree_path
+             ,coalesce(sf.id_sottoconto , articoli.id_sottoconto  , ccom.id_sottoconto_ven) as id_sottoconto
+              ,'SF' as tipoBU
+              , sf.codice_azienda as Azienda
+              , sf.codice_part  
+                   ,isnull(sf.codice_sede,'DaDefinire') as Sede
+          ,'' as descrizione_riga_budget
+  
+          ,sf.id_evento
+          ,sf.prog_riclass1
+          ,sf.id_centro_riclass1
+          ,sf.prog_riclass2
+          ,sf.id_centro_riclass2
+          ,sf.id_centro_gest
+          ,sf.id_centro_costo
+              ,@nIdDivisione as id_divisione
+        ,coalesce(sf.data_comp_a ,sf.data_comp_da , sf.data_fatturabile)
+        ,coalesce(sf.data_comp_da ,sf.data_fatturabile)
+          ,sf.id_centro_attivita
+             ,coalesce(sf.id_pdc , articoli.id_pdc,ccom.id_pdc) as id_pdc
+          ,sf.importo_fatturabile as importo
+           , 1 * @Inversione as segno 
+           ,s.id_conto
+          ,s.codice as codicesottoconto
+        ,coalesce(sf.codice_template_fiscale , articoli.codice_template_fiscale,ccom.codice_template_fiscale) as codice_template_fiscale
+          ,sf.uuid_servizi_fatturazione
+   
+  
+      FROM servizi_fatturazione sf 
+      
+  --	left outer join contratti
+  --		on contratti.codice_azienda=sf.codice_azienda
+  --			and contratti.id_contratto=sf.id_contratto
+  --		join anagrafiche_id ClientiID
+  --			on ClientiID.codice_part=sf.codice_part and
+  --			ClientiID.id_anagrafica=sf.id_cliente 
+  --		join anagrafiche_vr Clienti
+  --			on Clienti.codice_part=sf.codice_part and
+  --			Clienti.id_anagrafica=sf.id_cliente 
+  --			and Clienti.prog_vr=ClientiID.prog_vr_corr
+          join articoli on sf.codice_azienda=articoli.codice_azienda 
+              and sf.id_articolo=articoli.id_articolo
+  --		join articoli_varianti on articoli.codice_azienda=articoli_varianti.codice_azienda
+  --			and articoli.id_articolo=articoli_varianti.id_articolo
+  --		left outer join anagrafiche_cli 
+  --			on anagrafiche_cli.codice_azienda=sf.codice_azienda and
+  --			anagrafiche_cli.id_anagrafica=sf.id_cliente 
+  --		left outer join servizi
+  --			on articoli.id_servizio=servizi.id_servizio
+  --			and articoli.codice_part=servizi.codice_part
+        -- nuovi
+  --		left outer join anagrafiche_id ClientiFT
+  --			on ClientiFT.codice_part=sf.codice_part and
+  --			ClientiFT.id_anagrafica=sf.id_anagrafica_ft 
+  --		left outer join anagrafiche_vr ClientiVRFT
+  --			on ClientiVRFT.codice_part=sf.codice_part and
+  --			ClientiVRFT.id_anagrafica=sf.id_anagrafica_ft 
+  --			and ClientiVRFT.prog_vr=ClientiFT.prog_vr_corr
+  
+  --		left outer join servizi_comprati_contratti ON servizi_comprati_contratti.codice_part=sf.codice_part
+  --			and servizi_comprati_contratti.codice_azienda=sf.codice_azienda
+  --			and servizi_comprati_contratti.id_scco =sf.id_scco
+  --		left outer join zone 
+  --			on zone.codice_azienda=sf.codice_azienda and zone.codice_zona=anagrafiche_cli.codice_zona
+  --		left outer join classi_fatturazione ClFat
+  --			on clfat.codice_azienda=sf.codice_azienda and clfat.id_classe_fatt=anagrafiche_cli.id_classe_fatt
+          --join condizioni_pagamento 
+          --	on contratti.codice_azienda=contratti.codice_azienda and contratti.id_cond_pag=contratti.id_cond_pag
+   
+       --where sf.id_fattura is null
+          --and isnull(contratti.stato,'')<>'R'
+          --and sf.stato not in ('N','F')
+  ---	    left outer join servizi_fatturati sft on sft.codice_azienda = sf.codice_azienda 
+  ---		   and sft.uuid_servizi_fatturazione = sf.uuid_servizi_fatturazione   
+  
+  --	    left outer join documenti d1 on d1.codice_azienda = sft.codice_azienda and d1.id_documento = sft.id_fattura --npf
+  --		left outer join aa_tmp_righedoc1 righedoc1 on  righedoc1.codice_azienda = d1.codice_azienda  and righedoc1.id_documento = d1.id_documento
+  --					  and righedoc1.descrizione = sf.descrizione and righedoc1.id_articolo = sf.id_articolo 
+  --					  and righedoc1.importo = sf.importo_fatturabile
+  --					  and  righedoc1.prezzo_v = sf.prezzo 
+  --					  and righedoc1.data_comp_da = sf.data_comp_da 
+  --					  and righedoc1.data_comp_a = sf.data_comp_a  -- riganpf
+  --		left outer join aa_tmp_righedoc2 righedoc2 on righedoc2.codice_azienda = righedoc1.codice_azienda 
+  --		     and righedoc2.id_documento_npf = righedoc1.id_documento and righedoc2.id_riga_documento_npf = righedoc1.min_idrigadoc --prendere solo la prima altrimenti raddoppiano le righe
+  --		left outer join documenti d2 on  d2.codice_azienda = righedoc2.codice_azienda and d2.id_documento  = righedoc2.min_id_documento     --ft da npf   == attenzione prendere solo la 1 ==
+          left join Categorie_Commerciali ccom on sf.codice_azienda  = ccom.codice_azienda and articoli.codice_cat_comm = ccom.codice_cat_comm
+          left join servizi_fatturati NNs2 on sf.codice_azienda=NNs2.codice_azienda and sf.uuid_servizi_fatturazione=NNs2.uuid_servizi_fatturazione
+          left join servizi_fatturazione NNsfigli on sf.codice_azienda=NNsfigli.codice_azienda and sf.uuid_parent=NNsfigli.uuid_servizi_fatturazione 
+          left join sottoconti s on sf.codice_part=s.codice_part 
+              and coalesce(sf.id_sottoconto , articoli.id_sottoconto  , ccom.id_sottoconto_ven)=s.id_sottoconto 
+              and coalesce(sf.codice_template_fiscale , articoli.codice_template_fiscale,ccom.codice_template_fiscale)=s.codice_template_fiscale 
+              and coalesce(sf.id_pdc , articoli.id_pdc,ccom.id_pdc)=s.id_pdc 
+          left join conti c	on sf.codice_part=c.codice_part and s.id_conto=c.id_conto and s.codice_template_fiscale=c.codice_template_fiscale and s.id_pdc=c.id_pdc 
+  
+  
+  where sf.stato='A'
+  --  and not exists(select 'X' 
+  --                 from servizi_fatturati s2 
+  --                 where sf.codice_azienda=s2.codice_azienda
+   --                  and sf.uuid_servizi_fatturazione=s2.uuid_servizi_fatturazione)
+   and NNs2.uuid_servizi_fatturazione is null
+  
+   -- and sf.flag_ctb =1     -- (era sf.uuid_parent is  null   )
+  --  and  not exists (select 'padri' from servizi_fatturazione sfigli where uuid_parent = sf.uuid_servizi_fatturazione)
+   and NNsfigli.uuid_servizi_fatturazione is null
+  
+   -- and coalesce(sf.importo_fatturabile,0) <> 0
+    and sf.codice_part = @CodicePart
+    and sf.codice_azienda = @CodiceAzienda
+  
+  and sf.importo_fatturabile <>0
+  and (sf.data_comp_da between @dInizioanno and @dFineanno   or  sf.data_comp_a between @dInizioanno and @dFineanno
+       or sf.data_fatturabile between @dInizioanno and @dFineanno ) 
+   
+  -- @Inversione assunzione TODO capire meglio il segno da mettere
+  
+   
+  
+  --		from servizi_fatturazione sf
+  --join articoli_varianti av on av.codice_azienda=sf.codice_azienda and av.id_articolo=sf.id_articolo and av.codice_variante=sf.codice_variante
+  --left join aliquote a on sf.codice_part=a.codice_part and sf.codice_aliquota_iva=a.codice_aliquota
+
+     RETURN
+  END
+  ;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /****** Object:  UserDefinedFunction [dbo].[CtrlBudget_Confronto]    Script Date: 06/10/2023 18:44:07 ******/
 SET ANSI_NULLS ON
 GO
@@ -5247,130 +5653,6 @@ GO
 SET QUOTED_IDENTIFIER ON
 GO
 
-create FUNCTION  [dbo].[GiorniDifferenza]
- ( @data_da datetime ,	@data_a datetime , @dataB_da datetime ,	@dataB_a datetime ) 
-RETURNS int
-AS
-BEGIN
-declare @ngiorni int;
-declare @date_max_da datetime = Case When @data_da > @dataB_da  Then @data_da Else @dataB_da End ;
-declare @date_min_a datetime = Case When @data_a < @dataB_a  Then @data_a Else @dataB_a End ;
-set @ngiorni = datediff(DAY,@date_max_da,@date_min_a)+1
-if (@ngiorni <0)  set @ngiorni =0;
-RETURN @ngiorni;
---    |-----------------------------|
---         |----------------|
-END
-
-GO
-/****** Object:  UserDefinedFunction [dbo].[Split]    Script Date: 06/10/2023 18:44:07 ******/
-SET ANSI_NULLS ON
-GO
-SET QUOTED_IDENTIFIER ON
-GO
-
-
-create FUNCTION [dbo].[Split](@String varchar(8000), @Delimiter char(1))     
-returns @temptable TABLE (items varchar(8000))     
-as     
-begin     
-	declare @idx int     
-	declare @slice varchar(8000)     
-    
-	select @idx = 1     
-		if len(@String)<1 or @String is null  return     
-    
-	while @idx!= 0     
-	begin     
-		set @idx = charindex(@Delimiter,@String)     
-		if @idx!=0     
-			set @slice = left(@String,@idx - 1)     
-		else     
-			set @slice = @String     
-		
-		if(len(@slice)>0)
-			insert into @temptable(Items) values(@slice)     
-
-		set @String = right(@String,len(@String) - @idx )     
-		if len(@String) = 0 break     
-	end 
-return     
-end
-
-
-
-
-
-GO
-/****** Object:  UserDefinedFunction [dbo].[SplitCerca]    Script Date: 06/10/2023 18:44:07 ******/
-SET ANSI_NULLS ON
-GO
-SET QUOTED_IDENTIFIER ON
-GO
-
--- restituisce una sottostringa che, a partire dal punto in viene trovata la stringa @cosacerco, toglie fino alla fine il testo
--- ad esempio
--- @stringainiziale = SERVIZI CED: canone periodo 01/01/2011
--- @cosacerco = : canone
--- risultato --> SERVIZI CED
-
- 
-CREATE  FUNCTION [dbo].[SplitCerca](@StringaIniziale varchar(8000),@cosacerco varchar(200))     
-
-returns    varchar(5000)       
-as   
-
-
-begin 
-
-
-    declare @StringaFinale varchar(500) 
-    declare @StringaMozzata varchar(500)   
-	declare @idx int
-    declare @idx2 int 
-    declare @PosizioneUltimoSpazio int    
-	declare @slice varchar(8000)     
-    
-	select @idx = 1
-	select @idx2 = 1
-	select @PosizioneUltimoSpazio = 0
-     
-		if len(@StringaIniziale)<1 or @StringaIniziale is null  return     null
-    
-	     set @idx = PATINDEX ( @cosacerco , @StringaIniziale )
-	     --set @idx = PATINDEX ( '%: canone%' , @StringaIniziale )
-
-		 --set @idx = charindex('canone',@StringaIniziale)     
-        if @idx = 0  set @StringaFinale=@StringaIniziale	
-		if @idx <= 40 and @idx <> 0   set @StringaFinale = left(@StringaIniziale,@idx -1)    
-		else 
-		 begin 
-		   
-		    --set @StringaFinale = substring(@StringaIniziale,1,40)  
-		    select  @StringaMozzata=substring(@StringaIniziale,1,40)
-		    if ( substring(@StringaMozzata,40,1)= '') set @StringaFinale=@StringaMozzata
-		      else
-		         begin
-	  				 while @idx2 != 41   
-					 begin
-					  if( SUBSTRING( @StringaIniziale,@idx2,1) = '') set @PosizioneUltimoSpazio =@idx2
-					  set @idx2 =@idx2+1     
-					 end
-			         
-		              if @PosizioneUltimoSpazio <> 0 set @StringaFinale = left(@StringaIniziale,@PosizioneUltimoSpazio - 1)   
-		              else set @StringaFinale = left(@StringaIniziale,40) 
-		          end   
-		  end
-return  @StringaFinale 
-end
-
-GO
-/****** Object:  UserDefinedFunction [dbo].[CtrlBudget_Cal_GROUP]    Script Date: 06/10/2023 18:44:07 ******/
-SET ANSI_NULLS ON
-GO
-SET QUOTED_IDENTIFIER ON
-GO
-
 
 CREATE FUNCTION [dbo].[CtrlBudget_Cal_GROUP] ( @codice_azienda varchar(30),@id_sb numeric(12, 0))
 RETURNS TABLE
@@ -5428,11 +5710,320 @@ where tipo_CtrlBudget='CO' and codice_azienda = @codice_azienda and id_sb = @id_
 group by codice_azienda,id_sb,id_reg_analitica,anno,id_sottoconto, id_conto,id_divisione
 GO
 /****** Object:  StoredProcedure [dbo].[CtrlBudget_stampe_RIPA]    Script Date: 06/10/2023 18:44:07 ******/
-SET ANSI_NULLS ON
+
+
+
+
+create FUNCTION [dbo].[CtrlBudget_Analitica_BUdivRighe] (@Anno varchar(4),
+  @data_comp_da datetime, @data_comp_a datetime ,	 @importo numeric(16, 2)    )
+RETURNS @rv TABLE 
+(
+	Mese int NOT NULL,
+	Anno int NOT NULL,
+	AnnoMese int not null,
+	DataCursore datetime NOT NULL,
+	GGMese int  NULL,
+	DataEvento datetime NULL,
+	ImportoMese numeric(16, 2) NULL 
+)
+AS 
+-- Returns 
+BEGIN
+
+declare @giorni int =  DATEDIFF(day, @data_comp_da, @data_comp_a)+1;
+declare @importogg  float =  cast(@importo as float) / cast(@giorni as float);
+
+DECLARE @i int = 0;
+
+WHILE @i < 12
+BEGIN
+    SET @i = @i + 1
+    insert into @rv ( Anno,mese, AnnoMese ,DataCursore, DataEvento)
+values  ( cast(@Anno as int), @i, cast(@Anno as int)*12 + @i 
+	, cast(@anno+'-' + cast(@i as varchar(2)) + '-1' as datetime)
+	, cast(@anno+'-' + cast(@i as varchar(2)) + '-15' as datetime)
+)
+END
+
+
+ update @rv set GGMese = dbo.GiorniDifferenza (@data_comp_da,@data_comp_a,DataCursore, EOMONTH(DataCursore) ); 
+ delete from  @rv where GGMese <=0
+
+ DECLARE @nMeseMax int = (select max(AnnoMese) from @rv);
+ DECLARE @nMeseMin int = (select min(AnnoMese) from @rv);
+ if ( @nMeseMin = @nMeseMax) 
+ begin
+	 update @rv set DataEvento = @data_comp_da  ; 
+ end ;
+
+  if ( @nMeseMax > @nMeseMin) 
+ begin
+	 update @rv set DataEvento = @data_comp_da where AnnoMese = @nMeseMin  ; 
+	 update @rv set DataEvento = @data_comp_a where AnnoMese = @nMeseMax 
+ end ;
+
+  DECLARE @nGG int = (select sum(GGMese) from @rv);
+  DECLARE @ImportoAnno numeric(16, 2) = cast(round(cast(@nGG as float) * @importogg,2) as numeric(16, 2))
+  update @rv set ImportoMese = cast(round(cast(GGMese as float) * @importogg,2) as numeric(16, 2))  ;
+
+ DECLARE @ImportoResto numeric(16, 2) = @ImportoAnno - (select sum(ImportoMese) from @rv);
+ update @rv set ImportoMese = ImportoMese + @ImportoResto where AnnoMese = @nMeseMax ;
+
+ 
+   RETURN
+END;
+go
+;
+
+
+
+
+
+
+CREATE FUNCTION [dbo].[CtrlBudget_Analitica_SF2] (@Anno varchar(4), @CodicePart varchar(10),@CodiceAzienda varchar(10),@InvertiSegno char(1)='N')
+RETURNS @CtrlBudget_Analitica_SF TABLE 
+(
+	[id_reg_analitica] [numeric](12, 0)  NULL,
+	[tree_path] [varchar](240) NULL,
+	[id_sottoconto] [numeric](12, 0) NULL,
+	[tipoBU] [varchar](2) NOT NULL,
+	[codice_azienda] [varchar](30) NOT NULL,
+	[codice_part] [varchar](20) NOT NULL,
+	[codice_sede] [varchar](20) NOT NULL,
+	[id_evento] [numeric](12, 0) NULL,
+	[prog_riclass1] [numeric](2, 0) NULL,
+	[id_centro_riclass1] [numeric](12, 0) NULL,
+	[prog_riclass2] [numeric](2, 0) NULL,
+	[id_centro_riclass2] [numeric](12, 0) NULL,
+	[id_centro_gest] [numeric](12, 0) NULL,
+	[id_centro_costo] [numeric](12, 0) NULL,
+	[id_divisione] [numeric](12, 0) NULL,
+	[data_comp_a] [datetime] NULL,
+	[data_comp_da] [datetime] NULL,
+	[id_centro_attivita] [numeric](12, 0) NULL,
+	[id_pdc] [numeric](12, 0) NULL,
+	[importo] [numeric](16, 2) NULL,
+	[segno] [numeric](1, 0)  NULL,
+	[id_conto] [numeric](12, 0) NULL,
+	[codice_sottoconto] [varchar](30) NULL,
+	descrizione_riga_budget [varchar](30) NULL,
+	[codice_template_fiscale] [varchar](60) NULL,
+	uuid_sf varchar (64) null
+	,[RN] INT NOT NULL IDENTITY(1,1)
+	, PRIMARY KEY CLUSTERED (rn)
+)
+AS 
+-- Returns 
+BEGIN
+
+  declare @Inversione int = case when @InvertiSegno in ('S','T','V','1') then -1 else 1 end;
+  declare @dInizioanno datetime = CONVERT(DATETIME, @anno +'-01-01', 102) ;
+  declare @dFineanno datetime = CONVERT(DATETIME, @anno +'-12-31', 102) ;
+  declare @nIdDivisione int;
+
+    set @nIdDivisione = (select top 1  id_divisione from divisioni d where d.codice_azienda = @CodiceAzienda and stato ='A' and  	codice_part = @CodicePart order by 1);
+
+--set @CodicePart = right(db_name(), 2);
+
+
+--truncate table [dbo].[RPT_Pnd_servizifatturabili]
+--	IF OBJECT_ID(N'tempdb..#tmp_righedoc1') IS NOT NULL BEGIN DROP TABLE #tmp_righedoc1 END 
+--	IF OBJECT_ID(N'tempdb..#tmp_righedoc2') IS NOT NULL BEGIN drop table #tmp_righedoc2 END 
+--	IF OBJECT_ID(N'tempdb..#tmp_comp') IS NOT NULL begin drop table #tmp_comp END
+
+
+  
+--aa_tmp_comp as (
+--select
+--	distinct codice_azienda,	id_documento,	id_competenza,	data_comp_da,	data_comp_a 
+--	  from competenze
+--)
+--, aa_tmp_righedoc1 as(
+--
+--select
+--	rd1.codice_azienda,	rd1.id_documento,	min(rd1.id_riga_documento) as min_idrigadoc,	rd1.importo,	rd1.prezzo_v,	rd1.id_articolo,	rd1.descrizione,
+--	cp.data_comp_da,	cp.data_comp_a 
+--from
+--	righe_documento rd1
+--	left outer join aa_tmp_comp cp on cp.codice_azienda = rd1.codice_azienda and cp.id_documento = rd1.id_documento 	and cp.id_competenza = rd1.id_competenza
+--group by
+--	rd1.codice_azienda,	rd1.id_documento,	rd1.importo,	rd1.prezzo_v,	rd1.id_articolo,	rd1.descrizione,	cp.data_comp_da,	cp.data_comp_a
+--), aa_tmp_righedoc2 as(
+--
+--select
+--	rd2.codice_azienda,	min(rd2.id_documento) as min_id_documento,	rd2.id_documento_npf,	rd2.id_riga_documento_npf  
+--from
+--	righe_documento rd2
+--	join documenti d2 on d2.codice_azienda = rd2.codice_azienda	and d2.id_documento = rd2.id_documento
+--group by
+--	rd2.codice_azienda,	rd2.id_documento_npf,	rd2.id_riga_documento_npf
+--)
+--, 
+
+
+ insert into @CtrlBudget_Analitica_SF (
+id_reg_analitica, tree_path, id_sottoconto, tipoBU, codice_azienda
+,codice_part, codice_sede, descrizione_riga_budget ,id_evento
+,prog_riclass1, id_centro_riclass1, prog_riclass2, id_centro_riclass2, id_centro_gest
+,id_centro_costo, id_divisione, data_comp_a, data_comp_da, id_centro_attivita
+,id_pdc,importo, segno, id_conto, codice_sottoconto
+,codice_template_fiscale, uuid_sf
+ )
+ select
+ ROW_NUMBER() OVER(ORDER BY (SELECT NULL)) AS RN  
+		, isnull( s.tree_path, c.tree_path) as tree_path
+		   ,coalesce(sf.id_sottoconto , articoli.id_sottoconto  , ccom.id_sottoconto_ven) as id_sottoconto
+		    ,'SF' as tipoBU
+			, sf.codice_azienda as Azienda
+			, sf.codice_part  
+			     ,isnull(sf.codice_sede,'DaDefinire') as Sede
+		,'' as descrizione_riga_budget
+
+		,sf.id_evento
+		,sf.prog_riclass1
+		,sf.id_centro_riclass1
+		,sf.prog_riclass2
+		,sf.id_centro_riclass2
+		,sf.id_centro_gest
+		,sf.id_centro_costo
+			,@nIdDivisione as id_divisione
+      ,coalesce(sf.data_comp_a ,sf.data_comp_da , sf.data_fatturabile)
+	  ,coalesce(sf.data_comp_da ,sf.data_fatturabile)
+		,sf.id_centro_attivita
+		   ,coalesce(sf.id_pdc , articoli.id_pdc,ccom.id_pdc) as id_pdc
+		,sf.importo_fatturabile as importo
+		 , 1 * @Inversione as segno 
+		 ,s.id_conto
+		,s.codice as codicesottoconto
+	  ,coalesce(sf.codice_template_fiscale , articoli.codice_template_fiscale,ccom.codice_template_fiscale) as codice_template_fiscale
+		,sf.uuid_servizi_fatturazione
+ 
+
+	FROM servizi_fatturazione sf 
+	
+--	left outer join contratti
+--		on contratti.codice_azienda=sf.codice_azienda
+--			and contratti.id_contratto=sf.id_contratto
+--		join anagrafiche_id ClientiID
+--			on ClientiID.codice_part=sf.codice_part and
+--			ClientiID.id_anagrafica=sf.id_cliente 
+--		join anagrafiche_vr Clienti
+--			on Clienti.codice_part=sf.codice_part and
+--			Clienti.id_anagrafica=sf.id_cliente 
+--			and Clienti.prog_vr=ClientiID.prog_vr_corr
+		join articoli on sf.codice_azienda=articoli.codice_azienda 
+			and sf.id_articolo=articoli.id_articolo
+--		join articoli_varianti on articoli.codice_azienda=articoli_varianti.codice_azienda
+--			and articoli.id_articolo=articoli_varianti.id_articolo
+--		left outer join anagrafiche_cli 
+--			on anagrafiche_cli.codice_azienda=sf.codice_azienda and
+--			anagrafiche_cli.id_anagrafica=sf.id_cliente 
+--		left outer join servizi
+--			on articoli.id_servizio=servizi.id_servizio
+--			and articoli.codice_part=servizi.codice_part
+	  -- nuovi
+--		left outer join anagrafiche_id ClientiFT
+--			on ClientiFT.codice_part=sf.codice_part and
+--			ClientiFT.id_anagrafica=sf.id_anagrafica_ft 
+--		left outer join anagrafiche_vr ClientiVRFT
+--			on ClientiVRFT.codice_part=sf.codice_part and
+--			ClientiVRFT.id_anagrafica=sf.id_anagrafica_ft 
+--			and ClientiVRFT.prog_vr=ClientiFT.prog_vr_corr
+
+--		left outer join servizi_comprati_contratti ON servizi_comprati_contratti.codice_part=sf.codice_part
+--			and servizi_comprati_contratti.codice_azienda=sf.codice_azienda
+--			and servizi_comprati_contratti.id_scco =sf.id_scco
+--		left outer join zone 
+--			on zone.codice_azienda=sf.codice_azienda and zone.codice_zona=anagrafiche_cli.codice_zona
+--		left outer join classi_fatturazione ClFat
+--			on clfat.codice_azienda=sf.codice_azienda and clfat.id_classe_fatt=anagrafiche_cli.id_classe_fatt
+		--join condizioni_pagamento 
+		--	on contratti.codice_azienda=contratti.codice_azienda and contratti.id_cond_pag=contratti.id_cond_pag
+ 
+	 --where sf.id_fattura is null
+		--and isnull(contratti.stato,'')<>'R'
+		--and sf.stato not in ('N','F')
+---	    left outer join servizi_fatturati sft on sft.codice_azienda = sf.codice_azienda 
+---		   and sft.uuid_servizi_fatturazione = sf.uuid_servizi_fatturazione   
+
+--	    left outer join documenti d1 on d1.codice_azienda = sft.codice_azienda and d1.id_documento = sft.id_fattura --npf
+--		left outer join aa_tmp_righedoc1 righedoc1 on  righedoc1.codice_azienda = d1.codice_azienda  and righedoc1.id_documento = d1.id_documento
+--					  and righedoc1.descrizione = sf.descrizione and righedoc1.id_articolo = sf.id_articolo 
+--					  and righedoc1.importo = sf.importo_fatturabile
+--					  and  righedoc1.prezzo_v = sf.prezzo 
+--					  and righedoc1.data_comp_da = sf.data_comp_da 
+--					  and righedoc1.data_comp_a = sf.data_comp_a  -- riganpf
+--		left outer join aa_tmp_righedoc2 righedoc2 on righedoc2.codice_azienda = righedoc1.codice_azienda 
+--		     and righedoc2.id_documento_npf = righedoc1.id_documento and righedoc2.id_riga_documento_npf = righedoc1.min_idrigadoc --prendere solo la prima altrimenti raddoppiano le righe
+--		left outer join documenti d2 on  d2.codice_azienda = righedoc2.codice_azienda and d2.id_documento  = righedoc2.min_id_documento     --ft da npf   == attenzione prendere solo la 1 ==
+		left join Categorie_Commerciali ccom on sf.codice_azienda  = ccom.codice_azienda and articoli.codice_cat_comm = ccom.codice_cat_comm
+		left join servizi_fatturati NNs2 on sf.codice_azienda=NNs2.codice_azienda and sf.uuid_servizi_fatturazione=NNs2.uuid_servizi_fatturazione
+		left join servizi_fatturazione NNsfigli on sf.codice_azienda=NNsfigli.codice_azienda and sf.uuid_parent=NNsfigli.uuid_servizi_fatturazione 
+		left join sottoconti s on sf.codice_part=s.codice_part 
+			and coalesce(sf.id_sottoconto , articoli.id_sottoconto  , ccom.id_sottoconto_ven)=s.id_sottoconto 
+			and coalesce(sf.codice_template_fiscale , articoli.codice_template_fiscale,ccom.codice_template_fiscale)=s.codice_template_fiscale 
+			and coalesce(sf.id_pdc , articoli.id_pdc,ccom.id_pdc)=s.id_pdc 
+		left join conti c	on sf.codice_part=c.codice_part and s.id_conto=c.id_conto and s.codice_template_fiscale=c.codice_template_fiscale and s.id_pdc=c.id_pdc 
+
+
+where sf.stato='A'
+--  and not exists(select 'X' 
+--                 from servizi_fatturati s2 
+--                 where sf.codice_azienda=s2.codice_azienda
+ --                  and sf.uuid_servizi_fatturazione=s2.uuid_servizi_fatturazione)
+ and NNs2.uuid_servizi_fatturazione is null
+
+ -- and sf.flag_ctb =1     -- (era sf.uuid_parent is  null   )
+--  and  not exists (select 'padri' from servizi_fatturazione sfigli where uuid_parent = sf.uuid_servizi_fatturazione)
+ and NNsfigli.uuid_servizi_fatturazione is null
+
+ -- and coalesce(sf.importo_fatturabile,0) <> 0
+  and sf.codice_part = @CodicePart
+  and sf.codice_azienda = @CodiceAzienda
+
+and sf.importo_fatturabile <>0
+and (sf.data_comp_da between @dInizioanno and @dFineanno   or  sf.data_comp_a between @dInizioanno and @dFineanno
+     or sf.data_fatturabile between @dInizioanno and @dFineanno ) 
+ 
+-- @Inversione assunzione TODO capire meglio il segno da mettere
+
+ 
+
+--		from servizi_fatturazione sf
+--join articoli_varianti av on av.codice_azienda=sf.codice_azienda and av.id_articolo=sf.id_articolo and av.codice_variante=sf.codice_variante
+--left join aliquote a on sf.codice_part=a.codice_part and sf.codice_aliquota_iva=a.codice_aliquota
+
+
+ 
+
+/*
+select count(*) from 
+[dbo].[CtrlBudget_Analitica_SF] (2023,'10','G1000003','N')
+where id_sottoconto is null
+
+select top 1  id_divisione from divisioni where codice_azienda = 'G1000001' and stato ='A' and codice_template_fiscale= '' and	id_pdc = 1 and	codice_part = '4' order by 1
+GEN	1	10
+
+select * from esercizi
+select * from aziende
+	*/
+
+	
+   RETURN
+END
+;
 GO
-SET QUOTED_IDENTIFIER ON
-GO
-create procedure [dbo].[CtrlBudget_stampe_RIPA] (@idSb numeric, @codice_azienda varchar(30))
+;
+
+
+
+
+
+
+
+
+ 
+create procedure CtrlBudget_stampe_RIPA (@idSb numeric, @codice_azienda varchar(30))
 AS 
 -- Returns 
 BEGIN
@@ -5491,8 +6082,18 @@ DECLARE @L TABLE
 	, PRIMARY KEY CLUSTERED (rn)
 );
 declare @ni int, @rn int,  @diffe numeric(12, 2) ,@maxidsbc numeric(12,2);
+declare @nContaRipa int =0;
+
+select @nContaRipa = @nContaRipa + count(*) from centri_attivita_ripa cc inner join gestione_periodi gp on gp.codice_azienda = cc.codice_azienda and gp.id_gestione_periodi = cc.id_gestione_periodi and gp.id_esercizio = cc.id_esercizio
+		where cc.codice_azienda = @codice_azienda;
+select @nContaRipa = @nContaRipa + count(*) from centri_gestionali_ripa cc inner join gestione_periodi gp on gp.codice_azienda = cc.codice_azienda and gp.id_gestione_periodi = cc.id_gestione_periodi and gp.id_esercizio = cc.id_esercizio
+		where cc.codice_azienda = @codice_azienda;
+select @nContaRipa = @nContaRipa + count(*) from centri_costo_ripa cc inner join gestione_periodi gp on gp.codice_azienda = cc.codice_azienda and gp.id_gestione_periodi = cc.id_gestione_periodi and gp.id_esercizio = cc.id_esercizio
+		where cc.codice_azienda = @codice_azienda;
 
 
+
+if @nContaRipa >0 begin
 
  insert into @L (
 	codice_azienda ,	id_sbc,	id_sb ,	tree_path,	tipo_CtrlBudget,	codice_part,	codice_template_fiscale,	id_pdc,	prog_riclass1,	id_centro_riclass1 ,
@@ -5735,6 +6336,13 @@ where s.id_sb = @idSb and s.codice_azienda = @codice_azienda and l.chiave2 =0 an
 -- raiserror ('final insert', 10, 1) WITH NOWAIT;
 select @maxidsbc = max(id_sbc) from stampe_ctrlbudget_cal;
 
+update @l set importoCO_PM = importoCO1PA + importoCO2PP  
+    ,	importoCO_EM = importoCO3EC + importoCO4ER 
+    , importoBU_PM = importoBU1PA + importoBU2PP  
+   ,	importoBU_EM = importoBU3EC + importoBU4ER 
+	  where chiave2>0 and importo<>0;
+
+
  insert into stampe_ctrlbudget_cal (
 	codice_azienda ,	id_sbc,	id_sb ,	tree_path,	tipo_CtrlBudget,	codice_part,	codice_template_fiscale,	id_pdc,	prog_riclass1,	id_centro_riclass1 ,
 	prog_riclass2 ,	id_centro_riclass2,	id_evento ,	id_centro_attivita,	id_centro_costo ,	id_centro_gest ,	id_Sottoconto,	id_Conto ,	id_Divisione ,
@@ -5748,6 +6356,8 @@ select
 	importoCO2PP ,	importoCO3EC,	importoCO4ER ,	importoCO_PM ,	importoCO_EM ,	importoBU1PA ,	importoBU2PP ,	importoBU3EC ,	importoBU4ER ,	importoBU_PM ,	importoBU_EM 
 from @L where chiave2>0 and importo<>0;
 
+
+end
 
 /*
 declare @prova1 numeric(12,2), @prova2 numeric(12,2), @prova3 numeric(12,2);
@@ -5765,3 +6375,384 @@ print '[Importo 0:' + cast(@prova1 as varchar(30)) + '][Importo 1:' +  cast(@pro
 END
 ;
 GO
+
+
+
+
+
+ 
+ 
+create procedure [dbo].[CtrlBudget_stampe_CAL] (@Anno varchar(4), @CodicePart varchar(10),@CodiceAzienda varchar(10)
+	,@InvertiSegno char(1)='N' ,@nIdEsercizio numeric(12, 0),@dDaData datetime ,@dAData datetime ,@nIdSb numeric(12, 0))
+AS 
+ 
+begin
+
+declare @scc TABLE  (
+	codice_azienda varchar(30) NOT NULL,
+	id_sbc numeric(12, 0) NOT NULL,
+	id_sb numeric(12, 0) NOT NULL,
+	tree_path varchar(240) NOT NULL,
+	tipo_CtrlBudget varchar(6) NOT NULL,
+	codice_part varchar(20) NULL,
+	codice_template_fiscale varchar(20) NULL,
+	id_pdc numeric(12, 0) NULL,
+	prog_riclass1 numeric(2, 0) NULL,
+	id_centro_riclass1 numeric(12, 0) NULL,
+	prog_riclass2 numeric(2, 0) NULL,
+	id_centro_riclass2 numeric(12, 0) NULL,
+	id_evento numeric(12, 0) NULL,
+	id_centro_attivita numeric(12, 0) NULL,
+	id_centro_costo numeric(12, 0) NULL,
+	id_centro_gest numeric(12, 0) NULL,
+	id_Sottoconto numeric(12, 0) NULL,
+	id_Conto numeric(12, 0) NULL,
+	id_Divisione numeric(12, 0) NULL,
+	id_Esercizio_Budget numeric(4, 0) NULL,
+	anno int NULL,
+	mese int NULL,
+	data_Riferimento datetime NULL,
+	segno int NULL,
+	importo numeric(16, 2) NULL,
+	importoCO numeric(16, 2) NULL,
+	importoBU numeric(16, 2) NULL,
+	delta numeric(16, 2) NULL,
+	tipo_mastro varchar(3) NULL,
+	importoCO1PA numeric(16, 2) NULL,
+	importoCO2PP numeric(16, 2) NULL,
+	importoCO3EC numeric(16, 2) NULL,
+	importoCO4ER numeric(16, 2) NULL,
+	importoCO_PM numeric(16, 2) NULL,
+	importoCO_EM numeric(16, 2) NULL,
+	importoBU1PA numeric(16, 2) NULL,
+	importoBU2PP numeric(16, 2) NULL,
+	importoBU3EC numeric(16, 2) NULL,
+	importoBU4ER numeric(16, 2) NULL,
+	importoBU_PM numeric(16, 2) NULL,
+	importoBU_EM numeric(16, 2) NULL,
+	id_reg_analitica numeric(12, 0) NULL,
+	documento varchar(64) NULL,
+	importoSF1PA numeric(16, 2) NULL,
+	importoSF2PP numeric(16, 2) NULL,
+	importoSF3EC numeric(16, 2) NULL,
+	importoSF4ER numeric(16, 2) NULL,
+	importoSF_PM numeric(16, 2) NULL,
+	importoSF_EM numeric(16, 2) NULL
+)
+
+delete from stampe_ctrlbudget_cal where codice_azienda = @CodiceAzienda and id_sb = @nIdSb;
+
+INSERT INTO @scc
+           (
+		   codice_azienda ,id_sbc ,id_sb ,tree_path ,tipo_CtrlBudget ,codice_part 
+		   ,codice_template_fiscale ,id_pdc ,prog_riclass1 ,id_centro_riclass1
+		   ,prog_riclass2 ,id_centro_riclass2 ,id_evento ,id_centro_attivita ,id_centro_costo ,id_centro_gest
+           ,id_Sottoconto ,id_Conto ,id_Divisione ,id_Esercizio_Budget
+           ,anno ,mese ,data_Riferimento ,segno ,importo 
+		   ,importoCO ,importoBU ,delta ,tipo_mastro 
+		   ,id_reg_analitica ,documento
+		   ,importoCO1PA ,importoCO2PP ,importoCO3EC ,importoCO4ER ,importoCO_PM ,importoCO_EM
+           ,importoBU1PA ,importoBU2PP ,importoBU3EC ,importoBU4ER ,importoBU_PM ,importoBU_EM
+		   ,importoSF1PA ,importoSF2PP ,importoSF3EC ,importoSF4ER ,importoSF_PM ,importoSF_EM
+           )
+select 
+ b.codice_azienda, RN, @nIdSb,coalesce(b.tree_path,''),b.tipoBU,b.codice_part
+,b.codice_template_fiscale,b.id_pdc,b.prog_riclass1,b.id_centro_riclass1
+,b.prog_riclass2,b.id_centro_riclass2,b.id_evento,b.id_centro_attivita ,b.id_centro_costo ,b.id_centro_gest
+,b.id_sottoconto,b.id_conto,b.id_divisione,@nIdEsercizio
+,s.anno, s.mese, s.DataEvento,segno,s.ImportoMese
+,0,0,0,c.tipo_mastro
+,id_reg_analitica,  descrizione_riga_budget
+,case when c.tipo_mastro = '1PA' and b.tipoBU = 'CO' then s.ImportoMese else 0 end 
+,case when c.tipo_mastro = '2PP' and b.tipoBU = 'CO' then s.ImportoMese else 0 end * -1
+,case when c.tipo_mastro = '3EC' and b.tipoBU = 'CO' then s.ImportoMese else 0 end  * -1
+,case when c.tipo_mastro = '4ER' and b.tipoBU = 'CO' then s.ImportoMese else 0 end  * -1 -- dopo
+,case when c.tipo_mastro = '1PA' or c.tipo_mastro = '2PP' and b.tipoBU = 'CO' then s.ImportoMese else 0 end
+,0
+,case when c.tipo_mastro = '1PA' and b.tipoBU = 'BU' then s.ImportoMese else 0 end 
+,case when c.tipo_mastro = '2PP' and b.tipoBU = 'BU' then s.ImportoMese else 0 end
+,case when c.tipo_mastro = '3EC' and b.tipoBU = 'BU' then s.ImportoMese else 0 end * -1 -- dopo
+,case when c.tipo_mastro = '4ER' and b.tipoBU = 'BU' then s.ImportoMese else 0 end
+,(case when c.tipo_mastro = '2PP' and b.tipoBU = 'BU' then s.ImportoMese else 0 end *-1) +
+  case when c.tipo_mastro = '1PA' and b.tipoBU = 'BU' then s.ImportoMese else 0 end
+,0
+,case when c.tipo_mastro = '1PA' and b.tipoBU = 'SF' then s.ImportoMese else 0 end 
+,case when c.tipo_mastro = '2PP' and b.tipoBU = 'SF' then s.ImportoMese else 0 end * -1
+,case when c.tipo_mastro = '3EC' and b.tipoBU = 'SF' then s.ImportoMese else 0 end * -1
+,case when c.tipo_mastro = '4ER' and b.tipoBU = 'SF' then s.ImportoMese else 0 end
+,case when c.tipo_mastro = '1PA' or c.tipo_mastro = '2PP' and b.tipoBU = 'SF' then s.ImportoMese else 0 end
+,0
+
+	from CtrlBudget_Analitica_ALL (@Anno,@codicepart,@codiceAzienda,@InvertiSegno)    b 
+	left join conti c on b.id_conto = c.id_conto and  b.codice_template_fiscale = c.codice_template_fiscale 
+				and  b.id_pdc = c.id_pdc and  b.codice_part = c.codice_part
+	cross apply 
+    CtrlBudget_Analitica_BUdivRighe (@Anno,b.data_comp_da,b.data_comp_a,
+		b.Importo * case when sign(b.Importo)= sign(b.Importo_Periodo) then	1  else -1 end
+	) s;
+
+
+update @scc set 
+importoCO_EM =  importoCO3EC + importoCO4ER,
+importoBU_EM =  importoBU3EC + importoBU4ER,
+importoSF_EM =  importoSF3EC + importoSF4ER,
+importoCO =  importoCO3EC + importoCO4ER,
+importoBU =  importoBU3EC + importoBU4ER,
+delta = (importoCO3EC + importoCO4ER) - (importoBU3EC + importoBU4ER)
+
+
+delete from @scc where importoCO_EM =0 and  importoBU_EM =0 and  importoSF_EM =0
+
+INSERT INTO stampe_ctrlbudget_cal
+           (codice_azienda           ,id_sbc           ,id_sb           ,tree_path           ,tipo_CtrlBudget
+           ,codice_part           ,codice_template_fiscale           ,id_pdc           ,prog_riclass1           ,id_centro_riclass1
+           ,prog_riclass2           ,id_centro_riclass2           ,id_evento           ,id_centro_attivita           ,id_centro_costo
+           ,id_centro_gest           ,id_Sottoconto           ,id_Conto           ,id_Divisione           ,id_Esercizio_Budget
+           ,anno           ,mese           ,data_Riferimento           ,segno           ,importo
+           ,importoCO           ,importoBU           ,delta           ,tipo_mastro           ,importoCO1PA
+           ,importoCO2PP           ,importoCO3EC           ,importoCO4ER           ,importoCO_PM           ,importoCO_EM
+           ,importoBU1PA           ,importoBU2PP           ,importoBU3EC           ,importoBU4ER           ,importoBU_PM
+           ,importoBU_EM           ,id_reg_analitica           ,documento           ,importoSF1PA           ,importoSF2PP
+           ,importoSF3EC           ,importoSF4ER           ,importoSF_PM           ,importoSF_EM)
+select
+			codice_azienda           ,ROW_NUMBER() OVER (order by @nIdSb)            ,id_sb           ,tree_path           ,tipo_CtrlBudget
+           ,codice_part           ,codice_template_fiscale           ,id_pdc           ,prog_riclass1           ,id_centro_riclass1
+           ,prog_riclass2           ,id_centro_riclass2           ,id_evento           ,id_centro_attivita           ,id_centro_costo
+           ,id_centro_gest           ,id_Sottoconto           ,id_Conto           ,id_Divisione           ,id_Esercizio_Budget
+           ,anno           ,mese           ,data_Riferimento           ,segno           ,importo
+           ,importoCO           ,importoBU           ,delta           ,tipo_mastro           ,importoCO1PA
+           ,importoCO2PP           ,importoCO3EC           ,importoCO4ER           ,importoCO_PM           ,importoCO_EM
+           ,importoBU1PA           ,importoBU2PP           ,importoBU3EC           ,importoBU4ER           ,importoBU_PM
+           ,importoBU_EM           ,id_reg_analitica           ,documento           ,importoSF1PA           ,importoSF2PP
+           ,importoSF3EC           ,importoSF4ER           ,importoSF_PM           ,importoSF_EM
+		   from @scc
+
+DECLARE @RC int 
+EXECUTE @RC =  CtrlBudget_stampe_RIPA  @nIdSb  , @codiceAzienda
+
+
+
+
+ -- @Inversione e' usato per invertire (quando vale 'S') il segno_contabile finale di tutti gli importi contabili (importo, importoGG e Importo_mese)
+ -- rispetto alle regole con cui normalmente viene interpretato il segno contabile
+
+END
+;
+GO
+;
+
+
+/*
+ if (oRiga.getConto() == null && oRiga.getSottoconto() != null ){
+            oRiga.setConto(oRiga.getSottoconto().getConto());
+          }
+          String cTipomastro = oRiga.getConto().getTipoMastro();
+
+          oSCBC.setTipoMastro(cTipomastro);
+
+          nImportoCO = Util.ZERO;
+          nImportoBU = Util.ZERO;
+          nImportoSF = Util.ZERO;
+          nImpScad = oRiga.getImporto();
+          nSegno = new BigDecimal(oRiga.getSegno()); // vale 1 o -1
+          if (nSegno.equals(Util.ZERO)) {
+            nSegno = Util.UNO;
+          }
+          nSegno = Util.coalesce(nSegno, Util.UNO);
+
+          if (oRiga.getTipoCtrlBudget().equalsIgnoreCase("BU")) {
+            nImportoBU = nImpScad; // .multiply(nSegno);
+          }
+          if (oRiga.getTipoCtrlBudget().equalsIgnoreCase("CO")) {
+            nImportoCO = nImpScad; // .multiply(nSegno);
+          }
+          if (oRiga.getTipoCtrlBudget().equalsIgnoreCase("SF")) {
+            nImportoSF = nImpScad; // .multiply(nSegno);
+          }
+          oSCBC.setImportoCO(nImportoCO);
+          oSCBC.setImportoBU(nImportoBU);
+
+          nImportoDelta = nImportoCO.subtract(nImportoBU);
+          // IL BUDGET ARRIVA SEMPRE POSITIVO
+          // IL CONSUNTIVO ARRIVA IN COSTI E IN PASSIVO GIA' COL SEGNO NEGATIVO
+          // QUINDI, PER IL CONSUNTIVO IL MARGINE E' UNA SOMMA SEMPLICE
+          // PER IL BUDGET, IL MARGINE Ã UNA SOTTRAZIONE
+
+          switch (cTipomastro) {
+            case "1PA":
+              oSCBC.setImportoBU1PA(nImportoBU);
+              oSCBC.setImportoCO1PA(nImportoCO);
+              oSCBC.setImportoSF1PA(nImportoSF);
+              oSCBC.setImportoBU_PM(nImportoBU);
+              oSCBC.setImportoCO_PM(nImportoCO);
+              oSCBC.setImportoSF_PM(nImportoSF);
+              break;
+            case "2PP":
+              oSCBC.setImportoBU2PP(nImportoBU);
+              oSCBC.setImportoCO2PP(nImportoCO.multiply(nMenoUno));
+              oSCBC.setImportoSF2PP(nImportoSF.multiply(nMenoUno));
+              oSCBC.setImportoBU_PM(nImportoBU.multiply(nMenoUno));
+              oSCBC.setImportoCO_PM(nImportoCO);
+              oSCBC.setImportoSF_PM(nImportoSF);
+              break;
+            case "3EC":
+              oSCBC.setImportoBU3EC(nImportoBU);
+              oSCBC.setImportoCO3EC(nImportoCO.multiply(nMenoUno));
+              oSCBC.setImportoSF3EC(nImportoSF.multiply(nMenoUno));
+              oSCBC.setImportoBU_EM(nImportoBU.multiply(nMenoUno));
+              oSCBC.setImportoCO_EM(nImportoCO);
+              oSCBC.setImportoSF_EM(nImportoSF);
+              break;
+            case "4ER":
+              oSCBC.setImportoBU4ER(nImportoBU);
+              oSCBC.setImportoCO4ER(nImportoCO);
+              oSCBC.setImportoSF4ER(nImportoSF);
+              oSCBC.setImportoBU_EM(nImportoBU);
+              oSCBC.setImportoCO_EM(nImportoCO);
+              oSCBC.setImportoSF_EM(nImportoSF);
+              break;
+            default:
+              // code block
+          }
+
+          // nImportoDelta.subtract(nImportoBU);
+          oSCBC.setDelta(nImportoDelta);
+
+
+
+
+
+drop table ZZ_Stampe_CtrlBudget_Analitica;
+go
+;
+select 
+	id_reg_analitica, tree_path, id_sottoconto, tipoBU, codice_azienda, codice_part, codice_sede
+  ,id_evento,prog_riclass1,id_centro_riclass1,prog_riclass2,id_centro_riclass2,id_centro_gest,id_centro_costo
+  ,id_divisione,data_comp_a,data_comp_da,id_centro_attivita,id_pdc,importo,segno
+  ,id_conto,codice_sottoconto,codice_template_fiscale,descrizione_riga_budget
+  ,ImportoGG,Importo_Periodo,RN
+	 ,s.anno, s.mese, s.DataEvento,s.ImportoMese
+	 into ZZ_Stampe_CtrlBudget_Analitica
+	from (select top 100000000000 * from  ZZ_CtrlBudget_Analitica_ALL)   b 
+	cross apply 
+    CtrlBudget_Analitica_BUdivRighe (2023,b.data_comp_da,b.data_comp_a,b.Importo) s
+
+ 
+
+drop table zz_CtrlBudget_Analitica_ALL
+select * into zz_CtrlBudget_Analitica_ALL from CtrlBudget_Analitica_ALL (2023,'71','G1000002','N')
+
+drop table zz_CtrlBudget_Analitica_CO
+select * into zz_CtrlBudget_Analitica_CO from CtrlBudget_Analitica_CO (2023,'71','G1000002','N')
+
+
+select  top 10 * from zz_CtrlBudget_Analitica_CO
+where data_comp_da = '2023-02-24 00:00:00.000' and tree_path = '130|130.09'
+select  top 20 * from zz_CtrlBudget_Analitica_CO
+where tipobu = 'CO'
+
+
+select  top 10 * from zz_CtrlBudget_Analitica_ALL
+where data_comp_da = '2023-02-24 00:00:00.000' and tree_path = '130|130.09'
+select  top 20 * from zz_CtrlBudget_Analitica_ALL
+where tipobu = 'CO'
+
+select * from CtrlBudget_Analitica_BUdiv(2023,'2023-02-24','2023-02-24',-0.01)
+select * from CtrlBudget_Analitica_BUdivRighe(2023,'2023-02-24','2023-02-24',-0.01)
+
+
+DECLARE @RC int 
+DECLARE @Anno varchar(4) = '2023'
+DECLARE @CodicePart varchar(10) ='71'
+DECLARE @CodiceAzienda varchar(10) = 'G1000002'
+DECLARE @InvertiSegno char(1) ='N'
+DECLARE @nIdEsercizio numeric(12,0)=2023
+DECLARE @dDaData datetime =cast('2023-01-01' as datetime)
+DECLARE @dAData datetime=cast('2023-12-31' as datetime)
+DECLARE @nIdSb numeric(12,0) =22
+
+-- TODO: impostare qui i valori dei parametri.
+
+EXECUTE @RC = [dbo].[CtrlBudget_stampe_CAL] 
+   @Anno
+  ,@CodicePart
+  ,@CodiceAzienda
+  ,@InvertiSegno
+  ,@nIdEsercizio
+  ,@dDaData
+  ,@dAData
+  ,@nIdSb
+GO
+ 
+
+ --select * from stampe_ctrlbudget_cal c where c.codice_azienda = 'G1000002' and c.id_sb = 22
+with AA as (
+select tipo_mastro, tree_path , tipo_CtrlBudget, sum(importoCO_EM) as CO_EM , sum(importoBU_EM) as BU_EM , sum(importoSF_EM) as SF_EM from stampe_ctrlbudget_cal c where c.codice_azienda = 'G1000002' and c.id_sb = 2 group by tipo_mastro, tree_path , tipo_CtrlBudget 
+), BB as (
+select tipo_mastro, tree_path , tipo_CtrlBudget, sum(importoCO_EM) as CO_EM , sum(importoBU_EM) as BU_EM , sum(importoSF_EM) as SF_EM from stampe_ctrlbudget_cal c where c.codice_azienda = 'G1000002' and c.id_sb = 22 group by tipo_mastro, tree_path , tipo_CtrlBudget 
+ )  
+	select 
+	AA.tipo_mastro
+	,AA.tree_path
+	,AA.tipo_CtrlBudget
+	,AA.CO_EM as AA_CO_EM 
+	,BB.CO_EM as BB_CO_EM 
+	,AA.BU_EM as AA_BU_EM 
+	,BB.BU_EM as BB_BU_EM 
+	,AA.SF_EM as AA_SF_EM 
+	,BB.SF_EM as BB_SF_EM 
+	from AA left join BB on AA.tipo_mastro= BB.tipo_mastro and AA.tree_path= BB.tree_path and AA.tipo_CtrlBudget= BB.tipo_CtrlBudget
+order by 1,3,2 
+
+--3ec BU negativo
+--4er co negativo
+
+
+
+
+
+
+
+ --select top 10 * from stampe_ctrlbudget_cal c where c.codice_azienda = 'G1000002' and c.id_sb = 22
+with AA as (
+select max(data_riferimento) as data_riferimento,  sum(isnull(importoCO_EM,0) + isnull(importoBU_EM,0) +isnull(importoSF_EM,0)) as imp , tipo_mastro, tree_path , tipo_CtrlBudget, sum(importoCO_EM) as CO_EM , sum(importoBU_EM) as BU_EM , sum(importoSF_EM) as SF_EM from stampe_ctrlbudget_cal c where c.codice_azienda = 'G1000002' and c.id_sb = 2 group by tipo_mastro, tree_path , tipo_CtrlBudget , isnull(importoCO_EM,0) + isnull(importoBU_EM,0) +isnull(importoSF_EM,0)
+), BB as (
+select  max(data_riferimento) as data_riferimento, sum(isnull(importoCO_EM,0) + isnull(importoBU_EM,0) +isnull(importoSF_EM,0)) as imp, tipo_mastro, tree_path , tipo_CtrlBudget, sum(importoCO_EM) as CO_EM , sum(importoBU_EM) as BU_EM , sum(importoSF_EM) as SF_EM from stampe_ctrlbudget_cal c where c.codice_azienda = 'G1000002' and c.id_sb = 22 group by tipo_mastro, tree_path , tipo_CtrlBudget ,isnull(importoCO_EM,0) + isnull(importoBU_EM,0) +isnull(importoSF_EM,0)
+ ) , CC as ( 
+	select 
+	AA.tipo_mastro	,AA.tree_path	,AA.tipo_CtrlBudget	, AA.imp, data_riferimento
+	,AA.CO_EM as AA_CO_EM 	,AA.CO_EM *0 as BB_CO_EM 
+	,AA.BU_EM as AA_BU_EM 	,AA.BU_EM *0 as BB_BU_EM 
+	,AA.SF_EM as AA_SF_EM 	,AA.SF_EM *0 as BB_SF_EM 
+	from AA
+	union all 
+	select 
+	 BB.tipo_mastro	,BB.tree_path	,BB.tipo_CtrlBudget	,BB.imp,data_riferimento
+	,BB.CO_EM *0 as AA_CO_EM 	,BB.CO_EM as BB_CO_EM 
+	,BB.BU_EM  *0 as AA_BU_EM 	,BB.BU_EM as BB_BU_EM 
+	,BB.SF_EM *0 as AA_SF_EM 	,BB.SF_EM as BB_SF_EM 
+	from BB
+	)
+	select 
+	CC.tipo_mastro	,CC.tree_path	,CC.tipo_CtrlBudget	,CC.imp, max(data_riferimento) as data_riferimento
+	,sum( AA_CO_EM ) as AA_CO_EM	,sum( BB_CO_EM ) as BB_CO_EM
+	,sum( AA_BU_EM ) as AA_BU_EM	,sum( BB_BU_EM ) as BB_BU_EM
+	,sum( AA_SF_EM ) as AA_SF_EM	,sum( BB_SF_EM ) as BB_SF_EM
+	from CC 
+	where tipo_CtrlBudget <>'BU' and imp<>0
+	group by 	
+	CC.tipo_mastro	,CC.tree_path	,CC.tipo_CtrlBudget	,CC.imp
+	having  sum( AA_CO_EM )<>sum( BB_CO_EM ) or sum( AA_SF_EM ) <> sum( BB_SF_EM ) 
+order by 1,3,2,5, abs(imp)
+
+
+
+
+
+ select top 10 * from stampe_ctrlbudget_cal c where c.codice_azienda = 'G1000002' and c.id_sb = 22 
+ and data_riferimento = '2023-02-24 00:00:00.000' and tree_path = '130|130.09'
+
+ select top 10 * from stampe_ctrlbudget_cal c where c.codice_azienda = 'G1000002' and c.id_sb = 22 and
+ tipo_mastro ='3EC' 
+
+ */

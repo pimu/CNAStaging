@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:camel-osgi="http://camel.apache.org/schema/osgi"
+	   xmlns:osgi="http://www.springframework.org/schema/osgi"
+	   xmlns:amqpool="http://jencks.org/amqpool/2.0"
+
+       xsi:schemaLocation="
+       http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-2.5.xsd
+       http://camel.apache.org/schema/spring http://camel.apache.org/schema/spring/camel-spring.xsd
+       http://camel.apache.org/schema/osgi http://camel.apache.org/schema/osgi/camel-osgi.xsd
+	   http://www.springframework.org/schema/osgi http://www.springframework.org/schema/osgi/spring-osgi.xsd">
+
+	 <bean id="myowndecoder" class="it.cnainformatica.esb.util.Base64Converter" />
+	 <bean id="myownserializer" class="it.cnainformatica.esb.util.XmlSerializer" />
+
+	 <bean id="mydecoderB64" class="org.apache.commons.codec.binary.Base64" />
+     <bean id="mydecoder" class="org.apache.commons.codec.net.BCodec">
+	 </bean>
+	 
+	 <!-- <bean id="mydecodeUtil" class="org.apache.commons.codec.binary.StringUtils" /> -->
+
+	<bean id="testdbpooled" class="org.apache.commons.dbcp.BasicDataSource" destroy-method="close">
+		<property name="driverClassName" value="net.sourceforge.jtds.jdbc.Driver"/>
+		<property name="url" value="jdbc:jtds:sqlserver://CNAStagingDb;databaseName=CNAStaging;user=testuser;password=usertest"/>
+		<property name="username" value="testuser"/>
+		<property name="password" value="usertest"/>
+
+		<property name="initialSize" value="3"/>
+		<property name="minIdle" value="3"/>
+		<property name="maxActive" value="10"/>
+	</bean>
+
+	<bean id="testXAdbpooled" class="org.apache.commons.dbcp.managed.BasicManagedDataSource" destroy-method="close">
+
+	<!-- # NB: da scommentare non appena si riesce o a installare con maven dbcp 1.4 o a capire qual'e' 
+			   l'interfaccia della versione installata di dbcp (1.2.2.3)
+		Soluzione: 	utilizzo di DBCP 1.4 con BasicManagedDataSource che oltre a Transaction Manager 
+					puo' gestire pure pooling
+	-->
+		<property name="transactionManager" ref="thisTxManager" />
+
+		<property name="driverClassName" value="net.sourceforge.jtds.jdbc.Driver"/>
+		<property name="url" value="jdbc:jtds:sqlserver://CNAStagingDb;databaseName=CNAStaging;user=testuser;password=usertest"/>
+		<property name="username" value="testuser"/>
+		<property name="password" value="usertest"/>
+
+		<property name="initialSize" value="3"/>
+		<property name="minIdle" value="3"/>
+		<property name="maxActive" value="10"/>
+
+	</bean>
+
+	<!--	useExponentialBackOff con 5 implica delay crescenti cosi'
+			5**1, 5**2, 5**3, ..., 5**N
+			e NON cosi'
+			5*1, 5*2, 5*3, ..., 5*N
+	-->
+
+	<bean id="testexception" class="java.lang.IllegalArgumentException">
+		<constructor-arg type="java.lang.String" value="This is a very rude solution .. to create an exception!" />
+	</bean>
+				   
+
+	<bean id="jmsgbltx" class="org.apache.camel.component.jms.JmsComponent">
+		<property name="configuration" ref="jmsGblConfig"/>	
+	</bean>
+
+	<bean id="jmsGblConfig" class="org.apache.camel.component.jms.JmsConfiguration">
+		<property name="connectionFactory" ref="jencksconnectionFactory"/>
+		<property name="transactionManager" ref="jtaTransactionManager"/>
+		<property name="transacted" value="false"/>
+		<property name="concurrentConsumers" value="1"/>
+
+	</bean>
+
+	<!-- This is the default behavior. -->
+	<bean id="PROPAGATION_REQUIRED" class="org.apache.camel.spring.spi.SpringTransactionPolicy">
+		<property name="transactionManager" ref="jtaTransactionManager"/>
+	</bean>	
+	<bean id="PROPAGATION_REQUIRES_NEW" class="org.apache.camel.spring.spi.SpringTransactionPolicy">
+		<property name="transactionManager" ref="jtaTransactionManager"/>
+		<property name="propagationBehaviorName" value="PROPAGATION_REQUIRES_NEW"/>
+	</bean>
+	
+	<osgi:reference id="thisTxManager" interface="javax.transaction.TransactionManager" />
+	<osgi:reference id="thisUserTx" interface="javax.transaction.UserTransaction" />		
+
+	<bean id="jtaTransactionManager" class="org.springframework.transaction.jta.JtaTransactionManager">
+		<property name="transactionManager" ref="thisTxManager"/>
+		<property name="userTransaction" ref="thisUserTx"/>
+	</bean>
+
+	
+	<bean id="currentTxMgr" class="org.springframework.beans.factory.config.MethodInvokingFactoryBean">
+	  <property name="targetObject"><ref local="jtaTransactionManager" /></property>
+	  <property name="targetMethod"><value>getTransactionManager</value></property>
+	</bean>
+		
+	<bean id="jencksconnectionFactory" class="org.apache.activemq.pool.XaPooledConnectionFactory" init-method="start" destroy-method="stop" >
+		<constructor-arg value="tcp://broker1:61616" />
+		<property name="maxConnections" value="1" />
+		<!-- # questo funziona !
+		<property name="transactionManager" ref="thisTxManager" /> -->
+		<property name="transactionManager" ref="currentTxMgr" />
+		
+	</bean>
+
+
+   <bean id="targetactivemq" 
+      class="org.apache.activemq.camel.component.ActiveMQComponent">
+      <property name="brokerURL" value="tcp://broker1:61616"/>
+   </bean>
+
+   <bean id="targetactivemqF24" 
+      class="org.apache.activemq.camel.component.ActiveMQComponent">
+      <property name="brokerURL" value="tcp://broker3:61616"/>
+   </bean>
+
+  	<camelContext xmlns="http://camel.apache.org/schema/spring" trace="false">
+			
+	
+		<route trace="false" autoStartup="true">
+			<from uri="jmsgbltx:PagheMD.PA62.privatequeue"/>
+			<transacted ref="PROPAGATION_REQUIRES_NEW"/>
+			
+			<multicast>
+				<to uri="file:\\\\broker2\\esbshr\\FuseEsbStorage\\Paghe\\Alfa\\PA62\\Msg?fileName=Blob-${date:now:yyyyMMddHHmmssSSS}.Xml" />
+
+			 	<to uri="targetactivemq:queue:PagheMD.Alfa.PA62.Out" />			 	 
+				
+<!--				<pipeline>
+					<setBody>
+						<simple>update PA62_Staging with(readpast) set stato=2,data_completamento=getdate() where oid=${in.headers.oidJMS}</simple>
+					</setBody>
+					<to uri="jdbc:testdbpooled"/>
+				</pipeline>
+-->
+			</multicast>
+
+		</route>
+
+		<route trace="false" autoStartup="false">
+			<from uri="jmsgbltx:Pandora.PA62.privatequeue"/>
+			<transacted ref="PROPAGATION_REQUIRES_NEW"/>
+
+			
+			<multicast>
+				<to uri="file:\\\\broker2\\esbshr\\FuseEsbStorage\\Pandora\\Alfa\\PA62\\Msg?fileName=Blob-${date:now:yyyyMMddHHmmssSSS}.Xml" />
+
+			 	<to uri="targetactivemq:queue:Pandora.Alfa.PA62.Out" /> 
+				
+<!--				<pipeline>
+					<setBody>
+						<simple>update PA62_Staging with(readpast) set stato=2,data_completamento=getdate() where oid=${in.headers.oidJMS}</simple>
+					</setBody>
+					<to uri="jdbc:testdbpooled"/>
+				</pipeline>
+-->
+			</multicast>
+
+		</route>
+
+		<route trace="false" autoStartup="false">
+			<from uri="jmsgbltx:F24.PA62.privatequeue"/>
+			<transacted ref="PROPAGATION_REQUIRES_NEW"/>
+
+
+<!-- newF24: per poter definire NMSType ... -->
+            <setHeader headerName="JMSType">
+                <simple>${header.TipoMessaggio}</simple>
+            </setHeader>
+			
+			<multicast>
+				<to uri="file:\\\\broker2\\esbshr\\FuseEsbStorage\\F24\\Alfa\\PA62\\Msg?fileName=${date:now:yyyyMMdd}/Blob-${date:now:yyyyMMddHHmmssSSS}.Xml" />
+
+<!--	<to uri="targetactivemqF24:queue:F24.Alfa.PA62.Out" /> -->
+				
+			</multicast>
+
+		</route>
+
+	<route trace="false" autoStartup="true">
+		<from uri="jmsgbltx:Tess.PA62.privatequeue"/>
+		<transacted ref="PROPAGATION_REQUIRES_NEW"/>
+
+		<multicast>
+			<to uri="file:\\\\broker2\\esbshr\\FuseEsbStorage\\Tess\\Alfa\\PA62\\Msg?fileName=${date:now:yyyyMMdd}/Blob-${date:now:yyyyMMddHHmmssSSS}.Xml" />
+			<to uri="jmsgbltx:queue:Domin1.Alfa.Out" />
+			<to uri="jmsgbltx:topic:TestAndreaMD" />
+		</multicast>
+	</route>
+
+
+		</camelContext>
+
+</beans>

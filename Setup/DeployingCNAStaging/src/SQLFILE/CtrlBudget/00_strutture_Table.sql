@@ -479,6 +479,8 @@ GO
 GO
 ;
 
+DROP TABLE [dbo].[zz_periodi_budget];
+
 CREATE TABLE [dbo].[zz_periodi_budget](
 	[card_periodi] [int] NOT NULL,
 	[PeriodoNr] [int] NOT NULL,
