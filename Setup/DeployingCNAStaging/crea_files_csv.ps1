@@ -7,7 +7,7 @@ $arrayP | foreach {
 Write-Output	$ambi$_;
 $cQuery = "
 select '$ambi$_' as ambiente,
-  * from  tipi_avviso_azienda where  flag_attivo = '1' ;
+  * from  articoli_varianti where  codice_variante <> 'UNICA' ;
 " 
 	if (1 -eq $nuovo ){
 		Invoke-Sqlcmd -Encrypt Optional -Database pandora$ambi$_  -ServerInstance siaerdbpand -HostName siaerdbpand -Query $cQuery | Export-Csv -Path $cNomeFile -Delimiter ',' -NoTypeInformation -Encoding UTF8;
