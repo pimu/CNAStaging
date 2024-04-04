@@ -47,7 +47,8 @@ select
 	, left(ai.nota3,80) as 'pers/clientep/nota3'
 	,av.data_fine_validita as 'pers/clientep/fine_amministrazione'
     ,av.data_cessazione_servizi as  'pers/clientep/fine_cliente_p'
-    ,ainf.cas_fisc_delega as 'pers/clientep/delega_cassetto_fiscale'
+    ,case when ai.inizio_cliente is not null then ainf.cas_fisc_delega end as 'pers/clientep/delega_cassetto_fiscale'
+	--ainf.cas_fisc_delega as 'pers/clientep/delega_cassetto_fiscale'
     ,ainf.cas_fisc_data_attivazione as 'pers/clientep/data_attivazione_cassetto_fisc'
     ,ainf.cas_fisc_data_revoca as 'pers/clientep/data_revoca_cassetto_fiscale'
 
@@ -58,7 +59,11 @@ select
 	
  
 
- , isnull(ai.inizio_cliente, CAST('1888-11-11' as datetime) ) as 'pers/clientep/ini_cliente'
+ , case when ai.inizio_cliente is not null then ai.inizio_cliente 
+		when (select count(*)  from servizi_comprati sc  join servizi s on s.id_servizio=sc.id_servizio and s.codice like 'cli%' 
+		where  sc.id_cliente=av.id_anagrafica ) > 0 then isnull(ai.inizio_cliente, CAST('1888-11-11' as datetime) ) 
+	end as 'pers/clientep/ini_cliente'
+ --isnull(ai.inizio_cliente, CAST('1888-11-11' as datetime) ) as 'pers/clientep/ini_cliente'
 
 -- dati indirizzo
 	,(select 
@@ -241,11 +246,10 @@ for xml path('dati_pec_md'),elements,Type) as 'pers/pec_md'
 	  ,inizio
 	  ,fine
 	  ,lv.codice as adesione_da	
-	  from pensionati  p
+	  from pensionati  pen
 	  left join ( select * from lista_valori where nome_campo = 'adesione_da' and codice_part= ai.codice_part ) lv 
-	  		on p.codice_part = lv.codice_part and p.id_adesione_da = lv.id_lista_valori
-	  left join pensionati p on p.id_anagrafica=ai.id_anagrafica and p.codice_part=ai.codice_part
-	 where ai.codice_part = p.codice_part and ai.id_anagrafica = p.id_anagrafica  
+	  		on pen.codice_part = lv.codice_part and pen.id_adesione_da = lv.id_lista_valori
+	 where ai.codice_part = pen.codice_part and ai.id_anagrafica = pen.id_anagrafica  
 for xml path('dati_pensionati'),elements,Type) as 'pers/pens'
 
 
@@ -253,8 +257,10 @@ for xml path('dati_pensionati'),elements,Type) as 'pers/pens'
  on ai.codice_part=av.codice_part and ai.id_anagrafica=av.id_anagrafica and ai.prog_vr_corr=av.prog_vr
  join anagrafiche_inf ainf on ainf.codice_part=ai.codice_part and ainf.id_anagrafica =ai.id_anagrafica
   left join ( select cc2.*, row_number() over (partition by id_anagrafica  order by flag_default desc ) as rncc2   from contatti cc2 ) cc on cc.codice_part=ai.codice_part and cc.id_anagrafica=ai.id_anagrafica and rncc2 =1
+  
   where ai.tipo_soggetto='P' and ai.tipo_ente='P' -- and so.id_md is not null
 -- and ai.id_anagrafica = 99255
+--and ai.id_anagrafica in (61018)
  and ai.id_anagrafica=@id_anagrafica and  ai.codice_part='@codice_part'
  
 
