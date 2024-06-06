@@ -50,9 +50,10 @@
 										<xs:element name="nota3" type="xs:string" />
 										<xs:element name="fine_amministrazione" type="xs:date" />
 										<xs:element name="fine_cliente_p" type="xs:date" />
-										<xs:element name="delega_cassetto_fiscale" type="xs:int" /> <!-- ######## bit -->
+										<xs:element name="delega_cassetto_fiscale" type="xs:int" /> <!-- ######## bit -->										
 										<xs:element name="data_attivazione_cassetto_fisc" type="xs:dateTime" />
 										<xs:element name="data_revoca_cassetto_fiscale" type="xs:dateTime" />
+										<xs:element name="a_cura_di" type="xs:string" />
 
 									</xs:sequence>
 								</xs:complexType>

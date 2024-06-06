@@ -255,7 +255,7 @@ VALUES ( N'MdPers', N'pensionati', N'*', N'0', N'select ai.codice_part as ''@cod
 from anagrafiche_id ai where tipo_soggetto=''P'' AND TIPO_ENTE=''P''  and (dbo.Get_SeHaServizioAgentMd( ai.codice_part, ai.id_anagrafica,''{6}'' ) >0   OR EXISTS (SELECT 1 
 FROM indipendenti I    WHERE   i.codice_part=ai.codice_part and i.id_indipendente=ai.id_anagrafica AND  dbo.Get_SeHaServizioAgentMd( i.codice_part, i.id_anagrafica,''{6}'' ) >0 ) 
 or exists (select  1 from pensionati p where p.codice_part=ai.codice_part and p.id_anagrafica=ai.id_anagrafica 
-AND dbo.Get_SeHaServizioAgentMd ( p.codice_part, p.id_anagrafica,''{6}'' ) >=0)  )  and  ai.id={1}
+AND dbo.Get_SeHaServizioAgentMd ( p.codice_part, p.id_anagrafica,''{6}'' ) >=0)  )  and    ai.id_anagrafica={3}  
 ', NULL, NULL)
 GO --
 

@@ -51,7 +51,10 @@ select
 	--ainf.cas_fisc_delega as 'pers/clientep/delega_cassetto_fiscale'
     ,ainf.cas_fisc_data_attivazione as 'pers/clientep/data_attivazione_cassetto_fisc'
     ,ainf.cas_fisc_data_revoca as 'pers/clientep/data_revoca_cassetto_fiscale'
-
+	,case when ainf.a_cura_di is not null and len(ainf.a_cura_di) > 35 then substring(ainf.a_cura_di,1,35) 
+		  when ainf.a_cura_di is not null and len(ainf.a_cura_di) < 35 	then ainf.a_cura_di 
+		  else ainf.a_cura_di
+	 end as 'pers/clientep/a_cura_di'
 
 	,isnull(av.cod_ufficio_principale ,(select top 1 sc.codice_sede  from servizi_comprati sc
  join servizi s on s.id_servizio=sc.id_servizio and s.codice like 'cli%' 
