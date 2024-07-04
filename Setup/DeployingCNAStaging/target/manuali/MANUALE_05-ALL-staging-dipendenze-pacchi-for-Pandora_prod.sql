@@ -3,7 +3,7 @@ USE [CNAStagingForPandora]
 GO
 
 
-delete from [dbo].[PanP60_staging_dipendenze] where pacco in ('ANAGID','MdEnte','MdPers')
+delete from [dbo].[PanP60_staging_dipendenze] where pacco in ('ANAGID','MdEnte','MdPers','TESSE','TESSP','TESSI')
 go
 
 
@@ -255,15 +255,70 @@ VALUES ( N'MdPers', N'pensionati', N'*', N'0', N'select ai.codice_part as ''@cod
 from anagrafiche_id ai where tipo_soggetto=''P'' AND TIPO_ENTE=''P''  and (dbo.Get_SeHaServizioAgentMd( ai.codice_part, ai.id_anagrafica,''{6}'' ) >0   OR EXISTS (SELECT 1 
 FROM indipendenti I    WHERE   i.codice_part=ai.codice_part and i.id_indipendente=ai.id_anagrafica AND  dbo.Get_SeHaServizioAgentMd( i.codice_part, i.id_anagrafica,''{6}'' ) >0 ) 
 or exists (select  1 from pensionati p where p.codice_part=ai.codice_part and p.id_anagrafica=ai.id_anagrafica 
-AND dbo.Get_SeHaServizioAgentMd ( p.codice_part, p.id_anagrafica,''{6}'' ) >=0)  )  and  ai.id={1}
+AND dbo.Get_SeHaServizioAgentMd ( p.codice_part, p.id_anagrafica,''{6}'' ) >=0)  )  and    ai.id_anagrafica={3}  
 ', NULL, NULL)
 GO --
 
 
 
+INSERT [dbo].[PanP60_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'anagrafiche_vr', N'U', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai WHERE ai.tipo_soggetto=''E'' 
+and EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica and ti.codice_part=ai.codice_part  and TI.esiste_tw=''1'' ) and ai.id={1}
+', 'partita_iva,codice_fiscale,ragione_sociale,denominazione,codice_natura_giuridica,codice_ateco,numero_cciaa,data_cessazione_cciaa,data_iscrizione_cciaa,numero_iscrizione_albo,data_iscrizione_albo_aa,data_cessazione_albo_aa,data_inizio_commerciale,data_fine_commerciale,inizio_piccola_impresa,fine_piccola_impresa', NULL)
+GO --
 
 
- 
+INSERT [dbo].[PanP60_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'contatti', N'*', N'0', N'select  ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'',''ENTE'' as ''!ENTE_TABLE?''  from contatti c join anagrafiche_id ai on ai.id_anagrafica=c.id_anagrafica	and c.codice_part=ai.codice_part and ai.tipo_soggetto=''E'' 
+join tes_iscritto tt on tt.id_anagrafica=ai.id_anagrafica and tt.codice_part=ai.codice_part where c.flag_default=1 and tt.esiste_tw=''1'' and c.id={1}
+', 'telefono,fax,cellulare ,email', NULL)
+GO --
+
+
+
+INSERT [dbo].[PanP60_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'dati_indirizzi', N'*', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai join anagrafiche_vr vr on ai.id_anagrafica=vr.id_anagrafica and ai.codice_part=vr.codice_part and ai.prog_vr_corr=vr.prog_vr
+					join dati_indirizzi d on d.id_anagrafica=ai.id_anagrafica and d.codice_part=ai.codice_part and vr.id_sl_re=d.id_insed WHERE ai.tipo_soggetto=''E''
+					and  EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica  and tt.codice_part=ai.codice_part and TI.esiste_tw=''1'' ) and d.id={1}
+', 'toponimo,indirizzo,num_civico,localita,localita_estera,cap,codice_comune', NULL)
+GO --
+
+INSERT [dbo].[PanP60_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'anagrafiche_id', N'U', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'',''PERSONA'' as ''!PERSONA_TABLE?'' from anagrafiche_id ai where ai.tipo_soggetto=''P'' 
+and exists (select * from TES_INDIPENDENTE ti where ti.persona=ai.id_anagrafica and ti.codice_part=ai.codice_part	and ti.esiste_tw=''1''  ) and ai.id={1}
+', 'cognome,nome,sesso,comune_nascita,nascita_data', NULL)
+GO --
+
+
+INSERT [dbo].[PanP60_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'dati_indirizzi', N'*', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'', ''PERSONA'' as ''!PERSONA_TABLE?'' FROM anagrafiche_id ai join anagrafiche_vr vr on ai.id_anagrafica=vr.id_anagrafica 
+									and ai.codice_part=vr.codice_part and ai.prog_vr_corr=vr.prog_vr join dati_indirizzi d on d.id_anagrafica=ai.id_anagrafica and d.codice_part=ai.codice_part and vr.id_sl_re=d.id_insed 
+									WHERE ai.tipo_soggetto=''P'' and  EXISTS (SELECT * FROM tes_indipendente TI WHERE TI.persona=ai.id_anagrafica  and tt.codice_part=ai.codice_part and TI.esiste_tw=''1'' ) and d.id={1}
+', 'toponimo,indirizzo,num_civico,localita,localita_estera,cap,codice_comune', NULL)
+GO --
+
+
+
+INSERT [dbo].[PanP60_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'contatti', N'*', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'',''PERSONA'' as ''!PERSONA_TABLE?'' from contatti c join anagrafiche_id ai on ai.id_anagrafica=c.id_anagrafica	and c.codice_part=ai.codice_part and ai.tipo_soggetto=''P'' 
+				where exists (select * from tes_indipendente tt where tt.persona=ai.id_anagrafica and tt.codice_part=ai.codice_part and tt.esiste_tw=''1'' ) and c.flag_default=1  and c.id={1}
+', 'telefono,fax,cellulare ,email', NULL)
+GO --
+	
+
+
+INSERT [dbo].[PanP60_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSI', N'indipendenti', N'U', N'0', N'select  i.id_anagrafica as ''@ENTE_OID'',i.id_indipendente as ''@PERSONA_OID'',i.codice_part as ''@CODICE_PART'',''INDIPENDENTE'' as ''!INDIPENDENTE_TABLE?'' from INDIPENDENTi i where i.carica in (''1'',''5'',''6'') and exists (select * from TES_INDIPENDENTE ti where ti.persona=i.id_indipendente and ti.ente=i.id_anagrafica and i.codice_part=ti.codice_part  and ti.esiste_tw=''1''  ) and i.id={1}
+', 'carica', NULL)
+GO --
+	
+INSERT [dbo].[PanP60_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'servizi_comprati', N'U', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai join servizi_comprati sc on sc.id_cliente=ai.id_anagrafica and sc.codice_part=ai.codice_part 
+					join servizi s on s.id_servizio=sc.id_servizio WHERE s.codice=''A01000'' and  EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica and ti.codice_part=ai.codice_part  and TI.esiste_tw=''1'' ) and sc.id={1}
+', 'data_inizio_validita,data_fine_validita', NULL)
+GO --
+	
+
 
 
  
@@ -287,7 +342,7 @@ USE [CNAStagingForPandora]
 GO
 
 
-delete from [dbo].[PanP33_staging_dipendenze] where pacco in ('ANAGID','MdEnte','MdPers')
+delete from [dbo].[PanP33_staging_dipendenze] where pacco in ('ANAGID','MdEnte','MdPers','TESSE','TESSP','TESSI')
 go
 
 
@@ -539,15 +594,70 @@ VALUES ( N'MdPers', N'pensionati', N'*', N'0', N'select ai.codice_part as ''@cod
 from anagrafiche_id ai where tipo_soggetto=''P'' AND TIPO_ENTE=''P''  and (dbo.Get_SeHaServizioAgentMd( ai.codice_part, ai.id_anagrafica,''{6}'' ) >0   OR EXISTS (SELECT 1 
 FROM indipendenti I    WHERE   i.codice_part=ai.codice_part and i.id_indipendente=ai.id_anagrafica AND  dbo.Get_SeHaServizioAgentMd( i.codice_part, i.id_anagrafica,''{6}'' ) >0 ) 
 or exists (select  1 from pensionati p where p.codice_part=ai.codice_part and p.id_anagrafica=ai.id_anagrafica 
-AND dbo.Get_SeHaServizioAgentMd ( p.codice_part, p.id_anagrafica,''{6}'' ) >=0)  )  and  ai.id={1}
+AND dbo.Get_SeHaServizioAgentMd ( p.codice_part, p.id_anagrafica,''{6}'' ) >=0)  )  and    ai.id_anagrafica={3}  
 ', NULL, NULL)
 GO --
 
 
 
+INSERT [dbo].[PanP33_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'anagrafiche_vr', N'U', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai WHERE ai.tipo_soggetto=''E'' 
+and EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica and ti.codice_part=ai.codice_part  and TI.esiste_tw=''1'' ) and ai.id={1}
+', 'partita_iva,codice_fiscale,ragione_sociale,denominazione,codice_natura_giuridica,codice_ateco,numero_cciaa,data_cessazione_cciaa,data_iscrizione_cciaa,numero_iscrizione_albo,data_iscrizione_albo_aa,data_cessazione_albo_aa,data_inizio_commerciale,data_fine_commerciale,inizio_piccola_impresa,fine_piccola_impresa', NULL)
+GO --
 
 
- 
+INSERT [dbo].[PanP33_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'contatti', N'*', N'0', N'select  ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'',''ENTE'' as ''!ENTE_TABLE?''  from contatti c join anagrafiche_id ai on ai.id_anagrafica=c.id_anagrafica	and c.codice_part=ai.codice_part and ai.tipo_soggetto=''E'' 
+join tes_iscritto tt on tt.id_anagrafica=ai.id_anagrafica and tt.codice_part=ai.codice_part where c.flag_default=1 and tt.esiste_tw=''1'' and c.id={1}
+', 'telefono,fax,cellulare ,email', NULL)
+GO --
+
+
+
+INSERT [dbo].[PanP33_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'dati_indirizzi', N'*', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai join anagrafiche_vr vr on ai.id_anagrafica=vr.id_anagrafica and ai.codice_part=vr.codice_part and ai.prog_vr_corr=vr.prog_vr
+					join dati_indirizzi d on d.id_anagrafica=ai.id_anagrafica and d.codice_part=ai.codice_part and vr.id_sl_re=d.id_insed WHERE ai.tipo_soggetto=''E''
+					and  EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica  and tt.codice_part=ai.codice_part and TI.esiste_tw=''1'' ) and d.id={1}
+', 'toponimo,indirizzo,num_civico,localita,localita_estera,cap,codice_comune', NULL)
+GO --
+
+INSERT [dbo].[PanP33_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'anagrafiche_id', N'U', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'',''PERSONA'' as ''!PERSONA_TABLE?'' from anagrafiche_id ai where ai.tipo_soggetto=''P'' 
+and exists (select * from TES_INDIPENDENTE ti where ti.persona=ai.id_anagrafica and ti.codice_part=ai.codice_part	and ti.esiste_tw=''1''  ) and ai.id={1}
+', 'cognome,nome,sesso,comune_nascita,nascita_data', NULL)
+GO --
+
+
+INSERT [dbo].[PanP33_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'dati_indirizzi', N'*', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'', ''PERSONA'' as ''!PERSONA_TABLE?'' FROM anagrafiche_id ai join anagrafiche_vr vr on ai.id_anagrafica=vr.id_anagrafica 
+									and ai.codice_part=vr.codice_part and ai.prog_vr_corr=vr.prog_vr join dati_indirizzi d on d.id_anagrafica=ai.id_anagrafica and d.codice_part=ai.codice_part and vr.id_sl_re=d.id_insed 
+									WHERE ai.tipo_soggetto=''P'' and  EXISTS (SELECT * FROM tes_indipendente TI WHERE TI.persona=ai.id_anagrafica  and tt.codice_part=ai.codice_part and TI.esiste_tw=''1'' ) and d.id={1}
+', 'toponimo,indirizzo,num_civico,localita,localita_estera,cap,codice_comune', NULL)
+GO --
+
+
+
+INSERT [dbo].[PanP33_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'contatti', N'*', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'',''PERSONA'' as ''!PERSONA_TABLE?'' from contatti c join anagrafiche_id ai on ai.id_anagrafica=c.id_anagrafica	and c.codice_part=ai.codice_part and ai.tipo_soggetto=''P'' 
+				where exists (select * from tes_indipendente tt where tt.persona=ai.id_anagrafica and tt.codice_part=ai.codice_part and tt.esiste_tw=''1'' ) and c.flag_default=1  and c.id={1}
+', 'telefono,fax,cellulare ,email', NULL)
+GO --
+	
+
+
+INSERT [dbo].[PanP33_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSI', N'indipendenti', N'U', N'0', N'select  i.id_anagrafica as ''@ENTE_OID'',i.id_indipendente as ''@PERSONA_OID'',i.codice_part as ''@CODICE_PART'',''INDIPENDENTE'' as ''!INDIPENDENTE_TABLE?'' from INDIPENDENTi i where i.carica in (''1'',''5'',''6'') and exists (select * from TES_INDIPENDENTE ti where ti.persona=i.id_indipendente and ti.ente=i.id_anagrafica and i.codice_part=ti.codice_part  and ti.esiste_tw=''1''  ) and i.id={1}
+', 'carica', NULL)
+GO --
+	
+INSERT [dbo].[PanP33_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'servizi_comprati', N'U', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai join servizi_comprati sc on sc.id_cliente=ai.id_anagrafica and sc.codice_part=ai.codice_part 
+					join servizi s on s.id_servizio=sc.id_servizio WHERE s.codice=''A01000'' and  EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica and ti.codice_part=ai.codice_part  and TI.esiste_tw=''1'' ) and sc.id={1}
+', 'data_inizio_validita,data_fine_validita', NULL)
+GO --
+	
+
 
 
  
@@ -571,7 +681,7 @@ USE [CNAStagingForPandora]
 GO
 
 
-delete from [dbo].[PanP92_staging_dipendenze] where pacco in ('ANAGID','MdEnte','MdPers')
+delete from [dbo].[PanP92_staging_dipendenze] where pacco in ('ANAGID','MdEnte','MdPers','TESSE','TESSP','TESSI')
 go
 
 
@@ -823,15 +933,70 @@ VALUES ( N'MdPers', N'pensionati', N'*', N'0', N'select ai.codice_part as ''@cod
 from anagrafiche_id ai where tipo_soggetto=''P'' AND TIPO_ENTE=''P''  and (dbo.Get_SeHaServizioAgentMd( ai.codice_part, ai.id_anagrafica,''{6}'' ) >0   OR EXISTS (SELECT 1 
 FROM indipendenti I    WHERE   i.codice_part=ai.codice_part and i.id_indipendente=ai.id_anagrafica AND  dbo.Get_SeHaServizioAgentMd( i.codice_part, i.id_anagrafica,''{6}'' ) >0 ) 
 or exists (select  1 from pensionati p where p.codice_part=ai.codice_part and p.id_anagrafica=ai.id_anagrafica 
-AND dbo.Get_SeHaServizioAgentMd ( p.codice_part, p.id_anagrafica,''{6}'' ) >=0)  )  and  ai.id={1}
+AND dbo.Get_SeHaServizioAgentMd ( p.codice_part, p.id_anagrafica,''{6}'' ) >=0)  )  and    ai.id_anagrafica={3}  
 ', NULL, NULL)
 GO --
 
 
 
+INSERT [dbo].[PanP92_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'anagrafiche_vr', N'U', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai WHERE ai.tipo_soggetto=''E'' 
+and EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica and ti.codice_part=ai.codice_part  and TI.esiste_tw=''1'' ) and ai.id={1}
+', 'partita_iva,codice_fiscale,ragione_sociale,denominazione,codice_natura_giuridica,codice_ateco,numero_cciaa,data_cessazione_cciaa,data_iscrizione_cciaa,numero_iscrizione_albo,data_iscrizione_albo_aa,data_cessazione_albo_aa,data_inizio_commerciale,data_fine_commerciale,inizio_piccola_impresa,fine_piccola_impresa', NULL)
+GO --
 
 
- 
+INSERT [dbo].[PanP92_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'contatti', N'*', N'0', N'select  ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'',''ENTE'' as ''!ENTE_TABLE?''  from contatti c join anagrafiche_id ai on ai.id_anagrafica=c.id_anagrafica	and c.codice_part=ai.codice_part and ai.tipo_soggetto=''E'' 
+join tes_iscritto tt on tt.id_anagrafica=ai.id_anagrafica and tt.codice_part=ai.codice_part where c.flag_default=1 and tt.esiste_tw=''1'' and c.id={1}
+', 'telefono,fax,cellulare ,email', NULL)
+GO --
+
+
+
+INSERT [dbo].[PanP92_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'dati_indirizzi', N'*', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai join anagrafiche_vr vr on ai.id_anagrafica=vr.id_anagrafica and ai.codice_part=vr.codice_part and ai.prog_vr_corr=vr.prog_vr
+					join dati_indirizzi d on d.id_anagrafica=ai.id_anagrafica and d.codice_part=ai.codice_part and vr.id_sl_re=d.id_insed WHERE ai.tipo_soggetto=''E''
+					and  EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica  and tt.codice_part=ai.codice_part and TI.esiste_tw=''1'' ) and d.id={1}
+', 'toponimo,indirizzo,num_civico,localita,localita_estera,cap,codice_comune', NULL)
+GO --
+
+INSERT [dbo].[PanP92_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'anagrafiche_id', N'U', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'',''PERSONA'' as ''!PERSONA_TABLE?'' from anagrafiche_id ai where ai.tipo_soggetto=''P'' 
+and exists (select * from TES_INDIPENDENTE ti where ti.persona=ai.id_anagrafica and ti.codice_part=ai.codice_part	and ti.esiste_tw=''1''  ) and ai.id={1}
+', 'cognome,nome,sesso,comune_nascita,nascita_data', NULL)
+GO --
+
+
+INSERT [dbo].[PanP92_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'dati_indirizzi', N'*', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'', ''PERSONA'' as ''!PERSONA_TABLE?'' FROM anagrafiche_id ai join anagrafiche_vr vr on ai.id_anagrafica=vr.id_anagrafica 
+									and ai.codice_part=vr.codice_part and ai.prog_vr_corr=vr.prog_vr join dati_indirizzi d on d.id_anagrafica=ai.id_anagrafica and d.codice_part=ai.codice_part and vr.id_sl_re=d.id_insed 
+									WHERE ai.tipo_soggetto=''P'' and  EXISTS (SELECT * FROM tes_indipendente TI WHERE TI.persona=ai.id_anagrafica  and tt.codice_part=ai.codice_part and TI.esiste_tw=''1'' ) and d.id={1}
+', 'toponimo,indirizzo,num_civico,localita,localita_estera,cap,codice_comune', NULL)
+GO --
+
+
+
+INSERT [dbo].[PanP92_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'contatti', N'*', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'',''PERSONA'' as ''!PERSONA_TABLE?'' from contatti c join anagrafiche_id ai on ai.id_anagrafica=c.id_anagrafica	and c.codice_part=ai.codice_part and ai.tipo_soggetto=''P'' 
+				where exists (select * from tes_indipendente tt where tt.persona=ai.id_anagrafica and tt.codice_part=ai.codice_part and tt.esiste_tw=''1'' ) and c.flag_default=1  and c.id={1}
+', 'telefono,fax,cellulare ,email', NULL)
+GO --
+	
+
+
+INSERT [dbo].[PanP92_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSI', N'indipendenti', N'U', N'0', N'select  i.id_anagrafica as ''@ENTE_OID'',i.id_indipendente as ''@PERSONA_OID'',i.codice_part as ''@CODICE_PART'',''INDIPENDENTE'' as ''!INDIPENDENTE_TABLE?'' from INDIPENDENTi i where i.carica in (''1'',''5'',''6'') and exists (select * from TES_INDIPENDENTE ti where ti.persona=i.id_indipendente and ti.ente=i.id_anagrafica and i.codice_part=ti.codice_part  and ti.esiste_tw=''1''  ) and i.id={1}
+', 'carica', NULL)
+GO --
+	
+INSERT [dbo].[PanP92_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'servizi_comprati', N'U', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai join servizi_comprati sc on sc.id_cliente=ai.id_anagrafica and sc.codice_part=ai.codice_part 
+					join servizi s on s.id_servizio=sc.id_servizio WHERE s.codice=''A01000'' and  EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica and ti.codice_part=ai.codice_part  and TI.esiste_tw=''1'' ) and sc.id={1}
+', 'data_inizio_validita,data_fine_validita', NULL)
+GO --
+	
+
 
 
  
@@ -855,7 +1020,7 @@ USE [CNAStagingForPandora]
 GO
 
 
-delete from [dbo].[PanP41_staging_dipendenze] where pacco in ('ANAGID','MdEnte','MdPers')
+delete from [dbo].[PanP41_staging_dipendenze] where pacco in ('ANAGID','MdEnte','MdPers','TESSE','TESSP','TESSI')
 go
 
 
@@ -1107,15 +1272,70 @@ VALUES ( N'MdPers', N'pensionati', N'*', N'0', N'select ai.codice_part as ''@cod
 from anagrafiche_id ai where tipo_soggetto=''P'' AND TIPO_ENTE=''P''  and (dbo.Get_SeHaServizioAgentMd( ai.codice_part, ai.id_anagrafica,''{6}'' ) >0   OR EXISTS (SELECT 1 
 FROM indipendenti I    WHERE   i.codice_part=ai.codice_part and i.id_indipendente=ai.id_anagrafica AND  dbo.Get_SeHaServizioAgentMd( i.codice_part, i.id_anagrafica,''{6}'' ) >0 ) 
 or exists (select  1 from pensionati p where p.codice_part=ai.codice_part and p.id_anagrafica=ai.id_anagrafica 
-AND dbo.Get_SeHaServizioAgentMd ( p.codice_part, p.id_anagrafica,''{6}'' ) >=0)  )  and  ai.id={1}
+AND dbo.Get_SeHaServizioAgentMd ( p.codice_part, p.id_anagrafica,''{6}'' ) >=0)  )  and    ai.id_anagrafica={3}  
 ', NULL, NULL)
 GO --
 
 
 
+INSERT [dbo].[PanP41_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'anagrafiche_vr', N'U', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai WHERE ai.tipo_soggetto=''E'' 
+and EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica and ti.codice_part=ai.codice_part  and TI.esiste_tw=''1'' ) and ai.id={1}
+', 'partita_iva,codice_fiscale,ragione_sociale,denominazione,codice_natura_giuridica,codice_ateco,numero_cciaa,data_cessazione_cciaa,data_iscrizione_cciaa,numero_iscrizione_albo,data_iscrizione_albo_aa,data_cessazione_albo_aa,data_inizio_commerciale,data_fine_commerciale,inizio_piccola_impresa,fine_piccola_impresa', NULL)
+GO --
 
 
- 
+INSERT [dbo].[PanP41_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'contatti', N'*', N'0', N'select  ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'',''ENTE'' as ''!ENTE_TABLE?''  from contatti c join anagrafiche_id ai on ai.id_anagrafica=c.id_anagrafica	and c.codice_part=ai.codice_part and ai.tipo_soggetto=''E'' 
+join tes_iscritto tt on tt.id_anagrafica=ai.id_anagrafica and tt.codice_part=ai.codice_part where c.flag_default=1 and tt.esiste_tw=''1'' and c.id={1}
+', 'telefono,fax,cellulare ,email', NULL)
+GO --
+
+
+
+INSERT [dbo].[PanP41_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'dati_indirizzi', N'*', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai join anagrafiche_vr vr on ai.id_anagrafica=vr.id_anagrafica and ai.codice_part=vr.codice_part and ai.prog_vr_corr=vr.prog_vr
+					join dati_indirizzi d on d.id_anagrafica=ai.id_anagrafica and d.codice_part=ai.codice_part and vr.id_sl_re=d.id_insed WHERE ai.tipo_soggetto=''E''
+					and  EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica  and tt.codice_part=ai.codice_part and TI.esiste_tw=''1'' ) and d.id={1}
+', 'toponimo,indirizzo,num_civico,localita,localita_estera,cap,codice_comune', NULL)
+GO --
+
+INSERT [dbo].[PanP41_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'anagrafiche_id', N'U', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'',''PERSONA'' as ''!PERSONA_TABLE?'' from anagrafiche_id ai where ai.tipo_soggetto=''P'' 
+and exists (select * from TES_INDIPENDENTE ti where ti.persona=ai.id_anagrafica and ti.codice_part=ai.codice_part	and ti.esiste_tw=''1''  ) and ai.id={1}
+', 'cognome,nome,sesso,comune_nascita,nascita_data', NULL)
+GO --
+
+
+INSERT [dbo].[PanP41_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'dati_indirizzi', N'*', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'', ''PERSONA'' as ''!PERSONA_TABLE?'' FROM anagrafiche_id ai join anagrafiche_vr vr on ai.id_anagrafica=vr.id_anagrafica 
+									and ai.codice_part=vr.codice_part and ai.prog_vr_corr=vr.prog_vr join dati_indirizzi d on d.id_anagrafica=ai.id_anagrafica and d.codice_part=ai.codice_part and vr.id_sl_re=d.id_insed 
+									WHERE ai.tipo_soggetto=''P'' and  EXISTS (SELECT * FROM tes_indipendente TI WHERE TI.persona=ai.id_anagrafica  and tt.codice_part=ai.codice_part and TI.esiste_tw=''1'' ) and d.id={1}
+', 'toponimo,indirizzo,num_civico,localita,localita_estera,cap,codice_comune', NULL)
+GO --
+
+
+
+INSERT [dbo].[PanP41_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'contatti', N'*', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'',''PERSONA'' as ''!PERSONA_TABLE?'' from contatti c join anagrafiche_id ai on ai.id_anagrafica=c.id_anagrafica	and c.codice_part=ai.codice_part and ai.tipo_soggetto=''P'' 
+				where exists (select * from tes_indipendente tt where tt.persona=ai.id_anagrafica and tt.codice_part=ai.codice_part and tt.esiste_tw=''1'' ) and c.flag_default=1  and c.id={1}
+', 'telefono,fax,cellulare ,email', NULL)
+GO --
+	
+
+
+INSERT [dbo].[PanP41_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSI', N'indipendenti', N'U', N'0', N'select  i.id_anagrafica as ''@ENTE_OID'',i.id_indipendente as ''@PERSONA_OID'',i.codice_part as ''@CODICE_PART'',''INDIPENDENTE'' as ''!INDIPENDENTE_TABLE?'' from INDIPENDENTi i where i.carica in (''1'',''5'',''6'') and exists (select * from TES_INDIPENDENTE ti where ti.persona=i.id_indipendente and ti.ente=i.id_anagrafica and i.codice_part=ti.codice_part  and ti.esiste_tw=''1''  ) and i.id={1}
+', 'carica', NULL)
+GO --
+	
+INSERT [dbo].[PanP41_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'servizi_comprati', N'U', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai join servizi_comprati sc on sc.id_cliente=ai.id_anagrafica and sc.codice_part=ai.codice_part 
+					join servizi s on s.id_servizio=sc.id_servizio WHERE s.codice=''A01000'' and  EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica and ti.codice_part=ai.codice_part  and TI.esiste_tw=''1'' ) and sc.id={1}
+', 'data_inizio_validita,data_fine_validita', NULL)
+GO --
+	
+
 
 
  
@@ -1139,7 +1359,7 @@ USE [CNAStagingForPandora]
 GO
 
 
-delete from [dbo].[PanP42_staging_dipendenze] where pacco in ('ANAGID','MdEnte','MdPers')
+delete from [dbo].[PanP42_staging_dipendenze] where pacco in ('ANAGID','MdEnte','MdPers','TESSE','TESSP','TESSI')
 go
 
 
@@ -1391,15 +1611,70 @@ VALUES ( N'MdPers', N'pensionati', N'*', N'0', N'select ai.codice_part as ''@cod
 from anagrafiche_id ai where tipo_soggetto=''P'' AND TIPO_ENTE=''P''  and (dbo.Get_SeHaServizioAgentMd( ai.codice_part, ai.id_anagrafica,''{6}'' ) >0   OR EXISTS (SELECT 1 
 FROM indipendenti I    WHERE   i.codice_part=ai.codice_part and i.id_indipendente=ai.id_anagrafica AND  dbo.Get_SeHaServizioAgentMd( i.codice_part, i.id_anagrafica,''{6}'' ) >0 ) 
 or exists (select  1 from pensionati p where p.codice_part=ai.codice_part and p.id_anagrafica=ai.id_anagrafica 
-AND dbo.Get_SeHaServizioAgentMd ( p.codice_part, p.id_anagrafica,''{6}'' ) >=0)  )  and  ai.id={1}
+AND dbo.Get_SeHaServizioAgentMd ( p.codice_part, p.id_anagrafica,''{6}'' ) >=0)  )  and    ai.id_anagrafica={3}  
 ', NULL, NULL)
 GO --
 
 
 
+INSERT [dbo].[PanP42_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'anagrafiche_vr', N'U', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai WHERE ai.tipo_soggetto=''E'' 
+and EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica and ti.codice_part=ai.codice_part  and TI.esiste_tw=''1'' ) and ai.id={1}
+', 'partita_iva,codice_fiscale,ragione_sociale,denominazione,codice_natura_giuridica,codice_ateco,numero_cciaa,data_cessazione_cciaa,data_iscrizione_cciaa,numero_iscrizione_albo,data_iscrizione_albo_aa,data_cessazione_albo_aa,data_inizio_commerciale,data_fine_commerciale,inizio_piccola_impresa,fine_piccola_impresa', NULL)
+GO --
 
 
- 
+INSERT [dbo].[PanP42_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'contatti', N'*', N'0', N'select  ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'',''ENTE'' as ''!ENTE_TABLE?''  from contatti c join anagrafiche_id ai on ai.id_anagrafica=c.id_anagrafica	and c.codice_part=ai.codice_part and ai.tipo_soggetto=''E'' 
+join tes_iscritto tt on tt.id_anagrafica=ai.id_anagrafica and tt.codice_part=ai.codice_part where c.flag_default=1 and tt.esiste_tw=''1'' and c.id={1}
+', 'telefono,fax,cellulare ,email', NULL)
+GO --
+
+
+
+INSERT [dbo].[PanP42_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'dati_indirizzi', N'*', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai join anagrafiche_vr vr on ai.id_anagrafica=vr.id_anagrafica and ai.codice_part=vr.codice_part and ai.prog_vr_corr=vr.prog_vr
+					join dati_indirizzi d on d.id_anagrafica=ai.id_anagrafica and d.codice_part=ai.codice_part and vr.id_sl_re=d.id_insed WHERE ai.tipo_soggetto=''E''
+					and  EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica  and tt.codice_part=ai.codice_part and TI.esiste_tw=''1'' ) and d.id={1}
+', 'toponimo,indirizzo,num_civico,localita,localita_estera,cap,codice_comune', NULL)
+GO --
+
+INSERT [dbo].[PanP42_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'anagrafiche_id', N'U', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'',''PERSONA'' as ''!PERSONA_TABLE?'' from anagrafiche_id ai where ai.tipo_soggetto=''P'' 
+and exists (select * from TES_INDIPENDENTE ti where ti.persona=ai.id_anagrafica and ti.codice_part=ai.codice_part	and ti.esiste_tw=''1''  ) and ai.id={1}
+', 'cognome,nome,sesso,comune_nascita,nascita_data', NULL)
+GO --
+
+
+INSERT [dbo].[PanP42_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'dati_indirizzi', N'*', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'', ''PERSONA'' as ''!PERSONA_TABLE?'' FROM anagrafiche_id ai join anagrafiche_vr vr on ai.id_anagrafica=vr.id_anagrafica 
+									and ai.codice_part=vr.codice_part and ai.prog_vr_corr=vr.prog_vr join dati_indirizzi d on d.id_anagrafica=ai.id_anagrafica and d.codice_part=ai.codice_part and vr.id_sl_re=d.id_insed 
+									WHERE ai.tipo_soggetto=''P'' and  EXISTS (SELECT * FROM tes_indipendente TI WHERE TI.persona=ai.id_anagrafica  and tt.codice_part=ai.codice_part and TI.esiste_tw=''1'' ) and d.id={1}
+', 'toponimo,indirizzo,num_civico,localita,localita_estera,cap,codice_comune', NULL)
+GO --
+
+
+
+INSERT [dbo].[PanP42_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'contatti', N'*', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'',''PERSONA'' as ''!PERSONA_TABLE?'' from contatti c join anagrafiche_id ai on ai.id_anagrafica=c.id_anagrafica	and c.codice_part=ai.codice_part and ai.tipo_soggetto=''P'' 
+				where exists (select * from tes_indipendente tt where tt.persona=ai.id_anagrafica and tt.codice_part=ai.codice_part and tt.esiste_tw=''1'' ) and c.flag_default=1  and c.id={1}
+', 'telefono,fax,cellulare ,email', NULL)
+GO --
+	
+
+
+INSERT [dbo].[PanP42_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSI', N'indipendenti', N'U', N'0', N'select  i.id_anagrafica as ''@ENTE_OID'',i.id_indipendente as ''@PERSONA_OID'',i.codice_part as ''@CODICE_PART'',''INDIPENDENTE'' as ''!INDIPENDENTE_TABLE?'' from INDIPENDENTi i where i.carica in (''1'',''5'',''6'') and exists (select * from TES_INDIPENDENTE ti where ti.persona=i.id_indipendente and ti.ente=i.id_anagrafica and i.codice_part=ti.codice_part  and ti.esiste_tw=''1''  ) and i.id={1}
+', 'carica', NULL)
+GO --
+	
+INSERT [dbo].[PanP42_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'servizi_comprati', N'U', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai join servizi_comprati sc on sc.id_cliente=ai.id_anagrafica and sc.codice_part=ai.codice_part 
+					join servizi s on s.id_servizio=sc.id_servizio WHERE s.codice=''A01000'' and  EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica and ti.codice_part=ai.codice_part  and TI.esiste_tw=''1'' ) and sc.id={1}
+', 'data_inizio_validita,data_fine_validita', NULL)
+GO --
+	
+
 
 
  
@@ -1423,7 +1698,7 @@ USE [CNAStagingForPandora]
 GO
 
 
-delete from [dbo].[PanP31_staging_dipendenze] where pacco in ('ANAGID','MdEnte','MdPers')
+delete from [dbo].[PanP31_staging_dipendenze] where pacco in ('ANAGID','MdEnte','MdPers','TESSE','TESSP','TESSI')
 go
 
 
@@ -1675,15 +1950,70 @@ VALUES ( N'MdPers', N'pensionati', N'*', N'0', N'select ai.codice_part as ''@cod
 from anagrafiche_id ai where tipo_soggetto=''P'' AND TIPO_ENTE=''P''  and (dbo.Get_SeHaServizioAgentMd( ai.codice_part, ai.id_anagrafica,''{6}'' ) >0   OR EXISTS (SELECT 1 
 FROM indipendenti I    WHERE   i.codice_part=ai.codice_part and i.id_indipendente=ai.id_anagrafica AND  dbo.Get_SeHaServizioAgentMd( i.codice_part, i.id_anagrafica,''{6}'' ) >0 ) 
 or exists (select  1 from pensionati p where p.codice_part=ai.codice_part and p.id_anagrafica=ai.id_anagrafica 
-AND dbo.Get_SeHaServizioAgentMd ( p.codice_part, p.id_anagrafica,''{6}'' ) >=0)  )  and  ai.id={1}
+AND dbo.Get_SeHaServizioAgentMd ( p.codice_part, p.id_anagrafica,''{6}'' ) >=0)  )  and    ai.id_anagrafica={3}  
 ', NULL, NULL)
 GO --
 
 
 
+INSERT [dbo].[PanP31_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'anagrafiche_vr', N'U', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai WHERE ai.tipo_soggetto=''E'' 
+and EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica and ti.codice_part=ai.codice_part  and TI.esiste_tw=''1'' ) and ai.id={1}
+', 'partita_iva,codice_fiscale,ragione_sociale,denominazione,codice_natura_giuridica,codice_ateco,numero_cciaa,data_cessazione_cciaa,data_iscrizione_cciaa,numero_iscrizione_albo,data_iscrizione_albo_aa,data_cessazione_albo_aa,data_inizio_commerciale,data_fine_commerciale,inizio_piccola_impresa,fine_piccola_impresa', NULL)
+GO --
 
 
- 
+INSERT [dbo].[PanP31_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'contatti', N'*', N'0', N'select  ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'',''ENTE'' as ''!ENTE_TABLE?''  from contatti c join anagrafiche_id ai on ai.id_anagrafica=c.id_anagrafica	and c.codice_part=ai.codice_part and ai.tipo_soggetto=''E'' 
+join tes_iscritto tt on tt.id_anagrafica=ai.id_anagrafica and tt.codice_part=ai.codice_part where c.flag_default=1 and tt.esiste_tw=''1'' and c.id={1}
+', 'telefono,fax,cellulare ,email', NULL)
+GO --
+
+
+
+INSERT [dbo].[PanP31_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'dati_indirizzi', N'*', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai join anagrafiche_vr vr on ai.id_anagrafica=vr.id_anagrafica and ai.codice_part=vr.codice_part and ai.prog_vr_corr=vr.prog_vr
+					join dati_indirizzi d on d.id_anagrafica=ai.id_anagrafica and d.codice_part=ai.codice_part and vr.id_sl_re=d.id_insed WHERE ai.tipo_soggetto=''E''
+					and  EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica  and tt.codice_part=ai.codice_part and TI.esiste_tw=''1'' ) and d.id={1}
+', 'toponimo,indirizzo,num_civico,localita,localita_estera,cap,codice_comune', NULL)
+GO --
+
+INSERT [dbo].[PanP31_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'anagrafiche_id', N'U', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'',''PERSONA'' as ''!PERSONA_TABLE?'' from anagrafiche_id ai where ai.tipo_soggetto=''P'' 
+and exists (select * from TES_INDIPENDENTE ti where ti.persona=ai.id_anagrafica and ti.codice_part=ai.codice_part	and ti.esiste_tw=''1''  ) and ai.id={1}
+', 'cognome,nome,sesso,comune_nascita,nascita_data', NULL)
+GO --
+
+
+INSERT [dbo].[PanP31_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'dati_indirizzi', N'*', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'', ''PERSONA'' as ''!PERSONA_TABLE?'' FROM anagrafiche_id ai join anagrafiche_vr vr on ai.id_anagrafica=vr.id_anagrafica 
+									and ai.codice_part=vr.codice_part and ai.prog_vr_corr=vr.prog_vr join dati_indirizzi d on d.id_anagrafica=ai.id_anagrafica and d.codice_part=ai.codice_part and vr.id_sl_re=d.id_insed 
+									WHERE ai.tipo_soggetto=''P'' and  EXISTS (SELECT * FROM tes_indipendente TI WHERE TI.persona=ai.id_anagrafica  and tt.codice_part=ai.codice_part and TI.esiste_tw=''1'' ) and d.id={1}
+', 'toponimo,indirizzo,num_civico,localita,localita_estera,cap,codice_comune', NULL)
+GO --
+
+
+
+INSERT [dbo].[PanP31_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'contatti', N'*', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'',''PERSONA'' as ''!PERSONA_TABLE?'' from contatti c join anagrafiche_id ai on ai.id_anagrafica=c.id_anagrafica	and c.codice_part=ai.codice_part and ai.tipo_soggetto=''P'' 
+				where exists (select * from tes_indipendente tt where tt.persona=ai.id_anagrafica and tt.codice_part=ai.codice_part and tt.esiste_tw=''1'' ) and c.flag_default=1  and c.id={1}
+', 'telefono,fax,cellulare ,email', NULL)
+GO --
+	
+
+
+INSERT [dbo].[PanP31_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSI', N'indipendenti', N'U', N'0', N'select  i.id_anagrafica as ''@ENTE_OID'',i.id_indipendente as ''@PERSONA_OID'',i.codice_part as ''@CODICE_PART'',''INDIPENDENTE'' as ''!INDIPENDENTE_TABLE?'' from INDIPENDENTi i where i.carica in (''1'',''5'',''6'') and exists (select * from TES_INDIPENDENTE ti where ti.persona=i.id_indipendente and ti.ente=i.id_anagrafica and i.codice_part=ti.codice_part  and ti.esiste_tw=''1''  ) and i.id={1}
+', 'carica', NULL)
+GO --
+	
+INSERT [dbo].[PanP31_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'servizi_comprati', N'U', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai join servizi_comprati sc on sc.id_cliente=ai.id_anagrafica and sc.codice_part=ai.codice_part 
+					join servizi s on s.id_servizio=sc.id_servizio WHERE s.codice=''A01000'' and  EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica and ti.codice_part=ai.codice_part  and TI.esiste_tw=''1'' ) and sc.id={1}
+', 'data_inizio_validita,data_fine_validita', NULL)
+GO --
+	
+
 
 
  
@@ -1707,10 +2037,9 @@ USE [CNAStagingForPandora]
 GO
 
 
-delete from [dbo].[PanP12_staging_dipendenze] where pacco in ('ANAGID','MdEnte','MdPers')
+delete from [dbo].[PanP12_staging_dipendenze] where pacco in ('ANAGID','MdEnte','MdPers','TESSE','TESSP','TESSI')
 go
-
-
+ 
 
 INSERT [dbo].[PanP12_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) VALUES ( N'ANAGID', N'Anagrafiche_id', N'Z', N'0', N'select {1} as [@PARAM3], ''Anagrafiche_id'' as [@PARAM2], ''*'' as [@PARAM1], CONVERT(VARCHAR(32),0x000000000000000000000000,1) as ''!Anagrafiche_id_PKEY?'' FROM Anagrafiche_id WHERE OID={1}', NULL, NULL)
 GO
@@ -1959,15 +2288,70 @@ VALUES ( N'MdPers', N'pensionati', N'*', N'0', N'select ai.codice_part as ''@cod
 from anagrafiche_id ai where tipo_soggetto=''P'' AND TIPO_ENTE=''P''  and (dbo.Get_SeHaServizioAgentMd( ai.codice_part, ai.id_anagrafica,''{6}'' ) >0   OR EXISTS (SELECT 1 
 FROM indipendenti I    WHERE   i.codice_part=ai.codice_part and i.id_indipendente=ai.id_anagrafica AND  dbo.Get_SeHaServizioAgentMd( i.codice_part, i.id_anagrafica,''{6}'' ) >0 ) 
 or exists (select  1 from pensionati p where p.codice_part=ai.codice_part and p.id_anagrafica=ai.id_anagrafica 
-AND dbo.Get_SeHaServizioAgentMd ( p.codice_part, p.id_anagrafica,''{6}'' ) >=0)  )  and  ai.id={1}
+AND dbo.Get_SeHaServizioAgentMd ( p.codice_part, p.id_anagrafica,''{6}'' ) >=0)  )  and    ai.id_anagrafica={3}  
 ', NULL, NULL)
 GO --
 
 
 
+INSERT [dbo].[PanP12_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'anagrafiche_vr', N'U', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai WHERE ai.tipo_soggetto=''E'' 
+and EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica and ti.codice_part=ai.codice_part  and TI.esiste_tw=''1'' ) and ai.id={1}
+', 'partita_iva,codice_fiscale,ragione_sociale,denominazione,codice_natura_giuridica,codice_ateco,numero_cciaa,data_cessazione_cciaa,data_iscrizione_cciaa,numero_iscrizione_albo,data_iscrizione_albo_aa,data_cessazione_albo_aa,data_inizio_commerciale,data_fine_commerciale,inizio_piccola_impresa,fine_piccola_impresa', NULL)
+GO --
 
 
- 
+INSERT [dbo].[PanP12_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'contatti', N'*', N'0', N'select  ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'',''ENTE'' as ''!ENTE_TABLE?''  from contatti c join anagrafiche_id ai on ai.id_anagrafica=c.id_anagrafica	and c.codice_part=ai.codice_part and ai.tipo_soggetto=''E'' 
+join tes_iscritto tt on tt.id_anagrafica=ai.id_anagrafica and tt.codice_part=ai.codice_part where c.flag_default=1 and tt.esiste_tw=''1'' and c.id={1}
+', 'telefono,fax,cellulare ,email', NULL)
+GO --
+
+
+
+INSERT [dbo].[PanP12_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'dati_indirizzi', N'*', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai join anagrafiche_vr vr on ai.id_anagrafica=vr.id_anagrafica and ai.codice_part=vr.codice_part and ai.prog_vr_corr=vr.prog_vr
+					join dati_indirizzi d on d.id_anagrafica=ai.id_anagrafica and d.codice_part=ai.codice_part and vr.id_sl_re=d.id_insed WHERE ai.tipo_soggetto=''E''
+					and  EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica  and tt.codice_part=ai.codice_part and TI.esiste_tw=''1'' ) and d.id={1}
+', 'toponimo,indirizzo,num_civico,localita,localita_estera,cap,codice_comune', NULL)
+GO --
+
+INSERT [dbo].[PanP12_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'anagrafiche_id', N'U', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'',''PERSONA'' as ''!PERSONA_TABLE?'' from anagrafiche_id ai where ai.tipo_soggetto=''P'' 
+and exists (select * from TES_INDIPENDENTE ti where ti.persona=ai.id_anagrafica and ti.codice_part=ai.codice_part	and ti.esiste_tw=''1''  ) and ai.id={1}
+', 'cognome,nome,sesso,comune_nascita,nascita_data', NULL)
+GO --
+
+
+INSERT [dbo].[PanP12_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'dati_indirizzi', N'*', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'', ''PERSONA'' as ''!PERSONA_TABLE?'' FROM anagrafiche_id ai join anagrafiche_vr vr on ai.id_anagrafica=vr.id_anagrafica 
+									and ai.codice_part=vr.codice_part and ai.prog_vr_corr=vr.prog_vr join dati_indirizzi d on d.id_anagrafica=ai.id_anagrafica and d.codice_part=ai.codice_part and vr.id_sl_re=d.id_insed 
+									WHERE ai.tipo_soggetto=''P'' and  EXISTS (SELECT * FROM tes_indipendente TI WHERE TI.persona=ai.id_anagrafica  and tt.codice_part=ai.codice_part and TI.esiste_tw=''1'' ) and d.id={1}
+', 'toponimo,indirizzo,num_civico,localita,localita_estera,cap,codice_comune', NULL)
+GO --
+
+
+
+INSERT [dbo].[PanP12_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'contatti', N'*', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'',''PERSONA'' as ''!PERSONA_TABLE?'' from contatti c join anagrafiche_id ai on ai.id_anagrafica=c.id_anagrafica	and c.codice_part=ai.codice_part and ai.tipo_soggetto=''P'' 
+				where exists (select * from tes_indipendente tt where tt.persona=ai.id_anagrafica and tt.codice_part=ai.codice_part and tt.esiste_tw=''1'' ) and c.flag_default=1  and c.id={1}
+', 'telefono,fax,cellulare ,email', NULL)
+GO --
+	
+
+
+INSERT [dbo].[PanP12_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSI', N'indipendenti', N'U', N'0', N'select  i.id_anagrafica as ''@ENTE_OID'',i.id_indipendente as ''@PERSONA_OID'',i.codice_part as ''@CODICE_PART'',''INDIPENDENTE'' as ''!INDIPENDENTE_TABLE?'' from INDIPENDENTi i where i.carica in (''1'',''5'',''6'') and exists (select * from TES_INDIPENDENTE ti where ti.persona=i.id_indipendente and ti.ente=i.id_anagrafica and i.codice_part=ti.codice_part  and ti.esiste_tw=''1''  ) and i.id={1}
+', 'carica', NULL)
+GO --
+	
+INSERT [dbo].[PanP12_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'servizi_comprati', N'U', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai join servizi_comprati sc on sc.id_cliente=ai.id_anagrafica and sc.codice_part=ai.codice_part 
+					join servizi s on s.id_servizio=sc.id_servizio WHERE s.codice=''A01000'' and  EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica and ti.codice_part=ai.codice_part  and TI.esiste_tw=''1'' ) and sc.id={1}
+', 'data_inizio_validita,data_fine_validita', NULL)
+GO --
+	
+
 
 
  
@@ -1991,7 +2375,7 @@ USE [CNAStagingForPandora]
 GO
 
 
-delete from [dbo].[PanP80_staging_dipendenze] where pacco in ('ANAGID','MdEnte','MdPers')
+delete from [dbo].[PanP80_staging_dipendenze] where pacco in ('ANAGID','MdEnte','MdPers','TESSE','TESSP','TESSI')
 go
 
 
@@ -2243,15 +2627,70 @@ VALUES ( N'MdPers', N'pensionati', N'*', N'0', N'select ai.codice_part as ''@cod
 from anagrafiche_id ai where tipo_soggetto=''P'' AND TIPO_ENTE=''P''  and (dbo.Get_SeHaServizioAgentMd( ai.codice_part, ai.id_anagrafica,''{6}'' ) >0   OR EXISTS (SELECT 1 
 FROM indipendenti I    WHERE   i.codice_part=ai.codice_part and i.id_indipendente=ai.id_anagrafica AND  dbo.Get_SeHaServizioAgentMd( i.codice_part, i.id_anagrafica,''{6}'' ) >0 ) 
 or exists (select  1 from pensionati p where p.codice_part=ai.codice_part and p.id_anagrafica=ai.id_anagrafica 
-AND dbo.Get_SeHaServizioAgentMd ( p.codice_part, p.id_anagrafica,''{6}'' ) >=0)  )  and  ai.id={1}
+AND dbo.Get_SeHaServizioAgentMd ( p.codice_part, p.id_anagrafica,''{6}'' ) >=0)  )  and    ai.id_anagrafica={3}  
 ', NULL, NULL)
 GO --
 
 
 
+INSERT [dbo].[PanP80_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'anagrafiche_vr', N'U', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai WHERE ai.tipo_soggetto=''E'' 
+and EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica and ti.codice_part=ai.codice_part  and TI.esiste_tw=''1'' ) and ai.id={1}
+', 'partita_iva,codice_fiscale,ragione_sociale,denominazione,codice_natura_giuridica,codice_ateco,numero_cciaa,data_cessazione_cciaa,data_iscrizione_cciaa,numero_iscrizione_albo,data_iscrizione_albo_aa,data_cessazione_albo_aa,data_inizio_commerciale,data_fine_commerciale,inizio_piccola_impresa,fine_piccola_impresa', NULL)
+GO --
 
 
- 
+INSERT [dbo].[PanP80_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'contatti', N'*', N'0', N'select  ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'',''ENTE'' as ''!ENTE_TABLE?''  from contatti c join anagrafiche_id ai on ai.id_anagrafica=c.id_anagrafica	and c.codice_part=ai.codice_part and ai.tipo_soggetto=''E'' 
+join tes_iscritto tt on tt.id_anagrafica=ai.id_anagrafica and tt.codice_part=ai.codice_part where c.flag_default=1 and tt.esiste_tw=''1'' and c.id={1}
+', 'telefono,fax,cellulare ,email', NULL)
+GO --
+
+
+
+INSERT [dbo].[PanP80_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'dati_indirizzi', N'*', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai join anagrafiche_vr vr on ai.id_anagrafica=vr.id_anagrafica and ai.codice_part=vr.codice_part and ai.prog_vr_corr=vr.prog_vr
+					join dati_indirizzi d on d.id_anagrafica=ai.id_anagrafica and d.codice_part=ai.codice_part and vr.id_sl_re=d.id_insed WHERE ai.tipo_soggetto=''E''
+					and  EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica  and tt.codice_part=ai.codice_part and TI.esiste_tw=''1'' ) and d.id={1}
+', 'toponimo,indirizzo,num_civico,localita,localita_estera,cap,codice_comune', NULL)
+GO --
+
+INSERT [dbo].[PanP80_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'anagrafiche_id', N'U', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'',''PERSONA'' as ''!PERSONA_TABLE?'' from anagrafiche_id ai where ai.tipo_soggetto=''P'' 
+and exists (select * from TES_INDIPENDENTE ti where ti.persona=ai.id_anagrafica and ti.codice_part=ai.codice_part	and ti.esiste_tw=''1''  ) and ai.id={1}
+', 'cognome,nome,sesso,comune_nascita,nascita_data', NULL)
+GO --
+
+
+INSERT [dbo].[PanP80_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'dati_indirizzi', N'*', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'', ''PERSONA'' as ''!PERSONA_TABLE?'' FROM anagrafiche_id ai join anagrafiche_vr vr on ai.id_anagrafica=vr.id_anagrafica 
+									and ai.codice_part=vr.codice_part and ai.prog_vr_corr=vr.prog_vr join dati_indirizzi d on d.id_anagrafica=ai.id_anagrafica and d.codice_part=ai.codice_part and vr.id_sl_re=d.id_insed 
+									WHERE ai.tipo_soggetto=''P'' and  EXISTS (SELECT * FROM tes_indipendente TI WHERE TI.persona=ai.id_anagrafica  and tt.codice_part=ai.codice_part and TI.esiste_tw=''1'' ) and d.id={1}
+', 'toponimo,indirizzo,num_civico,localita,localita_estera,cap,codice_comune', NULL)
+GO --
+
+
+
+INSERT [dbo].[PanP80_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'contatti', N'*', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'',''PERSONA'' as ''!PERSONA_TABLE?'' from contatti c join anagrafiche_id ai on ai.id_anagrafica=c.id_anagrafica	and c.codice_part=ai.codice_part and ai.tipo_soggetto=''P'' 
+				where exists (select * from tes_indipendente tt where tt.persona=ai.id_anagrafica and tt.codice_part=ai.codice_part and tt.esiste_tw=''1'' ) and c.flag_default=1  and c.id={1}
+', 'telefono,fax,cellulare ,email', NULL)
+GO --
+	
+
+
+INSERT [dbo].[PanP80_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSI', N'indipendenti', N'U', N'0', N'select  i.id_anagrafica as ''@ENTE_OID'',i.id_indipendente as ''@PERSONA_OID'',i.codice_part as ''@CODICE_PART'',''INDIPENDENTE'' as ''!INDIPENDENTE_TABLE?'' from INDIPENDENTi i where i.carica in (''1'',''5'',''6'') and exists (select * from TES_INDIPENDENTE ti where ti.persona=i.id_indipendente and ti.ente=i.id_anagrafica and i.codice_part=ti.codice_part  and ti.esiste_tw=''1''  ) and i.id={1}
+', 'carica', NULL)
+GO --
+	
+INSERT [dbo].[PanP80_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'servizi_comprati', N'U', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai join servizi_comprati sc on sc.id_cliente=ai.id_anagrafica and sc.codice_part=ai.codice_part 
+					join servizi s on s.id_servizio=sc.id_servizio WHERE s.codice=''A01000'' and  EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica and ti.codice_part=ai.codice_part  and TI.esiste_tw=''1'' ) and sc.id={1}
+', 'data_inizio_validita,data_fine_validita', NULL)
+GO --
+	
+
 
 
  
@@ -2275,7 +2714,7 @@ USE [CNAStagingForPandora]
 GO
 
 
-delete from [dbo].[PanP78_staging_dipendenze] where pacco in ('ANAGID','MdEnte','MdPers')
+delete from [dbo].[PanP78_staging_dipendenze] where pacco in ('ANAGID','MdEnte','MdPers','TESSE','TESSP','TESSI')
 go
 
 
@@ -2527,15 +2966,70 @@ VALUES ( N'MdPers', N'pensionati', N'*', N'0', N'select ai.codice_part as ''@cod
 from anagrafiche_id ai where tipo_soggetto=''P'' AND TIPO_ENTE=''P''  and (dbo.Get_SeHaServizioAgentMd( ai.codice_part, ai.id_anagrafica,''{6}'' ) >0   OR EXISTS (SELECT 1 
 FROM indipendenti I    WHERE   i.codice_part=ai.codice_part and i.id_indipendente=ai.id_anagrafica AND  dbo.Get_SeHaServizioAgentMd( i.codice_part, i.id_anagrafica,''{6}'' ) >0 ) 
 or exists (select  1 from pensionati p where p.codice_part=ai.codice_part and p.id_anagrafica=ai.id_anagrafica 
-AND dbo.Get_SeHaServizioAgentMd ( p.codice_part, p.id_anagrafica,''{6}'' ) >=0)  )  and  ai.id={1}
+AND dbo.Get_SeHaServizioAgentMd ( p.codice_part, p.id_anagrafica,''{6}'' ) >=0)  )  and    ai.id_anagrafica={3}  
 ', NULL, NULL)
 GO --
 
 
 
+INSERT [dbo].[PanP78_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'anagrafiche_vr', N'U', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai WHERE ai.tipo_soggetto=''E'' 
+and EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica and ti.codice_part=ai.codice_part  and TI.esiste_tw=''1'' ) and ai.id={1}
+', 'partita_iva,codice_fiscale,ragione_sociale,denominazione,codice_natura_giuridica,codice_ateco,numero_cciaa,data_cessazione_cciaa,data_iscrizione_cciaa,numero_iscrizione_albo,data_iscrizione_albo_aa,data_cessazione_albo_aa,data_inizio_commerciale,data_fine_commerciale,inizio_piccola_impresa,fine_piccola_impresa', NULL)
+GO --
 
 
- 
+INSERT [dbo].[PanP78_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'contatti', N'*', N'0', N'select  ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'',''ENTE'' as ''!ENTE_TABLE?''  from contatti c join anagrafiche_id ai on ai.id_anagrafica=c.id_anagrafica	and c.codice_part=ai.codice_part and ai.tipo_soggetto=''E'' 
+join tes_iscritto tt on tt.id_anagrafica=ai.id_anagrafica and tt.codice_part=ai.codice_part where c.flag_default=1 and tt.esiste_tw=''1'' and c.id={1}
+', 'telefono,fax,cellulare ,email', NULL)
+GO --
+
+
+
+INSERT [dbo].[PanP78_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'dati_indirizzi', N'*', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai join anagrafiche_vr vr on ai.id_anagrafica=vr.id_anagrafica and ai.codice_part=vr.codice_part and ai.prog_vr_corr=vr.prog_vr
+					join dati_indirizzi d on d.id_anagrafica=ai.id_anagrafica and d.codice_part=ai.codice_part and vr.id_sl_re=d.id_insed WHERE ai.tipo_soggetto=''E''
+					and  EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica  and tt.codice_part=ai.codice_part and TI.esiste_tw=''1'' ) and d.id={1}
+', 'toponimo,indirizzo,num_civico,localita,localita_estera,cap,codice_comune', NULL)
+GO --
+
+INSERT [dbo].[PanP78_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'anagrafiche_id', N'U', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'',''PERSONA'' as ''!PERSONA_TABLE?'' from anagrafiche_id ai where ai.tipo_soggetto=''P'' 
+and exists (select * from TES_INDIPENDENTE ti where ti.persona=ai.id_anagrafica and ti.codice_part=ai.codice_part	and ti.esiste_tw=''1''  ) and ai.id={1}
+', 'cognome,nome,sesso,comune_nascita,nascita_data', NULL)
+GO --
+
+
+INSERT [dbo].[PanP78_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'dati_indirizzi', N'*', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'', ''PERSONA'' as ''!PERSONA_TABLE?'' FROM anagrafiche_id ai join anagrafiche_vr vr on ai.id_anagrafica=vr.id_anagrafica 
+									and ai.codice_part=vr.codice_part and ai.prog_vr_corr=vr.prog_vr join dati_indirizzi d on d.id_anagrafica=ai.id_anagrafica and d.codice_part=ai.codice_part and vr.id_sl_re=d.id_insed 
+									WHERE ai.tipo_soggetto=''P'' and  EXISTS (SELECT * FROM tes_indipendente TI WHERE TI.persona=ai.id_anagrafica  and tt.codice_part=ai.codice_part and TI.esiste_tw=''1'' ) and d.id={1}
+', 'toponimo,indirizzo,num_civico,localita,localita_estera,cap,codice_comune', NULL)
+GO --
+
+
+
+INSERT [dbo].[PanP78_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'contatti', N'*', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'',''PERSONA'' as ''!PERSONA_TABLE?'' from contatti c join anagrafiche_id ai on ai.id_anagrafica=c.id_anagrafica	and c.codice_part=ai.codice_part and ai.tipo_soggetto=''P'' 
+				where exists (select * from tes_indipendente tt where tt.persona=ai.id_anagrafica and tt.codice_part=ai.codice_part and tt.esiste_tw=''1'' ) and c.flag_default=1  and c.id={1}
+', 'telefono,fax,cellulare ,email', NULL)
+GO --
+	
+
+
+INSERT [dbo].[PanP78_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSI', N'indipendenti', N'U', N'0', N'select  i.id_anagrafica as ''@ENTE_OID'',i.id_indipendente as ''@PERSONA_OID'',i.codice_part as ''@CODICE_PART'',''INDIPENDENTE'' as ''!INDIPENDENTE_TABLE?'' from INDIPENDENTi i where i.carica in (''1'',''5'',''6'') and exists (select * from TES_INDIPENDENTE ti where ti.persona=i.id_indipendente and ti.ente=i.id_anagrafica and i.codice_part=ti.codice_part  and ti.esiste_tw=''1''  ) and i.id={1}
+', 'carica', NULL)
+GO --
+	
+INSERT [dbo].[PanP78_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'servizi_comprati', N'U', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai join servizi_comprati sc on sc.id_cliente=ai.id_anagrafica and sc.codice_part=ai.codice_part 
+					join servizi s on s.id_servizio=sc.id_servizio WHERE s.codice=''A01000'' and  EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica and ti.codice_part=ai.codice_part  and TI.esiste_tw=''1'' ) and sc.id={1}
+', 'data_inizio_validita,data_fine_validita', NULL)
+GO --
+	
+
 
 
  
@@ -2559,7 +3053,7 @@ USE [CNAStagingForPandora]
 GO
 
 
-delete from [dbo].[PanP43_staging_dipendenze] where pacco in ('ANAGID','MdEnte','MdPers')
+delete from [dbo].[PanP43_staging_dipendenze] where pacco in ('ANAGID','MdEnte','MdPers','TESSE','TESSP','TESSI')
 go
 
 
@@ -2811,15 +3305,70 @@ VALUES ( N'MdPers', N'pensionati', N'*', N'0', N'select ai.codice_part as ''@cod
 from anagrafiche_id ai where tipo_soggetto=''P'' AND TIPO_ENTE=''P''  and (dbo.Get_SeHaServizioAgentMd( ai.codice_part, ai.id_anagrafica,''{6}'' ) >0   OR EXISTS (SELECT 1 
 FROM indipendenti I    WHERE   i.codice_part=ai.codice_part and i.id_indipendente=ai.id_anagrafica AND  dbo.Get_SeHaServizioAgentMd( i.codice_part, i.id_anagrafica,''{6}'' ) >0 ) 
 or exists (select  1 from pensionati p where p.codice_part=ai.codice_part and p.id_anagrafica=ai.id_anagrafica 
-AND dbo.Get_SeHaServizioAgentMd ( p.codice_part, p.id_anagrafica,''{6}'' ) >=0)  )  and  ai.id={1}
+AND dbo.Get_SeHaServizioAgentMd ( p.codice_part, p.id_anagrafica,''{6}'' ) >=0)  )  and    ai.id_anagrafica={3}  
 ', NULL, NULL)
 GO --
 
 
 
+INSERT [dbo].[PanP43_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'anagrafiche_vr', N'U', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai WHERE ai.tipo_soggetto=''E'' 
+and EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica and ti.codice_part=ai.codice_part  and TI.esiste_tw=''1'' ) and ai.id={1}
+', 'partita_iva,codice_fiscale,ragione_sociale,denominazione,codice_natura_giuridica,codice_ateco,numero_cciaa,data_cessazione_cciaa,data_iscrizione_cciaa,numero_iscrizione_albo,data_iscrizione_albo_aa,data_cessazione_albo_aa,data_inizio_commerciale,data_fine_commerciale,inizio_piccola_impresa,fine_piccola_impresa', NULL)
+GO --
 
 
- 
+INSERT [dbo].[PanP43_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'contatti', N'*', N'0', N'select  ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'',''ENTE'' as ''!ENTE_TABLE?''  from contatti c join anagrafiche_id ai on ai.id_anagrafica=c.id_anagrafica	and c.codice_part=ai.codice_part and ai.tipo_soggetto=''E'' 
+join tes_iscritto tt on tt.id_anagrafica=ai.id_anagrafica and tt.codice_part=ai.codice_part where c.flag_default=1 and tt.esiste_tw=''1'' and c.id={1}
+', 'telefono,fax,cellulare ,email', NULL)
+GO --
+
+
+
+INSERT [dbo].[PanP43_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'dati_indirizzi', N'*', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai join anagrafiche_vr vr on ai.id_anagrafica=vr.id_anagrafica and ai.codice_part=vr.codice_part and ai.prog_vr_corr=vr.prog_vr
+					join dati_indirizzi d on d.id_anagrafica=ai.id_anagrafica and d.codice_part=ai.codice_part and vr.id_sl_re=d.id_insed WHERE ai.tipo_soggetto=''E''
+					and  EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica  and tt.codice_part=ai.codice_part and TI.esiste_tw=''1'' ) and d.id={1}
+', 'toponimo,indirizzo,num_civico,localita,localita_estera,cap,codice_comune', NULL)
+GO --
+
+INSERT [dbo].[PanP43_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'anagrafiche_id', N'U', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'',''PERSONA'' as ''!PERSONA_TABLE?'' from anagrafiche_id ai where ai.tipo_soggetto=''P'' 
+and exists (select * from TES_INDIPENDENTE ti where ti.persona=ai.id_anagrafica and ti.codice_part=ai.codice_part	and ti.esiste_tw=''1''  ) and ai.id={1}
+', 'cognome,nome,sesso,comune_nascita,nascita_data', NULL)
+GO --
+
+
+INSERT [dbo].[PanP43_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'dati_indirizzi', N'*', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'', ''PERSONA'' as ''!PERSONA_TABLE?'' FROM anagrafiche_id ai join anagrafiche_vr vr on ai.id_anagrafica=vr.id_anagrafica 
+									and ai.codice_part=vr.codice_part and ai.prog_vr_corr=vr.prog_vr join dati_indirizzi d on d.id_anagrafica=ai.id_anagrafica and d.codice_part=ai.codice_part and vr.id_sl_re=d.id_insed 
+									WHERE ai.tipo_soggetto=''P'' and  EXISTS (SELECT * FROM tes_indipendente TI WHERE TI.persona=ai.id_anagrafica  and tt.codice_part=ai.codice_part and TI.esiste_tw=''1'' ) and d.id={1}
+', 'toponimo,indirizzo,num_civico,localita,localita_estera,cap,codice_comune', NULL)
+GO --
+
+
+
+INSERT [dbo].[PanP43_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'contatti', N'*', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'',''PERSONA'' as ''!PERSONA_TABLE?'' from contatti c join anagrafiche_id ai on ai.id_anagrafica=c.id_anagrafica	and c.codice_part=ai.codice_part and ai.tipo_soggetto=''P'' 
+				where exists (select * from tes_indipendente tt where tt.persona=ai.id_anagrafica and tt.codice_part=ai.codice_part and tt.esiste_tw=''1'' ) and c.flag_default=1  and c.id={1}
+', 'telefono,fax,cellulare ,email', NULL)
+GO --
+	
+
+
+INSERT [dbo].[PanP43_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSI', N'indipendenti', N'U', N'0', N'select  i.id_anagrafica as ''@ENTE_OID'',i.id_indipendente as ''@PERSONA_OID'',i.codice_part as ''@CODICE_PART'',''INDIPENDENTE'' as ''!INDIPENDENTE_TABLE?'' from INDIPENDENTi i where i.carica in (''1'',''5'',''6'') and exists (select * from TES_INDIPENDENTE ti where ti.persona=i.id_indipendente and ti.ente=i.id_anagrafica and i.codice_part=ti.codice_part  and ti.esiste_tw=''1''  ) and i.id={1}
+', 'carica', NULL)
+GO --
+	
+INSERT [dbo].[PanP43_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'servizi_comprati', N'U', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai join servizi_comprati sc on sc.id_cliente=ai.id_anagrafica and sc.codice_part=ai.codice_part 
+					join servizi s on s.id_servizio=sc.id_servizio WHERE s.codice=''A01000'' and  EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica and ti.codice_part=ai.codice_part  and TI.esiste_tw=''1'' ) and sc.id={1}
+', 'data_inizio_validita,data_fine_validita', NULL)
+GO --
+	
+
 
 
  
@@ -2843,7 +3392,7 @@ USE [CNAStagingForPandora]
 GO
 
 
-delete from [dbo].[PanP81_staging_dipendenze] where pacco in ('ANAGID','MdEnte','MdPers')
+delete from [dbo].[PanP81_staging_dipendenze] where pacco in ('ANAGID','MdEnte','MdPers','TESSE','TESSP','TESSI')
 go
 
 
@@ -3095,15 +3644,70 @@ VALUES ( N'MdPers', N'pensionati', N'*', N'0', N'select ai.codice_part as ''@cod
 from anagrafiche_id ai where tipo_soggetto=''P'' AND TIPO_ENTE=''P''  and (dbo.Get_SeHaServizioAgentMd( ai.codice_part, ai.id_anagrafica,''{6}'' ) >0   OR EXISTS (SELECT 1 
 FROM indipendenti I    WHERE   i.codice_part=ai.codice_part and i.id_indipendente=ai.id_anagrafica AND  dbo.Get_SeHaServizioAgentMd( i.codice_part, i.id_anagrafica,''{6}'' ) >0 ) 
 or exists (select  1 from pensionati p where p.codice_part=ai.codice_part and p.id_anagrafica=ai.id_anagrafica 
-AND dbo.Get_SeHaServizioAgentMd ( p.codice_part, p.id_anagrafica,''{6}'' ) >=0)  )  and  ai.id={1}
+AND dbo.Get_SeHaServizioAgentMd ( p.codice_part, p.id_anagrafica,''{6}'' ) >=0)  )  and    ai.id_anagrafica={3}  
 ', NULL, NULL)
 GO --
 
 
 
+INSERT [dbo].[PanP81_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'anagrafiche_vr', N'U', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai WHERE ai.tipo_soggetto=''E'' 
+and EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica and ti.codice_part=ai.codice_part  and TI.esiste_tw=''1'' ) and ai.id={1}
+', 'partita_iva,codice_fiscale,ragione_sociale,denominazione,codice_natura_giuridica,codice_ateco,numero_cciaa,data_cessazione_cciaa,data_iscrizione_cciaa,numero_iscrizione_albo,data_iscrizione_albo_aa,data_cessazione_albo_aa,data_inizio_commerciale,data_fine_commerciale,inizio_piccola_impresa,fine_piccola_impresa', NULL)
+GO --
 
 
- 
+INSERT [dbo].[PanP81_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'contatti', N'*', N'0', N'select  ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'',''ENTE'' as ''!ENTE_TABLE?''  from contatti c join anagrafiche_id ai on ai.id_anagrafica=c.id_anagrafica	and c.codice_part=ai.codice_part and ai.tipo_soggetto=''E'' 
+join tes_iscritto tt on tt.id_anagrafica=ai.id_anagrafica and tt.codice_part=ai.codice_part where c.flag_default=1 and tt.esiste_tw=''1'' and c.id={1}
+', 'telefono,fax,cellulare ,email', NULL)
+GO --
+
+
+
+INSERT [dbo].[PanP81_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'dati_indirizzi', N'*', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai join anagrafiche_vr vr on ai.id_anagrafica=vr.id_anagrafica and ai.codice_part=vr.codice_part and ai.prog_vr_corr=vr.prog_vr
+					join dati_indirizzi d on d.id_anagrafica=ai.id_anagrafica and d.codice_part=ai.codice_part and vr.id_sl_re=d.id_insed WHERE ai.tipo_soggetto=''E''
+					and  EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica  and tt.codice_part=ai.codice_part and TI.esiste_tw=''1'' ) and d.id={1}
+', 'toponimo,indirizzo,num_civico,localita,localita_estera,cap,codice_comune', NULL)
+GO --
+
+INSERT [dbo].[PanP81_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'anagrafiche_id', N'U', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'',''PERSONA'' as ''!PERSONA_TABLE?'' from anagrafiche_id ai where ai.tipo_soggetto=''P'' 
+and exists (select * from TES_INDIPENDENTE ti where ti.persona=ai.id_anagrafica and ti.codice_part=ai.codice_part	and ti.esiste_tw=''1''  ) and ai.id={1}
+', 'cognome,nome,sesso,comune_nascita,nascita_data', NULL)
+GO --
+
+
+INSERT [dbo].[PanP81_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'dati_indirizzi', N'*', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'', ''PERSONA'' as ''!PERSONA_TABLE?'' FROM anagrafiche_id ai join anagrafiche_vr vr on ai.id_anagrafica=vr.id_anagrafica 
+									and ai.codice_part=vr.codice_part and ai.prog_vr_corr=vr.prog_vr join dati_indirizzi d on d.id_anagrafica=ai.id_anagrafica and d.codice_part=ai.codice_part and vr.id_sl_re=d.id_insed 
+									WHERE ai.tipo_soggetto=''P'' and  EXISTS (SELECT * FROM tes_indipendente TI WHERE TI.persona=ai.id_anagrafica  and tt.codice_part=ai.codice_part and TI.esiste_tw=''1'' ) and d.id={1}
+', 'toponimo,indirizzo,num_civico,localita,localita_estera,cap,codice_comune', NULL)
+GO --
+
+
+
+INSERT [dbo].[PanP81_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'contatti', N'*', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'',''PERSONA'' as ''!PERSONA_TABLE?'' from contatti c join anagrafiche_id ai on ai.id_anagrafica=c.id_anagrafica	and c.codice_part=ai.codice_part and ai.tipo_soggetto=''P'' 
+				where exists (select * from tes_indipendente tt where tt.persona=ai.id_anagrafica and tt.codice_part=ai.codice_part and tt.esiste_tw=''1'' ) and c.flag_default=1  and c.id={1}
+', 'telefono,fax,cellulare ,email', NULL)
+GO --
+	
+
+
+INSERT [dbo].[PanP81_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSI', N'indipendenti', N'U', N'0', N'select  i.id_anagrafica as ''@ENTE_OID'',i.id_indipendente as ''@PERSONA_OID'',i.codice_part as ''@CODICE_PART'',''INDIPENDENTE'' as ''!INDIPENDENTE_TABLE?'' from INDIPENDENTi i where i.carica in (''1'',''5'',''6'') and exists (select * from TES_INDIPENDENTE ti where ti.persona=i.id_indipendente and ti.ente=i.id_anagrafica and i.codice_part=ti.codice_part  and ti.esiste_tw=''1''  ) and i.id={1}
+', 'carica', NULL)
+GO --
+	
+INSERT [dbo].[PanP81_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'servizi_comprati', N'U', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai join servizi_comprati sc on sc.id_cliente=ai.id_anagrafica and sc.codice_part=ai.codice_part 
+					join servizi s on s.id_servizio=sc.id_servizio WHERE s.codice=''A01000'' and  EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica and ti.codice_part=ai.codice_part  and TI.esiste_tw=''1'' ) and sc.id={1}
+', 'data_inizio_validita,data_fine_validita', NULL)
+GO --
+	
+
 
 
  
@@ -3127,7 +3731,7 @@ USE [CNAStagingForPandora]
 GO
 
 
-delete from [dbo].[PanP71_staging_dipendenze] where pacco in ('ANAGID','MdEnte','MdPers')
+delete from [dbo].[PanP71_staging_dipendenze] where pacco in ('ANAGID','MdEnte','MdPers','TESSE','TESSP','TESSI')
 go
 
 
@@ -3379,15 +3983,70 @@ VALUES ( N'MdPers', N'pensionati', N'*', N'0', N'select ai.codice_part as ''@cod
 from anagrafiche_id ai where tipo_soggetto=''P'' AND TIPO_ENTE=''P''  and (dbo.Get_SeHaServizioAgentMd( ai.codice_part, ai.id_anagrafica,''{6}'' ) >0   OR EXISTS (SELECT 1 
 FROM indipendenti I    WHERE   i.codice_part=ai.codice_part and i.id_indipendente=ai.id_anagrafica AND  dbo.Get_SeHaServizioAgentMd( i.codice_part, i.id_anagrafica,''{6}'' ) >0 ) 
 or exists (select  1 from pensionati p where p.codice_part=ai.codice_part and p.id_anagrafica=ai.id_anagrafica 
-AND dbo.Get_SeHaServizioAgentMd ( p.codice_part, p.id_anagrafica,''{6}'' ) >=0)  )  and  ai.id={1}
+AND dbo.Get_SeHaServizioAgentMd ( p.codice_part, p.id_anagrafica,''{6}'' ) >=0)  )  and    ai.id_anagrafica={3}  
 ', NULL, NULL)
 GO --
 
 
 
+INSERT [dbo].[PanP71_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'anagrafiche_vr', N'U', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai WHERE ai.tipo_soggetto=''E'' 
+and EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica and ti.codice_part=ai.codice_part  and TI.esiste_tw=''1'' ) and ai.id={1}
+', 'partita_iva,codice_fiscale,ragione_sociale,denominazione,codice_natura_giuridica,codice_ateco,numero_cciaa,data_cessazione_cciaa,data_iscrizione_cciaa,numero_iscrizione_albo,data_iscrizione_albo_aa,data_cessazione_albo_aa,data_inizio_commerciale,data_fine_commerciale,inizio_piccola_impresa,fine_piccola_impresa', NULL)
+GO --
 
 
- 
+INSERT [dbo].[PanP71_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'contatti', N'*', N'0', N'select  ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'',''ENTE'' as ''!ENTE_TABLE?''  from contatti c join anagrafiche_id ai on ai.id_anagrafica=c.id_anagrafica	and c.codice_part=ai.codice_part and ai.tipo_soggetto=''E'' 
+join tes_iscritto tt on tt.id_anagrafica=ai.id_anagrafica and tt.codice_part=ai.codice_part where c.flag_default=1 and tt.esiste_tw=''1'' and c.id={1}
+', 'telefono,fax,cellulare ,email', NULL)
+GO --
+
+
+
+INSERT [dbo].[PanP71_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'dati_indirizzi', N'*', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai join anagrafiche_vr vr on ai.id_anagrafica=vr.id_anagrafica and ai.codice_part=vr.codice_part and ai.prog_vr_corr=vr.prog_vr
+					join dati_indirizzi d on d.id_anagrafica=ai.id_anagrafica and d.codice_part=ai.codice_part and vr.id_sl_re=d.id_insed WHERE ai.tipo_soggetto=''E''
+					and  EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica  and tt.codice_part=ai.codice_part and TI.esiste_tw=''1'' ) and d.id={1}
+', 'toponimo,indirizzo,num_civico,localita,localita_estera,cap,codice_comune', NULL)
+GO --
+
+INSERT [dbo].[PanP71_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'anagrafiche_id', N'U', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'',''PERSONA'' as ''!PERSONA_TABLE?'' from anagrafiche_id ai where ai.tipo_soggetto=''P'' 
+and exists (select * from TES_INDIPENDENTE ti where ti.persona=ai.id_anagrafica and ti.codice_part=ai.codice_part	and ti.esiste_tw=''1''  ) and ai.id={1}
+', 'cognome,nome,sesso,comune_nascita,nascita_data', NULL)
+GO --
+
+
+INSERT [dbo].[PanP71_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'dati_indirizzi', N'*', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'', ''PERSONA'' as ''!PERSONA_TABLE?'' FROM anagrafiche_id ai join anagrafiche_vr vr on ai.id_anagrafica=vr.id_anagrafica 
+									and ai.codice_part=vr.codice_part and ai.prog_vr_corr=vr.prog_vr join dati_indirizzi d on d.id_anagrafica=ai.id_anagrafica and d.codice_part=ai.codice_part and vr.id_sl_re=d.id_insed 
+									WHERE ai.tipo_soggetto=''P'' and  EXISTS (SELECT * FROM tes_indipendente TI WHERE TI.persona=ai.id_anagrafica  and tt.codice_part=ai.codice_part and TI.esiste_tw=''1'' ) and d.id={1}
+', 'toponimo,indirizzo,num_civico,localita,localita_estera,cap,codice_comune', NULL)
+GO --
+
+
+
+INSERT [dbo].[PanP71_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'contatti', N'*', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'',''PERSONA'' as ''!PERSONA_TABLE?'' from contatti c join anagrafiche_id ai on ai.id_anagrafica=c.id_anagrafica	and c.codice_part=ai.codice_part and ai.tipo_soggetto=''P'' 
+				where exists (select * from tes_indipendente tt where tt.persona=ai.id_anagrafica and tt.codice_part=ai.codice_part and tt.esiste_tw=''1'' ) and c.flag_default=1  and c.id={1}
+', 'telefono,fax,cellulare ,email', NULL)
+GO --
+	
+
+
+INSERT [dbo].[PanP71_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSI', N'indipendenti', N'U', N'0', N'select  i.id_anagrafica as ''@ENTE_OID'',i.id_indipendente as ''@PERSONA_OID'',i.codice_part as ''@CODICE_PART'',''INDIPENDENTE'' as ''!INDIPENDENTE_TABLE?'' from INDIPENDENTi i where i.carica in (''1'',''5'',''6'') and exists (select * from TES_INDIPENDENTE ti where ti.persona=i.id_indipendente and ti.ente=i.id_anagrafica and i.codice_part=ti.codice_part  and ti.esiste_tw=''1''  ) and i.id={1}
+', 'carica', NULL)
+GO --
+	
+INSERT [dbo].[PanP71_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'servizi_comprati', N'U', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai join servizi_comprati sc on sc.id_cliente=ai.id_anagrafica and sc.codice_part=ai.codice_part 
+					join servizi s on s.id_servizio=sc.id_servizio WHERE s.codice=''A01000'' and  EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica and ti.codice_part=ai.codice_part  and TI.esiste_tw=''1'' ) and sc.id={1}
+', 'data_inizio_validita,data_fine_validita', NULL)
+GO --
+	
+
 
 
  
@@ -3411,7 +4070,7 @@ USE [CNAStagingForPandora]
 GO
 
 
-delete from [dbo].[PanP79_staging_dipendenze] where pacco in ('ANAGID','MdEnte','MdPers')
+delete from [dbo].[PanP79_staging_dipendenze] where pacco in ('ANAGID','MdEnte','MdPers','TESSE','TESSP','TESSI')
 go
 
 
@@ -3663,15 +4322,70 @@ VALUES ( N'MdPers', N'pensionati', N'*', N'0', N'select ai.codice_part as ''@cod
 from anagrafiche_id ai where tipo_soggetto=''P'' AND TIPO_ENTE=''P''  and (dbo.Get_SeHaServizioAgentMd( ai.codice_part, ai.id_anagrafica,''{6}'' ) >0   OR EXISTS (SELECT 1 
 FROM indipendenti I    WHERE   i.codice_part=ai.codice_part and i.id_indipendente=ai.id_anagrafica AND  dbo.Get_SeHaServizioAgentMd( i.codice_part, i.id_anagrafica,''{6}'' ) >0 ) 
 or exists (select  1 from pensionati p where p.codice_part=ai.codice_part and p.id_anagrafica=ai.id_anagrafica 
-AND dbo.Get_SeHaServizioAgentMd ( p.codice_part, p.id_anagrafica,''{6}'' ) >=0)  )  and  ai.id={1}
+AND dbo.Get_SeHaServizioAgentMd ( p.codice_part, p.id_anagrafica,''{6}'' ) >=0)  )  and    ai.id_anagrafica={3}  
 ', NULL, NULL)
 GO --
 
 
 
+INSERT [dbo].[PanP79_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'anagrafiche_vr', N'U', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai WHERE ai.tipo_soggetto=''E'' 
+and EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica and ti.codice_part=ai.codice_part  and TI.esiste_tw=''1'' ) and ai.id={1}
+', 'partita_iva,codice_fiscale,ragione_sociale,denominazione,codice_natura_giuridica,codice_ateco,numero_cciaa,data_cessazione_cciaa,data_iscrizione_cciaa,numero_iscrizione_albo,data_iscrizione_albo_aa,data_cessazione_albo_aa,data_inizio_commerciale,data_fine_commerciale,inizio_piccola_impresa,fine_piccola_impresa', NULL)
+GO --
 
 
- 
+INSERT [dbo].[PanP79_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'contatti', N'*', N'0', N'select  ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'',''ENTE'' as ''!ENTE_TABLE?''  from contatti c join anagrafiche_id ai on ai.id_anagrafica=c.id_anagrafica	and c.codice_part=ai.codice_part and ai.tipo_soggetto=''E'' 
+join tes_iscritto tt on tt.id_anagrafica=ai.id_anagrafica and tt.codice_part=ai.codice_part where c.flag_default=1 and tt.esiste_tw=''1'' and c.id={1}
+', 'telefono,fax,cellulare ,email', NULL)
+GO --
+
+
+
+INSERT [dbo].[PanP79_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'dati_indirizzi', N'*', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai join anagrafiche_vr vr on ai.id_anagrafica=vr.id_anagrafica and ai.codice_part=vr.codice_part and ai.prog_vr_corr=vr.prog_vr
+					join dati_indirizzi d on d.id_anagrafica=ai.id_anagrafica and d.codice_part=ai.codice_part and vr.id_sl_re=d.id_insed WHERE ai.tipo_soggetto=''E''
+					and  EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica  and tt.codice_part=ai.codice_part and TI.esiste_tw=''1'' ) and d.id={1}
+', 'toponimo,indirizzo,num_civico,localita,localita_estera,cap,codice_comune', NULL)
+GO --
+
+INSERT [dbo].[PanP79_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'anagrafiche_id', N'U', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'',''PERSONA'' as ''!PERSONA_TABLE?'' from anagrafiche_id ai where ai.tipo_soggetto=''P'' 
+and exists (select * from TES_INDIPENDENTE ti where ti.persona=ai.id_anagrafica and ti.codice_part=ai.codice_part	and ti.esiste_tw=''1''  ) and ai.id={1}
+', 'cognome,nome,sesso,comune_nascita,nascita_data', NULL)
+GO --
+
+
+INSERT [dbo].[PanP79_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'dati_indirizzi', N'*', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'', ''PERSONA'' as ''!PERSONA_TABLE?'' FROM anagrafiche_id ai join anagrafiche_vr vr on ai.id_anagrafica=vr.id_anagrafica 
+									and ai.codice_part=vr.codice_part and ai.prog_vr_corr=vr.prog_vr join dati_indirizzi d on d.id_anagrafica=ai.id_anagrafica and d.codice_part=ai.codice_part and vr.id_sl_re=d.id_insed 
+									WHERE ai.tipo_soggetto=''P'' and  EXISTS (SELECT * FROM tes_indipendente TI WHERE TI.persona=ai.id_anagrafica  and tt.codice_part=ai.codice_part and TI.esiste_tw=''1'' ) and d.id={1}
+', 'toponimo,indirizzo,num_civico,localita,localita_estera,cap,codice_comune', NULL)
+GO --
+
+
+
+INSERT [dbo].[PanP79_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'contatti', N'*', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'',''PERSONA'' as ''!PERSONA_TABLE?'' from contatti c join anagrafiche_id ai on ai.id_anagrafica=c.id_anagrafica	and c.codice_part=ai.codice_part and ai.tipo_soggetto=''P'' 
+				where exists (select * from tes_indipendente tt where tt.persona=ai.id_anagrafica and tt.codice_part=ai.codice_part and tt.esiste_tw=''1'' ) and c.flag_default=1  and c.id={1}
+', 'telefono,fax,cellulare ,email', NULL)
+GO --
+	
+
+
+INSERT [dbo].[PanP79_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSI', N'indipendenti', N'U', N'0', N'select  i.id_anagrafica as ''@ENTE_OID'',i.id_indipendente as ''@PERSONA_OID'',i.codice_part as ''@CODICE_PART'',''INDIPENDENTE'' as ''!INDIPENDENTE_TABLE?'' from INDIPENDENTi i where i.carica in (''1'',''5'',''6'') and exists (select * from TES_INDIPENDENTE ti where ti.persona=i.id_indipendente and ti.ente=i.id_anagrafica and i.codice_part=ti.codice_part  and ti.esiste_tw=''1''  ) and i.id={1}
+', 'carica', NULL)
+GO --
+	
+INSERT [dbo].[PanP79_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'servizi_comprati', N'U', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai join servizi_comprati sc on sc.id_cliente=ai.id_anagrafica and sc.codice_part=ai.codice_part 
+					join servizi s on s.id_servizio=sc.id_servizio WHERE s.codice=''A01000'' and  EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica and ti.codice_part=ai.codice_part  and TI.esiste_tw=''1'' ) and sc.id={1}
+', 'data_inizio_validita,data_fine_validita', NULL)
+GO --
+	
+
 
 
  
@@ -3695,7 +4409,7 @@ USE [CNAStagingForPandora]
 GO
 
 
-delete from [dbo].[PanP61_staging_dipendenze] where pacco in ('ANAGID','MdEnte','MdPers')
+delete from [dbo].[PanP61_staging_dipendenze] where pacco in ('ANAGID','MdEnte','MdPers','TESSE','TESSP','TESSI')
 go
 
 
@@ -3947,15 +4661,70 @@ VALUES ( N'MdPers', N'pensionati', N'*', N'0', N'select ai.codice_part as ''@cod
 from anagrafiche_id ai where tipo_soggetto=''P'' AND TIPO_ENTE=''P''  and (dbo.Get_SeHaServizioAgentMd( ai.codice_part, ai.id_anagrafica,''{6}'' ) >0   OR EXISTS (SELECT 1 
 FROM indipendenti I    WHERE   i.codice_part=ai.codice_part and i.id_indipendente=ai.id_anagrafica AND  dbo.Get_SeHaServizioAgentMd( i.codice_part, i.id_anagrafica,''{6}'' ) >0 ) 
 or exists (select  1 from pensionati p where p.codice_part=ai.codice_part and p.id_anagrafica=ai.id_anagrafica 
-AND dbo.Get_SeHaServizioAgentMd ( p.codice_part, p.id_anagrafica,''{6}'' ) >=0)  )  and  ai.id={1}
+AND dbo.Get_SeHaServizioAgentMd ( p.codice_part, p.id_anagrafica,''{6}'' ) >=0)  )  and    ai.id_anagrafica={3}  
 ', NULL, NULL)
 GO --
 
 
 
+INSERT [dbo].[PanP61_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'anagrafiche_vr', N'U', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai WHERE ai.tipo_soggetto=''E'' 
+and EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica and ti.codice_part=ai.codice_part  and TI.esiste_tw=''1'' ) and ai.id={1}
+', 'partita_iva,codice_fiscale,ragione_sociale,denominazione,codice_natura_giuridica,codice_ateco,numero_cciaa,data_cessazione_cciaa,data_iscrizione_cciaa,numero_iscrizione_albo,data_iscrizione_albo_aa,data_cessazione_albo_aa,data_inizio_commerciale,data_fine_commerciale,inizio_piccola_impresa,fine_piccola_impresa', NULL)
+GO --
 
 
- 
+INSERT [dbo].[PanP61_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'contatti', N'*', N'0', N'select  ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'',''ENTE'' as ''!ENTE_TABLE?''  from contatti c join anagrafiche_id ai on ai.id_anagrafica=c.id_anagrafica	and c.codice_part=ai.codice_part and ai.tipo_soggetto=''E'' 
+join tes_iscritto tt on tt.id_anagrafica=ai.id_anagrafica and tt.codice_part=ai.codice_part where c.flag_default=1 and tt.esiste_tw=''1'' and c.id={1}
+', 'telefono,fax,cellulare ,email', NULL)
+GO --
+
+
+
+INSERT [dbo].[PanP61_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'dati_indirizzi', N'*', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai join anagrafiche_vr vr on ai.id_anagrafica=vr.id_anagrafica and ai.codice_part=vr.codice_part and ai.prog_vr_corr=vr.prog_vr
+					join dati_indirizzi d on d.id_anagrafica=ai.id_anagrafica and d.codice_part=ai.codice_part and vr.id_sl_re=d.id_insed WHERE ai.tipo_soggetto=''E''
+					and  EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica  and tt.codice_part=ai.codice_part and TI.esiste_tw=''1'' ) and d.id={1}
+', 'toponimo,indirizzo,num_civico,localita,localita_estera,cap,codice_comune', NULL)
+GO --
+
+INSERT [dbo].[PanP61_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'anagrafiche_id', N'U', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'',''PERSONA'' as ''!PERSONA_TABLE?'' from anagrafiche_id ai where ai.tipo_soggetto=''P'' 
+and exists (select * from TES_INDIPENDENTE ti where ti.persona=ai.id_anagrafica and ti.codice_part=ai.codice_part	and ti.esiste_tw=''1''  ) and ai.id={1}
+', 'cognome,nome,sesso,comune_nascita,nascita_data', NULL)
+GO --
+
+
+INSERT [dbo].[PanP61_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'dati_indirizzi', N'*', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'', ''PERSONA'' as ''!PERSONA_TABLE?'' FROM anagrafiche_id ai join anagrafiche_vr vr on ai.id_anagrafica=vr.id_anagrafica 
+									and ai.codice_part=vr.codice_part and ai.prog_vr_corr=vr.prog_vr join dati_indirizzi d on d.id_anagrafica=ai.id_anagrafica and d.codice_part=ai.codice_part and vr.id_sl_re=d.id_insed 
+									WHERE ai.tipo_soggetto=''P'' and  EXISTS (SELECT * FROM tes_indipendente TI WHERE TI.persona=ai.id_anagrafica  and tt.codice_part=ai.codice_part and TI.esiste_tw=''1'' ) and d.id={1}
+', 'toponimo,indirizzo,num_civico,localita,localita_estera,cap,codice_comune', NULL)
+GO --
+
+
+
+INSERT [dbo].[PanP61_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'contatti', N'*', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'',''PERSONA'' as ''!PERSONA_TABLE?'' from contatti c join anagrafiche_id ai on ai.id_anagrafica=c.id_anagrafica	and c.codice_part=ai.codice_part and ai.tipo_soggetto=''P'' 
+				where exists (select * from tes_indipendente tt where tt.persona=ai.id_anagrafica and tt.codice_part=ai.codice_part and tt.esiste_tw=''1'' ) and c.flag_default=1  and c.id={1}
+', 'telefono,fax,cellulare ,email', NULL)
+GO --
+	
+
+
+INSERT [dbo].[PanP61_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSI', N'indipendenti', N'U', N'0', N'select  i.id_anagrafica as ''@ENTE_OID'',i.id_indipendente as ''@PERSONA_OID'',i.codice_part as ''@CODICE_PART'',''INDIPENDENTE'' as ''!INDIPENDENTE_TABLE?'' from INDIPENDENTi i where i.carica in (''1'',''5'',''6'') and exists (select * from TES_INDIPENDENTE ti where ti.persona=i.id_indipendente and ti.ente=i.id_anagrafica and i.codice_part=ti.codice_part  and ti.esiste_tw=''1''  ) and i.id={1}
+', 'carica', NULL)
+GO --
+	
+INSERT [dbo].[PanP61_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'servizi_comprati', N'U', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai join servizi_comprati sc on sc.id_cliente=ai.id_anagrafica and sc.codice_part=ai.codice_part 
+					join servizi s on s.id_servizio=sc.id_servizio WHERE s.codice=''A01000'' and  EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica and ti.codice_part=ai.codice_part  and TI.esiste_tw=''1'' ) and sc.id={1}
+', 'data_inizio_validita,data_fine_validita', NULL)
+GO --
+	
+
 
 
  
@@ -3979,7 +4748,7 @@ USE [CNAStagingForPandora]
 GO
 
 
-delete from [dbo].[PanP51_staging_dipendenze] where pacco in ('ANAGID','MdEnte','MdPers')
+delete from [dbo].[PanP51_staging_dipendenze] where pacco in ('ANAGID','MdEnte','MdPers','TESSE','TESSP','TESSI')
 go
 
 
@@ -4231,15 +5000,70 @@ VALUES ( N'MdPers', N'pensionati', N'*', N'0', N'select ai.codice_part as ''@cod
 from anagrafiche_id ai where tipo_soggetto=''P'' AND TIPO_ENTE=''P''  and (dbo.Get_SeHaServizioAgentMd( ai.codice_part, ai.id_anagrafica,''{6}'' ) >0   OR EXISTS (SELECT 1 
 FROM indipendenti I    WHERE   i.codice_part=ai.codice_part and i.id_indipendente=ai.id_anagrafica AND  dbo.Get_SeHaServizioAgentMd( i.codice_part, i.id_anagrafica,''{6}'' ) >0 ) 
 or exists (select  1 from pensionati p where p.codice_part=ai.codice_part and p.id_anagrafica=ai.id_anagrafica 
-AND dbo.Get_SeHaServizioAgentMd ( p.codice_part, p.id_anagrafica,''{6}'' ) >=0)  )  and  ai.id={1}
+AND dbo.Get_SeHaServizioAgentMd ( p.codice_part, p.id_anagrafica,''{6}'' ) >=0)  )  and    ai.id_anagrafica={3}  
 ', NULL, NULL)
 GO --
 
 
 
+INSERT [dbo].[PanP51_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'anagrafiche_vr', N'U', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai WHERE ai.tipo_soggetto=''E'' 
+and EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica and ti.codice_part=ai.codice_part  and TI.esiste_tw=''1'' ) and ai.id={1}
+', 'partita_iva,codice_fiscale,ragione_sociale,denominazione,codice_natura_giuridica,codice_ateco,numero_cciaa,data_cessazione_cciaa,data_iscrizione_cciaa,numero_iscrizione_albo,data_iscrizione_albo_aa,data_cessazione_albo_aa,data_inizio_commerciale,data_fine_commerciale,inizio_piccola_impresa,fine_piccola_impresa', NULL)
+GO --
 
 
- 
+INSERT [dbo].[PanP51_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'contatti', N'*', N'0', N'select  ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'',''ENTE'' as ''!ENTE_TABLE?''  from contatti c join anagrafiche_id ai on ai.id_anagrafica=c.id_anagrafica	and c.codice_part=ai.codice_part and ai.tipo_soggetto=''E'' 
+join tes_iscritto tt on tt.id_anagrafica=ai.id_anagrafica and tt.codice_part=ai.codice_part where c.flag_default=1 and tt.esiste_tw=''1'' and c.id={1}
+', 'telefono,fax,cellulare ,email', NULL)
+GO --
+
+
+
+INSERT [dbo].[PanP51_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'dati_indirizzi', N'*', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai join anagrafiche_vr vr on ai.id_anagrafica=vr.id_anagrafica and ai.codice_part=vr.codice_part and ai.prog_vr_corr=vr.prog_vr
+					join dati_indirizzi d on d.id_anagrafica=ai.id_anagrafica and d.codice_part=ai.codice_part and vr.id_sl_re=d.id_insed WHERE ai.tipo_soggetto=''E''
+					and  EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica  and tt.codice_part=ai.codice_part and TI.esiste_tw=''1'' ) and d.id={1}
+', 'toponimo,indirizzo,num_civico,localita,localita_estera,cap,codice_comune', NULL)
+GO --
+
+INSERT [dbo].[PanP51_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'anagrafiche_id', N'U', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'',''PERSONA'' as ''!PERSONA_TABLE?'' from anagrafiche_id ai where ai.tipo_soggetto=''P'' 
+and exists (select * from TES_INDIPENDENTE ti where ti.persona=ai.id_anagrafica and ti.codice_part=ai.codice_part	and ti.esiste_tw=''1''  ) and ai.id={1}
+', 'cognome,nome,sesso,comune_nascita,nascita_data', NULL)
+GO --
+
+
+INSERT [dbo].[PanP51_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'dati_indirizzi', N'*', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'', ''PERSONA'' as ''!PERSONA_TABLE?'' FROM anagrafiche_id ai join anagrafiche_vr vr on ai.id_anagrafica=vr.id_anagrafica 
+									and ai.codice_part=vr.codice_part and ai.prog_vr_corr=vr.prog_vr join dati_indirizzi d on d.id_anagrafica=ai.id_anagrafica and d.codice_part=ai.codice_part and vr.id_sl_re=d.id_insed 
+									WHERE ai.tipo_soggetto=''P'' and  EXISTS (SELECT * FROM tes_indipendente TI WHERE TI.persona=ai.id_anagrafica  and tt.codice_part=ai.codice_part and TI.esiste_tw=''1'' ) and d.id={1}
+', 'toponimo,indirizzo,num_civico,localita,localita_estera,cap,codice_comune', NULL)
+GO --
+
+
+
+INSERT [dbo].[PanP51_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'contatti', N'*', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'',''PERSONA'' as ''!PERSONA_TABLE?'' from contatti c join anagrafiche_id ai on ai.id_anagrafica=c.id_anagrafica	and c.codice_part=ai.codice_part and ai.tipo_soggetto=''P'' 
+				where exists (select * from tes_indipendente tt where tt.persona=ai.id_anagrafica and tt.codice_part=ai.codice_part and tt.esiste_tw=''1'' ) and c.flag_default=1  and c.id={1}
+', 'telefono,fax,cellulare ,email', NULL)
+GO --
+	
+
+
+INSERT [dbo].[PanP51_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSI', N'indipendenti', N'U', N'0', N'select  i.id_anagrafica as ''@ENTE_OID'',i.id_indipendente as ''@PERSONA_OID'',i.codice_part as ''@CODICE_PART'',''INDIPENDENTE'' as ''!INDIPENDENTE_TABLE?'' from INDIPENDENTi i where i.carica in (''1'',''5'',''6'') and exists (select * from TES_INDIPENDENTE ti where ti.persona=i.id_indipendente and ti.ente=i.id_anagrafica and i.codice_part=ti.codice_part  and ti.esiste_tw=''1''  ) and i.id={1}
+', 'carica', NULL)
+GO --
+	
+INSERT [dbo].[PanP51_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'servizi_comprati', N'U', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai join servizi_comprati sc on sc.id_cliente=ai.id_anagrafica and sc.codice_part=ai.codice_part 
+					join servizi s on s.id_servizio=sc.id_servizio WHERE s.codice=''A01000'' and  EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica and ti.codice_part=ai.codice_part  and TI.esiste_tw=''1'' ) and sc.id={1}
+', 'data_inizio_validita,data_fine_validita', NULL)
+GO --
+	
+
 
 
  
@@ -4263,7 +5087,7 @@ USE [CNAStagingForPandora]
 GO
 
 
-delete from [dbo].[PanP74_staging_dipendenze] where pacco in ('ANAGID','MdEnte','MdPers')
+delete from [dbo].[PanP74_staging_dipendenze] where pacco in ('ANAGID','MdEnte','MdPers','TESSE','TESSP','TESSI')
 go
 
 
@@ -4515,15 +5339,70 @@ VALUES ( N'MdPers', N'pensionati', N'*', N'0', N'select ai.codice_part as ''@cod
 from anagrafiche_id ai where tipo_soggetto=''P'' AND TIPO_ENTE=''P''  and (dbo.Get_SeHaServizioAgentMd( ai.codice_part, ai.id_anagrafica,''{6}'' ) >0   OR EXISTS (SELECT 1 
 FROM indipendenti I    WHERE   i.codice_part=ai.codice_part and i.id_indipendente=ai.id_anagrafica AND  dbo.Get_SeHaServizioAgentMd( i.codice_part, i.id_anagrafica,''{6}'' ) >0 ) 
 or exists (select  1 from pensionati p where p.codice_part=ai.codice_part and p.id_anagrafica=ai.id_anagrafica 
-AND dbo.Get_SeHaServizioAgentMd ( p.codice_part, p.id_anagrafica,''{6}'' ) >=0)  )  and  ai.id={1}
+AND dbo.Get_SeHaServizioAgentMd ( p.codice_part, p.id_anagrafica,''{6}'' ) >=0)  )  and    ai.id_anagrafica={3}  
 ', NULL, NULL)
 GO --
 
 
 
+INSERT [dbo].[PanP74_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'anagrafiche_vr', N'U', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai WHERE ai.tipo_soggetto=''E'' 
+and EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica and ti.codice_part=ai.codice_part  and TI.esiste_tw=''1'' ) and ai.id={1}
+', 'partita_iva,codice_fiscale,ragione_sociale,denominazione,codice_natura_giuridica,codice_ateco,numero_cciaa,data_cessazione_cciaa,data_iscrizione_cciaa,numero_iscrizione_albo,data_iscrizione_albo_aa,data_cessazione_albo_aa,data_inizio_commerciale,data_fine_commerciale,inizio_piccola_impresa,fine_piccola_impresa', NULL)
+GO --
 
 
- 
+INSERT [dbo].[PanP74_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'contatti', N'*', N'0', N'select  ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'',''ENTE'' as ''!ENTE_TABLE?''  from contatti c join anagrafiche_id ai on ai.id_anagrafica=c.id_anagrafica	and c.codice_part=ai.codice_part and ai.tipo_soggetto=''E'' 
+join tes_iscritto tt on tt.id_anagrafica=ai.id_anagrafica and tt.codice_part=ai.codice_part where c.flag_default=1 and tt.esiste_tw=''1'' and c.id={1}
+', 'telefono,fax,cellulare ,email', NULL)
+GO --
+
+
+
+INSERT [dbo].[PanP74_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'dati_indirizzi', N'*', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai join anagrafiche_vr vr on ai.id_anagrafica=vr.id_anagrafica and ai.codice_part=vr.codice_part and ai.prog_vr_corr=vr.prog_vr
+					join dati_indirizzi d on d.id_anagrafica=ai.id_anagrafica and d.codice_part=ai.codice_part and vr.id_sl_re=d.id_insed WHERE ai.tipo_soggetto=''E''
+					and  EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica  and tt.codice_part=ai.codice_part and TI.esiste_tw=''1'' ) and d.id={1}
+', 'toponimo,indirizzo,num_civico,localita,localita_estera,cap,codice_comune', NULL)
+GO --
+
+INSERT [dbo].[PanP74_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'anagrafiche_id', N'U', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'',''PERSONA'' as ''!PERSONA_TABLE?'' from anagrafiche_id ai where ai.tipo_soggetto=''P'' 
+and exists (select * from TES_INDIPENDENTE ti where ti.persona=ai.id_anagrafica and ti.codice_part=ai.codice_part	and ti.esiste_tw=''1''  ) and ai.id={1}
+', 'cognome,nome,sesso,comune_nascita,nascita_data', NULL)
+GO --
+
+
+INSERT [dbo].[PanP74_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'dati_indirizzi', N'*', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'', ''PERSONA'' as ''!PERSONA_TABLE?'' FROM anagrafiche_id ai join anagrafiche_vr vr on ai.id_anagrafica=vr.id_anagrafica 
+									and ai.codice_part=vr.codice_part and ai.prog_vr_corr=vr.prog_vr join dati_indirizzi d on d.id_anagrafica=ai.id_anagrafica and d.codice_part=ai.codice_part and vr.id_sl_re=d.id_insed 
+									WHERE ai.tipo_soggetto=''P'' and  EXISTS (SELECT * FROM tes_indipendente TI WHERE TI.persona=ai.id_anagrafica  and tt.codice_part=ai.codice_part and TI.esiste_tw=''1'' ) and d.id={1}
+', 'toponimo,indirizzo,num_civico,localita,localita_estera,cap,codice_comune', NULL)
+GO --
+
+
+
+INSERT [dbo].[PanP74_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'contatti', N'*', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'',''PERSONA'' as ''!PERSONA_TABLE?'' from contatti c join anagrafiche_id ai on ai.id_anagrafica=c.id_anagrafica	and c.codice_part=ai.codice_part and ai.tipo_soggetto=''P'' 
+				where exists (select * from tes_indipendente tt where tt.persona=ai.id_anagrafica and tt.codice_part=ai.codice_part and tt.esiste_tw=''1'' ) and c.flag_default=1  and c.id={1}
+', 'telefono,fax,cellulare ,email', NULL)
+GO --
+	
+
+
+INSERT [dbo].[PanP74_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSI', N'indipendenti', N'U', N'0', N'select  i.id_anagrafica as ''@ENTE_OID'',i.id_indipendente as ''@PERSONA_OID'',i.codice_part as ''@CODICE_PART'',''INDIPENDENTE'' as ''!INDIPENDENTE_TABLE?'' from INDIPENDENTi i where i.carica in (''1'',''5'',''6'') and exists (select * from TES_INDIPENDENTE ti where ti.persona=i.id_indipendente and ti.ente=i.id_anagrafica and i.codice_part=ti.codice_part  and ti.esiste_tw=''1''  ) and i.id={1}
+', 'carica', NULL)
+GO --
+	
+INSERT [dbo].[PanP74_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'servizi_comprati', N'U', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai join servizi_comprati sc on sc.id_cliente=ai.id_anagrafica and sc.codice_part=ai.codice_part 
+					join servizi s on s.id_servizio=sc.id_servizio WHERE s.codice=''A01000'' and  EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica and ti.codice_part=ai.codice_part  and TI.esiste_tw=''1'' ) and sc.id={1}
+', 'data_inizio_validita,data_fine_validita', NULL)
+GO --
+	
+
 
 
  
@@ -4547,7 +5426,7 @@ USE [CNAStagingForPandora]
 GO
 
 
-delete from [dbo].[PanP44_staging_dipendenze] where pacco in ('ANAGID','MdEnte','MdPers')
+delete from [dbo].[PanP44_staging_dipendenze] where pacco in ('ANAGID','MdEnte','MdPers','TESSE','TESSP','TESSI')
 go
 
 
@@ -4799,15 +5678,70 @@ VALUES ( N'MdPers', N'pensionati', N'*', N'0', N'select ai.codice_part as ''@cod
 from anagrafiche_id ai where tipo_soggetto=''P'' AND TIPO_ENTE=''P''  and (dbo.Get_SeHaServizioAgentMd( ai.codice_part, ai.id_anagrafica,''{6}'' ) >0   OR EXISTS (SELECT 1 
 FROM indipendenti I    WHERE   i.codice_part=ai.codice_part and i.id_indipendente=ai.id_anagrafica AND  dbo.Get_SeHaServizioAgentMd( i.codice_part, i.id_anagrafica,''{6}'' ) >0 ) 
 or exists (select  1 from pensionati p where p.codice_part=ai.codice_part and p.id_anagrafica=ai.id_anagrafica 
-AND dbo.Get_SeHaServizioAgentMd ( p.codice_part, p.id_anagrafica,''{6}'' ) >=0)  )  and  ai.id={1}
+AND dbo.Get_SeHaServizioAgentMd ( p.codice_part, p.id_anagrafica,''{6}'' ) >=0)  )  and    ai.id_anagrafica={3}  
 ', NULL, NULL)
 GO --
 
 
 
+INSERT [dbo].[PanP44_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'anagrafiche_vr', N'U', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai WHERE ai.tipo_soggetto=''E'' 
+and EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica and ti.codice_part=ai.codice_part  and TI.esiste_tw=''1'' ) and ai.id={1}
+', 'partita_iva,codice_fiscale,ragione_sociale,denominazione,codice_natura_giuridica,codice_ateco,numero_cciaa,data_cessazione_cciaa,data_iscrizione_cciaa,numero_iscrizione_albo,data_iscrizione_albo_aa,data_cessazione_albo_aa,data_inizio_commerciale,data_fine_commerciale,inizio_piccola_impresa,fine_piccola_impresa', NULL)
+GO --
 
 
- 
+INSERT [dbo].[PanP44_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'contatti', N'*', N'0', N'select  ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'',''ENTE'' as ''!ENTE_TABLE?''  from contatti c join anagrafiche_id ai on ai.id_anagrafica=c.id_anagrafica	and c.codice_part=ai.codice_part and ai.tipo_soggetto=''E'' 
+join tes_iscritto tt on tt.id_anagrafica=ai.id_anagrafica and tt.codice_part=ai.codice_part where c.flag_default=1 and tt.esiste_tw=''1'' and c.id={1}
+', 'telefono,fax,cellulare ,email', NULL)
+GO --
+
+
+
+INSERT [dbo].[PanP44_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'dati_indirizzi', N'*', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai join anagrafiche_vr vr on ai.id_anagrafica=vr.id_anagrafica and ai.codice_part=vr.codice_part and ai.prog_vr_corr=vr.prog_vr
+					join dati_indirizzi d on d.id_anagrafica=ai.id_anagrafica and d.codice_part=ai.codice_part and vr.id_sl_re=d.id_insed WHERE ai.tipo_soggetto=''E''
+					and  EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica  and tt.codice_part=ai.codice_part and TI.esiste_tw=''1'' ) and d.id={1}
+', 'toponimo,indirizzo,num_civico,localita,localita_estera,cap,codice_comune', NULL)
+GO --
+
+INSERT [dbo].[PanP44_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'anagrafiche_id', N'U', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'',''PERSONA'' as ''!PERSONA_TABLE?'' from anagrafiche_id ai where ai.tipo_soggetto=''P'' 
+and exists (select * from TES_INDIPENDENTE ti where ti.persona=ai.id_anagrafica and ti.codice_part=ai.codice_part	and ti.esiste_tw=''1''  ) and ai.id={1}
+', 'cognome,nome,sesso,comune_nascita,nascita_data', NULL)
+GO --
+
+
+INSERT [dbo].[PanP44_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'dati_indirizzi', N'*', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'', ''PERSONA'' as ''!PERSONA_TABLE?'' FROM anagrafiche_id ai join anagrafiche_vr vr on ai.id_anagrafica=vr.id_anagrafica 
+									and ai.codice_part=vr.codice_part and ai.prog_vr_corr=vr.prog_vr join dati_indirizzi d on d.id_anagrafica=ai.id_anagrafica and d.codice_part=ai.codice_part and vr.id_sl_re=d.id_insed 
+									WHERE ai.tipo_soggetto=''P'' and  EXISTS (SELECT * FROM tes_indipendente TI WHERE TI.persona=ai.id_anagrafica  and tt.codice_part=ai.codice_part and TI.esiste_tw=''1'' ) and d.id={1}
+', 'toponimo,indirizzo,num_civico,localita,localita_estera,cap,codice_comune', NULL)
+GO --
+
+
+
+INSERT [dbo].[PanP44_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'contatti', N'*', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'',''PERSONA'' as ''!PERSONA_TABLE?'' from contatti c join anagrafiche_id ai on ai.id_anagrafica=c.id_anagrafica	and c.codice_part=ai.codice_part and ai.tipo_soggetto=''P'' 
+				where exists (select * from tes_indipendente tt where tt.persona=ai.id_anagrafica and tt.codice_part=ai.codice_part and tt.esiste_tw=''1'' ) and c.flag_default=1  and c.id={1}
+', 'telefono,fax,cellulare ,email', NULL)
+GO --
+	
+
+
+INSERT [dbo].[PanP44_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSI', N'indipendenti', N'U', N'0', N'select  i.id_anagrafica as ''@ENTE_OID'',i.id_indipendente as ''@PERSONA_OID'',i.codice_part as ''@CODICE_PART'',''INDIPENDENTE'' as ''!INDIPENDENTE_TABLE?'' from INDIPENDENTi i where i.carica in (''1'',''5'',''6'') and exists (select * from TES_INDIPENDENTE ti where ti.persona=i.id_indipendente and ti.ente=i.id_anagrafica and i.codice_part=ti.codice_part  and ti.esiste_tw=''1''  ) and i.id={1}
+', 'carica', NULL)
+GO --
+	
+INSERT [dbo].[PanP44_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'servizi_comprati', N'U', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai join servizi_comprati sc on sc.id_cliente=ai.id_anagrafica and sc.codice_part=ai.codice_part 
+					join servizi s on s.id_servizio=sc.id_servizio WHERE s.codice=''A01000'' and  EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica and ti.codice_part=ai.codice_part  and TI.esiste_tw=''1'' ) and sc.id={1}
+', 'data_inizio_validita,data_fine_validita', NULL)
+GO --
+	
+
 
 
  
@@ -4831,7 +5765,7 @@ USE [CNAStagingForPandora]
 GO
 
 
-delete from [dbo].[PanP46_staging_dipendenze] where pacco in ('ANAGID','MdEnte','MdPers')
+delete from [dbo].[PanP46_staging_dipendenze] where pacco in ('ANAGID','MdEnte','MdPers','TESSE','TESSP','TESSI')
 go
 
 
@@ -5083,15 +6017,70 @@ VALUES ( N'MdPers', N'pensionati', N'*', N'0', N'select ai.codice_part as ''@cod
 from anagrafiche_id ai where tipo_soggetto=''P'' AND TIPO_ENTE=''P''  and (dbo.Get_SeHaServizioAgentMd( ai.codice_part, ai.id_anagrafica,''{6}'' ) >0   OR EXISTS (SELECT 1 
 FROM indipendenti I    WHERE   i.codice_part=ai.codice_part and i.id_indipendente=ai.id_anagrafica AND  dbo.Get_SeHaServizioAgentMd( i.codice_part, i.id_anagrafica,''{6}'' ) >0 ) 
 or exists (select  1 from pensionati p where p.codice_part=ai.codice_part and p.id_anagrafica=ai.id_anagrafica 
-AND dbo.Get_SeHaServizioAgentMd ( p.codice_part, p.id_anagrafica,''{6}'' ) >=0)  )  and  ai.id={1}
+AND dbo.Get_SeHaServizioAgentMd ( p.codice_part, p.id_anagrafica,''{6}'' ) >=0)  )  and    ai.id_anagrafica={3}  
 ', NULL, NULL)
 GO --
 
 
 
+INSERT [dbo].[PanP46_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'anagrafiche_vr', N'U', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai WHERE ai.tipo_soggetto=''E'' 
+and EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica and ti.codice_part=ai.codice_part  and TI.esiste_tw=''1'' ) and ai.id={1}
+', 'partita_iva,codice_fiscale,ragione_sociale,denominazione,codice_natura_giuridica,codice_ateco,numero_cciaa,data_cessazione_cciaa,data_iscrizione_cciaa,numero_iscrizione_albo,data_iscrizione_albo_aa,data_cessazione_albo_aa,data_inizio_commerciale,data_fine_commerciale,inizio_piccola_impresa,fine_piccola_impresa', NULL)
+GO --
 
 
- 
+INSERT [dbo].[PanP46_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'contatti', N'*', N'0', N'select  ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'',''ENTE'' as ''!ENTE_TABLE?''  from contatti c join anagrafiche_id ai on ai.id_anagrafica=c.id_anagrafica	and c.codice_part=ai.codice_part and ai.tipo_soggetto=''E'' 
+join tes_iscritto tt on tt.id_anagrafica=ai.id_anagrafica and tt.codice_part=ai.codice_part where c.flag_default=1 and tt.esiste_tw=''1'' and c.id={1}
+', 'telefono,fax,cellulare ,email', NULL)
+GO --
+
+
+
+INSERT [dbo].[PanP46_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'dati_indirizzi', N'*', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai join anagrafiche_vr vr on ai.id_anagrafica=vr.id_anagrafica and ai.codice_part=vr.codice_part and ai.prog_vr_corr=vr.prog_vr
+					join dati_indirizzi d on d.id_anagrafica=ai.id_anagrafica and d.codice_part=ai.codice_part and vr.id_sl_re=d.id_insed WHERE ai.tipo_soggetto=''E''
+					and  EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica  and tt.codice_part=ai.codice_part and TI.esiste_tw=''1'' ) and d.id={1}
+', 'toponimo,indirizzo,num_civico,localita,localita_estera,cap,codice_comune', NULL)
+GO --
+
+INSERT [dbo].[PanP46_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'anagrafiche_id', N'U', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'',''PERSONA'' as ''!PERSONA_TABLE?'' from anagrafiche_id ai where ai.tipo_soggetto=''P'' 
+and exists (select * from TES_INDIPENDENTE ti where ti.persona=ai.id_anagrafica and ti.codice_part=ai.codice_part	and ti.esiste_tw=''1''  ) and ai.id={1}
+', 'cognome,nome,sesso,comune_nascita,nascita_data', NULL)
+GO --
+
+
+INSERT [dbo].[PanP46_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'dati_indirizzi', N'*', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'', ''PERSONA'' as ''!PERSONA_TABLE?'' FROM anagrafiche_id ai join anagrafiche_vr vr on ai.id_anagrafica=vr.id_anagrafica 
+									and ai.codice_part=vr.codice_part and ai.prog_vr_corr=vr.prog_vr join dati_indirizzi d on d.id_anagrafica=ai.id_anagrafica and d.codice_part=ai.codice_part and vr.id_sl_re=d.id_insed 
+									WHERE ai.tipo_soggetto=''P'' and  EXISTS (SELECT * FROM tes_indipendente TI WHERE TI.persona=ai.id_anagrafica  and tt.codice_part=ai.codice_part and TI.esiste_tw=''1'' ) and d.id={1}
+', 'toponimo,indirizzo,num_civico,localita,localita_estera,cap,codice_comune', NULL)
+GO --
+
+
+
+INSERT [dbo].[PanP46_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'contatti', N'*', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'',''PERSONA'' as ''!PERSONA_TABLE?'' from contatti c join anagrafiche_id ai on ai.id_anagrafica=c.id_anagrafica	and c.codice_part=ai.codice_part and ai.tipo_soggetto=''P'' 
+				where exists (select * from tes_indipendente tt where tt.persona=ai.id_anagrafica and tt.codice_part=ai.codice_part and tt.esiste_tw=''1'' ) and c.flag_default=1  and c.id={1}
+', 'telefono,fax,cellulare ,email', NULL)
+GO --
+	
+
+
+INSERT [dbo].[PanP46_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSI', N'indipendenti', N'U', N'0', N'select  i.id_anagrafica as ''@ENTE_OID'',i.id_indipendente as ''@PERSONA_OID'',i.codice_part as ''@CODICE_PART'',''INDIPENDENTE'' as ''!INDIPENDENTE_TABLE?'' from INDIPENDENTi i where i.carica in (''1'',''5'',''6'') and exists (select * from TES_INDIPENDENTE ti where ti.persona=i.id_indipendente and ti.ente=i.id_anagrafica and i.codice_part=ti.codice_part  and ti.esiste_tw=''1''  ) and i.id={1}
+', 'carica', NULL)
+GO --
+	
+INSERT [dbo].[PanP46_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'servizi_comprati', N'U', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai join servizi_comprati sc on sc.id_cliente=ai.id_anagrafica and sc.codice_part=ai.codice_part 
+					join servizi s on s.id_servizio=sc.id_servizio WHERE s.codice=''A01000'' and  EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica and ti.codice_part=ai.codice_part  and TI.esiste_tw=''1'' ) and sc.id={1}
+', 'data_inizio_validita,data_fine_validita', NULL)
+GO --
+	
+
 
 
  
@@ -5115,7 +6104,7 @@ USE [CNAStagingForPandora]
 GO
 
 
-delete from [dbo].[PanP52_staging_dipendenze] where pacco in ('ANAGID','MdEnte','MdPers')
+delete from [dbo].[PanP52_staging_dipendenze] where pacco in ('ANAGID','MdEnte','MdPers','TESSE','TESSP','TESSI')
 go
 
 
@@ -5367,15 +6356,70 @@ VALUES ( N'MdPers', N'pensionati', N'*', N'0', N'select ai.codice_part as ''@cod
 from anagrafiche_id ai where tipo_soggetto=''P'' AND TIPO_ENTE=''P''  and (dbo.Get_SeHaServizioAgentMd( ai.codice_part, ai.id_anagrafica,''{6}'' ) >0   OR EXISTS (SELECT 1 
 FROM indipendenti I    WHERE   i.codice_part=ai.codice_part and i.id_indipendente=ai.id_anagrafica AND  dbo.Get_SeHaServizioAgentMd( i.codice_part, i.id_anagrafica,''{6}'' ) >0 ) 
 or exists (select  1 from pensionati p where p.codice_part=ai.codice_part and p.id_anagrafica=ai.id_anagrafica 
-AND dbo.Get_SeHaServizioAgentMd ( p.codice_part, p.id_anagrafica,''{6}'' ) >=0)  )  and  ai.id={1}
+AND dbo.Get_SeHaServizioAgentMd ( p.codice_part, p.id_anagrafica,''{6}'' ) >=0)  )  and    ai.id_anagrafica={3}  
 ', NULL, NULL)
 GO --
 
 
 
+INSERT [dbo].[PanP52_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'anagrafiche_vr', N'U', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai WHERE ai.tipo_soggetto=''E'' 
+and EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica and ti.codice_part=ai.codice_part  and TI.esiste_tw=''1'' ) and ai.id={1}
+', 'partita_iva,codice_fiscale,ragione_sociale,denominazione,codice_natura_giuridica,codice_ateco,numero_cciaa,data_cessazione_cciaa,data_iscrizione_cciaa,numero_iscrizione_albo,data_iscrizione_albo_aa,data_cessazione_albo_aa,data_inizio_commerciale,data_fine_commerciale,inizio_piccola_impresa,fine_piccola_impresa', NULL)
+GO --
 
 
- 
+INSERT [dbo].[PanP52_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'contatti', N'*', N'0', N'select  ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'',''ENTE'' as ''!ENTE_TABLE?''  from contatti c join anagrafiche_id ai on ai.id_anagrafica=c.id_anagrafica	and c.codice_part=ai.codice_part and ai.tipo_soggetto=''E'' 
+join tes_iscritto tt on tt.id_anagrafica=ai.id_anagrafica and tt.codice_part=ai.codice_part where c.flag_default=1 and tt.esiste_tw=''1'' and c.id={1}
+', 'telefono,fax,cellulare ,email', NULL)
+GO --
+
+
+
+INSERT [dbo].[PanP52_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'dati_indirizzi', N'*', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai join anagrafiche_vr vr on ai.id_anagrafica=vr.id_anagrafica and ai.codice_part=vr.codice_part and ai.prog_vr_corr=vr.prog_vr
+					join dati_indirizzi d on d.id_anagrafica=ai.id_anagrafica and d.codice_part=ai.codice_part and vr.id_sl_re=d.id_insed WHERE ai.tipo_soggetto=''E''
+					and  EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica  and tt.codice_part=ai.codice_part and TI.esiste_tw=''1'' ) and d.id={1}
+', 'toponimo,indirizzo,num_civico,localita,localita_estera,cap,codice_comune', NULL)
+GO --
+
+INSERT [dbo].[PanP52_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'anagrafiche_id', N'U', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'',''PERSONA'' as ''!PERSONA_TABLE?'' from anagrafiche_id ai where ai.tipo_soggetto=''P'' 
+and exists (select * from TES_INDIPENDENTE ti where ti.persona=ai.id_anagrafica and ti.codice_part=ai.codice_part	and ti.esiste_tw=''1''  ) and ai.id={1}
+', 'cognome,nome,sesso,comune_nascita,nascita_data', NULL)
+GO --
+
+
+INSERT [dbo].[PanP52_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'dati_indirizzi', N'*', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'', ''PERSONA'' as ''!PERSONA_TABLE?'' FROM anagrafiche_id ai join anagrafiche_vr vr on ai.id_anagrafica=vr.id_anagrafica 
+									and ai.codice_part=vr.codice_part and ai.prog_vr_corr=vr.prog_vr join dati_indirizzi d on d.id_anagrafica=ai.id_anagrafica and d.codice_part=ai.codice_part and vr.id_sl_re=d.id_insed 
+									WHERE ai.tipo_soggetto=''P'' and  EXISTS (SELECT * FROM tes_indipendente TI WHERE TI.persona=ai.id_anagrafica  and tt.codice_part=ai.codice_part and TI.esiste_tw=''1'' ) and d.id={1}
+', 'toponimo,indirizzo,num_civico,localita,localita_estera,cap,codice_comune', NULL)
+GO --
+
+
+
+INSERT [dbo].[PanP52_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'contatti', N'*', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'',''PERSONA'' as ''!PERSONA_TABLE?'' from contatti c join anagrafiche_id ai on ai.id_anagrafica=c.id_anagrafica	and c.codice_part=ai.codice_part and ai.tipo_soggetto=''P'' 
+				where exists (select * from tes_indipendente tt where tt.persona=ai.id_anagrafica and tt.codice_part=ai.codice_part and tt.esiste_tw=''1'' ) and c.flag_default=1  and c.id={1}
+', 'telefono,fax,cellulare ,email', NULL)
+GO --
+	
+
+
+INSERT [dbo].[PanP52_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSI', N'indipendenti', N'U', N'0', N'select  i.id_anagrafica as ''@ENTE_OID'',i.id_indipendente as ''@PERSONA_OID'',i.codice_part as ''@CODICE_PART'',''INDIPENDENTE'' as ''!INDIPENDENTE_TABLE?'' from INDIPENDENTi i where i.carica in (''1'',''5'',''6'') and exists (select * from TES_INDIPENDENTE ti where ti.persona=i.id_indipendente and ti.ente=i.id_anagrafica and i.codice_part=ti.codice_part  and ti.esiste_tw=''1''  ) and i.id={1}
+', 'carica', NULL)
+GO --
+	
+INSERT [dbo].[PanP52_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'servizi_comprati', N'U', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai join servizi_comprati sc on sc.id_cliente=ai.id_anagrafica and sc.codice_part=ai.codice_part 
+					join servizi s on s.id_servizio=sc.id_servizio WHERE s.codice=''A01000'' and  EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica and ti.codice_part=ai.codice_part  and TI.esiste_tw=''1'' ) and sc.id={1}
+', 'data_inizio_validita,data_fine_validita', NULL)
+GO --
+	
+
 
 
  
@@ -5399,7 +6443,7 @@ USE [CNAStagingForPandora]
 GO
 
 
-delete from [dbo].[PanP62_staging_dipendenze] where pacco in ('ANAGID','MdEnte','MdPers')
+delete from [dbo].[PanP62_staging_dipendenze] where pacco in ('ANAGID','MdEnte','MdPers','TESSE','TESSP','TESSI')
 go
 
 
@@ -5651,15 +6695,70 @@ VALUES ( N'MdPers', N'pensionati', N'*', N'0', N'select ai.codice_part as ''@cod
 from anagrafiche_id ai where tipo_soggetto=''P'' AND TIPO_ENTE=''P''  and (dbo.Get_SeHaServizioAgentMd( ai.codice_part, ai.id_anagrafica,''{6}'' ) >0   OR EXISTS (SELECT 1 
 FROM indipendenti I    WHERE   i.codice_part=ai.codice_part and i.id_indipendente=ai.id_anagrafica AND  dbo.Get_SeHaServizioAgentMd( i.codice_part, i.id_anagrafica,''{6}'' ) >0 ) 
 or exists (select  1 from pensionati p where p.codice_part=ai.codice_part and p.id_anagrafica=ai.id_anagrafica 
-AND dbo.Get_SeHaServizioAgentMd ( p.codice_part, p.id_anagrafica,''{6}'' ) >=0)  )  and  ai.id={1}
+AND dbo.Get_SeHaServizioAgentMd ( p.codice_part, p.id_anagrafica,''{6}'' ) >=0)  )  and    ai.id_anagrafica={3}  
 ', NULL, NULL)
 GO --
 
 
 
+INSERT [dbo].[PanP62_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'anagrafiche_vr', N'U', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai WHERE ai.tipo_soggetto=''E'' 
+and EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica and ti.codice_part=ai.codice_part  and TI.esiste_tw=''1'' ) and ai.id={1}
+', 'partita_iva,codice_fiscale,ragione_sociale,denominazione,codice_natura_giuridica,codice_ateco,numero_cciaa,data_cessazione_cciaa,data_iscrizione_cciaa,numero_iscrizione_albo,data_iscrizione_albo_aa,data_cessazione_albo_aa,data_inizio_commerciale,data_fine_commerciale,inizio_piccola_impresa,fine_piccola_impresa', NULL)
+GO --
 
 
- 
+INSERT [dbo].[PanP62_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'contatti', N'*', N'0', N'select  ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'',''ENTE'' as ''!ENTE_TABLE?''  from contatti c join anagrafiche_id ai on ai.id_anagrafica=c.id_anagrafica	and c.codice_part=ai.codice_part and ai.tipo_soggetto=''E'' 
+join tes_iscritto tt on tt.id_anagrafica=ai.id_anagrafica and tt.codice_part=ai.codice_part where c.flag_default=1 and tt.esiste_tw=''1'' and c.id={1}
+', 'telefono,fax,cellulare ,email', NULL)
+GO --
+
+
+
+INSERT [dbo].[PanP62_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'dati_indirizzi', N'*', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai join anagrafiche_vr vr on ai.id_anagrafica=vr.id_anagrafica and ai.codice_part=vr.codice_part and ai.prog_vr_corr=vr.prog_vr
+					join dati_indirizzi d on d.id_anagrafica=ai.id_anagrafica and d.codice_part=ai.codice_part and vr.id_sl_re=d.id_insed WHERE ai.tipo_soggetto=''E''
+					and  EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica  and tt.codice_part=ai.codice_part and TI.esiste_tw=''1'' ) and d.id={1}
+', 'toponimo,indirizzo,num_civico,localita,localita_estera,cap,codice_comune', NULL)
+GO --
+
+INSERT [dbo].[PanP62_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'anagrafiche_id', N'U', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'',''PERSONA'' as ''!PERSONA_TABLE?'' from anagrafiche_id ai where ai.tipo_soggetto=''P'' 
+and exists (select * from TES_INDIPENDENTE ti where ti.persona=ai.id_anagrafica and ti.codice_part=ai.codice_part	and ti.esiste_tw=''1''  ) and ai.id={1}
+', 'cognome,nome,sesso,comune_nascita,nascita_data', NULL)
+GO --
+
+
+INSERT [dbo].[PanP62_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'dati_indirizzi', N'*', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'', ''PERSONA'' as ''!PERSONA_TABLE?'' FROM anagrafiche_id ai join anagrafiche_vr vr on ai.id_anagrafica=vr.id_anagrafica 
+									and ai.codice_part=vr.codice_part and ai.prog_vr_corr=vr.prog_vr join dati_indirizzi d on d.id_anagrafica=ai.id_anagrafica and d.codice_part=ai.codice_part and vr.id_sl_re=d.id_insed 
+									WHERE ai.tipo_soggetto=''P'' and  EXISTS (SELECT * FROM tes_indipendente TI WHERE TI.persona=ai.id_anagrafica  and tt.codice_part=ai.codice_part and TI.esiste_tw=''1'' ) and d.id={1}
+', 'toponimo,indirizzo,num_civico,localita,localita_estera,cap,codice_comune', NULL)
+GO --
+
+
+
+INSERT [dbo].[PanP62_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'contatti', N'*', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'',''PERSONA'' as ''!PERSONA_TABLE?'' from contatti c join anagrafiche_id ai on ai.id_anagrafica=c.id_anagrafica	and c.codice_part=ai.codice_part and ai.tipo_soggetto=''P'' 
+				where exists (select * from tes_indipendente tt where tt.persona=ai.id_anagrafica and tt.codice_part=ai.codice_part and tt.esiste_tw=''1'' ) and c.flag_default=1  and c.id={1}
+', 'telefono,fax,cellulare ,email', NULL)
+GO --
+	
+
+
+INSERT [dbo].[PanP62_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSI', N'indipendenti', N'U', N'0', N'select  i.id_anagrafica as ''@ENTE_OID'',i.id_indipendente as ''@PERSONA_OID'',i.codice_part as ''@CODICE_PART'',''INDIPENDENTE'' as ''!INDIPENDENTE_TABLE?'' from INDIPENDENTi i where i.carica in (''1'',''5'',''6'') and exists (select * from TES_INDIPENDENTE ti where ti.persona=i.id_indipendente and ti.ente=i.id_anagrafica and i.codice_part=ti.codice_part  and ti.esiste_tw=''1''  ) and i.id={1}
+', 'carica', NULL)
+GO --
+	
+INSERT [dbo].[PanP62_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'servizi_comprati', N'U', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai join servizi_comprati sc on sc.id_cliente=ai.id_anagrafica and sc.codice_part=ai.codice_part 
+					join servizi s on s.id_servizio=sc.id_servizio WHERE s.codice=''A01000'' and  EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica and ti.codice_part=ai.codice_part  and TI.esiste_tw=''1'' ) and sc.id={1}
+', 'data_inizio_validita,data_fine_validita', NULL)
+GO --
+	
+
 
 
  
@@ -5683,7 +6782,7 @@ USE [CNAStagingForPandora]
 GO
 
 
-delete from [dbo].[PanP89_staging_dipendenze] where pacco in ('ANAGID','MdEnte','MdPers')
+delete from [dbo].[PanP89_staging_dipendenze] where pacco in ('ANAGID','MdEnte','MdPers','TESSE','TESSP','TESSI')
 go
 
 
@@ -5935,15 +7034,70 @@ VALUES ( N'MdPers', N'pensionati', N'*', N'0', N'select ai.codice_part as ''@cod
 from anagrafiche_id ai where tipo_soggetto=''P'' AND TIPO_ENTE=''P''  and (dbo.Get_SeHaServizioAgentMd( ai.codice_part, ai.id_anagrafica,''{6}'' ) >0   OR EXISTS (SELECT 1 
 FROM indipendenti I    WHERE   i.codice_part=ai.codice_part and i.id_indipendente=ai.id_anagrafica AND  dbo.Get_SeHaServizioAgentMd( i.codice_part, i.id_anagrafica,''{6}'' ) >0 ) 
 or exists (select  1 from pensionati p where p.codice_part=ai.codice_part and p.id_anagrafica=ai.id_anagrafica 
-AND dbo.Get_SeHaServizioAgentMd ( p.codice_part, p.id_anagrafica,''{6}'' ) >=0)  )  and  ai.id={1}
+AND dbo.Get_SeHaServizioAgentMd ( p.codice_part, p.id_anagrafica,''{6}'' ) >=0)  )  and    ai.id_anagrafica={3}  
 ', NULL, NULL)
 GO --
 
 
 
+INSERT [dbo].[PanP89_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'anagrafiche_vr', N'U', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai WHERE ai.tipo_soggetto=''E'' 
+and EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica and ti.codice_part=ai.codice_part  and TI.esiste_tw=''1'' ) and ai.id={1}
+', 'partita_iva,codice_fiscale,ragione_sociale,denominazione,codice_natura_giuridica,codice_ateco,numero_cciaa,data_cessazione_cciaa,data_iscrizione_cciaa,numero_iscrizione_albo,data_iscrizione_albo_aa,data_cessazione_albo_aa,data_inizio_commerciale,data_fine_commerciale,inizio_piccola_impresa,fine_piccola_impresa', NULL)
+GO --
 
 
- 
+INSERT [dbo].[PanP89_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'contatti', N'*', N'0', N'select  ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'',''ENTE'' as ''!ENTE_TABLE?''  from contatti c join anagrafiche_id ai on ai.id_anagrafica=c.id_anagrafica	and c.codice_part=ai.codice_part and ai.tipo_soggetto=''E'' 
+join tes_iscritto tt on tt.id_anagrafica=ai.id_anagrafica and tt.codice_part=ai.codice_part where c.flag_default=1 and tt.esiste_tw=''1'' and c.id={1}
+', 'telefono,fax,cellulare ,email', NULL)
+GO --
+
+
+
+INSERT [dbo].[PanP89_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'dati_indirizzi', N'*', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai join anagrafiche_vr vr on ai.id_anagrafica=vr.id_anagrafica and ai.codice_part=vr.codice_part and ai.prog_vr_corr=vr.prog_vr
+					join dati_indirizzi d on d.id_anagrafica=ai.id_anagrafica and d.codice_part=ai.codice_part and vr.id_sl_re=d.id_insed WHERE ai.tipo_soggetto=''E''
+					and  EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica  and tt.codice_part=ai.codice_part and TI.esiste_tw=''1'' ) and d.id={1}
+', 'toponimo,indirizzo,num_civico,localita,localita_estera,cap,codice_comune', NULL)
+GO --
+
+INSERT [dbo].[PanP89_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'anagrafiche_id', N'U', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'',''PERSONA'' as ''!PERSONA_TABLE?'' from anagrafiche_id ai where ai.tipo_soggetto=''P'' 
+and exists (select * from TES_INDIPENDENTE ti where ti.persona=ai.id_anagrafica and ti.codice_part=ai.codice_part	and ti.esiste_tw=''1''  ) and ai.id={1}
+', 'cognome,nome,sesso,comune_nascita,nascita_data', NULL)
+GO --
+
+
+INSERT [dbo].[PanP89_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'dati_indirizzi', N'*', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'', ''PERSONA'' as ''!PERSONA_TABLE?'' FROM anagrafiche_id ai join anagrafiche_vr vr on ai.id_anagrafica=vr.id_anagrafica 
+									and ai.codice_part=vr.codice_part and ai.prog_vr_corr=vr.prog_vr join dati_indirizzi d on d.id_anagrafica=ai.id_anagrafica and d.codice_part=ai.codice_part and vr.id_sl_re=d.id_insed 
+									WHERE ai.tipo_soggetto=''P'' and  EXISTS (SELECT * FROM tes_indipendente TI WHERE TI.persona=ai.id_anagrafica  and tt.codice_part=ai.codice_part and TI.esiste_tw=''1'' ) and d.id={1}
+', 'toponimo,indirizzo,num_civico,localita,localita_estera,cap,codice_comune', NULL)
+GO --
+
+
+
+INSERT [dbo].[PanP89_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'contatti', N'*', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'',''PERSONA'' as ''!PERSONA_TABLE?'' from contatti c join anagrafiche_id ai on ai.id_anagrafica=c.id_anagrafica	and c.codice_part=ai.codice_part and ai.tipo_soggetto=''P'' 
+				where exists (select * from tes_indipendente tt where tt.persona=ai.id_anagrafica and tt.codice_part=ai.codice_part and tt.esiste_tw=''1'' ) and c.flag_default=1  and c.id={1}
+', 'telefono,fax,cellulare ,email', NULL)
+GO --
+	
+
+
+INSERT [dbo].[PanP89_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSI', N'indipendenti', N'U', N'0', N'select  i.id_anagrafica as ''@ENTE_OID'',i.id_indipendente as ''@PERSONA_OID'',i.codice_part as ''@CODICE_PART'',''INDIPENDENTE'' as ''!INDIPENDENTE_TABLE?'' from INDIPENDENTi i where i.carica in (''1'',''5'',''6'') and exists (select * from TES_INDIPENDENTE ti where ti.persona=i.id_indipendente and ti.ente=i.id_anagrafica and i.codice_part=ti.codice_part  and ti.esiste_tw=''1''  ) and i.id={1}
+', 'carica', NULL)
+GO --
+	
+INSERT [dbo].[PanP89_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'servizi_comprati', N'U', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai join servizi_comprati sc on sc.id_cliente=ai.id_anagrafica and sc.codice_part=ai.codice_part 
+					join servizi s on s.id_servizio=sc.id_servizio WHERE s.codice=''A01000'' and  EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica and ti.codice_part=ai.codice_part  and TI.esiste_tw=''1'' ) and sc.id={1}
+', 'data_inizio_validita,data_fine_validita', NULL)
+GO --
+	
+
 
 
  
@@ -5967,7 +7121,7 @@ USE [CNAStagingForPandora]
 GO
 
 
-delete from [dbo].[PanP47_staging_dipendenze] where pacco in ('ANAGID','MdEnte','MdPers')
+delete from [dbo].[PanP47_staging_dipendenze] where pacco in ('ANAGID','MdEnte','MdPers','TESSE','TESSP','TESSI')
 go
 
 
@@ -6219,15 +7373,70 @@ VALUES ( N'MdPers', N'pensionati', N'*', N'0', N'select ai.codice_part as ''@cod
 from anagrafiche_id ai where tipo_soggetto=''P'' AND TIPO_ENTE=''P''  and (dbo.Get_SeHaServizioAgentMd( ai.codice_part, ai.id_anagrafica,''{6}'' ) >0   OR EXISTS (SELECT 1 
 FROM indipendenti I    WHERE   i.codice_part=ai.codice_part and i.id_indipendente=ai.id_anagrafica AND  dbo.Get_SeHaServizioAgentMd( i.codice_part, i.id_anagrafica,''{6}'' ) >0 ) 
 or exists (select  1 from pensionati p where p.codice_part=ai.codice_part and p.id_anagrafica=ai.id_anagrafica 
-AND dbo.Get_SeHaServizioAgentMd ( p.codice_part, p.id_anagrafica,''{6}'' ) >=0)  )  and  ai.id={1}
+AND dbo.Get_SeHaServizioAgentMd ( p.codice_part, p.id_anagrafica,''{6}'' ) >=0)  )  and    ai.id_anagrafica={3}  
 ', NULL, NULL)
 GO --
 
 
 
+INSERT [dbo].[PanP47_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'anagrafiche_vr', N'U', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai WHERE ai.tipo_soggetto=''E'' 
+and EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica and ti.codice_part=ai.codice_part  and TI.esiste_tw=''1'' ) and ai.id={1}
+', 'partita_iva,codice_fiscale,ragione_sociale,denominazione,codice_natura_giuridica,codice_ateco,numero_cciaa,data_cessazione_cciaa,data_iscrizione_cciaa,numero_iscrizione_albo,data_iscrizione_albo_aa,data_cessazione_albo_aa,data_inizio_commerciale,data_fine_commerciale,inizio_piccola_impresa,fine_piccola_impresa', NULL)
+GO --
 
 
- 
+INSERT [dbo].[PanP47_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'contatti', N'*', N'0', N'select  ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'',''ENTE'' as ''!ENTE_TABLE?''  from contatti c join anagrafiche_id ai on ai.id_anagrafica=c.id_anagrafica	and c.codice_part=ai.codice_part and ai.tipo_soggetto=''E'' 
+join tes_iscritto tt on tt.id_anagrafica=ai.id_anagrafica and tt.codice_part=ai.codice_part where c.flag_default=1 and tt.esiste_tw=''1'' and c.id={1}
+', 'telefono,fax,cellulare ,email', NULL)
+GO --
+
+
+
+INSERT [dbo].[PanP47_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'dati_indirizzi', N'*', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai join anagrafiche_vr vr on ai.id_anagrafica=vr.id_anagrafica and ai.codice_part=vr.codice_part and ai.prog_vr_corr=vr.prog_vr
+					join dati_indirizzi d on d.id_anagrafica=ai.id_anagrafica and d.codice_part=ai.codice_part and vr.id_sl_re=d.id_insed WHERE ai.tipo_soggetto=''E''
+					and  EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica  and tt.codice_part=ai.codice_part and TI.esiste_tw=''1'' ) and d.id={1}
+', 'toponimo,indirizzo,num_civico,localita,localita_estera,cap,codice_comune', NULL)
+GO --
+
+INSERT [dbo].[PanP47_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'anagrafiche_id', N'U', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'',''PERSONA'' as ''!PERSONA_TABLE?'' from anagrafiche_id ai where ai.tipo_soggetto=''P'' 
+and exists (select * from TES_INDIPENDENTE ti where ti.persona=ai.id_anagrafica and ti.codice_part=ai.codice_part	and ti.esiste_tw=''1''  ) and ai.id={1}
+', 'cognome,nome,sesso,comune_nascita,nascita_data', NULL)
+GO --
+
+
+INSERT [dbo].[PanP47_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'dati_indirizzi', N'*', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'', ''PERSONA'' as ''!PERSONA_TABLE?'' FROM anagrafiche_id ai join anagrafiche_vr vr on ai.id_anagrafica=vr.id_anagrafica 
+									and ai.codice_part=vr.codice_part and ai.prog_vr_corr=vr.prog_vr join dati_indirizzi d on d.id_anagrafica=ai.id_anagrafica and d.codice_part=ai.codice_part and vr.id_sl_re=d.id_insed 
+									WHERE ai.tipo_soggetto=''P'' and  EXISTS (SELECT * FROM tes_indipendente TI WHERE TI.persona=ai.id_anagrafica  and tt.codice_part=ai.codice_part and TI.esiste_tw=''1'' ) and d.id={1}
+', 'toponimo,indirizzo,num_civico,localita,localita_estera,cap,codice_comune', NULL)
+GO --
+
+
+
+INSERT [dbo].[PanP47_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'contatti', N'*', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'',''PERSONA'' as ''!PERSONA_TABLE?'' from contatti c join anagrafiche_id ai on ai.id_anagrafica=c.id_anagrafica	and c.codice_part=ai.codice_part and ai.tipo_soggetto=''P'' 
+				where exists (select * from tes_indipendente tt where tt.persona=ai.id_anagrafica and tt.codice_part=ai.codice_part and tt.esiste_tw=''1'' ) and c.flag_default=1  and c.id={1}
+', 'telefono,fax,cellulare ,email', NULL)
+GO --
+	
+
+
+INSERT [dbo].[PanP47_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSI', N'indipendenti', N'U', N'0', N'select  i.id_anagrafica as ''@ENTE_OID'',i.id_indipendente as ''@PERSONA_OID'',i.codice_part as ''@CODICE_PART'',''INDIPENDENTE'' as ''!INDIPENDENTE_TABLE?'' from INDIPENDENTi i where i.carica in (''1'',''5'',''6'') and exists (select * from TES_INDIPENDENTE ti where ti.persona=i.id_indipendente and ti.ente=i.id_anagrafica and i.codice_part=ti.codice_part  and ti.esiste_tw=''1''  ) and i.id={1}
+', 'carica', NULL)
+GO --
+	
+INSERT [dbo].[PanP47_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'servizi_comprati', N'U', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai join servizi_comprati sc on sc.id_cliente=ai.id_anagrafica and sc.codice_part=ai.codice_part 
+					join servizi s on s.id_servizio=sc.id_servizio WHERE s.codice=''A01000'' and  EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica and ti.codice_part=ai.codice_part  and TI.esiste_tw=''1'' ) and sc.id={1}
+', 'data_inizio_validita,data_fine_validita', NULL)
+GO --
+	
+
 
 
  
@@ -6251,7 +7460,7 @@ USE [CNAStagingForPandora]
 GO
 
 
-delete from [dbo].[PanP72_staging_dipendenze] where pacco in ('ANAGID','MdEnte','MdPers')
+delete from [dbo].[PanP72_staging_dipendenze] where pacco in ('ANAGID','MdEnte','MdPers','TESSE','TESSP','TESSI')
 go
 
 
@@ -6503,15 +7712,70 @@ VALUES ( N'MdPers', N'pensionati', N'*', N'0', N'select ai.codice_part as ''@cod
 from anagrafiche_id ai where tipo_soggetto=''P'' AND TIPO_ENTE=''P''  and (dbo.Get_SeHaServizioAgentMd( ai.codice_part, ai.id_anagrafica,''{6}'' ) >0   OR EXISTS (SELECT 1 
 FROM indipendenti I    WHERE   i.codice_part=ai.codice_part and i.id_indipendente=ai.id_anagrafica AND  dbo.Get_SeHaServizioAgentMd( i.codice_part, i.id_anagrafica,''{6}'' ) >0 ) 
 or exists (select  1 from pensionati p where p.codice_part=ai.codice_part and p.id_anagrafica=ai.id_anagrafica 
-AND dbo.Get_SeHaServizioAgentMd ( p.codice_part, p.id_anagrafica,''{6}'' ) >=0)  )  and  ai.id={1}
+AND dbo.Get_SeHaServizioAgentMd ( p.codice_part, p.id_anagrafica,''{6}'' ) >=0)  )  and    ai.id_anagrafica={3}  
 ', NULL, NULL)
 GO --
 
 
 
+INSERT [dbo].[PanP72_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'anagrafiche_vr', N'U', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai WHERE ai.tipo_soggetto=''E'' 
+and EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica and ti.codice_part=ai.codice_part  and TI.esiste_tw=''1'' ) and ai.id={1}
+', 'partita_iva,codice_fiscale,ragione_sociale,denominazione,codice_natura_giuridica,codice_ateco,numero_cciaa,data_cessazione_cciaa,data_iscrizione_cciaa,numero_iscrizione_albo,data_iscrizione_albo_aa,data_cessazione_albo_aa,data_inizio_commerciale,data_fine_commerciale,inizio_piccola_impresa,fine_piccola_impresa', NULL)
+GO --
 
 
- 
+INSERT [dbo].[PanP72_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'contatti', N'*', N'0', N'select  ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'',''ENTE'' as ''!ENTE_TABLE?''  from contatti c join anagrafiche_id ai on ai.id_anagrafica=c.id_anagrafica	and c.codice_part=ai.codice_part and ai.tipo_soggetto=''E'' 
+join tes_iscritto tt on tt.id_anagrafica=ai.id_anagrafica and tt.codice_part=ai.codice_part where c.flag_default=1 and tt.esiste_tw=''1'' and c.id={1}
+', 'telefono,fax,cellulare ,email', NULL)
+GO --
+
+
+
+INSERT [dbo].[PanP72_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'dati_indirizzi', N'*', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai join anagrafiche_vr vr on ai.id_anagrafica=vr.id_anagrafica and ai.codice_part=vr.codice_part and ai.prog_vr_corr=vr.prog_vr
+					join dati_indirizzi d on d.id_anagrafica=ai.id_anagrafica and d.codice_part=ai.codice_part and vr.id_sl_re=d.id_insed WHERE ai.tipo_soggetto=''E''
+					and  EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica  and tt.codice_part=ai.codice_part and TI.esiste_tw=''1'' ) and d.id={1}
+', 'toponimo,indirizzo,num_civico,localita,localita_estera,cap,codice_comune', NULL)
+GO --
+
+INSERT [dbo].[PanP72_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'anagrafiche_id', N'U', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'',''PERSONA'' as ''!PERSONA_TABLE?'' from anagrafiche_id ai where ai.tipo_soggetto=''P'' 
+and exists (select * from TES_INDIPENDENTE ti where ti.persona=ai.id_anagrafica and ti.codice_part=ai.codice_part	and ti.esiste_tw=''1''  ) and ai.id={1}
+', 'cognome,nome,sesso,comune_nascita,nascita_data', NULL)
+GO --
+
+
+INSERT [dbo].[PanP72_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'dati_indirizzi', N'*', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'', ''PERSONA'' as ''!PERSONA_TABLE?'' FROM anagrafiche_id ai join anagrafiche_vr vr on ai.id_anagrafica=vr.id_anagrafica 
+									and ai.codice_part=vr.codice_part and ai.prog_vr_corr=vr.prog_vr join dati_indirizzi d on d.id_anagrafica=ai.id_anagrafica and d.codice_part=ai.codice_part and vr.id_sl_re=d.id_insed 
+									WHERE ai.tipo_soggetto=''P'' and  EXISTS (SELECT * FROM tes_indipendente TI WHERE TI.persona=ai.id_anagrafica  and tt.codice_part=ai.codice_part and TI.esiste_tw=''1'' ) and d.id={1}
+', 'toponimo,indirizzo,num_civico,localita,localita_estera,cap,codice_comune', NULL)
+GO --
+
+
+
+INSERT [dbo].[PanP72_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'contatti', N'*', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'',''PERSONA'' as ''!PERSONA_TABLE?'' from contatti c join anagrafiche_id ai on ai.id_anagrafica=c.id_anagrafica	and c.codice_part=ai.codice_part and ai.tipo_soggetto=''P'' 
+				where exists (select * from tes_indipendente tt where tt.persona=ai.id_anagrafica and tt.codice_part=ai.codice_part and tt.esiste_tw=''1'' ) and c.flag_default=1  and c.id={1}
+', 'telefono,fax,cellulare ,email', NULL)
+GO --
+	
+
+
+INSERT [dbo].[PanP72_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSI', N'indipendenti', N'U', N'0', N'select  i.id_anagrafica as ''@ENTE_OID'',i.id_indipendente as ''@PERSONA_OID'',i.codice_part as ''@CODICE_PART'',''INDIPENDENTE'' as ''!INDIPENDENTE_TABLE?'' from INDIPENDENTi i where i.carica in (''1'',''5'',''6'') and exists (select * from TES_INDIPENDENTE ti where ti.persona=i.id_indipendente and ti.ente=i.id_anagrafica and i.codice_part=ti.codice_part  and ti.esiste_tw=''1''  ) and i.id={1}
+', 'carica', NULL)
+GO --
+	
+INSERT [dbo].[PanP72_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'servizi_comprati', N'U', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai join servizi_comprati sc on sc.id_cliente=ai.id_anagrafica and sc.codice_part=ai.codice_part 
+					join servizi s on s.id_servizio=sc.id_servizio WHERE s.codice=''A01000'' and  EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica and ti.codice_part=ai.codice_part  and TI.esiste_tw=''1'' ) and sc.id={1}
+', 'data_inizio_validita,data_fine_validita', NULL)
+GO --
+	
+
 
 
  
@@ -6535,7 +7799,7 @@ USE [CNAStagingForPandora]
 GO
 
 
-delete from [dbo].[PanP48_staging_dipendenze] where pacco in ('ANAGID','MdEnte','MdPers')
+delete from [dbo].[PanP48_staging_dipendenze] where pacco in ('ANAGID','MdEnte','MdPers','TESSE','TESSP','TESSI')
 go
 
 
@@ -6787,15 +8051,70 @@ VALUES ( N'MdPers', N'pensionati', N'*', N'0', N'select ai.codice_part as ''@cod
 from anagrafiche_id ai where tipo_soggetto=''P'' AND TIPO_ENTE=''P''  and (dbo.Get_SeHaServizioAgentMd( ai.codice_part, ai.id_anagrafica,''{6}'' ) >0   OR EXISTS (SELECT 1 
 FROM indipendenti I    WHERE   i.codice_part=ai.codice_part and i.id_indipendente=ai.id_anagrafica AND  dbo.Get_SeHaServizioAgentMd( i.codice_part, i.id_anagrafica,''{6}'' ) >0 ) 
 or exists (select  1 from pensionati p where p.codice_part=ai.codice_part and p.id_anagrafica=ai.id_anagrafica 
-AND dbo.Get_SeHaServizioAgentMd ( p.codice_part, p.id_anagrafica,''{6}'' ) >=0)  )  and  ai.id={1}
+AND dbo.Get_SeHaServizioAgentMd ( p.codice_part, p.id_anagrafica,''{6}'' ) >=0)  )  and    ai.id_anagrafica={3}  
 ', NULL, NULL)
 GO --
 
 
 
+INSERT [dbo].[PanP48_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'anagrafiche_vr', N'U', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai WHERE ai.tipo_soggetto=''E'' 
+and EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica and ti.codice_part=ai.codice_part  and TI.esiste_tw=''1'' ) and ai.id={1}
+', 'partita_iva,codice_fiscale,ragione_sociale,denominazione,codice_natura_giuridica,codice_ateco,numero_cciaa,data_cessazione_cciaa,data_iscrizione_cciaa,numero_iscrizione_albo,data_iscrizione_albo_aa,data_cessazione_albo_aa,data_inizio_commerciale,data_fine_commerciale,inizio_piccola_impresa,fine_piccola_impresa', NULL)
+GO --
 
 
- 
+INSERT [dbo].[PanP48_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'contatti', N'*', N'0', N'select  ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'',''ENTE'' as ''!ENTE_TABLE?''  from contatti c join anagrafiche_id ai on ai.id_anagrafica=c.id_anagrafica	and c.codice_part=ai.codice_part and ai.tipo_soggetto=''E'' 
+join tes_iscritto tt on tt.id_anagrafica=ai.id_anagrafica and tt.codice_part=ai.codice_part where c.flag_default=1 and tt.esiste_tw=''1'' and c.id={1}
+', 'telefono,fax,cellulare ,email', NULL)
+GO --
+
+
+
+INSERT [dbo].[PanP48_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'dati_indirizzi', N'*', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai join anagrafiche_vr vr on ai.id_anagrafica=vr.id_anagrafica and ai.codice_part=vr.codice_part and ai.prog_vr_corr=vr.prog_vr
+					join dati_indirizzi d on d.id_anagrafica=ai.id_anagrafica and d.codice_part=ai.codice_part and vr.id_sl_re=d.id_insed WHERE ai.tipo_soggetto=''E''
+					and  EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica  and tt.codice_part=ai.codice_part and TI.esiste_tw=''1'' ) and d.id={1}
+', 'toponimo,indirizzo,num_civico,localita,localita_estera,cap,codice_comune', NULL)
+GO --
+
+INSERT [dbo].[PanP48_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'anagrafiche_id', N'U', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'',''PERSONA'' as ''!PERSONA_TABLE?'' from anagrafiche_id ai where ai.tipo_soggetto=''P'' 
+and exists (select * from TES_INDIPENDENTE ti where ti.persona=ai.id_anagrafica and ti.codice_part=ai.codice_part	and ti.esiste_tw=''1''  ) and ai.id={1}
+', 'cognome,nome,sesso,comune_nascita,nascita_data', NULL)
+GO --
+
+
+INSERT [dbo].[PanP48_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'dati_indirizzi', N'*', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'', ''PERSONA'' as ''!PERSONA_TABLE?'' FROM anagrafiche_id ai join anagrafiche_vr vr on ai.id_anagrafica=vr.id_anagrafica 
+									and ai.codice_part=vr.codice_part and ai.prog_vr_corr=vr.prog_vr join dati_indirizzi d on d.id_anagrafica=ai.id_anagrafica and d.codice_part=ai.codice_part and vr.id_sl_re=d.id_insed 
+									WHERE ai.tipo_soggetto=''P'' and  EXISTS (SELECT * FROM tes_indipendente TI WHERE TI.persona=ai.id_anagrafica  and tt.codice_part=ai.codice_part and TI.esiste_tw=''1'' ) and d.id={1}
+', 'toponimo,indirizzo,num_civico,localita,localita_estera,cap,codice_comune', NULL)
+GO --
+
+
+
+INSERT [dbo].[PanP48_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'contatti', N'*', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'',''PERSONA'' as ''!PERSONA_TABLE?'' from contatti c join anagrafiche_id ai on ai.id_anagrafica=c.id_anagrafica	and c.codice_part=ai.codice_part and ai.tipo_soggetto=''P'' 
+				where exists (select * from tes_indipendente tt where tt.persona=ai.id_anagrafica and tt.codice_part=ai.codice_part and tt.esiste_tw=''1'' ) and c.flag_default=1  and c.id={1}
+', 'telefono,fax,cellulare ,email', NULL)
+GO --
+	
+
+
+INSERT [dbo].[PanP48_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSI', N'indipendenti', N'U', N'0', N'select  i.id_anagrafica as ''@ENTE_OID'',i.id_indipendente as ''@PERSONA_OID'',i.codice_part as ''@CODICE_PART'',''INDIPENDENTE'' as ''!INDIPENDENTE_TABLE?'' from INDIPENDENTi i where i.carica in (''1'',''5'',''6'') and exists (select * from TES_INDIPENDENTE ti where ti.persona=i.id_indipendente and ti.ente=i.id_anagrafica and i.codice_part=ti.codice_part  and ti.esiste_tw=''1''  ) and i.id={1}
+', 'carica', NULL)
+GO --
+	
+INSERT [dbo].[PanP48_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'servizi_comprati', N'U', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai join servizi_comprati sc on sc.id_cliente=ai.id_anagrafica and sc.codice_part=ai.codice_part 
+					join servizi s on s.id_servizio=sc.id_servizio WHERE s.codice=''A01000'' and  EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica and ti.codice_part=ai.codice_part  and TI.esiste_tw=''1'' ) and sc.id={1}
+', 'data_inizio_validita,data_fine_validita', NULL)
+GO --
+	
+
 
 
  
@@ -6819,7 +8138,7 @@ USE [CNAStagingForPandora]
 GO
 
 
-delete from [dbo].[PanP45_staging_dipendenze] where pacco in ('ANAGID','MdEnte','MdPers')
+delete from [dbo].[PanP45_staging_dipendenze] where pacco in ('ANAGID','MdEnte','MdPers','TESSE','TESSP','TESSI')
 go
 
 
@@ -7071,15 +8390,70 @@ VALUES ( N'MdPers', N'pensionati', N'*', N'0', N'select ai.codice_part as ''@cod
 from anagrafiche_id ai where tipo_soggetto=''P'' AND TIPO_ENTE=''P''  and (dbo.Get_SeHaServizioAgentMd( ai.codice_part, ai.id_anagrafica,''{6}'' ) >0   OR EXISTS (SELECT 1 
 FROM indipendenti I    WHERE   i.codice_part=ai.codice_part and i.id_indipendente=ai.id_anagrafica AND  dbo.Get_SeHaServizioAgentMd( i.codice_part, i.id_anagrafica,''{6}'' ) >0 ) 
 or exists (select  1 from pensionati p where p.codice_part=ai.codice_part and p.id_anagrafica=ai.id_anagrafica 
-AND dbo.Get_SeHaServizioAgentMd ( p.codice_part, p.id_anagrafica,''{6}'' ) >=0)  )  and  ai.id={1}
+AND dbo.Get_SeHaServizioAgentMd ( p.codice_part, p.id_anagrafica,''{6}'' ) >=0)  )  and    ai.id_anagrafica={3}  
 ', NULL, NULL)
 GO --
 
 
 
+INSERT [dbo].[PanP45_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'anagrafiche_vr', N'U', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai WHERE ai.tipo_soggetto=''E'' 
+and EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica and ti.codice_part=ai.codice_part  and TI.esiste_tw=''1'' ) and ai.id={1}
+', 'partita_iva,codice_fiscale,ragione_sociale,denominazione,codice_natura_giuridica,codice_ateco,numero_cciaa,data_cessazione_cciaa,data_iscrizione_cciaa,numero_iscrizione_albo,data_iscrizione_albo_aa,data_cessazione_albo_aa,data_inizio_commerciale,data_fine_commerciale,inizio_piccola_impresa,fine_piccola_impresa', NULL)
+GO --
 
 
- 
+INSERT [dbo].[PanP45_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'contatti', N'*', N'0', N'select  ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'',''ENTE'' as ''!ENTE_TABLE?''  from contatti c join anagrafiche_id ai on ai.id_anagrafica=c.id_anagrafica	and c.codice_part=ai.codice_part and ai.tipo_soggetto=''E'' 
+join tes_iscritto tt on tt.id_anagrafica=ai.id_anagrafica and tt.codice_part=ai.codice_part where c.flag_default=1 and tt.esiste_tw=''1'' and c.id={1}
+', 'telefono,fax,cellulare ,email', NULL)
+GO --
+
+
+
+INSERT [dbo].[PanP45_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'dati_indirizzi', N'*', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai join anagrafiche_vr vr on ai.id_anagrafica=vr.id_anagrafica and ai.codice_part=vr.codice_part and ai.prog_vr_corr=vr.prog_vr
+					join dati_indirizzi d on d.id_anagrafica=ai.id_anagrafica and d.codice_part=ai.codice_part and vr.id_sl_re=d.id_insed WHERE ai.tipo_soggetto=''E''
+					and  EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica  and tt.codice_part=ai.codice_part and TI.esiste_tw=''1'' ) and d.id={1}
+', 'toponimo,indirizzo,num_civico,localita,localita_estera,cap,codice_comune', NULL)
+GO --
+
+INSERT [dbo].[PanP45_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'anagrafiche_id', N'U', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'',''PERSONA'' as ''!PERSONA_TABLE?'' from anagrafiche_id ai where ai.tipo_soggetto=''P'' 
+and exists (select * from TES_INDIPENDENTE ti where ti.persona=ai.id_anagrafica and ti.codice_part=ai.codice_part	and ti.esiste_tw=''1''  ) and ai.id={1}
+', 'cognome,nome,sesso,comune_nascita,nascita_data', NULL)
+GO --
+
+
+INSERT [dbo].[PanP45_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'dati_indirizzi', N'*', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'', ''PERSONA'' as ''!PERSONA_TABLE?'' FROM anagrafiche_id ai join anagrafiche_vr vr on ai.id_anagrafica=vr.id_anagrafica 
+									and ai.codice_part=vr.codice_part and ai.prog_vr_corr=vr.prog_vr join dati_indirizzi d on d.id_anagrafica=ai.id_anagrafica and d.codice_part=ai.codice_part and vr.id_sl_re=d.id_insed 
+									WHERE ai.tipo_soggetto=''P'' and  EXISTS (SELECT * FROM tes_indipendente TI WHERE TI.persona=ai.id_anagrafica  and tt.codice_part=ai.codice_part and TI.esiste_tw=''1'' ) and d.id={1}
+', 'toponimo,indirizzo,num_civico,localita,localita_estera,cap,codice_comune', NULL)
+GO --
+
+
+
+INSERT [dbo].[PanP45_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'contatti', N'*', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'',''PERSONA'' as ''!PERSONA_TABLE?'' from contatti c join anagrafiche_id ai on ai.id_anagrafica=c.id_anagrafica	and c.codice_part=ai.codice_part and ai.tipo_soggetto=''P'' 
+				where exists (select * from tes_indipendente tt where tt.persona=ai.id_anagrafica and tt.codice_part=ai.codice_part and tt.esiste_tw=''1'' ) and c.flag_default=1  and c.id={1}
+', 'telefono,fax,cellulare ,email', NULL)
+GO --
+	
+
+
+INSERT [dbo].[PanP45_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSI', N'indipendenti', N'U', N'0', N'select  i.id_anagrafica as ''@ENTE_OID'',i.id_indipendente as ''@PERSONA_OID'',i.codice_part as ''@CODICE_PART'',''INDIPENDENTE'' as ''!INDIPENDENTE_TABLE?'' from INDIPENDENTi i where i.carica in (''1'',''5'',''6'') and exists (select * from TES_INDIPENDENTE ti where ti.persona=i.id_indipendente and ti.ente=i.id_anagrafica and i.codice_part=ti.codice_part  and ti.esiste_tw=''1''  ) and i.id={1}
+', 'carica', NULL)
+GO --
+	
+INSERT [dbo].[PanP45_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'servizi_comprati', N'U', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai join servizi_comprati sc on sc.id_cliente=ai.id_anagrafica and sc.codice_part=ai.codice_part 
+					join servizi s on s.id_servizio=sc.id_servizio WHERE s.codice=''A01000'' and  EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica and ti.codice_part=ai.codice_part  and TI.esiste_tw=''1'' ) and sc.id={1}
+', 'data_inizio_validita,data_fine_validita', NULL)
+GO --
+	
+
 
 
  
@@ -7103,7 +8477,7 @@ USE [CNAStagingForPandora]
 GO
 
 
-delete from [dbo].[PanP49_staging_dipendenze] where pacco in ('ANAGID','MdEnte','MdPers')
+delete from [dbo].[PanP49_staging_dipendenze] where pacco in ('ANAGID','MdEnte','MdPers','TESSE','TESSP','TESSI')
 go
 
 
@@ -7355,15 +8729,70 @@ VALUES ( N'MdPers', N'pensionati', N'*', N'0', N'select ai.codice_part as ''@cod
 from anagrafiche_id ai where tipo_soggetto=''P'' AND TIPO_ENTE=''P''  and (dbo.Get_SeHaServizioAgentMd( ai.codice_part, ai.id_anagrafica,''{6}'' ) >0   OR EXISTS (SELECT 1 
 FROM indipendenti I    WHERE   i.codice_part=ai.codice_part and i.id_indipendente=ai.id_anagrafica AND  dbo.Get_SeHaServizioAgentMd( i.codice_part, i.id_anagrafica,''{6}'' ) >0 ) 
 or exists (select  1 from pensionati p where p.codice_part=ai.codice_part and p.id_anagrafica=ai.id_anagrafica 
-AND dbo.Get_SeHaServizioAgentMd ( p.codice_part, p.id_anagrafica,''{6}'' ) >=0)  )  and  ai.id={1}
+AND dbo.Get_SeHaServizioAgentMd ( p.codice_part, p.id_anagrafica,''{6}'' ) >=0)  )  and    ai.id_anagrafica={3}  
 ', NULL, NULL)
 GO --
 
 
 
+INSERT [dbo].[PanP49_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'anagrafiche_vr', N'U', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai WHERE ai.tipo_soggetto=''E'' 
+and EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica and ti.codice_part=ai.codice_part  and TI.esiste_tw=''1'' ) and ai.id={1}
+', 'partita_iva,codice_fiscale,ragione_sociale,denominazione,codice_natura_giuridica,codice_ateco,numero_cciaa,data_cessazione_cciaa,data_iscrizione_cciaa,numero_iscrizione_albo,data_iscrizione_albo_aa,data_cessazione_albo_aa,data_inizio_commerciale,data_fine_commerciale,inizio_piccola_impresa,fine_piccola_impresa', NULL)
+GO --
 
 
- 
+INSERT [dbo].[PanP49_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'contatti', N'*', N'0', N'select  ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'',''ENTE'' as ''!ENTE_TABLE?''  from contatti c join anagrafiche_id ai on ai.id_anagrafica=c.id_anagrafica	and c.codice_part=ai.codice_part and ai.tipo_soggetto=''E'' 
+join tes_iscritto tt on tt.id_anagrafica=ai.id_anagrafica and tt.codice_part=ai.codice_part where c.flag_default=1 and tt.esiste_tw=''1'' and c.id={1}
+', 'telefono,fax,cellulare ,email', NULL)
+GO --
+
+
+
+INSERT [dbo].[PanP49_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'dati_indirizzi', N'*', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai join anagrafiche_vr vr on ai.id_anagrafica=vr.id_anagrafica and ai.codice_part=vr.codice_part and ai.prog_vr_corr=vr.prog_vr
+					join dati_indirizzi d on d.id_anagrafica=ai.id_anagrafica and d.codice_part=ai.codice_part and vr.id_sl_re=d.id_insed WHERE ai.tipo_soggetto=''E''
+					and  EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica  and tt.codice_part=ai.codice_part and TI.esiste_tw=''1'' ) and d.id={1}
+', 'toponimo,indirizzo,num_civico,localita,localita_estera,cap,codice_comune', NULL)
+GO --
+
+INSERT [dbo].[PanP49_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'anagrafiche_id', N'U', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'',''PERSONA'' as ''!PERSONA_TABLE?'' from anagrafiche_id ai where ai.tipo_soggetto=''P'' 
+and exists (select * from TES_INDIPENDENTE ti where ti.persona=ai.id_anagrafica and ti.codice_part=ai.codice_part	and ti.esiste_tw=''1''  ) and ai.id={1}
+', 'cognome,nome,sesso,comune_nascita,nascita_data', NULL)
+GO --
+
+
+INSERT [dbo].[PanP49_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'dati_indirizzi', N'*', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'', ''PERSONA'' as ''!PERSONA_TABLE?'' FROM anagrafiche_id ai join anagrafiche_vr vr on ai.id_anagrafica=vr.id_anagrafica 
+									and ai.codice_part=vr.codice_part and ai.prog_vr_corr=vr.prog_vr join dati_indirizzi d on d.id_anagrafica=ai.id_anagrafica and d.codice_part=ai.codice_part and vr.id_sl_re=d.id_insed 
+									WHERE ai.tipo_soggetto=''P'' and  EXISTS (SELECT * FROM tes_indipendente TI WHERE TI.persona=ai.id_anagrafica  and tt.codice_part=ai.codice_part and TI.esiste_tw=''1'' ) and d.id={1}
+', 'toponimo,indirizzo,num_civico,localita,localita_estera,cap,codice_comune', NULL)
+GO --
+
+
+
+INSERT [dbo].[PanP49_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'contatti', N'*', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'',''PERSONA'' as ''!PERSONA_TABLE?'' from contatti c join anagrafiche_id ai on ai.id_anagrafica=c.id_anagrafica	and c.codice_part=ai.codice_part and ai.tipo_soggetto=''P'' 
+				where exists (select * from tes_indipendente tt where tt.persona=ai.id_anagrafica and tt.codice_part=ai.codice_part and tt.esiste_tw=''1'' ) and c.flag_default=1  and c.id={1}
+', 'telefono,fax,cellulare ,email', NULL)
+GO --
+	
+
+
+INSERT [dbo].[PanP49_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSI', N'indipendenti', N'U', N'0', N'select  i.id_anagrafica as ''@ENTE_OID'',i.id_indipendente as ''@PERSONA_OID'',i.codice_part as ''@CODICE_PART'',''INDIPENDENTE'' as ''!INDIPENDENTE_TABLE?'' from INDIPENDENTi i where i.carica in (''1'',''5'',''6'') and exists (select * from TES_INDIPENDENTE ti where ti.persona=i.id_indipendente and ti.ente=i.id_anagrafica and i.codice_part=ti.codice_part  and ti.esiste_tw=''1''  ) and i.id={1}
+', 'carica', NULL)
+GO --
+	
+INSERT [dbo].[PanP49_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'servizi_comprati', N'U', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai join servizi_comprati sc on sc.id_cliente=ai.id_anagrafica and sc.codice_part=ai.codice_part 
+					join servizi s on s.id_servizio=sc.id_servizio WHERE s.codice=''A01000'' and  EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica and ti.codice_part=ai.codice_part  and TI.esiste_tw=''1'' ) and sc.id={1}
+', 'data_inizio_validita,data_fine_validita', NULL)
+GO --
+	
+
 
 
  
@@ -7387,7 +8816,7 @@ USE [CNAStagingForPandora]
 GO
 
 
-delete from [dbo].[PanP10_staging_dipendenze] where pacco in ('ANAGID','MdEnte','MdPers')
+delete from [dbo].[PanP10_staging_dipendenze] where pacco in ('ANAGID','MdEnte','MdPers','TESSE','TESSP','TESSI')
 go
 
 
@@ -7639,15 +9068,70 @@ VALUES ( N'MdPers', N'pensionati', N'*', N'0', N'select ai.codice_part as ''@cod
 from anagrafiche_id ai where tipo_soggetto=''P'' AND TIPO_ENTE=''P''  and (dbo.Get_SeHaServizioAgentMd( ai.codice_part, ai.id_anagrafica,''{6}'' ) >0   OR EXISTS (SELECT 1 
 FROM indipendenti I    WHERE   i.codice_part=ai.codice_part and i.id_indipendente=ai.id_anagrafica AND  dbo.Get_SeHaServizioAgentMd( i.codice_part, i.id_anagrafica,''{6}'' ) >0 ) 
 or exists (select  1 from pensionati p where p.codice_part=ai.codice_part and p.id_anagrafica=ai.id_anagrafica 
-AND dbo.Get_SeHaServizioAgentMd ( p.codice_part, p.id_anagrafica,''{6}'' ) >=0)  )  and  ai.id={1}
+AND dbo.Get_SeHaServizioAgentMd ( p.codice_part, p.id_anagrafica,''{6}'' ) >=0)  )  and    ai.id_anagrafica={3}  
 ', NULL, NULL)
 GO --
 
 
 
+INSERT [dbo].[PanP10_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'anagrafiche_vr', N'U', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai WHERE ai.tipo_soggetto=''E'' 
+and EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica and ti.codice_part=ai.codice_part  and TI.esiste_tw=''1'' ) and ai.id={1}
+', 'partita_iva,codice_fiscale,ragione_sociale,denominazione,codice_natura_giuridica,codice_ateco,numero_cciaa,data_cessazione_cciaa,data_iscrizione_cciaa,numero_iscrizione_albo,data_iscrizione_albo_aa,data_cessazione_albo_aa,data_inizio_commerciale,data_fine_commerciale,inizio_piccola_impresa,fine_piccola_impresa', NULL)
+GO --
 
 
- 
+INSERT [dbo].[PanP10_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'contatti', N'*', N'0', N'select  ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'',''ENTE'' as ''!ENTE_TABLE?''  from contatti c join anagrafiche_id ai on ai.id_anagrafica=c.id_anagrafica	and c.codice_part=ai.codice_part and ai.tipo_soggetto=''E'' 
+join tes_iscritto tt on tt.id_anagrafica=ai.id_anagrafica and tt.codice_part=ai.codice_part where c.flag_default=1 and tt.esiste_tw=''1'' and c.id={1}
+', 'telefono,fax,cellulare ,email', NULL)
+GO --
+
+
+
+INSERT [dbo].[PanP10_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'dati_indirizzi', N'*', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai join anagrafiche_vr vr on ai.id_anagrafica=vr.id_anagrafica and ai.codice_part=vr.codice_part and ai.prog_vr_corr=vr.prog_vr
+					join dati_indirizzi d on d.id_anagrafica=ai.id_anagrafica and d.codice_part=ai.codice_part and vr.id_sl_re=d.id_insed WHERE ai.tipo_soggetto=''E''
+					and  EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica  and tt.codice_part=ai.codice_part and TI.esiste_tw=''1'' ) and d.id={1}
+', 'toponimo,indirizzo,num_civico,localita,localita_estera,cap,codice_comune', NULL)
+GO --
+
+INSERT [dbo].[PanP10_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'anagrafiche_id', N'U', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'',''PERSONA'' as ''!PERSONA_TABLE?'' from anagrafiche_id ai where ai.tipo_soggetto=''P'' 
+and exists (select * from TES_INDIPENDENTE ti where ti.persona=ai.id_anagrafica and ti.codice_part=ai.codice_part	and ti.esiste_tw=''1''  ) and ai.id={1}
+', 'cognome,nome,sesso,comune_nascita,nascita_data', NULL)
+GO --
+
+
+INSERT [dbo].[PanP10_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'dati_indirizzi', N'*', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'', ''PERSONA'' as ''!PERSONA_TABLE?'' FROM anagrafiche_id ai join anagrafiche_vr vr on ai.id_anagrafica=vr.id_anagrafica 
+									and ai.codice_part=vr.codice_part and ai.prog_vr_corr=vr.prog_vr join dati_indirizzi d on d.id_anagrafica=ai.id_anagrafica and d.codice_part=ai.codice_part and vr.id_sl_re=d.id_insed 
+									WHERE ai.tipo_soggetto=''P'' and  EXISTS (SELECT * FROM tes_indipendente TI WHERE TI.persona=ai.id_anagrafica  and tt.codice_part=ai.codice_part and TI.esiste_tw=''1'' ) and d.id={1}
+', 'toponimo,indirizzo,num_civico,localita,localita_estera,cap,codice_comune', NULL)
+GO --
+
+
+
+INSERT [dbo].[PanP10_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'contatti', N'*', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'',''PERSONA'' as ''!PERSONA_TABLE?'' from contatti c join anagrafiche_id ai on ai.id_anagrafica=c.id_anagrafica	and c.codice_part=ai.codice_part and ai.tipo_soggetto=''P'' 
+				where exists (select * from tes_indipendente tt where tt.persona=ai.id_anagrafica and tt.codice_part=ai.codice_part and tt.esiste_tw=''1'' ) and c.flag_default=1  and c.id={1}
+', 'telefono,fax,cellulare ,email', NULL)
+GO --
+	
+
+
+INSERT [dbo].[PanP10_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSI', N'indipendenti', N'U', N'0', N'select  i.id_anagrafica as ''@ENTE_OID'',i.id_indipendente as ''@PERSONA_OID'',i.codice_part as ''@CODICE_PART'',''INDIPENDENTE'' as ''!INDIPENDENTE_TABLE?'' from INDIPENDENTi i where i.carica in (''1'',''5'',''6'') and exists (select * from TES_INDIPENDENTE ti where ti.persona=i.id_indipendente and ti.ente=i.id_anagrafica and i.codice_part=ti.codice_part  and ti.esiste_tw=''1''  ) and i.id={1}
+', 'carica', NULL)
+GO --
+	
+INSERT [dbo].[PanP10_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'servizi_comprati', N'U', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai join servizi_comprati sc on sc.id_cliente=ai.id_anagrafica and sc.codice_part=ai.codice_part 
+					join servizi s on s.id_servizio=sc.id_servizio WHERE s.codice=''A01000'' and  EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica and ti.codice_part=ai.codice_part  and TI.esiste_tw=''1'' ) and sc.id={1}
+', 'data_inizio_validita,data_fine_validita', NULL)
+GO --
+	
+
 
 
  
@@ -7671,7 +9155,7 @@ USE [CNAStagingForPandora]
 GO
 
 
-delete from [dbo].[PanP04_staging_dipendenze] where pacco in ('ANAGID','MdEnte','MdPers')
+delete from [dbo].[PanP04_staging_dipendenze] where pacco in ('ANAGID','MdEnte','MdPers','TESSE','TESSP','TESSI')
 go
 
 
@@ -7923,15 +9407,70 @@ VALUES ( N'MdPers', N'pensionati', N'*', N'0', N'select ai.codice_part as ''@cod
 from anagrafiche_id ai where tipo_soggetto=''P'' AND TIPO_ENTE=''P''  and (dbo.Get_SeHaServizioAgentMd( ai.codice_part, ai.id_anagrafica,''{6}'' ) >0   OR EXISTS (SELECT 1 
 FROM indipendenti I    WHERE   i.codice_part=ai.codice_part and i.id_indipendente=ai.id_anagrafica AND  dbo.Get_SeHaServizioAgentMd( i.codice_part, i.id_anagrafica,''{6}'' ) >0 ) 
 or exists (select  1 from pensionati p where p.codice_part=ai.codice_part and p.id_anagrafica=ai.id_anagrafica 
-AND dbo.Get_SeHaServizioAgentMd ( p.codice_part, p.id_anagrafica,''{6}'' ) >=0)  )  and  ai.id={1}
+AND dbo.Get_SeHaServizioAgentMd ( p.codice_part, p.id_anagrafica,''{6}'' ) >=0)  )  and    ai.id_anagrafica={3}  
 ', NULL, NULL)
 GO --
 
 
 
+INSERT [dbo].[PanP04_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'anagrafiche_vr', N'U', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai WHERE ai.tipo_soggetto=''E'' 
+and EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica and ti.codice_part=ai.codice_part  and TI.esiste_tw=''1'' ) and ai.id={1}
+', 'partita_iva,codice_fiscale,ragione_sociale,denominazione,codice_natura_giuridica,codice_ateco,numero_cciaa,data_cessazione_cciaa,data_iscrizione_cciaa,numero_iscrizione_albo,data_iscrizione_albo_aa,data_cessazione_albo_aa,data_inizio_commerciale,data_fine_commerciale,inizio_piccola_impresa,fine_piccola_impresa', NULL)
+GO --
 
 
- 
+INSERT [dbo].[PanP04_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'contatti', N'*', N'0', N'select  ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'',''ENTE'' as ''!ENTE_TABLE?''  from contatti c join anagrafiche_id ai on ai.id_anagrafica=c.id_anagrafica	and c.codice_part=ai.codice_part and ai.tipo_soggetto=''E'' 
+join tes_iscritto tt on tt.id_anagrafica=ai.id_anagrafica and tt.codice_part=ai.codice_part where c.flag_default=1 and tt.esiste_tw=''1'' and c.id={1}
+', 'telefono,fax,cellulare ,email', NULL)
+GO --
+
+
+
+INSERT [dbo].[PanP04_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'dati_indirizzi', N'*', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai join anagrafiche_vr vr on ai.id_anagrafica=vr.id_anagrafica and ai.codice_part=vr.codice_part and ai.prog_vr_corr=vr.prog_vr
+					join dati_indirizzi d on d.id_anagrafica=ai.id_anagrafica and d.codice_part=ai.codice_part and vr.id_sl_re=d.id_insed WHERE ai.tipo_soggetto=''E''
+					and  EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica  and tt.codice_part=ai.codice_part and TI.esiste_tw=''1'' ) and d.id={1}
+', 'toponimo,indirizzo,num_civico,localita,localita_estera,cap,codice_comune', NULL)
+GO --
+
+INSERT [dbo].[PanP04_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'anagrafiche_id', N'U', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'',''PERSONA'' as ''!PERSONA_TABLE?'' from anagrafiche_id ai where ai.tipo_soggetto=''P'' 
+and exists (select * from TES_INDIPENDENTE ti where ti.persona=ai.id_anagrafica and ti.codice_part=ai.codice_part	and ti.esiste_tw=''1''  ) and ai.id={1}
+', 'cognome,nome,sesso,comune_nascita,nascita_data', NULL)
+GO --
+
+
+INSERT [dbo].[PanP04_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'dati_indirizzi', N'*', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'', ''PERSONA'' as ''!PERSONA_TABLE?'' FROM anagrafiche_id ai join anagrafiche_vr vr on ai.id_anagrafica=vr.id_anagrafica 
+									and ai.codice_part=vr.codice_part and ai.prog_vr_corr=vr.prog_vr join dati_indirizzi d on d.id_anagrafica=ai.id_anagrafica and d.codice_part=ai.codice_part and vr.id_sl_re=d.id_insed 
+									WHERE ai.tipo_soggetto=''P'' and  EXISTS (SELECT * FROM tes_indipendente TI WHERE TI.persona=ai.id_anagrafica  and tt.codice_part=ai.codice_part and TI.esiste_tw=''1'' ) and d.id={1}
+', 'toponimo,indirizzo,num_civico,localita,localita_estera,cap,codice_comune', NULL)
+GO --
+
+
+
+INSERT [dbo].[PanP04_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSP', N'contatti', N'*', N'0', N'select ai.id_anagrafica as ''@PERSONA_OID'',ai.codice_part as ''@CODICE_PART'',''PERSONA'' as ''!PERSONA_TABLE?'' from contatti c join anagrafiche_id ai on ai.id_anagrafica=c.id_anagrafica	and c.codice_part=ai.codice_part and ai.tipo_soggetto=''P'' 
+				where exists (select * from tes_indipendente tt where tt.persona=ai.id_anagrafica and tt.codice_part=ai.codice_part and tt.esiste_tw=''1'' ) and c.flag_default=1  and c.id={1}
+', 'telefono,fax,cellulare ,email', NULL)
+GO --
+	
+
+
+INSERT [dbo].[PanP04_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSI', N'indipendenti', N'U', N'0', N'select  i.id_anagrafica as ''@ENTE_OID'',i.id_indipendente as ''@PERSONA_OID'',i.codice_part as ''@CODICE_PART'',''INDIPENDENTE'' as ''!INDIPENDENTE_TABLE?'' from INDIPENDENTi i where i.carica in (''1'',''5'',''6'') and exists (select * from TES_INDIPENDENTE ti where ti.persona=i.id_indipendente and ti.ente=i.id_anagrafica and i.codice_part=ti.codice_part  and ti.esiste_tw=''1''  ) and i.id={1}
+', 'carica', NULL)
+GO --
+	
+INSERT [dbo].[PanP04_staging_dipendenze] ( [PACCO], [CLASSE], [TIPO_OPER], [KNR], [KEYQUERY], [COLUPD_NOMI], [COLUPD]) 
+VALUES ( N'TESSE', N'servizi_comprati', N'U', N'0', N'select ai.id_anagrafica as ''@ENTE_OID'',ai.codice_part as ''@CODICE_PART'', ''ENTE'' as ''!ENTE_TABLE?'' FROM anagrafiche_id ai join servizi_comprati sc on sc.id_cliente=ai.id_anagrafica and sc.codice_part=ai.codice_part 
+					join servizi s on s.id_servizio=sc.id_servizio WHERE s.codice=''A01000'' and  EXISTS (SELECT * FROM TES_ISCRITTO TI WHERE TI.id_anagrafica=ai.id_anagrafica and ti.codice_part=ai.codice_part  and TI.esiste_tw=''1'' ) and sc.id={1}
+', 'data_inizio_validita,data_fine_validita', NULL)
+GO --
+	
+
 
 
  

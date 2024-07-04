@@ -30,7 +30,7 @@ USE [CNAStagingForPandora]
 GO
 
 
-delete from [dbo].[PanA74_staging_pacchi] where oid between 101 and 103;
+delete from [dbo].[PanA74_staging_pacchi] where oid between 101 and 106;
 go
 
 INSERT [dbo].[PanA74_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (101, N'ANAGID', N'pacco per test Anagrafiche_Id', N'select cast ((SELECT @PARAM1, @PARAM3 as OIDx FROM @PARAM2 WHERE OID=@PARAM3  FOR XML AUTO,ELEMENTS XSINIL) as XML)', N'query zero', N'ANAGRAFICHE_ID')
@@ -38,4 +38,10 @@ GO
 INSERT [dbo].[PanA74_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (102, N'MdEnte', N'pacco per gestire l''anagrafica ditta in md', N'FILE:MD_ENTE.SQL', N'query xml per ente per Md', N'Md.Ente')
 GO
 INSERT [dbo].[PanA74_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (103, N'MdPers', N'pacco per gestire i dati anag delle persone', N'FILE:MD_PERSONA.SQL', N'queryxml per perso fisiche', N'Md.Persona')
+GO
+INSERT [dbo].[PanA74_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (104, N'TESSE', N'pacco per il tessweb da Pandora', N'FILE:PND_TESS_ENTE.sql', N'Query xml per ente', N'Pandora.TessWeb')
+GO
+INSERT [dbo].[PanA74_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (105, N'TESSP', N'pacco per il tessweb da Pandora', N'FILE:PND_TESS_PERSONA.sql', N'Query xml per persona', N'Pandora.TessWeb')
+GO
+INSERT [dbo].[PanA74_staging_pacchi] ([OID], [PACCO], [DESCRIZIONE], [STMT], [DESCRIZIONEQUERY], [NOMEPACCO]) VALUES (106, N'TESSI', N'pacco per il tessweb da Pandora', N'FILE:PND_TESS_INDIPENDENTE.sql', N'Query xml per indipendente', N'Pandora.TessWeb')
 GO
