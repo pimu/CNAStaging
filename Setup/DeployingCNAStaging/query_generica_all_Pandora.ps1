@@ -10,8 +10,8 @@
 # &"C:\Users\atozzi\OneDrive - InfoCert Spa\PwShell\query_generica_all_Pandora.ps1" |ConvertTo-Csv|Out-File DatiPandora.csv
 
 
-#$arrayA = @("Prod") 
-$arrayA = @("Alfa")
+$arrayA = @("Prod") 
+#$arrayA = @("Alfa")
 
 #$arrayP = @("44")#,"60","CF"
 
@@ -43,7 +43,6 @@ $arrayP = @("04","10","12","21","26","31","33","40","41","42","43","44","45","46
 
 #  GA PROD
 #$arrayP = @("04","10","12","31","33","41","42","43","44","45","46","47","48","49","51","52","60","61","62","71","72","74","78","79","80","81","89","92")
-
  
  
 
@@ -60,14 +59,17 @@ $arrayA |ForEach-Object {
         #Write-Output $amb$pro
         Invoke-Sqlcmd -Encrypt Optional -Database pandora$amb$pro -ServerInstance siaerdbpand -HostName siaerdbpand.siaer.prv -Query "
 
+ 
+select * from configurazioni_valori where chiave = 'associativi.paghe.password' and valore = 'svilpag';
 
 
-       select db_name() as DATABASE__________, db_version as versione___________ from db_version;
+     select db_name() as DATABASE__________, db_version as versione___________ from db_version;
        GO
 
 
 		"
     }
+## capire in che provincia ci sono stati errori di aggiornamento.
 
 
 
