@@ -246,8 +246,8 @@ for xml path('dati_pec_md'),elements,Type) as 'pers/pec_md'
 	SELECT 
 	  cod_ufficio
 	  ,data_adesione_fnap
-	  ,inizio
-	  ,fine
+	  ,pen.inizio
+	  ,pen.fine
 	  ,lv.codice as adesione_da	
 	  from pensionati  pen
 	  left join ( select * from lista_valori where nome_campo = 'adesione_da' and codice_part= ai.codice_part ) lv 
